@@ -640,10 +640,10 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastHost.classList.remove('on'), 1800);
   }
-  function copyText(text) {
+  function copyText(text, silent) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => toast(`📋 복사됨 · ${text}`)).catch(() => { });
+        navigator.clipboard.writeText(text).then(() => { if (!silent) toast(`📋 복사됨 · ${text}`); }).catch(() => { });
         return true;
       }
     } catch (e) { /* 아래 execCommand 로 넘어간다 */ }
@@ -680,7 +680,7 @@
     const stock = e.target && e.target.closest ? e.target.closest('.btn-stock') : null;
     if (stock) {
       const name = stock.getAttribute('data-copy') || '';
-      if (copyText(name) || legacyCopy(name)) toast(`‘${name}’ 복사됨! 앱에서 붙여넣기 해 주세요`);
+      if (copyText(name, true) || legacyCopy(name)) toast(`‘${name}’ 복사됨! 앱에서 붙여넣기 해 주세요`);
       else toast(`‘${name}’ 앱에서 검색해 보세요`);
       return; // 브라우저가 새 창으로 앱 페이지를 연다
     }
