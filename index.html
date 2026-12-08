@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="오늘의 먹거리 &amp; 편의점 꿀딜 — CU·GS25·세븐일레븐·이마트24 1+1·2+1 행사 상품 6,562개를 한 화면에서. 상품마다 가까운 매장 찾기와 쿠팡 검색 링크까지.">
+<meta name="description" content="오늘의 먹거리 &amp; 편의점 꿀딜 — CU·GS25·세븐일레븐·이마트24 1+1·2+1 행사 상품 6,562개를 한 화면에서. 상품마다 앱 재고확인·가까운 매장 찾기·쿠팡 검색 링크까지.">
 <meta name="theme-color" content="#FF5E3A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘의 먹거리 &amp; 편의점 꿀딜">
-<meta property="og:description" content="편의점 4사 1+1·2+1 행사 상품 6,562개 · 상품마다 매장·쿠팡 링크">
+<meta property="og:description" content="편의점 4사 1+1·2+1 행사 상품 6,562개 · 상품마다 재고확인·매장·쿠팡 링크">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
 <title>오늘의 먹거리 &amp; 편의점 꿀딜</title>
 <style>
@@ -315,6 +315,17 @@
   .deal-row .meta-line .copy-chip { font-size: 10px; padding: 5px 7px; }
   .alt-deal .action-row .act { font-size: 11px; padding: 7px 9px; }
 
+  /* 📦 재고확인 — 누르면 상품명이 복사되고 브랜드 앱(플레이스토어)이 새 창으로 열린다 */
+  .btn-stock {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: inherit; font-size: 11.5px; font-weight: 900; line-height: 1;
+    padding: 8px 10px; border-radius: 10px; text-decoration: none; white-space: nowrap;
+    background: #EAF3FF; border: 1.5px solid #CBDEFB; color: #1B4F9C;
+    position: relative; z-index: 2; pointer-events: auto; cursor: pointer;
+  }
+  .btn-stock:active { transform: scale(0.96); filter: brightness(0.97); }
+  .deal-row .meta-line .btn-stock { font-size: 10.5px; padding: 5px 7px; border-radius: 8px; }
+
   /* 넓은 화면(데스크톱) */
   @media (min-width: 860px) {
     .wrap { max-width: 780px; padding: 18px 16px 104px; gap: 14px; }
@@ -351,6 +362,7 @@
     .search-input { background: #2E1F17; }
     .deal-row .nm { color: var(--ink); }
     .copy-chip { background: #352512; border-color: #5A421C; color: #F3CB84; }
+    .btn-stock { background: #16243B; border-color: #2C4166; color: #A9C9FF; }
     .act { background: #32211A; color: #FFD9C2; }
     .act.naver { background: #14291C; border-color: #275137; color: #9BE6B2; }
     .act.coupang { background: #35200F; border-color: #5C3A1E; color: #FFC49B; }
@@ -414,7 +426,7 @@
         <button class="chip" data-p="할인">할인·쿠폰</button>
       </div>
       <div class="count-line"><span id="countLine">-</span><span id="shownLine"></span></div>
-      <p class="sub" style="margin:-4px 0 0; font-weight:700;">상품마다 <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b> 버튼이 있어요. 누르면 새 창에서 바로 열려요</p>
+      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📦 재고확인</b>을 누르면 상품명이 복사되고 그 브랜드 앱이 열려요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요</p>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
     </div>
@@ -569,11 +581,12 @@
     s = s.replace(/\s+/g, ' ').trim();
     return s || String(name || '').trim();
   }
+  // app: 공식 안드로이드 앱(구글 플레이) — 📦 재고확인 버튼이 여는 곳
   const BRANDS = [
-    { code: 'CU',   label: 'CU',        full: 'CU',        map: 'CU 편의점' },
-    { code: 'GS25', label: 'GS25',      full: 'GS25',      map: 'GS25' },
-    { code: '7E',   label: '세븐일레븐', full: '세븐일레븐', map: '세븐일레븐' },
-    { code: 'E24',  label: '이마트24',   full: '이마트24',   map: '이마트24' }
+    { code: 'CU',   label: 'CU',        full: 'CU',        map: 'CU 편의점',  app: 'https://play.google.com/store/apps/details?id=com.bgfcu.membership' },
+    { code: 'GS25', label: 'GS25',      full: 'GS25',      map: 'GS25',      app: 'https://play.google.com/store/apps/details?id=com.gsr.gs25' },
+    { code: '7E',   label: '세븐일레븐', full: '세븐일레븐', map: '세븐일레븐', app: 'https://play.google.com/store/apps/details?id=kr.co.kork7app' },
+    { code: 'E24',  label: '이마트24',   full: '이마트24',   map: '이마트24',   app: 'https://play.google.com/store/apps/details?id=kr.co.emart24.everse' }
   ];
 
   // 편의점 외 프랜차이즈·카페·마트 할인 (요일·앱 쿠폰 기준 큐레이션)
@@ -663,6 +676,14 @@
     } catch (e) { return false; }
   }
   document.addEventListener('click', e => {
+    // 📦 재고확인 — 상품명을 복사하고, 링크는 그대로 열리게 둔다(가로채지 않는다)
+    const stock = e.target && e.target.closest ? e.target.closest('.btn-stock') : null;
+    if (stock) {
+      const name = stock.getAttribute('data-copy') || '';
+      if (copyText(name) || legacyCopy(name)) toast(`‘${name}’ 복사됨! 앱에서 붙여넣기 해 주세요`);
+      else toast(`‘${name}’ 앱에서 검색해 보세요`);
+      return; // 브라우저가 새 창으로 앱 페이지를 연다
+    }
     const host = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
     if (!host) return;
     const txt = host.getAttribute('data-copy');
@@ -721,7 +742,8 @@
 
   function storeActions(d, search) {
     const b = BRANDS.find(x => x.code === d.c) || BRANDS[0];
-    return `<a class="act naver" href="${ATTR(mapUrl(b.map))}" target="_blank" rel="noopener noreferrer">📍 가까운 매장</a>`
+    return `<a class="btn-stock" href="${ATTR(b.app)}" target="_blank" rel="noopener noreferrer" data-copy="${ATTR(search)}">📦 재고확인</a>`
+      + `<a class="act naver" href="${ATTR(mapUrl(b.map))}" target="_blank" rel="noopener noreferrer">📍 가까운 매장</a>`
       + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`;
   }
 
