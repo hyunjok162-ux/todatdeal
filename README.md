@@ -14,7 +14,7 @@
 | `deals.json` | 수집 결과 전체 목록. `index.html` 이 열릴 때 이 파일을 먼저 읽어 최신 목록으로 갈아끼웁니다. |
 | `deals-collector/fetch_deals.py` | 4사 공식 행사 목록을 모으는 수집기. |
 | `deals-collector/merge_deals.py` | 오늘 수집이 실패한 체인은 직전 목록으로 메워, 상품이 통째로 사라지지 않게 합니다. |
-| `.github/workflows/update-deals.yml` | 매일 03:00(KST) 자동 수집 · 커밋. |
+| `.github/workflows/update-deals.yml` | 매일 03:00(KST) 자동 수집 · 커밋. (이 저장소에는 워크플로 권한 때문에 아직 넣지 않았습니다. `drafts/update-deals-workflow.yml` 사본을 GitHub 웹에서 추가하면 켜집니다.) |
 
 ## 갱신 방식
 
@@ -31,4 +31,4 @@ python3 -m http.server 8000   # http://localhost:8000
 ## 참고
 
 - 가격·행사는 각 사 공식 행사 페이지 표기 기준이며, 매장별 재고와 실제 판매가격은 다를 수 있습니다.
-- 상품 사진은 쓰지 않고, 상품명으로 분류한 그림 타일로 대신합니다.
+- 상품 사진이나 이모티콘 타일 없이 상품명 · 가격 · 행사 배지만으로 깔끔하게 보여 줍니다.
