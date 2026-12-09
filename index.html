@@ -729,15 +729,13 @@
   const curEnc = s => encodeURIComponent(String(s).replace(/\s+/g, ' ').trim());
   const curCoupang = q => 'https://www.coupang.com/np/search?q=' + curEnc(q);
   const curSearch = q => 'https://www.youtube.com/results?search_query=' + curEnc(q);
-  // 카드에 달 링크 — 쿠팡 검색은 모두, 레시피는 밀키트·간편식, 박스특가는 물·음료
+  // 카드에 달 둘째 링크 — 쿠팡 검색은 카드가 알아서 붙이므로 여기서는 묶음마다 다른 링크만 둔다
   function curatedLinks(t) {
     const kw = t[4];
-    const links = [{ t: '🛒 쿠팡 검색', h: curCoupang(kw), cls: 'coupang' }];
-    if (t[0] === 'meal') links.push({ t: '🎬 1분 레시피', h: curSearch(kw + ' 레시피'), cls: 'yt' });
-    else if (t[0] === 'frozen') links.push({ t: '🎬 에어프라이어', h: curSearch(kw + ' 에어프라이어'), cls: 'yt' });
-    else if (t[0] === 'diet') links.push({ t: '🎬 식단 아이디어', h: curSearch('저당 다이어트 식단'), cls: 'yt' });
-    else links.push({ t: '📦 박스특가', h: curCoupang(kw + ' 박스'), cls: 'coupang' });
-    return links;
+    if (t[0] === 'meal') return [{ t: '🎬 1분 레시피', h: curSearch(kw + ' 레시피'), cls: 'yt' }];
+    if (t[0] === 'frozen') return [{ t: '🎬 에어프라이어', h: curSearch(kw + ' 에어프라이어'), cls: 'yt' }];
+    if (t[0] === 'diet') return [{ t: '🎬 식단 아이디어', h: curSearch('저당 다이어트 식단'), cls: 'yt' }];
+    return [{ t: '📦 박스특가', h: curCoupang(kw + ' 박스'), cls: 'coupang' }];
   }
 
   const ESC = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
