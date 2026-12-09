@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="오늘의 먹거리 &amp; 편의점 꿀딜 — CU·GS25·세븐일레븐·이마트24 1+1·2+1 행사 상품 6,562개를 한 화면에서. 개당 가격·카테고리·찜, 상품마다 앱 재고확인·가까운 매장 찾기·쿠팡 검색 링크까지.">
 <meta name="theme-color" content="#FF5E3A">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘의먹거리">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="오늘의 먹거리 &amp; 편의점 꿀딜">
 <meta property="og:description" content="편의점 4사 1+1·2+1 행사 상품 6,562개 · 개당 가격·카테고리·찜 · 상품마다 재고확인·매장·쿠팡 링크">
@@ -172,6 +177,10 @@
   .acc-cafe { border-left-color: #8D5524; --tint: #F7EEE4; }
   .acc-food { border-left-color: #C2410C; --tint: #FDEEE4; }
   .acc-mart { border-left-color: #4B5563; --tint: #F1F2F4; }
+  .acc-meal { border-left-color: #BE185D; --tint: #FDF1F6; }
+  .acc-frozen { border-left-color: #0E7490; --tint: #EAF6F9; }
+  .acc-diet { border-left-color: #4D7C0F; --tint: #F2F7E8; }
+  .acc-drink { border-left-color: #4338CA; --tint: #EEEFFC; }
 
   .deal-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .deal-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -199,6 +208,10 @@
   .b-cafe { background: #8D5524; }
   .b-food { background: #C2410C; }
   .b-mart { background: #4B5563; }
+  .b-meal { background: #BE185D; }
+  .b-frozen { background: #0E7490; }
+  .b-diet { background: #4D7C0F; }
+  .b-drink { background: #4338CA; }
 
   .promo-pill {
     font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 9px;
@@ -502,6 +515,8 @@
         <button class="chip" data-mood="hangover">해장</button>
         <button class="chip" data-mood="diet">다이어트</button>
         <button class="chip" data-mood="night">야식</button>
+        <button class="chip" data-mood="meal">밀키트</button>
+        <button class="chip" data-mood="frozen">간편식</button>
       </div>
       <div class="slot-box" id="slotBox">
         <div class="slot-name" id="slotName">버튼을 눌러 골라보세요</div>
@@ -682,13 +697,56 @@
       links: [{ t: '🔗 배민 공식', h: 'https://www.baemin.com/' }, { t: '📍 매장 찾기', h: mapUrl('B마트'), cls: 'naver' }] }
   ];
 
+  // ── 큐레이션 4묶음 ────────────────────────────────────────────
+  // 편의점 공식 행사 목록 밖에서 골라 둔 장보기 목록이다. 브랜드 칩에서 밀키트·냉동간편식·다이어트·음료박스로 골라 본다.
+  // [묶음, 이름, 시중가, 표시, 검색어] — 값은 시중가 기준이라 '~' 를 붙인다.
+  const CURATED = [
+    ['meal', '부대찌개 밀키트 2인분', '9,900원~', '특가', '부대찌개 밀키트'],
+    ['meal', '밀푀유나배 밀키트 2인분', '12,900원~', '특가', '밀푀유나배 밀키트'],
+    ['meal', '감바스 알 아히요 밀키트', '11,900원~', '할인', '감바스 밀키트'],
+    ['meal', '소고기 샤브샤브 밀키트', '13,900원~', '할인', '샤브샤브 밀키트'],
+    ['meal', '즉석떡볶이 밀키트 2인분', '7,900원~', '특가', '즉석떡볶이 밀키트'],
+    ['meal', '마라탕 밀키트 2인분', '10,900원~', '할인', '마라탕 밀키트'],
+    ['frozen', '새우볶음밥 1kg 5입', '8,900원~', '특가', '새우볶음밥'],
+    ['frozen', '비비고 왕교자 1.05kg', '9,900원~', '특가', '비비고 왕교자'],
+    ['frozen', '순살치킨 1kg', '11,900원~', '특가', '순살치킨 에어프라이어'],
+    ['frozen', '냉동피자 고르곤졸라 2판', '6,900원~', '할인', '냉동피자'],
+    ['frozen', '모짜렐라 핫도그 10개입', '8,500원~', '할인', '모짜렐라 핫도그'],
+    ['frozen', '감자튀김 1kg', '7,900원~', '특가', '감자튀김'],
+    ['diet', '닭가슴살 100g 10팩', '12,900원~', '특가', '닭가슴살 10팩'],
+    ['diet', '그릭요거트 플레인 500g', '7,900원~', '할인', '그릭요거트'],
+    ['diet', '프로틴 음료 20팩', '21,900원~', '특가', '프로틴 음료'],
+    ['diet', '곤약밥 200g 10입', '13,900원~', '할인', '곤약밥'],
+    ['diet', '저당 도시락 5팩', '24,900원~', '할인', '저당 도시락'],
+    ['diet', '곤약젤리 10개입', '8,900원~', '특가', '곤약젤리'],
+    ['drink', '생수 2L 12병', '8,900원~', '박스특가', '생수 2L 12병'],
+    ['drink', '생수 500ml 40병', '9,900원~', '박스특가', '생수 500ml 40병'],
+    ['drink', '제로콜라 355ml 24캔', '15,900원~', '박스특가', '제로콜라 355ml 24캔'],
+    ['drink', '제로사이다 500ml 20병', '16,900원~', '박스특가', '제로사이다 500ml'],
+    ['drink', '아메리카노 파우치 100T', '15,900원~', '특가', '아메리카노 파우치'],
+    ['drink', '캔커피 240ml 30캔', '16,900원~', '박스특가', '캔커피 30캔']
+  ];
+  const curEnc = s => encodeURIComponent(String(s).replace(/\s+/g, ' ').trim());
+  const curCoupang = q => 'https://www.coupang.com/np/search?q=' + curEnc(q);
+  const curSearch = q => 'https://www.youtube.com/results?search_query=' + curEnc(q);
+  // 카드에 달 링크 — 쿠팡 검색은 모두, 레시피는 밀키트·간편식, 박스특가는 물·음료
+  function curatedLinks(t) {
+    const kw = t[4];
+    const links = [{ t: '🛒 쿠팡 검색', h: curCoupang(kw), cls: 'coupang' }];
+    if (t[0] === 'meal') links.push({ t: '🎬 1분 레시피', h: curSearch(kw + ' 레시피'), cls: 'yt' });
+    else if (t[0] === 'frozen') links.push({ t: '🎬 에어프라이어', h: curSearch(kw + ' 에어프라이어'), cls: 'yt' });
+    else if (t[0] === 'diet') links.push({ t: '🎬 식단 아이디어', h: curSearch('저당 다이어트 식단'), cls: 'yt' });
+    else links.push({ t: '📦 박스특가', h: curCoupang(kw + ' 박스'), cls: 'coupang' });
+    return links;
+  }
+
   const ESC = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const ATTR = s => ESC(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const won = n => n ? num(n) + '원' : '가격 미표기';
   const promoClass = p => p === '2+1' ? 'p2' : (p === '1+1' ? '' : 'pd');
-  const brandClass = c => ({ CU: 'b-CU', GS25: 'b-GS25', '7E': 'b-7E', E24: 'b-E24', cafe: 'b-cafe', food: 'b-food', mart: 'b-mart' }[c] || 'b-GS25');
-  const brandName = c => ({ CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24', cafe: '카페', food: '치킨·피자', mart: '마트' }[c] || c);
+  const brandClass = c => ({ CU: 'b-CU', GS25: 'b-GS25', '7E': 'b-7E', E24: 'b-E24', cafe: 'b-cafe', food: 'b-food', mart: 'b-mart', meal: 'b-meal', frozen: 'b-frozen', diet: 'b-diet', drink: 'b-drink' }[c] || 'b-GS25');
+  const brandName = c => ({ CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24', cafe: '카페', food: '치킨·피자', mart: '마트', meal: '밀키트', frozen: '냉동간편식', diet: '다이어트·저당', drink: '음료박스' }[c] || c);
 
   // ── 카테고리 분류 (상품명 기준) ─────────────────────────────
   // 규칙은 위에서부터 먼저 맞는 것 하나만 쓴다. 브랜드·행사 표기가 제각각이라 상품명 낱말로 나눈다.
@@ -772,6 +830,7 @@
       });
     });
     FRANCHISE.forEach(f => ALL.push({ c: f.cat, n: f.name, p: 0, pr: f.promo, px: f.price, bn: f.brand, links: f.links, cat: '' }));
+    CURATED.forEach(t => ALL.push({ c: t[0], n: t[1], p: 0, pr: t[3], px: t[2], links: curatedLinks(t), cat: '', kw: t[4] }));
   }
 
   // ── 토스트 · 복사 ────────────────────────────────────────────
@@ -903,7 +962,8 @@
   const BRAND_FILTERS = [
     { k: 'all', t: '전체' },
     { k: 'CU', t: 'CU' }, { k: 'GS25', t: 'GS25' }, { k: '7E', t: '세븐일레븐' }, { k: 'E24', t: '이마트24' },
-    { k: 'cafe', t: '카페·디저트' }, { k: 'food', t: '치킨·피자' }, { k: 'mart', t: '마트·배달' }
+    { k: 'cafe', t: '카페·디저트' }, { k: 'food', t: '치킨·피자' }, { k: 'mart', t: '마트·배달' },
+    { k: 'meal', t: '밀키트' }, { k: 'frozen', t: '냉동간편식' }, { k: 'diet', t: '다이어트·저당' }, { k: 'drink', t: '음료박스' }
   ];
   const brandHost = document.getElementById('brandChips');
   brandHost.innerHTML = BRAND_FILTERS.map((f, i) =>
@@ -963,7 +1023,9 @@
       ? `<button class="fav-btn ${on ? 'on' : ''}" type="button" data-fav="${ATTR(favKeyOf(d))}" aria-label="${on ? '찜 해제' : '찜'}" aria-pressed="${on ? 'true' : 'false'}">${on ? '★' : '☆'}</button>`
       : '';
     const search = cleanProductName(d.n);
-    const acts = (d.c === 'cafe' || d.c === 'food' || d.c === 'mart')
+    // 편의점 4사가 아닌 카드(카페·치킨피자·마트, 그리고 밀키트·냉동간편식·다이어트·음료박스 큐레이션)는
+    // 카드에 미리 담아 둔 링크를 그대로 쓴다.
+    const acts = (d.c === 'cafe' || d.c === 'food' || d.c === 'mart' || d.c === 'meal' || d.c === 'frozen' || d.c === 'diet' || d.c === 'drink')
       ? (d.links || []).map(l =>
           `<a class="act ${l.cls || ''}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
         + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`
@@ -1041,7 +1103,20 @@
     { name: '돈까스 정식',          price: '11,000원', tags: ['solo'] },
     { name: '닭가슴살 소바',        price: '9,500원',  tags: ['diet','under10k','solo'] },
     { name: '치킨 반마리 + 맥주',   price: '14,000원', tags: ['night'] },
-    { name: '쌀국수',              price: '10,000원', tags: ['hangover','diet','under10k','solo'] }
+    { name: '쌀국수',              price: '10,000원', tags: ['hangover','diet','under10k','solo'] },
+    { name: '부대찌개 밀키트',      price: '9,900원',  tags: ['meal','solo','hangover'] },
+    { name: '밀푀유나배',          price: '12,900원', tags: ['meal','solo'] },
+    { name: '감바스 알 아히요',     price: '11,900원', tags: ['meal','night'] },
+    { name: '소고기 샤브샤브',      price: '13,900원', tags: ['meal','diet'] },
+    { name: '즉석떡볶이',          price: '7,900원',  tags: ['meal','under10k','night'] },
+    { name: '마라탕 밀키트',        price: '10,900원', tags: ['meal','night','hangover'] },
+    { name: '새우볶음밥 + 계란후라이', price: '8,900원',  tags: ['frozen','solo','under10k'] },
+    { name: '군만두 한 접시',        price: '6,900원',  tags: ['frozen','under10k','night'] },
+    { name: '순살치킨 + 콜라',       price: '11,900원', tags: ['frozen','night'] },
+    { name: '냉동피자',            price: '6,900원',  tags: ['frozen','under10k','night'] },
+    { name: '핫도그 + 감자튀김',     price: '6,500원',  tags: ['frozen','under10k'] },
+    { name: '닭가슴살 샐러드',       price: '8,900원',  tags: ['diet','under10k','solo'] },
+    { name: '그릭요거트 불',        price: '7,900원',  tags: ['diet','under10k'] }
   ];
   let mood = 'all';
   document.querySelectorAll('#moodChips .chip').forEach(ch => {
@@ -1207,6 +1282,15 @@
       } catch (e) { /* 파일이 없으면 심어 둔 데이터를 그대로 쓴다 */ }
     }
   })();
+
+  // ── 홈 화면 앱(PWA) ─────────────────────────────────────────────
+  // https·http 로 열렸을 때만 서비스 워커를 붙인다. 파일을 그냥 열었을 때(file://)는
+  // 등록할 수 없으므로 건너뛰고, 등록에 실패해도 화면은 그대로 쓴다.
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* 오프라인 저장만 못 할 뿐 */ });
+    });
+  }
 })();
 </script>
 </body>
