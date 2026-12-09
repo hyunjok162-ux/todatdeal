@@ -856,7 +856,7 @@
     const fav = e.target && e.target.closest ? e.target.closest('.fav-btn') : null;
     if (fav) {
       const key = fav.getAttribute('data-fav');
-      if (FAVS.has(key)) { FAVS.delete(key); toast('찜에서 뻤어요'); }
+      if (FAVS.has(key)) { FAVS.delete(key); toast('찜에서 뺐어요'); }
       else { FAVS.add(key); toast('⭐ 찜했어요'); }
       saveFavs();
       const on = FAVS.has(key);
