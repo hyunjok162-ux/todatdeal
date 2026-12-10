@@ -19,6 +19,13 @@ CU · GS25 · 세븐일레븐 · 이마트24 의 공식 홈페이지/공식 채�
                 (목록은 /product/listMoreAjax.asp 를 POST 로 페이지 단위 조회)
   - 이마트24   : https://emart24.co.kr/goods/event (category_seq=1 → 1+1, 2 → 2+1)
 
+대체 경로 (공식 사이트가 해외 IP를 막을 때)
+  - 편의점도감 : https://pyeondogam.com/promo/{cu,gs25,7eleven,emart24}/
+                CU·세븐일레븐은 데이터센터(GitHub Actions 러너)에서 접속이 막히고,
+                GS25 는 공식 공개 목록이 없다. 그래서 공식 수집이 실패하거나 목록이
+                크게 줄면(집계 사이트의 90% 미만) 이 공개 집계 목록으로 갈아탄다.
+                어떤 경로를 썼는지는 sources[].source_used · note 에 남는다.
+
 서버에 부담을 주지 않도록 요청은 한 번에 하나씩, 사이에 지연(--delay, 기본 1.2초)을 둔다.
 
 사용법
@@ -79,6 +86,11 @@ SOURCE_URLS = {
     "E24": "https://emart24.co.kr/goods/event",
 }
 BRAND_NAMES = {"CU": "CU", "GS25": "GS25", "7E": "7-Eleven", "E24": "emart24"}
+
+AGG_BASE = "https://pyeondogam.com/promo/"
+AGG_PATHS = {"CU": "cu/", "GS25": "gs25/", "7E": "7eleven/", "E24": "emart24/"}
+AGG_CHECKED_RE = re.compile(r"(\d{1,2})월 (\d{1,2})일 확인")
+AGREE_RATIO = 0.9    # 공식 목록이 집계 목록의 90% 이상이면 공식 쪽을 쓴다
 
 DELAY = 1.2          # 요청 사이 지연(초)
 TIMEOUT = 25         # 요청 타임아웃(초)
@@ -181,6 +193,54 @@ def make_item(brand: str, name: str, price: int | None, promo: str,
     }
     item.update({k: v for k, v in extra.items() if v})
     return item
+
+
+# --------------------------------------------------------------------------- #
+# 0. 공개 집계 사이트 (대체 경로)
+# --------------------------------------------------------------------------- #
+def fetch_aggregator(brand: str, delay: float, log=print) -> tuple[list[dict], str, str | None]:
+    """편의점도감(pyeondogam.com)의 이번 달 행사 목록 — 공식 사이트가 막힐 때 쓰는 대체 경로.
+
+    목록은 <li class="pall-row" data-t="1+1" data-p="1000"> 형태로 상품명·가격·행사유형이
+    모두 들어 있어 한 번의 요청으로 전부 받을 수 있다.
+    """
+    path = AGG_PATHS[brand]
+    url = AGG_BASE + path
+    body = http_text(url, referer=AGG_BASE)
+    soup = BeautifulSoup(body, "html.parser")
+
+    checked: str | None = None
+    lead = soup.select_one("p.lead")
+    if lead is not None:
+        m = AGG_CHECKED_RE.search(clean(lead.get_text(" ")))
+        if m:
+            month, day = int(m.group(1)), int(m.group(2))
+            year = now_kst().year
+            checked = f"{year}-{month:02d}-{day:02d}"
+
+    fetched_at = iso(now_kst())
+    items: list[dict] = []
+    seen: set[tuple] = set()
+    for row in soup.select("li.pall-row"):
+        promo = clean(row.get("data-t") or "")
+        if promo not in ("1+1", "2+1"):      # 세일·골라담기 등은 이 페이지의 주제가 아니다
+            continue
+        name_el = row.select_one("span.pall-pname")
+        name = clean(name_el.get_text(" ", strip=True)) if name_el else ""
+        if not name:
+            continue
+        price = to_price(row.get("data-p") or "")
+        key = (name, price, promo)
+        if key in seen:
+            continue
+        seen.add(key)
+        items.append(make_item(brand, name, price, promo, url, fetched_at,
+                               post_title=f"편의점도감 {AGG_PATHS[brand].strip('/')} 행사 목록"))
+
+    note = (f"편의점도감(pyeondogam.com)의 {AGG_PATHS[brand].strip('/')} 이번 달 행사 목록"
+            + (f"({checked} 확인)" if checked else ""))
+    log(f"    {brand:<5} 집계 {len(items)}개")
+    return items, note, checked
 
 
 # --------------------------------------------------------------------------- #
@@ -498,18 +558,47 @@ def main() -> int:
             continue
         t0 = time.time()
         print(f"  · {BRAND_NAMES[brand]} 수집 중…")
+
+        # 공식 사이트 → 실패/축소 시 공개 집계 사이트
+        official_items, official_note, official_err = [], "", None
         try:
-            items, note = FETCHERS[brand](args.delay, args.max_pages)
-            status = "ok" if items else "empty"
-            all_items.extend(items)
-            print(f"  ✓ {BRAND_NAMES[brand]}: {len(items)}개 ({time.time() - t0:.1f}s)")
+            official_items, official_note = FETCHERS[brand](args.delay, args.max_pages)
         except Exception as e:                      # 체인 하나가 실패해도 나머지는 저장
-            items, status, note = [], "unreachable", f"{type(e).__name__}: {e}"
-            print(f"  ! {BRAND_NAMES[brand]}: 실패 — {note}")
+            official_err = f"{type(e).__name__}: {e}"
+            print(f"  ! {BRAND_NAMES[brand]} 공식: 실패 — {official_err}")
+
+        agg_items, agg_note = [], ""
+        try:
+            sleep_between_requests(args.delay)
+            agg_items, agg_note, agg_checked = fetch_aggregator(brand, args.delay)
+        except Exception as e:
+            print(f"  ! {BRAND_NAMES[brand]} 집계: 실패 — {type(e).__name__}: {e}")
+
+        n_off, n_agg = len(official_items), len(agg_items)
+        if n_off and (not n_agg or n_off >= n_agg * AGREE_RATIO):
+            items, note, status, used = official_items, official_note, "ok", "official"
+        elif n_agg:
+            items = agg_items
+            why = ("공식 사이트가 막혀" if official_err
+                   else f"공식 목록이 {n_off}개로 줄어" if n_off
+                   else "공식 목록이 비어")
+            note = f"{why} 편의점도감 목록으로 대체 ({agg_note})"
+            if official_err:
+                note += f" · 공식 오류: {official_err[:160]}"
+            status, used = "ok", "aggregate"
+        elif n_off:
+            items, note, status, used = official_items, official_note, "ok", "official"
+        else:
+            items, note, status, used = [], f"공식·집계 모두 실패 ({official_err or '목록 없음'})", "unreachable", "none"
+
+        all_items.extend(items)
+        print(f"  ✓ {BRAND_NAMES[brand]}: {len(items)}개 ({used}, {time.time() - t0:.1f}s)")
         sources.append({
             "brand": BRAND_NAMES[brand],
             "brand_code": brand,
             "url": SOURCE_URLS[brand],
+            "aggregate_url": AGG_BASE + AGG_PATHS[brand],
+            "source_used": used,
             "status": status,
             "count": len(items),
             "note": note,

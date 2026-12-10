@@ -17,14 +17,18 @@
 | --- | --- |
 | `index.html` | 웹페이지 한 장. 최근 수집분 6,562개를 안에 심어 두어 인터넷이 느려도 바로 그려집니다. |
 | `deals.json` | 수집 결과 전체 목록 + 브랜드별 신선도(`meta.brands`). `index.html` 이 열릴 때 이 파일을 먼저 읽어 최신 목록으로 갈아끼웁니다. |
-| `deals-collector/fetch_deals.py` | 4사 공식 행사 목록을 모으는 수집기. |
+| `sw.js` | 홈 화면 앱용 서비스 워커. `deals.json`·`index.html` 은 네트워크 먼저, 실패할 때만 캐시를 써서 새 목록이 바로 반영됩니다. |
+| `deals-collector/fetch_deals.py` | 4사 공식 행사 목록을 모으는 수집기. 공식 사이트가 막히거나 목록이 크게 줄면 편의점도감(pyeondogam.com)의 공개 집계 목록으로 대체합니다(`sources[].source_used`). |
 | `deals-collector/guard_deals.py` | 한 체인이 비거나 40% 넘게 줄면 직전 목록으로 되살리고 `meta.brands`(개수·마지막 성공·경과일·stale)를 남깁니다. 항상 exit 0. |
 | `deals-collector/merge_deals.py` | 빈 체인만 직전 목록으로 메우던 이전 스크립트(가드가 같은 일을 하므로 보조용). |
-| `.github/workflows/update-deals.yml` | 매일 03:30(KST) 자동 수집 · 커밋. (이 저장소에는 워크플로 권한 때문에 아직 넣지 않았습니다. `drafts/update-deals-workflow.yml` 사본을 GitHub 웹에서 추가하면 켜집니다.) |
+| `drafts/daily-deals.yml` | 매일 03:00(KST) 자동 수집·커밋 워크플로의 사본. GitHub 웹에서 `.github/workflows/daily-deals.yml` 로 새 파일을 만들어 이 내용을 붙여넣으면 켜집니다. (Pickle의 GitHub 연결에 `workflows` 권한이 없어 코드로는 올릴 수 없습니다.) |
 
 ## 갱신 방식
 
-매일 03:30(KST)에 4사 행사 목록을 새로 모아 `deals.json` 을 갱신합니다. 페이지는 열릴 때 `deals.json` 을 읽어(3시간 캐시) 목록을 새로 그립니다. 수집이 실패한 체인은 가드가 직전 목록을 그대로 유지하고, 그 사실을 배너에 표시합니다.
+매일 03:00(KST)에 4사 행사 목록을 새로 모아 `deals.json` 을 갱신합니다. 페이지는 열릴 때 `deals.json` 을 읽어(3시간 캐시) 목록을 새로 그립니다. 수집이 실패한 체인은 가드가 직전 목록을 그대로 유지하고, 그 사실을 배너에 표시합니다.
+
+- 공식 사이트(CU·GS25·세븐일레븐·이마트24)를 먼저 시도하고, 접속이 막히거나 목록이 집계 사이트의 90%보다 적게 나오면 **편의점도감**(pyeondogam.com)의 이번 달 행사 목록으로 대체합니다. CU·세븐일레븐 공식 사이트는 해외 IP(GitHub Actions 러너)에서 접속이 막히고, GS25는 공식 공개 목록이 없기 때문입니다.
+- 어느 경로로 모았는지는 `deals.json` 의 `sources[].source_used`(official/aggregate)와 `note` 에 남습니다.
 
 ## 직접 돌려 보기
 

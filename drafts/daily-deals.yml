@@ -1,0 +1,54 @@
+name: daily-deals
+
+# 매일 한국시간 새벽 3시(UTC 18:00)에 편의점 4사 행사 목록을 새로 모아 deals.json 을 커밋한다.
+# GitHub 웹의 Actions 탭에서 수동으로도 돌릴 수 있다(workflow_dispatch).
+on:
+  schedule:
+    - cron: '0 18 * * *'   # UTC 18:00 = KST 03:00 (다음 날)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-deals
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 패키지 설치
+        run: pip install -r deals-collector/requirements.txt
+
+      - name: 직전 목록 보관
+        run: cp deals.json /tmp/deals.prev.json
+
+      - name: 행사 상품 수집
+        run: python deals-collector/fetch_deals.py --out deals.json --delay 1.0
+
+      - name: 가드 (한 체인이 비거나 크게 줄면 직전 목록 유지 + 신선도 기록)
+        run: python deals-collector/guard_deals.py deals.json /tmp/deals.prev.json
+
+      - name: 변경분 커밋 & 푸시
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- deals.json; then
+            echo "deals.json 변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git add deals.json
+          git commit -m "deals.json 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          git push
