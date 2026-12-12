@@ -148,6 +148,15 @@ def main() -> int:
         source_items = source_items + extra
     except Exception as e:                       # 보조 경로가 실패해도 본 작업은 계속
         print(f"  ! 우리동네GS 목록 건너뜀: {type(e).__name__}: {e}")
+
+    try:                                         # 사용자가 모아 둔 상품-이미지 JSON (img_sources/)
+        import img_sources
+        hand = img_sources.load()
+        if hand:
+            print(f"  직접 모은 목록 {len(hand)}건 추가 확인 (img_sources/)")
+            source_items = source_items + hand
+    except Exception as e:
+        print(f"  ! img_sources/ 건너뜀: {type(e).__name__}: {e}")
     # 브랜드별 색인: 정규화 이름 → 후보들
     index: dict[str, dict[str, list[tuple]]] = {b: {} for b in BRAND_ORDER}
     for row in source_items:

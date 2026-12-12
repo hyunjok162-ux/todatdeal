@@ -19,7 +19,8 @@
 | `deals.json` | 수집 결과 전체 목록 + 브랜드별 신선도(`meta.brands`). `index.html` 이 열릴 때 이 파일을 먼저 읽어 최신 목록으로 갈아끼웁니다. |
 | `sw.js` | 홈 화면 앱용 서비스 워커. `deals.json`·`index.html` 은 네트워크 먼저, 실패할 때만 캐시를 써서 새 목록이 바로 반영됩니다. |
 | `deals-collector/fetch_deals.py` | 4사 공식 행사 목록을 모으는 수집기. 공식 사이트가 막히거나 목록이 크게 줄면 편의점도감(pyeondogam.com)의 공개 집계 목록으로 대체합니다(`sources[].source_used`). |
-| `deals-collector/collect_images.py` | 상품 사진 보강 — 공개 행사 목록(dongnemart.com, 4사 6,254건)·우리동네GS 공식 상품 목록(product.woodongs.com)의 **공식 상품 이미지 주소**로 `deals.json` 의 빈 `img` 를 채우고 이름→사진 매핑을 `deals-collector/img_map.json` 에 남깁니다. 사진 없는 상품은 그대로 두어 사이트에서 🛍️ 아이콘으로 보입니다. |
+| `deals-collector/collect_images.py` | 상품 사진 보강 — 공개 행사 목록(dongnemart.com, 4사 6,254건)·우리동네GS 공식 상품 목록(product.woodongs.com)·`img_sources/` 의 직접 모은 목록에 있는 **공식 상품 이미지 주소**로 `deals.json` 의 빈 `img` 를 채우고 이름→사진 매핑을 `deals-collector/img_map.json` 에 남깁니다. 사진 없는 상품은 그대로 두어 사이트에서 🛍️ 아이콘으로 보입니다. |
+| `deals-collector/img_sources/*.json` | 직접 모은 상품-이미지 JSON 을 두는 곳 — `[{"name":…, "img":…}]` 또는 `{"CU": {"1+1": [...]}}` 형식. `img_sources.py` 가 브랜드를 이미지 주소로 알아내 이름이 같을 때만 붙입니다. |
 | `deals-collector/guard_deals.py` | 한 체인이 비거나 40% 넘게 줄면 직전 목록으로 되살리고 `meta.brands`(개수·마지막 성공·경과일·stale)를 남깁니다. 항상 exit 0. |
 | `deals-collector/merge_deals.py` | 빈 체인만 직전 목록으로 메우던 이전 스크립트(가드가 같은 일을 하므로 보조용). |
 | `drafts/daily-deals.yml` | 매일 03:00(KST) 자동 수집·커밋 워크플로의 사본. GitHub 웹에서 `.github/workflows/daily-deals.yml` 로 새 파일을 만들어 이 내용을 붙여넣으면 켜집니다. (Pickle의 GitHub 연결에 `workflows` 권한이 없어 코드로는 올릴 수 없습니다.) |
