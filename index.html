@@ -262,6 +262,19 @@
   }
   .promo-pill.p2 { background: var(--indigo-soft); color: var(--indigo); border-color: #D5DEFB; }
   .promo-pill.pd { background: var(--amber-soft); color: #A75C00; border-color: #F6DFB4; }
+  /* 다이어트·저당 큐레이션 배지 — 저당(초록)·고단백(파랑)·무설탕(보라)·인기(빨강) */
+  .promo-pill.pg { background: #EDF6DF; color: #3F6212; border-color: #D8EABE; }
+  .promo-pill.pb { background: #E9EFFD; color: #1D4ED8; border-color: #CCD9FA; }
+  .promo-pill.pn { background: #F3EAFB; color: #6B21A8; border-color: #E4D2F5; }
+  .promo-pill.pi { background: #FDECEC; color: #B91C1C; border-color: #FBCCCC; }
+  .deal-row .note-line { font-size: 10.5px; line-height: 1.35; color: var(--sub); word-break: keep-all; opacity: 0.95; }
+  .deal-thumb.thumb-emoji { font-size: 25px; line-height: 1; }
+  .diet-note {
+    margin: -2px 0 2px; padding: 9px 11px; border-radius: 12px;
+    background: #F2F7E8; border: 1px solid #DCEAC2; color: #3F6212;
+    font-size: 11.5px; font-weight: 700; line-height: 1.5;
+  }
+  .diet-note b { font-weight: 900; }
 
   /* ── 실행 링크 ──────────────────────────── */
   .action-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; position: relative; z-index: 2; }
@@ -579,6 +592,7 @@
         </select>
       </div>
       <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📦 재고확인</b>을 누르면 상품명이 복사되고 그 브랜드 앱이 열려요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
+      <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 2026-12-12 기준 시중가(묶음 단위 차이 있음)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
     </div>
@@ -820,12 +834,43 @@
     ['frozen', '냉동피자 고르곤졸라 2판', '6,900원~', '할인', '냉동피자'],
     ['frozen', '모짜렐라 핫도그 10개입', '8,500원~', '할인', '모짜렐라 핫도그'],
     ['frozen', '감자튀김 1kg', '7,900원~', '특가', '감자튀김'],
-    ['diet', '닭가슴살 100g 10팩', '12,900원~', '특가', '닭가슴살 10팩'],
-    ['diet', '그릭요거트 플레인 500g', '7,900원~', '할인', '그릭요거트'],
-    ['diet', '프로틴 음료 20팩', '21,900원~', '특가', '프로틴 음료'],
-    ['diet', '곤약밥 200g 10입', '13,900원~', '할인', '곤약밥'],
-    ['diet', '저당 도시락 5팩', '24,900원~', '할인', '저당 도시락'],
-    ['diet', '곤약젤리 10개입', '8,900원~', '특가', '곤약젤리'],
+    // 다이어트·저당 — 스레드·커뮤니티에서 회자되는 간식 + 쿠팡 로켓배송 인기 다이어트 식품 35종.
+    // 가격은 2026-12-12 확인한 쿠팡·공식몰 판매가 기준의 '시중가'(묶음 단위 차이 있음), 쿠팡 링크는 제휴코드 없는 일반 검색.
+    ['diet', '하림 닭가슴살 냉장 1kg', '10,400원~', '고단백', '하림 닭가슴살 1kg', '로켓프레시 리뷰 1만+ · 100g당 1,037원', '🍗'],
+    ['diet', '아임닭 닭가슴살 100g 10팩', '13,900원~', '고단백', '아임닭 닭가슴살 10팩', '소스 없이 데워 먹는 기본 단백질 100g×10', '🍗'],
+    ['diet', '랭킹닭컴 닭가슴살 소시지', '4,900원~', '고단백', '랭킹닭컴 닭가슴살 소시지', '스레드 편의점 간식 TOP10에 오른 115kcal 소시지', '🌭'],
+    ['diet', '풀무원 식물성지구식단 두부면 100g 4개', '8,300원~', '저당', '풀무원 두부면', '밀가루 없이 두부로 만든 면 · 쿠팡 리뷰 2.6만', '🍜'],
+    ['diet', '풀무원 두부텐더 마일드', '6,900원~', '고단백', '풀무원 두부텐더', '겉은 바삭 속은 두부결 · 에어프라이어로 12분', '🍴'],
+    ['diet', '풀무원 라이트 두부살사브리또 3개입', '9,600원~', '저당', '풀무원 두부살사브리또', '두부로 만든 또띠아에 살사 · 한 끼 대용', '🌯'],
+    ['diet', '널담 고단백 저당 배꼽베이글', '8,900원~', '저당', '널담 고단백 저당 베이글', '단백질 23g·당 1g · 스레드 협찬 후기로 알려진 빵', '🥯'],
+    ['diet', '곤약밥 200g 10입', '13,900원~', '저당', '곤약밥', '밥 대신 곤약쌀로 100g당 30kcal대', '🍚'],
+    ['diet', '저당 도시락 5팩', '24,900원~', '저당', '저당 도시락', '데우기만 하면 되는 저당 한 끼 5팩', '🍱'],
+    ['diet', '비비드키친 저칼로리 양념치킨소스 290g 2개', '6,700원~', '저당', '비비드키친 저칼로리 양념치킨소스', '2개 6,740원 · 리뷰 1.7만 · 당 2g', '🥫'],
+    ['diet', '비비드키친 저칼로리 토마토케첩 280g', '4,000원~', '저당', '비비드키친 저칼로리 토마토케첩', '동원몰 3,980원 · 100g당 당 4g', '🥫'],
+    ['diet', '비비드키친 저칼로리 스위트칠리소스 280g', '2,600원~', '저당', '비비드키친 저칼로리 스위트칠리소스', '닭가슴살·또띠아에 뿌리는 저당 소스', '🥫'],
+    ['diet', '하인즈 노슈거 토마토케첩', '4,500원~', '무설탕', '하인즈 노슈거 케첩', '설탕 뺀 하인즈 · 케첩 리뷰 4.4만', '🥫'],
+    ['diet', '미주라 통밀 비스킷 120g 3개', '6,500원~', '인기', '미주라 통밀 비스킷', '통밀 함량 69% · 다이어터가 첫손에 꼽는 비스킷', '🍪'],
+    ['diet', '랩노쉬 단백쿠키 40g 10개입', '12,500원~', '고단백', '랩노쉬 단백쿠키', '1개 단백질 7~9g · 컬리 12,500원', '🍪'],
+    ['diet', '랩노쉬 프로틴 웨하스 41g', '1,900원~', '고단백', '랩노쉬 프로틴 웨하스', '1개 단백질 10g · 올리브영 3,500원', '🍫'],
+    ['diet', '롯데제로 초콜릿칩 쿠키 168g', '4,400원~', '무설탕', '롯데 제로 초콜릿칩 쿠키', '설탕 대신 대체감미료 · 리뷰 2,000+', '🍪'],
+    ['diet', '오리온 닥터유 저당 단백질바', '4,900원~', '저당', '닥터유 저당 단백질바', '스레드 후기 여러 건으로 알려진 저당 단백질바', '🍫'],
+    ['diet', '프로틴방앗간 하루단백바', '1,200원~', '고단백', '하루단백바', '스레드 단백질바 추천에 오른 촉촉한 단백바', '🍫'],
+    ['diet', '빼바 프로틴 바삭칩 60g', '3,300원~', '고단백', '빼바 프로틴 바삭칩', '튀기지 않은 단백질칩 · 떡볶이맛·허니버터맛', '🥔'],
+    ['diet', '프롬잇 프로틴칩 40g', '2,400원~', '고단백', '프롬잇 프로틴칩', '6가지 맛 · 올리브영 2,400원', '🥔'],
+    ['diet', '빙그레 더단백 팝칩 44g 12개', '16,900원~', '고단백', '빙그레 더단백 팝칩', '12개 16,930원 · 1봉 205kcal 단백질 7g', '🍿'],
+    ['diet', '순수한집 곤약쫀드기 15개입', '7,900원~', '저당', '순수한집 곤약쫀드기', '개당 85kcal · 무향료·무색소 · 에어프라이어 3분', '🍢'],
+    ['diet', '무염 아몬드 1kg', '12,900원~', '무설탕', '무염 아몬드 1kg', '허니버터 말고 무염 — 스레드 편의점 간식 목록', '🥜'],
+    ['diet', '퀘이커 오트밀 500g', '8,900원~', '인기', '퀘이커 오트밀', '오버나이트 오트밀·그릭요거트 토핑으로', '🥣'],
+    ['diet', '곤약젤리 10개입', '8,900원~', '인기', '곤약젤리', '개당 10kcal대 · 스레드 편의점 간식 1순위', '🍮'],
+    ['diet', '그릭데이 그릭요거트 시그니처 450g', '12,500원~', '인기', '그릭데이 그릭요거트', '리뷰 12만 · 단백질 11.4g/100g · 꾸덕한 무가당', '🥛'],
+    ['diet', '매일바이오 그릭요거트 무가당 800g', '7,100원~', '인기', '매일바이오 그릭요거트', '리뷰 21만 · 10g당 89원 가성비 대용량', '🥛'],
+    ['diet', '라라스윗 리얼 그릭복숭아 쫀득바 6개입', '7,900원~', '저당', '라라스윗 쫀득바', '개당 80kcal·당 3g · 편의점 1+1 단골', '🍦'],
+    ['diet', '라라스윗 저당 모나카', '12,900원~', '저당', '라라스윗 모나카', '겉은 바삭 속은 쫀득 · 당 75% 줄인 라인', '🍦'],
+    ['diet', '딜라이트 곤약 워터젤리', '2,000원~', '무설탕', '딜라이트 곤약 워터젤리', '0kcal·당류 0g · 과일농축액으로 단맛', '🍮'],
+    ['diet', '하이뮨 프로틴 밸런스 190ml 18개', '28,000원~', '고단백', '하이뮨 프로틴 밸런스', '리뷰 7.8만 · 출근길에 한 병', '🥤'],
+    ['diet', '더단백 드링크 초코 250ml 18개', '22,200원~', '고단백', '더단백 드링크', '리뷰 5.4만 · 18개 22,180원', '🥤'],
+    ['diet', '마이밀 뉴프로틴 190ml 10개', '13,800원~', '고단백', '마이밀 뉴프로틴', '10개 13,810원 · 운동 후 단백질 보충', '🥤'],
+    ['diet', '매일두유 99.9 플레인 저당두유 190ml 24팩', '18,900원~', '저당', '매일두유 99.9', '공식몰 24팩 18,900원 · 저당두유', '🥛'],
     ['drink', '생수 2L 12병', '8,900원~', '박스특가', '생수 2L 12병'],
     ['drink', '생수 500ml 40병', '9,900원~', '박스특가', '생수 500ml 40병'],
     ['drink', '제로콜라 355ml 24캔', '15,900원~', '박스특가', '제로콜라 355ml 24캔'],
@@ -849,7 +894,8 @@
   const ATTR = s => ESC(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const won = n => n ? num(n) + '원' : '가격 미표기';
-  const promoClass = p => p === '2+1' ? 'p2' : (p === '1+1' ? '' : 'pd');
+  const BADGE_CLS = { '고단백': 'pb', '저당': 'pg', '무설탕': 'pn', '인기': 'pi' };
+  const promoClass = p => p === '2+1' ? 'p2' : (p === '1+1' ? '' : (BADGE_CLS[p] || 'pd'));
   const brandClass = c => ({ CU: 'b-CU', GS25: 'b-GS25', '7E': 'b-7E', E24: 'b-E24', cafe: 'b-cafe', food: 'b-food', mart: 'b-mart', meal: 'b-meal', frozen: 'b-frozen', diet: 'b-diet', drink: 'b-drink' }[c] || 'b-GS25');
   const brandName = c => ({ CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24', cafe: '카페', food: '치킨·피자', mart: '마트', meal: '밀키트', frozen: '냉동간편식', diet: '다이어트·저당', drink: '음료박스' }[c] || c);
 
@@ -935,7 +981,7 @@
       });
     });
     FRANCHISE.forEach(f => ALL.push({ c: f.cat, n: f.name, p: 0, pr: f.promo, px: f.price, bn: f.brand, links: f.links, cat: '' }));
-    CURATED.forEach(t => ALL.push({ c: t[0], n: t[1], p: 0, pr: t[3], px: t[2], links: curatedLinks(t), cat: '', kw: t[4] }));
+    CURATED.forEach(t => ALL.push({ c: t[0], n: t[1], p: 0, pr: t[3], px: t[2], links: curatedLinks(t), cat: '', kw: t[4], note: t[5] || '', emoji: t[6] || '' }));
   }
 
   // ── 토스트 · 복사 ────────────────────────────────────────────
@@ -1118,6 +1164,8 @@
       if (needle && !(d.n + ' ' + (d.bn || brandName(d.c))).toLowerCase().includes(needle)) return false;
       return true;
     });
+    const dn = document.getElementById('dietNote');
+    if (dn) dn.hidden = selBrand !== 'diet';
     if (selSort === 'price') {
       filtered.sort((a, b) => (a.p || 1e9) - (b.p || 1e9));          // 가격 없는 상품은 맨 아래
     } else if (selSort === 'unit') {
@@ -1139,7 +1187,7 @@
   // 카드 왼쪽 상품 사진. 사진 주소가 없거나 이미지를 못 받으면 파스텔 배경의 🛍️ 아이콘만 남는다.
   // (편의점 4사 상품만 — 카페·치킨·마트 카드는 사진 없이 그대로 둔다)
   function thumbHtml(d) {
-    if (!CV_CODES[d.c]) return '';
+    if (!CV_CODES[d.c]) return d.emoji ? `<span class="deal-thumb ph thumb-emoji" aria-hidden="true">${d.emoji}</span>` : '';
     const icon = '<span class="thumb-ic" aria-hidden="true">🛍️</span>';
     if (!d.img) return `<span class="deal-thumb ph">${icon}</span>`;
     return `<span class="deal-thumb">${icon}`
@@ -1156,18 +1204,20 @@
       ? `<button class="fav-btn ${on ? 'on' : ''}" type="button" data-fav="${ATTR(favKeyOf(d))}" aria-label="${on ? '찜 해제' : '찜'}" aria-pressed="${on ? 'true' : 'false'}">${on ? '★' : '☆'}</button>`
       : '';
     const search = cleanProductName(d.n);
+    const cw = d.kw || search;   // 큐레이션 카드는 카드에 담아 둔 검색어를 그대로 쓴다
     // 편의점 4사가 아닌 카드(카페·치킨피자·마트, 그리고 밀키트·냉동간편식·다이어트·음료박스 큐레이션)는
     // 카드에 미리 담아 둔 링크를 그대로 쓴다.
     const acts = (d.c === 'cafe' || d.c === 'food' || d.c === 'mart' || d.c === 'meal' || d.c === 'frozen' || d.c === 'diet' || d.c === 'drink')
       ? (d.links || []).map(l =>
           `<a class="act ${l.cls || ''}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
-        + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`
+        + `<a class="act coupang" href="${ATTR(coupangUrl(cw))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`
       : storeActions(d, search)
         + `<button class="copy-chip" type="button" data-copy="${ATTR(d.n)}">📋 복사</button>`;
     return `<div class="deal-row acc-${d.c}">
       ${thumbHtml(d)}
       <div class="deal-body">
         <div class="nm" data-copy="${ATTR(d.n)}"><span class="brand-tag ${brandClass(d.c)}">${brandName(d.c)}</span>${ESC(d.n)}</div>
+        ${d.note ? `<div class="note-line">${ESC(d.note)}</div>` : ''}
         <div class="meta-line"><span class="px">${bn}${price}</span>${unit}${acts}</div>
       </div>
       ${star}<span class="promo-pill ${promoClass(d.pr)}">${ESC(d.pr)}</span>
