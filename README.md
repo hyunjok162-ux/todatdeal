@@ -19,7 +19,7 @@
 | `deals.json` | 수집 결과 전체 목록 + 브랜드별 신선도(`meta.brands`). `index.html` 이 열릴 때 이 파일을 먼저 읽어 최신 목록으로 갈아끼웁니다. |
 | `sw.js` | 홈 화면 앱용 서비스 워커. `deals.json`·`index.html` 은 네트워크 먼저, 실패할 때만 캐시를 써서 새 목록이 바로 반영됩니다. |
 | `deals-collector/fetch_deals.py` | 4사 공식 행사 목록을 모으는 수집기. 공식 사이트가 막히거나 목록이 크게 줄면 편의점도감(pyeondogam.com)의 공개 집계 목록으로 대체합니다(`sources[].source_used`). |
-| `deals-collector/collect_images.py` | 상품 사진 보강 — 공개 행사 목록(dongnemart.com, 4사 6,254건)·우리동네GS 공식 상품 목록(product.woodongs.com)·`img_sources/` 의 직접 모은 목록에 있는 **공식 상품 이미지 주소**로 `deals.json` 의 빈 `img` 를 채우고 이름→사진 매핑을 `deals-collector/img_map.json` 에 남깁니다. 사진 없는 상품은 그대로 두어 사이트에서 🛍️ 아이콘으로 보입니다. |
+| `deals-collector/collect_images.py` | 상품 사진 보강 — 공개 행사 목록(dongnemart.com, 4사 6,254건)·우리동네GS 공식 상품 목록(product.woodongs.com)·CVSprice 공개 카탈로그(cvsprice.com, 4사 2만여 건)·`img_sources/` 의 직접 모은 목록·`img_overrides.json` 의 수동 지정에 있는 **공식 상품 이미지 주소**로 `deals.json` 의 빈 `img` 를 채우고 이름→사진 매핑을 `deals-collector/img_map.json` 에 남깁니다. 사진 없는 상품은 그대로 두어 사이트에서 🛍️ 아이콘으로 보입니다. |
 | `deals-collector/img_sources/*.json` | 직접 모은 상품-이미지 JSON 을 두는 곳 — `[{"name":…, "img":…}]` 또는 `{"CU": {"1+1": [...]}}` 형식. `img_sources.py` 가 브랜드를 이미지 주소로 알아내 이름이 같을 때만 붙입니다. |
 | `deals-collector/guard_deals.py` | 한 체인이 비거나 40% 넘게 줄면 직전 목록으로 되살리고 `meta.brands`(개수·마지막 성공·경과일·stale)를 남깁니다. 항상 exit 0. |
 | `deals-collector/merge_deals.py` | 빈 체인만 직전 목록으로 메우던 이전 스크립트(가드가 같은 일을 하므로 보조용). |
@@ -31,7 +31,7 @@
 
 - 공식 사이트(CU·GS25·세븐일레븐·이마트24)를 먼저 시도하고, 접속이 막히거나 목록이 집계 사이트의 90%보다 적게 나오면 **편의점도감**(pyeondogam.com)의 이번 달 행사 목록으로 대체합니다. CU·세븐일레븐 공식 사이트는 해외 IP(GitHub Actions 러너)에서 접속이 막히고, GS25는 공식 공개 목록이 없기 때문입니다.
 - 어느 경로로 모았는지는 `deals.json` 의 `sources[].source_used`(official/aggregate)와 `note` 에 남습니다.
-- 상품 사진은 수집 직후 `collect_images.py` 가 채웁니다. CU·GS25 공식 사이트가 해외 IP를 막아 수집만으로는 사진이 비기 때문에, 공개 행사 목록(dongnemart.com)과 우리동네GS 공식 상품 목록에 실린 **각 사 공식 이미지 서버 주소**를 이름 매칭(정확 → 이름 포함 → 가격 같은 유사 → 타 체인 같은 상품)으로 붙입니다. 사진 주소는 CU `…edge.naverncp.com/product/{바코드}.png`, GS25 `image.woodongs.com`, 세븐일레븐 `7-eleven.co.kr/upload/product/…`, 이마트24 `msave.emart24.co.kr` 입니다. 매핑은 `img_map.json` 에 남아 다음 수집에서도 재사용됩니다.
+- 상품 사진은 수집 직후 `collect_images.py` 가 채웁니다. CU·GS25 공식 사이트가 해외 IP를 막아 수집만으로는 사진이 비기 때문에, 공개 행사 목록(dongnemart.com)과 우리동네GS 공식 상품 목록에 실린 **각 사 공식 이미지 서버 주소**를 이름 매칭(정확 → 이름 포함 → 가격 같은 유사 → 타 체인 같은 상품 → 응원팀 패키지 → 수동 지정)으로 붙입니다. 사진 주소는 CU `…edge.naverncp.com/product/{바코드}.png`, GS25 `image.woodongs.com`, 세븐일레븐 `7-eleven.co.kr/upload/product/…`, 이마트24 `msave.emart24.co.kr` 입니다. 매핑은 `img_map.json` 에 남아 다음 수집에서도 재사용됩니다.
 
 ## 직접 돌려 보기
 
@@ -45,5 +45,5 @@ python3 -m http.server 8000   # http://localhost:8000
 ## 참고
 
 - 가격·행사는 각 사 공식 행사 페이지 표기 기준이며, 매장별 재고와 실제 판매가격은 다를 수 있습니다. 「요일 할인」 탭에도 같은 안내를 둡니다.
-- 상품 카드 왼쪽에 실제 제품 사진(공식 이미지 서버)을 보여 주고, 사진을 못 구한 상품은 파스텔 배경의 🛍️ 아이콘으로 대신합니다. 2026-12-12 기준 6,587개 중 5,766개(88%)에 사진이 있습니다 — CU 97% · GS25 59% · 세븐일레븐 100% · 이마트24 100%. GS25는 2026년 9월 소비자 홈페이지에서 행사 목록을 내리고 우리동네GS 앱에서만 보여 주므로 공개 경로에 사진이 일부만 있습니다.
+- 상품 카드 왼쪽에 실제 제품 사진(공식 이미지 서버)을 보여 주고, 사진을 못 구한 상품은 파스텔 배경의 🛍️ 아이콘으로 대신합니다. 2026-12-12 기준 6,587개 중 6,317개(96%)에 사진이 있습니다 — CU 100% · GS25 86% · 세븐일레븐 100% · 이마트24 100%. GS25는 2026년 9월 소비자 홈페이지에서 행사 목록을 내리고 우리동네GS 앱에서만 보여 주지만, 남은 사진은 CVSprice 공개 카탈로그에서 같은 상품(이름·용량·가격)을 대조해 채우고, GS25 전용 상품은 편의점할인(편의점할인.com)에서 확인한 공식 사진(image.woodongs.com)을 내려받아 `img/gs25/` 에 둡니다.
 - 카테고리는 상품명 낱말로 나눈 것이라 일부 상품이 `기타`로 남을 수 있습니다.

@@ -1,0 +1,464 @@
+{
+ "note": "이름이 크게 달라 자동 대조로는 붙지 않는 GS25 상품 사진. 상품명·용량·가격을 하나씩 확인해 지정한다. match=official 은 편의점할인(편의점할인.com)에서 확인한 GS25 공식 사진(image.woodongs.com)을 내려받아 img/gs25/ 에 240px 로 줄여 둔 것.",
+ "updated_at": "2026-12-12T15:00:00+09:00",
+ "maps": {
+  "GS25": {
+   "롯데 핫식스제로 250ml": {
+    "src_name": "칠성)핫식스제로250ml",
+    "price": 1700,
+    "promo": "",
+    "img": "https://cvsprice.com/images/41d6ae1f0dadef78fce8dfacb206e63f.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "HK NEW컨디션환스틱": {
+    "src_name": "HK)NEW컨디션환",
+    "price": 2900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/497fb13a813e4e0a4098f7b77db79411.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "큐원 상쾌환3G(숙취해소)": {
+    "src_name": "삼양사)상쾌환3g",
+    "price": 2900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/3b4d73fba65739e8a192bad9d7cd4c55.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "HK 컨디션스틱(민트초코)": {
+    "src_name": "HK)컨디션스틱(민트초코맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/237bfdba1a07bff2bce70fc8362060d8.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "HK 컨디션스틱(자두)": {
+    "src_name": "HK)컨디션스틱(자두맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/caa3869f651de404c4233386e3fc9523.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "HK 컨디션스틱(초코)": {
+    "src_name": "HK)컨디션스틱(초코맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/487360848beeb757ed845af22804d595.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "큐원 상쾌환스틱(망고)": {
+    "src_name": "큐원)상쾌환스틱(망고맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/1882b7129ca9002e515ca513962b2d86.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "큐원 상쾌환스틱(샤인머스캣)": {
+    "src_name": "큐원)상쾌환스틱(샤인머스캣맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/b5c323c49c199eaae53d55772d0307d3.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "큐원 상쾌환스틱ZERO(청사과)": {
+    "src_name": "큐원)상쾌환스틱ZERO(청사과맛)",
+    "price": 3900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/0ebf528d261dd8c01aeaedb76e05b3b5.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "알디콤 부스트에너지젤(그린)": {
+    "src_name": "알디콤)부스트에너지젤(그린제스트)",
+    "price": 4200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/8796e83bacb58a5f350f295e121a7fc3.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "알디콤 부스트에너지젤(핑크)": {
+    "src_name": "알디콤)부스트에너지젤(핑크시트러스)",
+    "price": 4200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/19dffcfc566a6b0e5f5984ec6f88c095.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "CJ 백설1분링(사골)40G": {
+    "src_name": "CJ)백설1분링(사골)40G[D2]",
+    "price": 4900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/c1c6bebfbda80aee98f278a74bc32f29.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "종근당 NEW깨노니땡큐샷 30ml": {
+    "src_name": "종근당)깨노니땡큐샷30ml",
+    "price": 6000,
+    "promo": "",
+    "img": "https://cvsprice.com/images/0353c5087f8ee567e0b295e9232307ef.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미이랑 국산찰보리 400g": {
+    "src_name": "미이랑)찰보리400g",
+    "price": 7900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/fe730f78e9da0a9d084593ae2143aa55.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미이랑 국산찰현미 400g": {
+    "src_name": "미이랑)찰현미400g",
+    "price": 7900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/10e97032e9d86bccc546285737bce936.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미이랑 국산찰흑미400G": {
+    "src_name": "미이랑)찰흑미400g",
+    "price": 7900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/c52d47642201a23909c595900e4b4d46.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미이랑 국산찹쌀 400g": {
+    "src_name": "미이랑)찹쌀400g",
+    "price": 7900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/8b5ff7945a2c47260bb90d9c0fa52b10.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "삼립 하이면마라탕면(2인분)": {
+    "src_name": "삼립)하이면마라탕면2인",
+    "price": 8500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/18eb847eabd672446ecbf9a27cf8bbbd.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "큐원 상쾌환3입기획(숙취해소)": {
+    "src_name": "큐원)상쾌환3입",
+    "price": 8500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/4b6b1112be1aaba5c6b65ac3c310c87a.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "CJ 소바바치킨레드핫210G": {
+    "src_name": "CJ)New소바바치킨레드핫210g",
+    "price": 9900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "CJ 소바바치킨마쏘킥210G": {
+    "src_name": "CJ)New소바바치킨마쏘킥210g",
+    "price": 9900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "맥심 모카골드원컵": {
+    "src_name": "동서)맥심모카골드원컵",
+    "price": 1300,
+    "promo": "",
+    "img": "https://cvsprice.com/images/e7f7976b25997490fc2785e064a71a99.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "농심 누들핏W광동짬뽕(소컵)": {
+    "src_name": "농심)누들핏W광동짬뽕",
+    "price": 1800,
+    "promo": "",
+    "img": "https://cvsprice.com/images/96f0c8b18f6ba4914fab905de885ce69.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "농심 누들핏W사천마라탕(소컵)": {
+    "src_name": "농심)누들핏W사천마라탕",
+    "price": 1800,
+    "promo": "",
+    "img": "https://cvsprice.com/images/52ce0747fce48bff83fc6c5e3ba1886f.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "일해 오징어롱다리20G": {
+    "src_name": "일해)롱다리20g",
+    "price": 2200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/e9912550959947bd4cc31b01c43c5137.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "썬키스트 레몬에이드 500ml": {
+    "src_name": "광동)썬키스트레몬에이드500ml",
+    "price": 2500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "하늘 충칭소면(대컵)": {
+    "src_name": "하늘)충칭소면",
+    "price": 2800,
+    "promo": "",
+    "img": "https://cvsprice.com/images/db927b4c5fd65a4fd96f36685db45e65.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "쉐프엠 NEW투움바파스타230G": {
+    "src_name": "MDS)NEW투움바파스타230g",
+    "price": 4200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "쉐프엠 베이컨로제파스타230G": {
+    "src_name": "MDS)베이컨로제파스타230g",
+    "price": 4200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/6e6db868a761d9f0df1181b27faf77ed.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "쉐프엠 해장파스타230G": {
+    "src_name": "MDS)해장파스타230g",
+    "price": 4200,
+    "promo": "",
+    "img": "https://cvsprice.com/images/b78b10ef280b0be27da3ad556c5cc7a0.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "샘표 질러직화풍미BBQ바42G": {
+    "src_name": "질러)직화풍미BBQ바42g",
+    "price": 4900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/fed09a05cfb2241483698b1fe4b31e7a.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미닛메이드 모과생강 280ml": {
+    "src_name": "코카)미닛메이드모과생강펫280ml",
+    "price": 2000,
+    "promo": "",
+    "img": "https://cvsprice.com/images/3916ab54377bba72bbedaa294f25451c.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "미닛메이드 허니유자 280ml": {
+    "src_name": "코카)미닛메이드허니유자펫280ml",
+    "price": 2000,
+    "promo": "",
+    "img": "https://cvsprice.com/images/cfdb38bf0ab55db39493e6c80eeef79f.JPG",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "나뚜루 돌체메이플앤넛츠컵 100ml": {
+    "src_name": "나뚜루)돌체메이플넛츠컵100ml(",
+    "price": 5900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "비달 자이언트바나나향젤리필드80G": {
+    "src_name": "비달)자이언트바나나젤리필드80G",
+    "price": 2500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/0afd8bf043d05e8b86f1f4e0f61a7efc.jpg",
+    "match": "curated",
+    "source": "cvsprice"
+   },
+   "SM 헤이쮸말차향1000": {
+    "src_name": "SM)헤이쮸말차향1000",
+    "price": 1000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809648262762_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "진성 갤럭시팝20G": {
+    "src_name": "진성)갤럭시팝20G",
+    "price": 1000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809622222225_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "몽뜨 두리안맛캔디27G": {
+    "src_name": "몽뜨)두리안맛캔디27G",
+    "price": 1500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809429533760_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "스마일 새우야채튀김스낵20G": {
+    "src_name": "스마일)새우야채튀김스낵20G",
+    "price": 1500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8800317670611_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "에이스 해바라기씨아이스바53G": {
+    "src_name": "에이스)해바라기씨아이스바53G",
+    "price": 1500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809720823010_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "삼경 잔망리프올리보리 500ml": {
+    "src_name": "삼경)잔망리프올리보리500ML",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809644084924_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "선우 미유조이초코컵40G": {
+    "src_name": "선우)미유조이초코컵40G",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809963482630_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "ARIH 레드루비소다 355ml": {
+    "src_name": "ARIH)레드루비소다355ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8801128284646_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "ARIH 클리어레몬소다 355ml": {
+    "src_name": "ARIH)클리어레몬소다355ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8801128284523_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "ARIH 피치망고소다 355ml": {
+    "src_name": "ARIH)피치망고소다355ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8801128284516_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "HK 새싹차보리 500ml": {
+    "src_name": "HK)새싹차보리500ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809422041125_004.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "선우 눈꽃젤리45G": {
+    "src_name": "선우)눈꽃젤리45G",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809963483880_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "스마일 얼먹얼컵스윗믹스젤리180": {
+    "src_name": "스마일)얼먹얼컵스윗믹스젤리180",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8800317670314_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "잔망클링 사워레몬 500ml": {
+    "src_name": "잔망클링)사워레몬500ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809644084849_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "잔망클링 요거피치 500ml": {
+    "src_name": "잔망클링)요거피치500ML",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809644084856_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "쯔양 빠삭초코롱모나카85G": {
+    "src_name": "쯔양)빠삭초코롱모나카85G",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809720822907_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "선우 모찌스타일젤리63G": {
+    "src_name": "선우)모찌스타일젤리63G",
+    "price": 2800,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809963483620_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "선우 샤인머스캣봉봉60G": {
+    "src_name": "선우)샤인머스캣봉봉60G",
+    "price": 2800,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809963484276_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "기가 마시멜로우마일드90G": {
+    "src_name": "기가)마시멜로우마일드90G",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809522040530_003.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "링티 제로에너지레몬라임 500ml": {
+    "src_name": "링티)제로에너지레몬라임500ML",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809626922121_002.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "링티 제로에너지피치 500ml": {
+    "src_name": "링티)제로에너지피치500ML",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_8809626922114_002.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   },
+   "브라더 말로우밤즈타로우베100G": {
+    "src_name": "브라더)말로우밤즈타로우베100G",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "img/gs25/GD_4800519886340_001.jpg",
+    "match": "official",
+    "source": "pyeonhalin"
+   }
+  }
+ }
+}

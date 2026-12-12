@@ -121,6 +121,37 @@ def fetch_woodongs() -> list[list]:
     return rows
 
 
+CVS_CATALOG = "https://cvsprice.com/catalog-data.php"
+CVS_HOME = "https://cvsprice.com/"
+CVS_STORE_BRAND = {"CU": "cu", "GS25": "gs25", "세븐일레븐": "7eleven", "이마트24": "emart24"}
+
+
+def fetch_cvsprice() -> list[list]:
+    """CVSprice 공개 카탈로그(2만여 상품) — 4사 상품명·가격·사진.
+
+    GS25 공식 사이트가 사라진 뒤에도 행사 상품 대부분은 다른 체인이나 이전 달에
+    같은 이름으로 팔린 적이 있고, CVSprice 는 그 상품 사진을 자기 서버(images/*.jpg)에
+    모아 둔다. 같은 상품이면 체인이 달라도 사진은 같으므로 이름·가격으로 대조해 쓴다.
+    카탈로그는 페이지가 부르는 catalog-data.php?v=... 의 __INITIAL_DATA__.rawItems 배열이다.
+    (v 값은 페이지 HTML 에 들어 있어 매번 페이지에서 읽는다 — 고정 주소로 부르면 400)
+    """
+    home = http_text(CVS_HOME, referer=CVS_HOME)
+    m = re.search(r"/catalog-data\.php\?v=([0-9a-f]+)", home)
+    url = f"{CVS_CATALOG}?v={m.group(1)}" if m else CVS_CATALOG
+    body = http_text(url, referer=CVS_HOME)
+    arr = re.search(r"__INITIAL_DATA__\.rawItems\s*=\s*(\[.*?\]);", body, re.S)
+    if not arr:
+        raise RuntimeError("CVSprice 카탈로그 배열을 찾지 못했습니다")
+    rows: list[list] = []
+    for it in json.loads(arr.group(1)):
+        brand = CVS_STORE_BRAND.get(str(it.get("store") or ""))
+        name, img = str(it.get("name") or ""), str(it.get("local_img") or "")
+        if not brand or not name or not img:
+            continue
+        rows.append([brand, "", name, it.get("price"), CVS_HOME + img.lstrip("/"), "cvsprice"])
+    return rows
+
+
 def norm(name: str) -> str:
     """상품명 비교용 정규화 — 공백·괄호·기호를 떼고 영문은 소문자로."""
     s = name.strip().lower()
@@ -157,6 +188,13 @@ def main() -> int:
             source_items = source_items + hand
     except Exception as e:
         print(f"  ! img_sources/ 건너뜀: {type(e).__name__}: {e}")
+
+    try:                                         # CVSprice 공개 카탈로그 (2만여 상품 사진)
+        cvs = fetch_cvsprice()
+        print(f"  CVSprice 카탈로그 {len(cvs)}건 추가 확인")
+        source_items = source_items + cvs
+    except Exception as e:
+        print(f"  ! CVSprice 카탈로그 건너뜀: {type(e).__name__}: {e}")
     # 브랜드별 색인: 정규화 이름 → 후보들
     index: dict[str, dict[str, list[tuple]]] = {b: {} for b in BRAND_ORDER}
     for row in source_items:
@@ -172,10 +210,11 @@ def main() -> int:
         name, price, img = str(row[2] or ""), row[3], str(row[4] or "")
         if not name or not img:
             continue
+        src = "cvsprice" if len(row) > 5 and row[5] == "cvsprice" else "dongnemart"
         key = norm(name)
         if not key:
             continue
-        index[brand].setdefault(key, []).append((name, price, promo, img))
+        index[brand].setdefault(key, []).append((name, price, promo, img, src))
     for b in BRAND_ORDER:
         print(f"  · {b:<5} 사진 있는 상품 {sum(len(v) for v in index[b].values()):>5}개 "
               f"(이름 {len(index[b])}종)")
@@ -246,6 +285,49 @@ def main() -> int:
                     return cand
         return None
 
+    TEAM_TOKENS = {"kia", "kt", "lg", "nc", "ssg", "두산", "롯데", "삼성", "키움", "한화"}
+
+    def teamless(name: str) -> str | None:
+        """이름 끝의 응원팀 표기(예: 롯데 아몬드뼈뼈로(KIA))를 떼어낸 기본 상품명."""
+        m = re.match(r"^(.*)\(([^)]+)\)\s*$", name)
+        if m and norm(m.group(2)) in TEAM_TOKENS:
+            return m.group(1)
+        return None
+
+    def team_variant(brand: str, name: str, price) -> tuple | None:
+        """응원팀 패키지 상품 — 내용물이 같은 기본 상품의 사진을 쓴다.
+
+        예) "롯데 아몬드뼈뼈로(KIA)" ↔ "롯데)아몬드뼈뼈로(조앤프렌즈)" (同 2,000원)
+        가격이 같고 기본 상품명이 한쪽에 통째로 들어 있을 때만 붙인다.
+        """
+        base = teamless(name)
+        if not base or not price:
+            return None
+        key = norm(base)
+        if not key:
+            return None
+        best, best_gap = None, None
+        for other_brand in BRAND_ORDER:
+            for cands in index[other_brand].values():
+                for cand in cands:
+                    if cand[1] != price:
+                        continue
+                    other = norm(cand[0])
+                    if key in other or other in key:
+                        gap = abs(len(other) - len(key)) + (0 if other_brand == brand else 3)
+                        if best is None or gap < best_gap:
+                            best, best_gap = cand, gap
+        return best
+
+    overrides: dict = {}
+    ov_path = here / "img_overrides.json"
+    if ov_path.exists():
+        try:
+            overrides = (json.loads(ov_path.read_text(encoding="utf-8")) or {}).get("maps") or {}
+            print(f"  수동 지정 사진 {sum(len(v) for v in overrides.values())}건 확인 (img_overrides.json)")
+        except Exception as e:
+            print(f"  ! img_overrides.json 건너뜀: {type(e).__name__}: {e}")
+
     deals_path = Path(args.deals)
     doc = json.loads(deals_path.read_text(encoding="utf-8"))
     items = doc["items"]
@@ -257,15 +339,31 @@ def main() -> int:
             before[b] += 1
 
     filled_exact = filled_contained = filled_fuzzy = filled_cross = 0
+    filled_team = filled_override = 0
     mapping: dict[str, dict] = {b: {} for b in BRAND_ORDER}
+    # 지난번에 적어 둔 이름→사진은 그대로 두고 새로 찾은 것만 더한다
+    # (이번에 이미 사진이 있어 건너뛴 상품의 매핑도 남아 다음 달 같은 이름에 다시 붙는다)
+    try:
+        prev = json.loads(Path(args.map_out).read_text(encoding="utf-8"))
+        for b in BRAND_ORDER:
+            mapping[b] = dict((prev.get("maps") or {}).get(b) or {})
+    except Exception:
+        pass
     for it in items:
         brand = it.get("brand_code")
         if brand not in index or it.get("img"):
             continue
         name = it.get("name") or ""
         price, promo = it.get("price"), it.get("promo") or ""
-        hit = pick(brand, norm(name), price, promo)
-        how = "exact"
+        hit = None
+        how = "override"
+        ov = (overrides.get(brand) or {}).get(name)
+        if isinstance(ov, dict) and ov.get("img"):
+            hit = (ov.get("src_name") or name, ov.get("price"), ov.get("promo") or "",
+                   ov["img"], ov.get("source") or "cvsprice")
+        if hit is None:
+            hit = pick(brand, norm(name), price, promo)
+            how = "exact"
         if hit is None:
             hit = contained(brand, name, price, promo)
             how = "contained"
@@ -276,20 +374,29 @@ def main() -> int:
             hit = cross_brand(brand, name, price, promo)
             how = "cross_brand"
         if hit is None:
+            hit = team_variant(brand, name, price)
+            how = "team_variant"
+        if hit is None:
             continue
-        src_name, src_price, src_promo, img = hit
+        src_name, src_price, src_promo, img = hit[0], hit[1], hit[2], hit[3]
+        src_from = str(hit[4]) if len(hit) > 4 and hit[4] else "dongnemart"
         it["img"] = img                 # --dry-run 이면 아래에서 파일만 쓰지 않는다
-        it["img_src"] = "dongnemart"
+        it["img_src"] = src_from
         if how == "exact":
             filled_exact += 1
         elif how == "contained":
             filled_contained += 1
         elif how == "cross_brand":
             filled_cross += 1
+        elif how == "team_variant":
+            filled_team += 1
+        elif how == "override":
+            filled_override += 1
         else:
             filled_fuzzy += 1
         mapping[brand][name] = {"src_name": src_name, "price": src_price,
-                                "promo": src_promo, "img": img, "match": how}
+                                "promo": src_promo, "img": img, "match": how,
+                                "source": src_from}
 
     after = {b: 0 for b in BRAND_ORDER}
     for it in items:
@@ -300,7 +407,7 @@ def main() -> int:
     total = len(items)
     total_after = sum(1 for it in items if it.get("img"))
     print(f"  채움: 이름 일치 {filled_exact}개 · 이름 포함 {filled_contained}개 · 이름 유사 {filled_fuzzy}개"
-          f" · 타 체인 같은 상품 {filled_cross}개")
+          f" · 타 체인 같은 상품 {filled_cross}개 · 팀 패키지 {filled_team}개 · 수동 지정 {filled_override}개")
     print("  브랜드별 사진 보유:")
     for b in BRAND_ORDER:
         n = sum(1 for it in items if it.get("brand_code") == b)
@@ -315,7 +422,9 @@ def main() -> int:
 
     map_doc = {
         "updated_at": iso(now_kst()),
-        "source": "https://dongnemart.com/cvs/ (공개 편의점 행사 목록, 각 사 공식 상품 이미지 주소)",
+        "source": ("https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · "
+                   "https://product.woodongs.com/items (우리동네GS 상품 목록) · "
+                   "https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)"),
         "source_checked": checked,
         "counts": {b: len(mapping[b]) for b in BRAND_ORDER},
         "maps": mapping,
@@ -335,7 +444,7 @@ def main() -> int:
         meta["images"] = {
             "filled_at": iso(now_kst()),
             "source": "https://dongnemart.com/cvs/",
-            "added": filled_exact + filled_contained + filled_fuzzy + filled_cross,
+            "added": filled_exact + filled_contained + filled_fuzzy + filled_cross + filled_team + filled_override,
             "count_with_img": total_after,
         }
         doc["meta"] = meta
