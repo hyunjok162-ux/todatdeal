@@ -131,18 +131,37 @@
 
   /* ── 브랜드 요약 ─────────────────────────── */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .stat { border-radius: 13px; padding: 8px 4px; text-align: center; border: 1px solid transparent; }
+  /* 요약 카드 자체가 편의점 필터 버튼이다 — 누르면 그 편의점만, 다시 누르면 전체로 */
+  .stat {
+    appearance: none; -webkit-appearance: none; font-family: inherit; color: inherit;
+    display: flex; flex-direction: column; align-items: center;
+    width: 100%; border-radius: 13px; padding: 8px 4px; text-align: center;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 0.08s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
+  }
+  .stat:active { transform: scale(0.96); }
+  .stat:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
   .st-CU { background: var(--cu-soft); border-color: #E4D2F4; }
   .st-GS25 { background: var(--gs-soft); border-color: #CFE3FB; }
   .st-7E { background: var(--se-soft); border-color: #CCEBDF; }
   .st-E24 { background: var(--e24-soft); border-color: #F6E1B8; }
-  .stat-b { font-size: 10.5px; font-weight: 900; margin-bottom: 2px; letter-spacing: -0.2px; }
+  .stat-b { display: block; font-size: 10.5px; font-weight: 900; margin-bottom: 2px; letter-spacing: -0.2px; }
   .st-CU .stat-b { color: var(--cu); }
   .st-GS25 .stat-b { color: #0057B8; }
   .st-7E .stat-b { color: var(--se); }
   .st-E24 .stat-b { color: #9A5200; }
-  .stat-n { font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .stat-s { font-size: 9.5px; color: var(--sub); font-weight: 700; }
+  .stat-n { display: block; font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stat-s { display: block; font-size: 9.5px; color: var(--sub); font-weight: 700; }
+
+  /* 선택된 편의점 카드 — 브랜드 색으로 채워 아래 필터 칩과 상태를 맞춘다 */
+  .stat.on { border-width: 2px; padding: 7px 3px; }
+  .st-CU.on { background: var(--cu); border-color: #4C1D66; box-shadow: 0 5px 14px rgba(110, 44, 145, 0.30); }
+  .st-GS25.on { background: var(--gs); border-color: #0057B8; box-shadow: 0 5px 14px rgba(0, 122, 255, 0.30); }
+  .st-7E.on { background: var(--se); border-color: #005B44; box-shadow: 0 5px 14px rgba(0, 128, 96, 0.28); }
+  .st-E24.on { background: #B4540A; border-color: #8A4108; box-shadow: 0 5px 14px rgba(180, 84, 10, 0.28); }
+  .stat.on .stat-b, .stat.on .stat-n { color: #fff; }
+  .stat.on .stat-s { color: rgba(255, 255, 255, 0.88); }
+  .stat.on .stat-b::after { content: " ✓"; font-size: 9.5px; }
 
   /* ── 입력 · 칩 ──────────────────────────── */
   .search-input {
@@ -523,7 +542,7 @@
 
     <div class="card">
       <h2 class="card-title">이번 달 편의점 꿀딜</h2>
-      <p class="sub">CU · GS25 · 세븐일레븐 · 이마트24 공식 행사 목록</p>
+      <p class="sub">CU · GS25 · 세븐일레븐 · 이마트24 공식 행사 목록 — 카드를 누르면 그 편의점 상품만 골라져요</p>
       <div class="stats" id="stats"></div>
       <input class="search-input" id="cvsSearch" placeholder="검색 (예: 스프라이트, 핫바, 아메리카노)">
       <div class="cat-bar" id="catChips"></div>
@@ -1014,11 +1033,13 @@
   function paintHeader() {
     document.getElementById('stats').innerHTML = BRANDS.map(b => {
       const n = (DATA.items[b.code] || []).length;
-      return `<div class="stat st-${b.code}"><div class="stat-b">${b.label}</div><div class="stat-n">${num(n)}</div><div class="stat-s">개</div></div>`;
-  }).join('');
-  document.getElementById('heroPills').innerHTML = BRANDS.map(b => {
-    const n = (DATA.items[b.code] || []).length;
-    return `<span class="hp">${b.label} <b>${num(n)}</b></span>`;
+      return `<button class="stat st-${b.code}" type="button" data-sb="${b.code}" aria-pressed="false" aria-label="${b.label} ${num(n)}개 — 누르면 ${b.label} 상품만 보기">`
+        + `<span class="stat-b">${b.label}</span><span class="stat-n">${num(n)}</span><span class="stat-s">개</span></button>`;
+    }).join('');
+    syncBrandUI();
+    document.getElementById('heroPills').innerHTML = BRANDS.map(b => {
+      const n = (DATA.items[b.code] || []).length;
+      return `<span class="hp">${b.label} <b>${num(n)}</b></span>`;
     }).join('');
 
     const totalCvs = BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);
@@ -1055,6 +1076,21 @@
 
   let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 60, filtered = [];
   const PAGE = 60;
+
+  // 브랜드 선택 상태를 위쪽 요약 카드와 아래 필터 칩에 똑같이 반영한다.
+  function syncBrandUI() {
+    document.querySelectorAll('#stats .stat').forEach(el => {
+      const on = el.dataset.sb === selBrand;
+      el.classList.toggle('on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    brandHost.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.b === selBrand));
+  }
+  function setBrand(k) {
+    selBrand = k;
+    syncBrandUI();
+    applyFilter();
+  }
 
   function applyFilter() {
     const needle = q.trim().toLowerCase();
@@ -1136,11 +1172,17 @@
 
   document.getElementById('moreBtn').onclick = () => { shown += PAGE; render(); };
   document.getElementById('cvsSearch').addEventListener('input', e => { q = e.target.value; applyFilter(); });
-  brandHost.querySelectorAll('.chip').forEach(c => c.onclick = () => {
-    selBrand = c.dataset.b;
-    brandHost.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
-    c.classList.add('on');
-    applyFilter();
+  brandHost.querySelectorAll('.chip').forEach(c => c.onclick = () => setBrand(c.dataset.b));
+
+  // 상단 요약 카드를 누르면 그 편의점만, 이미 선택된 카드를 한 번 더 누르면 전체로
+  document.getElementById('stats').addEventListener('click', e => {
+    const card = e.target.closest('.stat');
+    if (!card) return;
+    const code = card.dataset.sb;
+    setBrand(selBrand === code ? 'all' : code);
+    if (selBrand === 'all') { toast('전체 상품 보기'); return; }
+    const b = BRANDS.find(x => x.code === selBrand);
+    toast(`${b ? b.label : selBrand} ${num(filtered.length)}개만 보는 중`);
   });
   document.querySelectorAll('#promoChips .chip').forEach(c => c.onclick = () => {
     selPromo = c.dataset.p;
