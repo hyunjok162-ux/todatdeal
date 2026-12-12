@@ -645,6 +645,7 @@
   }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/pc-upgrade.css">
 </head>
 <body>
 
@@ -1511,6 +1512,9 @@
     applyFilter();
   });
   document.getElementById('sortSel').onchange = e => { selSort = e.target.value; applyFilter(); };
+  // PC 업그레이드 스크립트(ggul-visit.js)가 오늘의 꿀딜·절약액을 계산할 때 읽는 연결점
+  // (화면 목록 전체 배열을 그대로 돌려준다 — 읽기만 하고 사이트 동작은 바꾸지 않는다)
+  window.__GGUL_ALL = () => ALL;
 
   // 탭 전환
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1724,5 +1728,6 @@
   }
 })();
 </script>
+<script src="/ggul-visit.js"></script>
 </body>
 </html>

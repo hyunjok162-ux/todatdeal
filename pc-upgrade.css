@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   꿀딜 PC 레이아웃 업그레이드 v2 — gguldeal.kr 적용판
+   index.html 의 <head> 맨 끝(사이트 <style> 뒤)에 <link> 로 넣습니다.
+   · 1024px 이상에서만 덮어쓰고, 모바일(그 아래) 규칙은 그대로 둡니다.
+   · 사이트의 기존 860px 데스크톱 규칙(.tabs 가운데 정렬·780px 폭, .deal-list 2열)과
+     겹치는 값은 여기서 명시적으로 되돌립니다.
+   · 색은 사이트 변수(--card/--line/--ink)를 쓰므로 다크 모드에서도 그대로 맞습니다.
+   ───────────────────────────────────────────────────────────── */
+
+:root { --pc-maxw: 1280px; --side-w: 220px; --pc-gap: 10px; }
+
+@media (min-width: 1024px) {
+
+  /* 1) 본문 폭: 780 → 1280 (1600 화면 이상 1440) */
+  .wrap {
+    max-width: var(--pc-maxw);
+    margin: 0 auto;
+    padding: 18px 24px 40px;
+  }
+
+  /* 2) 하단 고정 탭 → 상단 고정 내비 (색·그림자는 사이트 값을 그대로 쓴다) */
+  body { padding-top: 54px; }
+  .tabs {
+    position: fixed; top: 0; bottom: auto; left: 0; right: 0;
+    width: auto; max-width: none; transform: none;      /* 사이트 860px 규칙 되돌림 */
+    border: 0; border-bottom: 1px solid var(--line, #EEE); border-radius: 0;
+    justify-content: center; gap: 6px;
+    padding: 8px 24px;
+    z-index: 20;
+  }
+  .tabs > * { min-width: 120px; }
+
+  /* 3) 상품 목록: 세로 1~2열 → 폭에 맞춰 열 수 자동
+        카드는 215px 아래로 내려가지 않습니다
+        사이드바 있을 때: 1024 = 3열 / 1280 = 4열 / 1600 = 5열 */
+  .deal-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    gap: var(--pc-gap);
+    align-items: stretch;
+  }
+  .deal-row { min-height: 76px; }
+
+  /* 4) 요약 통계 · 매장 링크 카드 */
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .store-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+  /* 5) 패널 여백·가독성 */
+  .card { padding: 18px; border-radius: 18px; }
+  .sub { font-size: 13px; }
+
+  /* ── 6) 좌측 고정 필터 사이드바 ──
+        ggul-visit.js 가 <aside class="side"> 를 .wrap 맨 앞에 넣고 .wrap 에 has-side 를 붙입니다. */
+  .wrap.has-side {
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: 24px;
+    align-items: start;
+  }
+  /* 사이드바는 왼쪽 열 전체 높이를 차지해야 sticky 가 먹습니다 */
+  .wrap.has-side > .side {
+    grid-column: 1;
+    grid-row: 1 / span 999;
+    align-self: start;
+    position: sticky;
+    top: 70px;                      /* 상단 탭 54px + 여백 16px */
+    max-height: calc(100vh - 86px);
+    overflow: auto;
+    padding: 14px;
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #EDE6DF);
+    border-radius: 16px;
+  }
+  /* 본문 블록은 모두 오른쪽 열에만 쌓입니다 */
+  .wrap.has-side > *:not(.side) { grid-column: 2; }
+}
+
+@media (min-width: 1280px) {
+  :root { --side-w: 240px; }
+}
+
+@media (min-width: 1600px) {
+  :root { --pc-maxw: 1440px; }
+}
+
+/* 1024 미만: 좌측 사이드바는 감춥니다 — 모바일 화면에는 카드 안 브랜드·행사 칩이 이미 있습니다 */
+@media (max-width: 1023px) {
+  .wrap.has-side > .side { display: none; }
+}
