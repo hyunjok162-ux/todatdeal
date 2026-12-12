@@ -399,7 +399,7 @@
       add(todayCombo());
       add(recentStrip());
       add(brandPinnedHint());
-    } catch (e) {}
+    } catch (e) { try { window.__GGUL_ERR = String((e && e.message) || e); } catch (_) {} }
     /* 상품 목록이 늦게 그려지는 경우를 대비해 몇 번 더 시도합니다 */
     var tries = 0;
     (function trySide() {
