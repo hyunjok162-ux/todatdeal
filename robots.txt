@@ -1,0 +1,11 @@
+# 오늘의 먹거리 & 꿀딜 (TodayDeal) — 편의점 1+1·2+1 행사 정보
+# https://hyunjok162-ux.github.io/todatdeal/
+
+User-agent: *
+Allow: /
+
+# 구글 애드센스 광고 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://hyunjok162-ux.github.io/todatdeal/sitemap.xml
