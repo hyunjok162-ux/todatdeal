@@ -28,6 +28,9 @@ li{margin:9px 0}
 .box b{color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
 .links a{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px}
+.appopen{display:flex;align-items:center;justify-content:center;gap:4px;width:max-content;max-width:100%;margin-top:7px;padding:6px 11px;border-radius:9px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 1px 2px rgba(255,94,58,.25);-webkit-tap-highlight-color:transparent}
+.appopen:active{transform:translateY(1px);box-shadow:none}
+.apphint{font-size:12px;color:var(--sub);margin:8px 2px 0;line-height:1.5}
 footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;font-size:12px;color:var(--sub)}
 
 @media(max-width:560px){
@@ -40,6 +43,8 @@ footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;font
   tbody td:nth-child(2)::before{content:"앱 · ";color:var(--sub);font-size:12px;font-weight:700}
   tbody td:nth-child(3)::before{content:"어디서 · ";color:var(--sub);font-size:12px;font-weight:700}
   tbody td:nth-child(4)::before{content:"언제 · ";color:var(--sub);font-size:12px;font-weight:700}
+  .appopen{font-size:13px;padding:9px 14px;margin-top:7px}
+  .apphint{font-size:11.5px}
 }
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script><style id="stock-tip-css">.stock-tip{display:flex;gap:8px;align-items:flex-start;background:#EFF5FF;border:1.5px solid #D3E2FB;border-radius:12px;padding:10px 12px;margin:0 0 16px;font-size:13px;line-height:1.5;color:#1B4F9C;word-break:keep-all}.stock-tip .ico{font-size:15px;line-height:1.25;flex:none}.stock-tip b{font-weight:800}@media(max-width:400px){.stock-tip{font-size:12px;padding:9px 10px;gap:6px;margin-bottom:14px}}@media(prefers-color-scheme:dark){.stock-tip{background:#1D2A44;border-color:#33477A;color:#CFE0FF}}</style>
 </head><body>
@@ -55,7 +60,13 @@ footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;font
 
 <h2>브랜드별 쿠폰 위치</h2>
 <table><thead><tr><th>브랜드</th><th>앱</th><th>어디서</th><th>언제·무엇</th></tr></thead>
-<tbody><tr><td><b>GS25</b></td><td>우리동네GS</td><td>앱 하단 <b>혜택</b> → 쿠폰함</td><td>매월 1일 행사 교체와 함께 갱신. 신상 2+1 쿠폰이 여기 먼저 뜹니다</td></tr><tr><td><b>CU</b></td><td>포켓CU</td><td>앱 하단 <b>쿠폰</b></td><td>월초 신상 쿠폰 + 증정 이벤트 응모. 멤버십 적립과 별도</td></tr><tr><td><b>세븐일레븐</b></td><td>세븐일레븐 앱</td><td>앱 <b>쿠폰</b> 메뉴</td><td>매장 POP에 붙은 행사와 앱 쿠폰이 다를 때가 있어 양쪽 확인</td></tr><tr><td><b>이마트24</b></td><td>이마트24 앱</td><td>앱 <b>쿠폰</b> 메뉴</td><td>이마트 계열 카드 할인과 겹치는 경우가 있어 결제 전 확인</td></tr></tbody></table>
+<tbody>
+<tr><td><b>GS25</b></td><td>우리동네GS<a class="appopen" data-brand="GS25" href="https://play.google.com/store/apps/details?id=com.gsr.gs25" data-ios="https://apps.apple.com/kr/app/id426644449">📲 우리동네GS 열기</a></td><td>앱 하단 <b>혜택</b> → 쿠폰함</td><td>매월 1일 행사 교체와 함께 갱신. 신상 2+1 쿠폰이 여기 먼저 뜹니다</td></tr>
+<tr><td><b>CU</b></td><td>포켓CU<a class="appopen" data-brand="CU" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" data-ios="https://apps.apple.com/kr/app/id573144133">📲 포켓CU 열기</a></td><td>앱 하단 <b>쿠폰</b></td><td>월초 신상 쿠폰 + 증정 이벤트 응모. 멤버십 적립과 별도</td></tr>
+<tr><td><b>세븐일레븐</b></td><td>세븐일레븐 앱<a class="appopen" data-brand="7E" href="https://play.google.com/store/apps/details?id=kr.co.kork7app" data-ios="https://apps.apple.com/kr/app/id1253773772">📲 세븐일레븐 앱 열기</a></td><td>앱 <b>쿠폰</b> 메뉴</td><td>매장 POP에 붙은 행사와 앱 쿠폰이 다를 때가 있어 양쪽 확인</td></tr>
+<tr><td><b>이마트24</b></td><td>이마트24 앱<a class="appopen" data-brand="E24" href="https://play.google.com/store/apps/details?id=kr.co.emart24.everse" data-ios="https://apps.apple.com/kr/app/id1636816705">📲 이마트24 앱 열기</a></td><td>앱 <b>쿠폰</b> 메뉴</td><td>이마트 계열 카드 할인과 겹치는 경우가 있어 결제 전 확인</td></tr>
+</tbody></table>
+<p class="apphint">📲 버튼을 누르면 기종에 맞는 공식 스토어(구글 플레이·앱스토어)로 열립니다. 이미 설치돼 있으면 스토어의 <b>열기</b>를 누르면 바로 실행됩니다.</p>
 
 <h2>쿠폰보다 먼저 챙길 것 — 마감할인</h2>
 <div class="box">
@@ -94,4 +105,14 @@ footer{border-top:1px solid var(--line);margin-top:10px;padding:22px 0 40px;font
 <footer><p>2026-12-12 기준 · 쿠폰 내용과 조건은 브랜드 사정에 따라 수시로 바뀝니다. 결제 전 앱에서 최종 확인하세요.</p>
 <p>본 페이지는 각 편의점 공개 정보를 정리한 것이며, 쿠폰을 대신 발급하지 않습니다.</p></footer>
 </main>
+<script>
+// 📲 앱 열기 버튼 — 아이폰·아이패드는 앱스토어, 그 밖에는 구글 플레이로 보낸다.
+(function(){
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  if (!isIOS) return;
+  var links = document.querySelectorAll('a.appopen[data-ios]');
+  for (var i = 0; i < links.length; i++) { links[i].href = links[i].getAttribute('data-ios'); }
+})();
+</script>
 </body></html>
