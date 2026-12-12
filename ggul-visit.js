@@ -104,13 +104,14 @@
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   }
   function seededPick(arr, n, seed) {
-    var out = [], used = {}, s = seed;
+    var out = [], used = {}, s = seed | 0;
     while (out.length < n && out.length < arr.length) {
-      s = (s * 1103515245 + 12345) % 2147483647;
+      /* 32비트 곱셈으로 정수 난수열을 만든다(부동소수 오차로 인덱스가 깨지지 않게) */
+      s = (Math.imul(s, 1103515245) + 12345) >>> 0;
       var idx = s % arr.length;
-      if (used[idx]) { s++; continue; }
+      if (used[idx]) { s = (s + 1) >>> 0; continue; }
       used[idx] = 1;
-      out.push(arr[idx]);
+      if (arr[idx]) out.push(arr[idx]);
     }
     return out;
   }
@@ -385,8 +386,10 @@
 
     function add(el, before) {
       if (!el) return;
+      /* 기준 요소(.stats·.deal-list)는 .wrap 의 자손이라, 그 부모에 끼워 넣어야 한다
+         (insertBefore 는 기준 노드가 대상의 직접 자식일 때만 동작한다) */
       var ref = before || anchor;
-      if (ref) wrap.insertBefore(el, ref);
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(el, ref);
       else wrap.appendChild(el);
     }
 
