@@ -399,6 +399,27 @@
   }
   .slot-name { font-size: 24px; font-weight: 900; letter-spacing: -0.6px; }
   .slot-meta { font-size: 12.5px; color: var(--sub); font-weight: 800; }
+  /* 조건별 메뉴 전체 목록 */
+  .menu-list {
+    display: flex; flex-direction: column; gap: 6px; padding-right: 2px;
+  }
+  .menu-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; min-width: 0; text-align: left; font-family: inherit; cursor: pointer;
+    background: #FFFCF8; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 10px 11px; transition: background 0.12s, border-color 0.12s;
+  }
+  .menu-row:active { transform: scale(0.99); }
+  .menu-row-name {
+    font-size: 13px; font-weight: 800; color: var(--ink);
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .menu-row-price {
+    font-size: 11.5px; font-weight: 800; color: var(--sub);
+    white-space: nowrap; flex: 0 0 auto; font-variant-numeric: tabular-nums;
+  }
+  .menu-row.on { border-color: #FFB08C; background: #FFF2E8; box-shadow: inset 0 0 0 1px #FFD6C2; }
+  .menu-empty { font-size: 12.5px; font-weight: 800; color: var(--sub); padding: 10px 2px; }
   .btn-primary {
     width: 100%; border: none; border-radius: 15px; padding: 15px;
     background: linear-gradient(135deg, #FF5E3A, #FF9500);
@@ -580,23 +601,8 @@
   .seo-grid a.e24 { color: #8A4A10; background: #FFF7EC; border-color: #FAE3C2; }
   .seo-grid a:active { transform: scale(0.98); }
   .seo-grid.seo-3 { grid-template-columns: repeat(3, 1fr); }
-  /* 접기 — 비교·추천·이번 주/달 6개는 기본으로 접어 두되 17개 링크는 DOM 안에 그대로 둔다 */
-  .seo-fold { margin: 0; }
-  .seo-fold > summary { list-style: none; cursor: pointer; }
-  .seo-fold > summary::-webkit-details-marker { display: none; }
-  .seo-toggle {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    min-height: 34px; padding: 7px 10px; border-radius: 10px;
-    font-size: 11.5px; font-weight: 900; color: #B4471A;
-    background: #FFF3EA; border: 1px dashed #F3C9AF;
-  }
-  .seo-toggle b { color: var(--coral); }
-  .seo-toggle .ar { font-size: 8px; line-height: 1; transition: transform .15s; }
-  .seo-toggle .seo-txt-less { display: none; }
-  .seo-fold[open] .seo-toggle .seo-txt-more { display: none; }
-  .seo-fold[open] .seo-toggle .seo-txt-less { display: inline; }
-  .seo-fold[open] .seo-toggle .ar { transform: rotate(180deg); }
-  .seo-more { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  /* 비교·추천 · 이번 주/달 6개까지 17개 바로가기를 모두 펼쳐서 보여준다 */
+  .seo-more { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
   @media (min-width: 560px) { .seo-brands { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 339px) { .seo-grid { grid-template-columns: 1fr; } .seo-grid.seo-3 { grid-template-columns: 1fr; } }
   @media (prefers-color-scheme: dark) {
@@ -605,7 +611,6 @@
     .seo-grid a.cu { background: #35213F; border-color: #4A2F5C; color: #E5C4FF; }
     .seo-grid a.se { background: #10302A; border-color: #21493D; color: #A8E7CE; }
     .seo-grid a.e24 { background: #352512; border-color: #4E3A18; color: #F3CC85; }
-    .seo-toggle { background: #3A2419; border-color: #6A4630; color: #FFB68E; }
   }
 
   /* 넓은 화면(데스크톱) */
@@ -655,6 +660,8 @@
     .act.delivery { background: #14291F; border-color: #27513A; color: #9BE6BC; }
     .act.copy { background: #352512; border-color: #5A421C; color: #F3CB84; }
     .slot-box { background: linear-gradient(135deg, #31201A, #271A13); border-color: #6A4630; }
+    .menu-row { background: #2E1F17; }
+    .menu-row.on { background: #3A2419; border-color: #7A4B33; box-shadow: none; }
     .day-row.today { background: linear-gradient(150deg, #35211A, #271A13); border-color: #7A4B33; }
     .tabs { background: rgba(32, 21, 16, 0.97); }
     .tab-btn.on { color: #FFB68E; background: #3A2419; }
@@ -700,7 +707,7 @@
   <!-- TAB 1: 꿀딜 모음 -->
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
 
-    <!-- 🔎 편의점별 행사·꿀딜 콘텐츠 바로가기 (검색 유입용 내부링크 17개 · 이모지 + 접기) -->
+    <!-- 🔎 편의점별 행사·꿀딜 콘텐츠 바로가기 (검색 유입용 내부링크 17개 · 이모지, 전부 펼침) -->
     <nav class="card seo-card" aria-label="편의점 행사·꿀딜 콘텐츠 바로가기">
       <div class="card-head">
         <h2 class="card-title">편의점 행사 한눈에 보기</h2>
@@ -727,27 +734,24 @@
           <a href="/item/snack/"><span class="seo-e" aria-hidden="true">🍪</span>과자·스낵</a>
         </div>
       </div>
-      <details class="seo-fold">
-        <summary class="seo-toggle"><span class="seo-txt-more">비교·추천 · 이번 주/달 바로가기 <b>6개</b> 더 보기</span><span class="seo-txt-less">접기</span><span class="ar" aria-hidden="true">▼</span></summary>
-        <div class="seo-more">
-          <div class="seo-group">
-            <p class="seo-cap">비교 · 추천</p>
-            <div class="seo-grid">
-              <a href="/compare/"><span class="seo-e" aria-hidden="true">⚖️</span>브랜드 교차 비교</a>
-              <a href="/top/"><span class="seo-e" aria-hidden="true">🏆</span>가성비 TOP 20</a>
-              <a href="/night/"><span class="seo-e" aria-hidden="true">🌙</span>5천 원 야식 조합</a>
-            </div>
-          </div>
-          <div class="seo-group">
-            <p class="seo-cap">이번 주 · 이번 달</p>
-            <div class="seo-grid">
-              <a href="/apps/"><span class="seo-e" aria-hidden="true">🎟️</span>앱 쿠폰 총정리</a>
-              <a href="/weekly/"><span class="seo-e" aria-hidden="true">🔥</span>이번 주 1+1 세 개</a>
-              <a href="/new/"><span class="seo-e" aria-hidden="true">📅</span>이번 달 행사 캘린더</a>
-            </div>
+      <div class="seo-more">
+        <div class="seo-group">
+          <p class="seo-cap">비교 · 추천</p>
+          <div class="seo-grid">
+            <a href="/compare/"><span class="seo-e" aria-hidden="true">⚖️</span>브랜드 교차 비교</a>
+            <a href="/top/"><span class="seo-e" aria-hidden="true">🏆</span>가성비 TOP 20</a>
+            <a href="/night/"><span class="seo-e" aria-hidden="true">🌙</span>5천 원 야식 조합</a>
           </div>
         </div>
-      </details>
+        <div class="seo-group">
+          <p class="seo-cap">이번 주 · 이번 달</p>
+          <div class="seo-grid">
+            <a href="/apps/"><span class="seo-e" aria-hidden="true">🎟️</span>앱 쿠폰 총정리</a>
+            <a href="/weekly/"><span class="seo-e" aria-hidden="true">🔥</span>이번 주 1+1 세 개</a>
+            <a href="/new/"><span class="seo-e" aria-hidden="true">📅</span>이번 달 행사 캘린더</a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <div class="card">
@@ -826,6 +830,13 @@
       </div>
       <div class="action-row" id="slotLinks" style="display:none;"></div>
       <button class="btn-primary" id="spinBtn">오늘 메뉴 뽑기</button>
+    </div>
+    <div class="card" id="menuListCard">
+      <div class="card-head">
+        <h3 class="card-title" style="font-size:14px;" id="menuListTitle">전체 메뉴 22개</h3>
+        <span class="hint">눌러도 바로 바뀌어요</span>
+      </div>
+      <div class="menu-list" id="menuList"></div>
     </div>
     <div class="card" id="altCard" style="display:none;">
       <h3 class="card-title" style="font-size:14px;">지갑 아끼는 편의점 대체 꿀딜</h3>
@@ -1579,7 +1590,7 @@
     { name: '닭가슴살 소바',        price: '9,500원',  tags: ['diet','under10k','solo'] },
     { name: '치킨 반마리 + 맥주',   price: '14,000원', tags: ['night'] },
     { name: '쌀국수',              price: '10,000원', tags: ['hangover','diet','under10k','solo'] },
-    { name: '부대찌개 밀키트',      price: '9,900원',  tags: ['meal','solo','hangover'] },
+    { name: '부대찌개 밀키트',      price: '9,900원',  tags: ['meal','solo','hangover','under10k'] },
     { name: '밀푀유나배',          price: '12,900원', tags: ['meal','solo'] },
     { name: '감바스 알 아히요',     price: '11,900원', tags: ['meal','night'] },
     { name: '소고기 샤브샤브',      price: '13,900원', tags: ['meal','diet'] },
@@ -1591,27 +1602,117 @@
     { name: '냉동피자',            price: '6,900원',  tags: ['frozen','under10k','night'] },
     { name: '핫도그 + 감자튀김',     price: '6,500원',  tags: ['frozen','under10k'] },
     { name: '닭가슴살 샐러드',       price: '8,900원',  tags: ['diet','under10k','solo'] },
-    { name: '그릭요거트 불',        price: '7,900원',  tags: ['diet','under10k'] }
+    { name: '그릭요거트 볼',        price: '7,900원',  tags: ['diet','under10k'] }
   ];
+  const MOOD_LABEL = {
+    all: '전체', solo: '혼밥', under10k: '1만 원 이하', hangover: '해장',
+    diet: '다이어트', night: '야식', meal: '밀키트', frozen: '간편식'
+  };
   let mood = 'all';
-  document.querySelectorAll('#moodChips .chip').forEach(ch => {
-    ch.onclick = () => {
-      mood = ch.dataset.mood;
-      document.querySelectorAll('#moodChips .chip').forEach(x => x.classList.remove('on'));
-      ch.classList.add('on');
-    };
-  });
+  const menuPool = () => mood === 'all' ? MENUS.slice() : MENUS.filter(m => m.tags.includes(mood));
+
   // 뽑힌 메뉴를 이름과 예상 가격으로 보여준다
   function paintSlot(m, meta) {
     document.getElementById('slotName').textContent = m.name;
     document.getElementById('slotMeta').textContent = meta;
   }
+
+  // 뽑기 버튼·목록 탭·칩 클릭이 모두 이 함수를 거친다.
+  // 슬롯(이름·가격) → 링크(지도·레시피·쿠팡·배민·쿠팡이츠) → 대체 꿀딜 → 목록 선택 표시를 한 번에 갱신.
+  function applySlotPick(pick) {
+    paintSlot(pick, `예상 가격 ${pick.price}`);
+    const dish = dishName(pick.name);
+    const host = document.getElementById('slotLinks');
+    const picks = [
+      { t: '🗺️ 근처 맛집', h: mapUrl(dish + ' 맛집'), cls: 'naver' },
+      { t: '🎬 1분 레시피', h: ytUrl(dish + ' 레시피'), cls: 'yt' },
+      { t: '🛒 쿠팡 밀키트', h: coupangUrl(dish + ' 밀키트'), cls: 'coupang' },
+      { t: '🛵 배민', h: 'https://www.baemin.com/', cls: 'delivery' },
+      { t: '🚀 쿠팡이츠', h: 'https://www.coupangeats.com/', cls: 'delivery' }
+    ];
+    host.innerHTML = picks.map(l =>
+      `<a class="act ${l.cls}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
+      + `<button class="act copy" type="button" data-copy="${ATTR(dish)}">📋 복사</button>`;
+    host.style.display = 'flex';
+
+    // 같은 키워드의 편의점 행사 상품을 실제 데이터에서 찾아 대체 꿀딜로 제시
+    const kw = pick.tags.includes('diet') ? '닭가슴살'
+      : pick.tags.includes('hangover') ? '국밥'
+      : pick.tags.includes('night') ? '안주'
+      : pick.name.includes('김치') ? '김치찌개'
+      : pick.name.includes('떡볶이') ? '떡볶이'
+      : (pick.name.includes('치킨') ? '치킨' : '');
+    const hit = kw
+      ? ALL.find(d => BRANDS.some(b => b.code === d.c) && d.n.replace(/\s/g, '').includes(kw))
+      : null;
+    const alt = hit || ALL.find(d => BRANDS.some(b => b.code === d.c));
+    if (alt) {
+      document.getElementById('altCard').style.display = 'flex';
+      document.getElementById('altBox').innerHTML =
+        `<div class="deal-main">
+           <div class="deal-body">
+             <div class="nm" data-copy="${ATTR(alt.n)}"><span class="brand-tag ${brandClass(alt.c)}">${brandName(alt.c)}</span>${ESC(alt.n)}</div>
+             <div class="meta-line"><span class="px">${won(alt.p)}</span></div>
+           </div>
+           <span class="promo-pill ${promoClass(alt.pr)}">${ESC(alt.pr)}</span>
+         </div>
+         <div class="action-row">
+           ${storeActions(alt, cleanProductName(alt.n))}
+         </div>`;
+    }
+    // 목록에서 지금 뽑힌 메뉴에 표시
+    document.querySelectorAll('#menuList .menu-row').forEach(r => {
+      r.classList.toggle('on', r.dataset.nm === pick.name);
+    });
+  }
+
+  // 선택한 칩 조건에 맞는 메뉴 전체 목록 — 목록의 메뉴를 눌러도 위 슬롯·링크가 바로 바뀐다
+  function renderMenuList(pool) {
+    document.getElementById('menuListTitle').textContent =
+      `${MOOD_LABEL[mood] || '전체'} 메뉴 ${pool.length}개`;
+    const list = document.getElementById('menuList');
+    if (!pool.length) {
+      list.innerHTML = '<div class="menu-empty">조건에 맞는 메뉴가 아직 없어요</div>';
+      return;
+    }
+    list.innerHTML = pool.map((m, i) =>
+      `<button class="menu-row" type="button" data-i="${i}" data-nm="${ATTR(m.name)}">`
+      + `<span class="menu-row-name">${ESC(m.name)}</span>`
+      + `<span class="menu-row-price">${ESC(m.price)}</span>`
+      + `</button>`).join('');
+    list.querySelectorAll('.menu-row').forEach(row => {
+      row.onclick = () => {
+        const m = pool[Number(row.dataset.i)];
+        if (!m) return;
+        applySlotPick(m);
+        toast(`${m.name} 골랐어요`);
+      };
+    });
+    list.scrollTop = 0;
+  }
+
+  // 칩을 누르면 그 조건에서 바로 1개를 골라 슬롯에 반영하고, 해당 조건 목록도 같이 보여준다
+  document.querySelectorAll('#moodChips .chip').forEach(ch => {
+    ch.onclick = () => {
+      mood = ch.dataset.mood;
+      document.querySelectorAll('#moodChips .chip').forEach(x => x.classList.remove('on'));
+      ch.classList.add('on');
+      const pool = menuPool();
+      renderMenuList(pool);
+      if (!pool.length) {
+        document.getElementById('slotName').textContent = '메뉴가 없어요';
+        document.getElementById('slotMeta').textContent = '다른 조건을 골라 보세요';
+        document.getElementById('slotLinks').style.display = 'none';
+        return;
+      }
+      applySlotPick(pool[Math.floor(Math.random() * pool.length)]);
+    };
+  });
+
   document.getElementById('spinBtn').onclick = () => {
-    const pool = mood === 'all' ? MENUS : MENUS.filter(m => m.tags.includes(mood));
+    const pool = menuPool();
     if (!pool.length) return;
-    const copyHost = document.getElementById('slotLinks');
-    copyHost.style.display = 'none';
-    copyHost.innerHTML = '';
+    document.getElementById('slotLinks').style.display = 'none';
     let ticks = 0;
     const spinId = setInterval(() => {
       const r = pool[Math.floor(Math.random() * pool.length)];
@@ -1619,49 +1720,12 @@
       ticks++;
       if (ticks >= 9) {
         clearInterval(spinId);
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        paintSlot(pick, `예상 가격 ${pick.price}`);
-        // 뽑힌 메뉴에서 바로 이어지는 링크 (지도·레시피·쿠팡·배달)
-        const dish = dishName(pick.name);
-        const picks = [
-          { t: '🗺️ 근처 맛집', h: mapUrl(dish + ' 맛집'), cls: 'naver' },
-          { t: '🎬 1분 레시피', h: ytUrl(dish + ' 레시피'), cls: 'yt' },
-          { t: '🛒 쿠팡 밀키트', h: coupangUrl(dish + ' 밀키트'), cls: 'coupang' },
-          { t: '🛵 배민', h: 'https://www.baemin.com/', cls: 'delivery' },
-          { t: '🚀 쿠팡이츠', h: 'https://www.coupangeats.com/', cls: 'delivery' }
-        ];
-        copyHost.innerHTML = picks.map(l =>
-          `<a class="act ${l.cls}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
-          + `<button class="act copy" type="button" data-copy="${ATTR(dish)}">📋 복사</button>`;
-        copyHost.style.display = 'flex';
-        // 같은 키워드의 편의점 행사 상품을 실제 데이터에서 찾아 대체 꿀딜로 제시
-        const kw = pick.tags.includes('diet') ? '닭가슴살'
-          : pick.tags.includes('hangover') ? '국밥'
-          : pick.tags.includes('night') ? '안주'
-          : pick.name.includes('김치') ? '김치찌개'
-          : pick.name.includes('떡볶이') ? '떡볶이'
-          : (pick.name.includes('치킨') ? '치킨' : '');
-        const hit = kw
-          ? ALL.find(d => BRANDS.some(b => b.code === d.c) && d.n.replace(/\s/g, '').includes(kw))
-          : null;
-        const alt = hit || ALL.find(d => BRANDS.some(b => b.code === d.c));
-        if (alt) {
-          document.getElementById('altCard').style.display = 'flex';
-          document.getElementById('altBox').innerHTML =
-            `<div class="deal-main">
-               <div class="deal-body">
-                 <div class="nm" data-copy="${ATTR(alt.n)}"><span class="brand-tag ${brandClass(alt.c)}">${brandName(alt.c)}</span>${ESC(alt.n)}</div>
-                 <div class="meta-line"><span class="px">${won(alt.p)}</span></div>
-               </div>
-               <span class="promo-pill ${promoClass(alt.pr)}">${ESC(alt.pr)}</span>
-             </div>
-             <div class="action-row">
-               ${storeActions(alt, cleanProductName(alt.n))}
-             </div>`;
-        }
+        applySlotPick(pool[Math.floor(Math.random() * pool.length)]);
       }
     }, 55);
   };
+
+  renderMenuList(menuPool());
 
   // 요일 할인
   // 줄과 링크는 HTML 에 직접 쓴 정적 <a href> 이고, 오늘 요일 줄만 강조한다.
