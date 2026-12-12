@@ -12,7 +12,7 @@ var p = new URLSearchParams(location.search);
 var w = +(p.get('w') || 1280), h = +(p.get('h') || 900);
 var f = document.createElement('iframe');
 f.width = w; f.height = h;
-f.src = '/?v=shot' + w + 'x' + h + '&r=' + Date.now() + (p.get('a') ? '#' + p.get('a') : '');   // 캐시 회피 + 원하는 위치로 스크롤
+f.src = (p.get('p') ? '/' + p.get('p') : '/') + '?v=shot' + w + 'x' + h + '&r=' + Date.now() + (p.get('a') ? '#' + p.get('a') : '');   // 캐시 회피 + 원하는 위치로 스크롤
 document.body.appendChild(f);
 // a= 로 준 요소가 (스크립트가 만든 것이라도) 나타나면 그 위치로 스크롤한다.
 var anchor = p.get('a');
