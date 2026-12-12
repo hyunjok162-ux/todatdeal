@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>화면 확인용 (임시)</title>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{border:0;display:block}</style>
+</head><body>
+<script>
+// 배포 확인용 임시 하네스 — ?w=1280&h=900 처럼 크기를 주면 그 크기의 화면으로 사이트를 띄운다.
+// 확인이 끝나면 이 파일은 지운다.
+var p = new URLSearchParams(location.search);
+var w = +(p.get('w') || 1280), h = +(p.get('h') || 900);
+var f = document.createElement('iframe');
+f.width = w; f.height = h;
+f.src = '/?v=shot' + w + 'x' + h;
+document.body.appendChild(f);
+</script>
+</body></html>
