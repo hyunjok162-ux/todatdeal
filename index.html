@@ -1623,10 +1623,14 @@
     paintSlot(pick, `예상 가격 ${pick.price}`);
     const dish = dishName(pick.name);
     const host = document.getElementById('slotLinks');
+    // 밀키트 태그가 붙은 메뉴만 '쿠팡 밀키트'로, 나머지는 품목 이름 그대로 '쿠팡 검색'
+    const isMeal = Array.isArray(pick.tags) && pick.tags.includes('meal');
     const picks = [
       { t: '🗺️ 근처 맛집', h: mapUrl(dish + ' 맛집'), cls: 'naver' },
       { t: '🎬 1분 레시피', h: ytUrl(dish + ' 레시피'), cls: 'yt' },
-      { t: '🛒 쿠팡 밀키트', h: coupangUrl(dish + ' 밀키트'), cls: 'coupang' },
+      isMeal
+        ? { t: '🛒 쿠팡 밀키트', h: coupangUrl(dish + ' 밀키트'), cls: 'coupang' }
+        : { t: '🛒 쿠팡 검색', h: coupangUrl(dish), cls: 'coupang' },
       { t: '🛵 배민', h: 'https://www.baemin.com/', cls: 'delivery' },
       { t: '🚀 쿠팡이츠', h: 'https://www.coupangeats.com/', cls: 'delivery' }
     ];
