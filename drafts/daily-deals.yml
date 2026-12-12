@@ -40,15 +40,20 @@ jobs:
       - name: 가드 (한 체인이 비거나 크게 줄면 직전 목록 유지 + 신선도 기록)
         run: python deals-collector/guard_deals.py deals.json /tmp/deals.prev.json
 
+      - name: 상품 사진 보강 (공개 행사 목록의 공식 상품 사진으로 빈 사진 채우기)
+        # CU·GS25 공식 사이트가 해외 IP를 막아 수집만으로는 사진이 비므로,
+        # 공개 행사 목록(dongnemart.com)과 우리동네GS 상품 목록의 공식 이미지 주소로 채운다.
+        run: python deals-collector/collect_images.py
+
       - name: 변경분 커밋 & 푸시
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- deals.json; then
-            echo "deals.json 변경 없음 — 커밋하지 않습니다."
+          if git diff --quiet -- deals.json deals-collector/img_map.json; then
+            echo "deals.json·img_map.json 변경 없음 — 커밋하지 않습니다."
             exit 0
           fi
-          git add deals.json
+          git add deals.json deals-collector/img_map.json
           git commit -m "deals.json 자동 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
           git push

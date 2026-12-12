@@ -192,6 +192,31 @@ def price_text(price: int | None) -> str | None:
 
 IMG_PLACEHOLDER = ("productplaceholder", "noimage", "no_image", "blank.gif")
 
+# 수집만으로는 사진을 못 붙이는 상품(공식 사이트가 해외 IP를 막는 CU·GS25)을 위해
+# collect_images.py 가 만들어 두는 이름→사진 매핑. 있으면 수집 직후 다시 입힌다.
+IMG_MAP_PATH = Path(__file__).with_name("img_map.json")
+
+
+def apply_image_map(items: list[dict], path: Path = IMG_MAP_PATH) -> int:
+    """img_map.json 의 이름→사진 매핑으로 사진이 빈 상품을 채운다. 채운 개수를 돌려준다."""
+    if not path.exists():
+        return 0
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as e:                      # 매핑이 깨져도 수집 결과는 살린다
+        print(f"  ! 사진 매핑을 읽지 못했습니다: {type(e).__name__}: {e}")
+        return 0
+    maps = doc.get("maps") or {}
+    filled = 0
+    for it in items:
+        if it.get("img"):
+            continue
+        entry = (maps.get(it.get("brand_code")) or {}).get(it.get("name"))
+        if isinstance(entry, dict) and entry.get("img"):
+            it["img"] = entry["img"]
+            filled += 1
+    return filled
+
 
 def img_url(src: str | None, base: str) -> str | None:
     """상품 행의 <img src> 를 절대 URL 로 다듬는다. 쓸 수 없는 값이면 None."""
@@ -668,6 +693,11 @@ def main() -> int:
         order[it["brand_code"]], it["promo"],
         it["price"] if it["price"] else 10 ** 9, it["name"],
     ))
+
+    # 사진 매핑(collect_images.py 가 만든 이름→사진)을 입혀 사진 없는 상품을 줄인다
+    mapped = apply_image_map(unique)
+    if mapped:
+        print(f"  · 사진 매핑으로 {mapped}개 추가")
 
     finished = now_kst()
     doc = {
