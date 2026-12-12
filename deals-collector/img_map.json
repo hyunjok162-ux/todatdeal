@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-12T15:25:12+09:00",
+ "updated_at": "2026-12-12T16:21:31+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
  "source_checked": "12.12 09:05",
  "counts": {
-  "CU": 1320,
-  "GS25": 698,
+  "CU": 1516,
+  "GS25": 848,
   "7E": 278,
   "E24": 0
  },
@@ -4022,11 +4022,12 @@
     "match": "exact"
    },
    "정식품 검은콩베지밀팩": {
-    "src_name": "정식품)검은콩베지밀팩",
+    "src_name": "정식품 검은콩베지밀팩",
     "price": 1400,
     "promo": "2+1",
-    "img": "http://cdn2.bgfretail.com/bgfbrand/files/product/45C3F62F11ED46A6ABDFBC0999EF3690.jpg",
-    "match": "exact"
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/45C3F62F11ED46A6ABDFBC0999EF3690.jpg",
+    "match": "exact",
+    "source": "img_sources"
    },
    "정식품 베지밀저당두유190": {
     "src_name": "정식품)베지밀저당두유190",
@@ -9249,6 +9250,1574 @@
     "promo": "2+1",
     "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/5000394083639.jpg",
     "match": "exact"
+   },
+   "CJ 맥스봉오리지널 25g": {
+    "src_name": "CJ 맥스봉오리지널 25g",
+    "price": 1200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392059636.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "위스트 마라곤약마라맛": {
+    "src_name": "위스트 마라곤약마라맛",
+    "price": 1200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/6971258744319.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "위스트 마라곤약향라맛": {
+    "src_name": "위스트 마라곤약향라맛",
+    "price": 1200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/6971258744302.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화 부채표쌍화원 100ml": {
+    "src_name": "동화 부채표쌍화원 100ml",
+    "price": 1400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806016181915_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "남양 과수원사과 200ml": {
+    "src_name": "남양 과수원사과 200ml",
+    "price": 1800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801069416236.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 두유렌틸콩 190ml": {
+    "src_name": "매일 두유렌틸콩 190ml",
+    "price": 1800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121022375.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 올데이프룻자두 250ml": {
+    "src_name": "서울 올데이프룻자두 250ml",
+    "price": 1800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115334101.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다제로캔355": {
+    "src_name": "롯데 칠성사이다제로캔355",
+    "price": 2100,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801056177645.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 펩시콜라캔 355ml": {
+    "src_name": "롯데 펩시콜라캔 355ml",
+    "price": 2100,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801056150013.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맥스봉오리지널 50g": {
+    "src_name": "CJ 맥스봉오리지널 50g",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007849126.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "네슬레 킷캣녹차4핑거": {
+    "src_name": "네슬레 킷캣녹차4핑거",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/9556001227539.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 OYO사과 150ml": {
+    "src_name": "롯데 OYO사과 150ml",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801207160427.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 OYO플레인 150ml": {
+    "src_name": "롯데 OYO플레인 150ml",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801207160403.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 유기농콩나물 270g": {
+    "src_name": "CJ 유기농콩나물 270g",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007613482.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 얼박사캔 355ml": {
+    "src_name": "동아 얼박사캔 355ml",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806011416685.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 아침에주스ABC210ml": {
+    "src_name": "서울 아침에주스ABC210ml",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115338840.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 아침에주스포도 210ml": {
+    "src_name": "서울 아침에주스포도 210ml",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115336150.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "코카 뱅체리바닐라355": {
+    "src_name": "코카 뱅체리바닐라355",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4897036696446.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "코카 뱅피치망고355": {
+    "src_name": "코카 뱅피치망고355",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/4897036696415.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "19+ 하이트 테라제로350": {
+    "src_name": "19+ 하이트 테라제로350",
+    "price": 2400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801001237882_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 양반누룽지 500ml": {
+    "src_name": "동원 양반누룽지 500ml",
+    "price": 2400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809848280412.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼립 갈릭후랑크 65g": {
+    "src_name": "삼립 갈릭후랑크 65g",
+    "price": 2400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068940411.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "웅진 옥수수수염차 500ml": {
+    "src_name": "웅진 옥수수수염차 500ml",
+    "price": 2400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801382148449_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "진주햄 천하장사 50g": {
+    "src_name": "진주햄 천하장사 50g",
+    "price": 2400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801077285800.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반레드빈호박차500": {
+    "src_name": "CJ 햇반레드빈호박차500",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392186400.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반루피니빈보리차500": {
+    "src_name": "CJ 햇반루피니빈보리차500",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392183874.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반파로누룽지차 500ml": {
+    "src_name": "CJ 햇반파로누룽지차 500ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392177118.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화 부채표소다활 500ml": {
+    "src_name": "동화 부채표소다활 500ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806016186491.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하림 마늘후랑크 70g": {
+    "src_name": "하림 마늘후랑크 70g",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801492391995.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하림 매콤후랑크 70g": {
+    "src_name": "하림 매콤후랑크 70g",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801492384386.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하림 직화갈비맛핫바 65g": {
+    "src_name": "하림 직화갈비맛핫바 65g",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801492392589_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맥스봉오리지널 70g": {
+    "src_name": "CJ 맥스봉오리지널 70g",
+    "price": 2600,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392060632.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 커피타운모카 250ml": {
+    "src_name": "서울 커피타운모카 250ml",
+    "price": 2600,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115140023.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 커피타운바닐라 250ml": {
+    "src_name": "서울 커피타운바닐라 250ml",
+    "price": 2600,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115140016.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "코카콜라제로제로500": {
+    "src_name": "코카콜라제로제로500",
+    "price": 2600,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801094000554.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "19+ 롯데 클라우드논알콜릭500": {
+    "src_name": "19+ 롯데 클라우드논알콜릭500",
+    "price": 2800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801022025048_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오비 뉴카스제로캔 500ml": {
+    "src_name": "오비 뉴카스제로캔 500ml",
+    "price": 2800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801858048853.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "종건 아임비타비타민젤리": {
+    "src_name": "종건 아임비타비타민젤리",
+    "price": 2800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8805915917205.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맛밤 36g": {
+    "src_name": "CJ 맛밤 36g",
+    "price": 2900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392136160.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맛콩 검은콩 50G": {
+    "src_name": "CJ 맛콩 검은콩 50G",
+    "price": 2900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392158353.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맛콩 병아리콩 50G": {
+    "src_name": "CJ 맛콩 병아리콩 50G",
+    "price": 2900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392158278.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고사골곰탕 500g": {
+    "src_name": "CJ 비비고사골곰탕 500g",
+    "price": 2900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007526492.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼양사 상쾌환": {
+    "src_name": "삼양사 상쾌환",
+    "price": 2900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801013770087.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데햄프랑크 90g": {
+    "src_name": "롯데햄프랑크 90g",
+    "price": 3200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801123002177.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데햄프랑크매콤 90g": {
+    "src_name": "롯데햄프랑크매콤 90g",
+    "price": 3200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801123002672.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "풀무원 액티비아딸기 150g": {
+    "src_name": "풀무원 액티비아딸기 150g",
+    "price": 3200,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809274516420_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 숯불불닭맛후랑크 120g": {
+    "src_name": "CJ 숯불불닭맛후랑크 120g",
+    "price": 3700,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392068911.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맥스봉빅소시지 150g": {
+    "src_name": "CJ 맥스봉빅소시지 150g",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007403793.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 하루낫또2입": {
+    "src_name": "CJ 하루낫또2입",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392136122.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션스틱망고 18g": {
+    "src_name": "HK 컨디션스틱망고 18g",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809422044904.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션스틱자두 18g": {
+    "src_name": "HK 컨디션스틱자두 18g",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809422044928.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션스틱초코 18g": {
+    "src_name": "HK 컨디션스틱초코 18g",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809422046953.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화 마그랩포에너지 25ml": {
+    "src_name": "동화 마그랩포에너지 25ml",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806129204075.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 어델리콘치즈 60g": {
+    "src_name": "동원 어델리콘치즈 60g",
+    "price": 4500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047521754.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 어델리해물 60g": {
+    "src_name": "동원 어델리해물 60g",
+    "price": 4500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047521730.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 깨수깡캔 160ml": {
+    "src_name": "롯데 깨수깡캔 160ml",
+    "price": 5000,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801056248451.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼양사 상쾌환부스터 100ml": {
+    "src_name": "삼양사 상쾌환부스터 100ml",
+    "price": 5000,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801013777260.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하림 닭가슴살갈릭 100g": {
+    "src_name": "하림 닭가슴살갈릭 100g",
+    "price": 5000,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801492373083_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "한성 킹오브크랩 150g": {
+    "src_name": "한성 킹오브크랩 150g",
+    "price": 5300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801074008860_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 동그란스팸 160g": {
+    "src_name": "CJ 동그란스팸 160g",
+    "price": 5500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392088230.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "사조 랍스터킹 128g": {
+    "src_name": "사조 랍스터킹 128g",
+    "price": 5500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801066056558.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 국산콩두부부침용 380g": {
+    "src_name": "CJ 국산콩두부부침용 380g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007034287.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 국산콩두부찌개용 380g": {
+    "src_name": "CJ 국산콩두부찌개용 380g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007009322.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 닭가슴살김치만두 168g": {
+    "src_name": "CJ 닭가슴살김치만두 168g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392164934.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 순후추찐만두 180g": {
+    "src_name": "오뚜기 순후추찐만두 180g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045196329.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 열찐만두 180g": {
+    "src_name": "오뚜기 열찐만두 180g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045378367.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 저당칠리브리또": {
+    "src_name": "오뚜기 저당칠리브리또",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045935195.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 참깨찐만두 180g": {
+    "src_name": "오뚜기 참깨찐만두 180g",
+    "price": 5900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045902340.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 오늘의만두 300g": {
+    "src_name": "오뚜기 오늘의만두 300g",
+    "price": 6400,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045055046.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 딤섬새우하가우 150g": {
+    "src_name": "동원 딤섬새우하가우 150g",
+    "price": 6900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047317531.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고군만두 315g": {
+    "src_name": "CJ 비비고군만두 315g",
+    "price": 7800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392011528.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고김치왕교자 315g": {
+    "src_name": "CJ 비비고김치왕교자 315g",
+    "price": 7800,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392011962.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뗄 치즈킬바사 200g": {
+    "src_name": "오뗄 치즈킬바사 200g",
+    "price": 7900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802266014515.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 버팔로봉 200g": {
+    "src_name": "오뚜기 버팔로봉 200g",
+    "price": 7900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045607030.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 소고기듬뿍무국 500g": {
+    "src_name": "CJ 소고기듬뿍무국 500g",
+    "price": 9900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392114779.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고갈비탕 400g": {
+    "src_name": "CJ 비비고갈비탕 400g",
+    "price": 11900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007712079.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고썰은김치 800g": {
+    "src_name": "CJ 비비고썰은김치 800g",
+    "price": 17500,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392049736.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "바세린 데일리선크림 50ml": {
+    "src_name": "바세린 데일리선크림 50ml",
+    "price": 19900,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801619048481.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화 까스명수골드병 75ml": {
+    "src_name": "동화 까스명수골드병 75ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806102400265.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화 부채표미인활 75ml": {
+    "src_name": "동화 부채표미인활 75ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806016311015.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 멸균우유 200ml": {
+    "src_name": "서울 멸균우유 200ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115115113.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 저지방멸균우유 200ml": {
+    "src_name": "서울 저지방멸균우유 200ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115115809.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 오로나민C병 120ml": {
+    "src_name": "동아 오로나민C병 120ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801097280014.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 애니타임레몬 40g": {
+    "src_name": "롯데 애니타임레몬 40g",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259033264.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼립 잼있는딸기쿠키": {
+    "src_name": "삼립 잼있는딸기쿠키",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068371208.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼립 잼있는사과쿠키": {
+    "src_name": "삼립 잼있는사과쿠키",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801068371192.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "진주햄 천하장사 28g": {
+    "src_name": "진주햄 천하장사 28g",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801077285701.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "크라운 츄러스 84g": {
+    "src_name": "크라운 츄러스 84g",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111916479.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 우육탕큰사발": {
+    "src_name": "농심 우육탕큰사발",
+    "price": 1600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043016001.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 참깨라면소컵": {
+    "src_name": "오뚜기 참깨라면소컵",
+    "price": 1600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045572833.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 엔요 280ml": {
+    "src_name": "매일 엔요 280ml",
+    "price": 1700,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121024737.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 라망스트링치즈": {
+    "src_name": "오뚜기 라망스트링치즈",
+    "price": 1700,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045850603.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "크라운 초코츄러스 75g": {
+    "src_name": "크라운 초코츄러스 75g",
+    "price": 1700,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801111964562.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 꿀꽈배기 90g": {
+    "src_name": "농심 꿀꽈배기 90g",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043036177.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 누들핏W광동짬뽕": {
+    "src_name": "농심 누들핏W광동짬뽕",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043072984.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 누들핏W사천마라탕": {
+    "src_name": "농심 누들핏W사천마라탕",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801043072960.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "담터 쌍화차플러스원컵": {
+    "src_name": "담터 쌍화차플러스원컵",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8803284610994.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 얼라이브망고 250ml": {
+    "src_name": "동원 얼라이브망고 250ml",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801155735081.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 한강라면봉지": {
+    "src_name": "오뚜기 한강라면봉지",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045667720.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "남양 초코에몽 250ml": {
+    "src_name": "남양 초코에몽 250ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801069185194.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 오곡코코볼바 33g": {
+    "src_name": "동서 오곡코코볼바 33g",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037095876.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 콘푸라이트바 35g": {
+    "src_name": "동서 콘푸라이트바 35g",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037095845.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하이트 진로토닉워터 300ml": {
+    "src_name": "하이트 진로토닉워터 300ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801001236076.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하이트 토닉워터제로 300ml": {
+    "src_name": "하이트 토닉워터제로 300ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801001236243.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반작은공기 130g": {
+    "src_name": "CJ 햇반작은공기 130g",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007002989_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "SAMG 튼튼바삭팝칩김맛 40g": {
+    "src_name": "SAMG 튼튼바삭팝칩김맛 40g",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800372654243.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "남양 불가리스딸기 150ml": {
+    "src_name": "남양 불가리스딸기 150ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801069175959.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "남양 불가리스사과 150ml": {
+    "src_name": "남양 불가리스사과 150ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801069175942.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 빼빼로딸기 37g": {
+    "src_name": "롯데 빼빼로딸기 37g",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8802259031949_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서주 레모넬로 43g": {
+    "src_name": "서주 레모넬로 43g",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809592642207.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 딸기우유 300ml": {
+    "src_name": "서울 딸기우유 300ml",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115134213_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 바나나우유 300ml": {
+    "src_name": "서울 바나나우유 300ml",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115137290_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 초코우유 300ml": {
+    "src_name": "서울 초코우유 300ml",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115134220_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울 커피우유 300ml": {
+    "src_name": "서울 커피우유 300ml",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801115135708_2.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "프링글스 양파맛 53g": {
+    "src_name": "프링글스 양파맛 53g",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8886467105357.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맥스봉치즈 50g": {
+    "src_name": "CJ 맥스봉치즈 50g",
+    "price": 2200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007021652.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 오레오오즈컵 30g": {
+    "src_name": "동서 오레오오즈컵 30g",
+    "price": 2200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037096576.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 콘푸라이트컵 30g": {
+    "src_name": "동서 콘푸라이트컵 30g",
+    "price": 2200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037096552.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 오레오씬즈말차 84g": {
+    "src_name": "동서 오레오씬즈말차 84g",
+    "price": 2300,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801037100532.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 콕콕콕참깨란볶이": {
+    "src_name": "오뚜기 콕콕콕참깨란볶이",
+    "price": 2300,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045236117.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반 210g": {
+    "src_name": "CJ 햇반 210g",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007310572_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "리스테린 쿨민트 100ml": {
+    "src_name": "리스테린 쿨민트 100ml",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801008700174.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "리스테린 쿨민트마일드100": {
+    "src_name": "리스테린 쿨민트마일드100",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801108000273.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 맛있는밥 210g": {
+    "src_name": "오뚜기 맛있는밥 210g",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045890418.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 미소진품밥 210g": {
+    "src_name": "오뚜기 미소진품밥 210g",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045385976.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "바프 마늘빵아몬드 40g": {
+    "src_name": "바프 마늘빵아몬드 40g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809617945160_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "바프 와사비맛아몬드 40g": {
+    "src_name": "바프 와사비맛아몬드 40g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809617945115_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "바프 허니버터아몬드 40g": {
+    "src_name": "바프 허니버터아몬드 40g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809617945092_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서주 산리오별빛젤리": {
+    "src_name": "서주 산리오별빛젤리",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809592642610.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맥스봉치즈 70g": {
+    "src_name": "CJ 맥스봉치즈 70g",
+    "price": 2600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007358499.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "대상 종가볶음깍두기 80g": {
+    "src_name": "대상 종가볶음깍두기 80g",
+    "price": 2600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801052136684.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "흥생 반숙계란2입": {
+    "src_name": "흥생 반숙계란2입",
+    "price": 2600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8803465070487.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "하이트 진로토닉워터 600ml": {
+    "src_name": "하이트 진로토닉워터 600ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801001236199.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "머거본 맛땅콩 100g": {
+    "src_name": "머거본 맛땅콩 100g",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801133012067.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "사조 스노우크랩킹 70g": {
+    "src_name": "사조 스노우크랩킹 70g",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801066066169.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서주 허쉬마시멜로초코바": {
+    "src_name": "서주 허쉬마시멜로초코바",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801206007051.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반발아현미밥 210g": {
+    "src_name": "CJ 햇반발아현미밥 210g",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007010410.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반서리태흑미밥 210g": {
+    "src_name": "CJ 햇반서리태흑미밥 210g",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392076251.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반현미쌀밥 210g": {
+    "src_name": "CJ 햇반현미쌀밥 210g",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007860459.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반흑미밥 210g": {
+    "src_name": "CJ 햇반흑미밥 210g",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007038780.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오리온 오징어땅콩 202g": {
+    "src_name": "오리온 오징어땅콩 202g",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801117761004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "이디야 돌체콜드브루 300ml": {
+    "src_name": "이디야 돌체콜드브루 300ml",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809388463931.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "이디야 바닐라라떼 300ml": {
+    "src_name": "이디야 바닐라라떼 300ml",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809388464464.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "이디야 쇼콜라모카 300ml": {
+    "src_name": "이디야 쇼콜라모카 300ml",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809388464471.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "이디야 카페라떼 300ml": {
+    "src_name": "이디야 카페라떼 300ml",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809388463917.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "이디야 토피넛라떼 300ml": {
+    "src_name": "이디야 토피넛라떼 300ml",
+    "price": 3200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809388463924.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 큰햇반 300g": {
+    "src_name": "CJ 큰햇반 300g",
+    "price": 3400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007054186_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 맛있는큰밥 300g": {
+    "src_name": "오뚜기 맛있는큰밥 300g",
+    "price": 3400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045890432.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "한성 크래미 90g": {
+    "src_name": "한성 크래미 90g",
+    "price": 3500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801074255851.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 매운고추참치 90g": {
+    "src_name": "동원 매운고추참치 90g",
+    "price": 3600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047119395.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 불참치 90g": {
+    "src_name": "동원 불참치 90g",
+    "price": 3600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047126065.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 야채참치 90g": {
+    "src_name": "동원 야채참치 90g",
+    "price": 3600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047121312.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맛군밤 60g": {
+    "src_name": "CJ 맛군밤 60g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007427386.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 맛밤 80g": {
+    "src_name": "CJ 맛밤 80g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007022635.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "뉴트 밀크씨슬파워샷 20ml": {
+    "src_name": "뉴트 밀크씨슬파워샷 20ml",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809948523501_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "대상 고구마츄 60g": {
+    "src_name": "대상 고구마츄 60g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801052004068.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "바프 와사비맛땅콩 120g": {
+    "src_name": "바프 와사비맛땅콩 120g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809617944842.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "썬푸드 을지로노가리 35g": {
+    "src_name": "썬푸드 을지로노가리 35g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801149406607.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "해태 와샤오롱만두 180g": {
+    "src_name": "해태 와샤오롱만두 180g",
+    "price": 4200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019516122.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 린도볼어쏘티드3P": {
+    "src_name": "농심 린도볼어쏘티드3P",
+    "price": 4400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8003340806037.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "가그린 오리지널 250ml": {
+    "src_name": "가그린 오리지널 250ml",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806011616054.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 새우볶음밥 230g": {
+    "src_name": "오뚜기 새우볶음밥 230g",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045941103.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 진라면볶음밥 230g": {
+    "src_name": "오뚜기 진라면볶음밥 230g",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045146980.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 상상육포안심 30g": {
+    "src_name": "동원 상상육포안심 30g",
+    "price": 4900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047183877.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "돌 건망고 80g": {
+    "src_name": "돌 건망고 80g",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809069308469.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "리스테린 쿨민트 250ml": {
+    "src_name": "리스테린 쿨민트 250ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801008700105.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서영 모닝이즈백병 100ml": {
+    "src_name": "서영 모닝이즈백병 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809556567485.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "종근당 깨노니쿨병 100ml": {
+    "src_name": "종근당 깨노니쿨병 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800323061984.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "해태 초코홈런볼 128g": {
+    "src_name": "해태 초코홈런볼 128g",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801019316098.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 전복죽 285g": {
+    "src_name": "오뚜기 전복죽 285g",
+    "price": 5200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045303000.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 컵밥김치참치덮밥": {
+    "src_name": "오뚜기 컵밥김치참치덮밥",
+    "price": 5400,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045892207.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "사조 로얄크랩디핑 100g": {
+    "src_name": "사조 로얄크랩디핑 100g",
+    "price": 5500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801066065826.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "사조 스노우크랩킹 140g": {
+    "src_name": "사조 스노우크랩킹 140g",
+    "price": 5500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801066055438.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "한성 일품도톰육포 45g": {
+    "src_name": "한성 일품도톰육포 45g",
+    "price": 5500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801074006439.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "한성 일품쇠고기육포 30g": {
+    "src_name": "한성 일품쇠고기육포 30g",
+    "price": 5500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801074009508_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 순후추닭강정 180g": {
+    "src_name": "오뚜기 순후추닭강정 180g",
+    "price": 5600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045350790.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "오뚜기 순후추치킨 180g": {
+    "src_name": "오뚜기 순후추치킨 180g",
+    "price": 5600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801045273570.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "나뚜루 녹차바": {
+    "src_name": "나뚜루 녹차바",
+    "price": 5900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062414437_1.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동원 리챔 200g": {
+    "src_name": "동원 리챔 200g",
+    "price": 6200,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047181040.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고새우왕교자 315g": {
+    "src_name": "CJ 비비고새우왕교자 315g",
+    "price": 6500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007555676.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반 200g*3입": {
+    "src_name": "CJ 햇반 200g*3입",
+    "price": 6500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007066271.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "한성 일품실오징어 30g": {
+    "src_name": "한성 일품실오징어 30g",
+    "price": 6600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801074010207.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반흑미밥 130g*3입": {
+    "src_name": "CJ 햇반흑미밥 130g*3입",
+    "price": 6700,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007281247.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 스팸라이트 200g": {
+    "src_name": "CJ 스팸라이트 200g",
+    "price": 6900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007029658.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 로쉐바다크 90g": {
+    "src_name": "매일 로쉐바다크 90g",
+    "price": 6900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121044087.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 로쉐바화이트 90g": {
+    "src_name": "매일 로쉐바화이트 90g",
+    "price": 6900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801121044094.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "켈로그 저당그래놀라 300g": {
+    "src_name": "켈로그 저당그래놀라 300g",
+    "price": 7600,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801083422916.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 닭강정 200g": {
+    "src_name": "CJ 닭강정 200g",
+    "price": 7800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801392165696.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 비비고육개장 500g": {
+    "src_name": "CJ 비비고육개장 500g",
+    "price": 8500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007526515.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "돌 후룻바틀망고 666g": {
+    "src_name": "돌 후룻바틀망고 666g",
+    "price": 9000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809069305802.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "돌 후룻바틀파인애플 666g": {
+    "src_name": "돌 후룻바틀파인애플 666g",
+    "price": 9000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809069305826.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "돌 후룻바틀황도 666g": {
+    "src_name": "돌 후룻바틀황도 666g",
+    "price": 9000,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8809069305345.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "빙그레 투게더홈": {
+    "src_name": "빙그레 투게더홈",
+    "price": 9800,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801104142373.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CJ 햇반 210g*6입": {
+    "src_name": "CJ 햇반 210g*6입",
+    "price": 12900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801007037783.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "나뚜루 녹차파인트": {
+    "src_name": "나뚜루 녹차파인트",
+    "price": 15900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062451739.png",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "나뚜루 딸기파인트": {
+    "src_name": "나뚜루 딸기파인트",
+    "price": 15900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062451210.jpg",
+    "match": "exact",
+    "source": "img_sources"
    }
   },
   "GS25": {
@@ -9407,11 +10976,11 @@
     "match": "exact"
    },
    "동원 미네마인탄산수 500ml": {
-    "src_name": "동원)미네마인탄산수500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동원 미네마인탄산수 500ml",
+    "price": 1800,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801047496687_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "매일 고단백두유 190ml": {
@@ -14140,539 +15709,1203 @@
     "match": "exact"
    },
    "미성 미니볼로네피자향비스킷21G": {
-    "src_name": "미성)미니볼로네피자향비스킷21G",
-    "price": null,
-    "promo": "",
+    "src_name": "미성 미니볼로네피자향비스킷21G",
+    "price": 900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8997210381734_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "미성 미니페페로니피자비스킷21G": {
-    "src_name": "미성)미니페페로니피자비스킷21G",
-    "price": null,
-    "promo": "",
+    "src_name": "미성 미니페페로니피자비스킷21G",
+    "price": 900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8997210380003_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "스코네 원데이클린키트": {
-    "src_name": "스코네)원데이클린키트",
-    "price": null,
-    "promo": "",
+    "src_name": "스코네 원데이클린키트",
+    "price": 1000,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809265910459_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 탐스제로파인애플 355ml": {
-    "src_name": "롯데)탐스제로파인애플355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 탐스제로파인애플 355ml",
+    "price": 1500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056231682_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 탐스쥬시포도 355ml": {
-    "src_name": "롯데)탐스쥬시포도355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 탐스쥬시포도 355ml",
+    "price": 1500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056248604_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "삼육 100%원액두유 190ml": {
-    "src_name": "삼육)100%원액두유190ML",
-    "price": null,
-    "promo": "",
+    "src_name": "삼육 100%원액두유 190ml",
+    "price": 1600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801136370676_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "삼육 검은콩호두와아몬드 190ml": {
-    "src_name": "삼육)검은콩호두와아몬드190ML",
-    "price": null,
-    "promo": "",
+    "src_name": "삼육 검은콩호두와아몬드 190ml",
+    "price": 1600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801136361780_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "일화 맥콜제로 250ml": {
-    "src_name": "일화)맥콜제로250ML",
-    "price": null,
-    "promo": "",
+    "src_name": "일화 맥콜제로 250ml",
+    "price": 1600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801223012717_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카 환타제로오렌지 350ml": {
-    "src_name": "코카)환타제로오렌지350ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카 환타제로오렌지 350ml",
+    "price": 1800,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094347208_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카 환타제로파인 350ml": {
-    "src_name": "코카)환타제로파인350ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카 환타제로파인 350ml",
+    "price": 1800,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094263218_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 빅토리아레몬 500ml": {
-    "src_name": "웅진)빅토리아레몬500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 빅토리아레몬 500ml",
+    "price": 1900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382145080_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 빅토리아청포도 500ml": {
-    "src_name": "웅진)빅토리아청포도500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 빅토리아청포도 500ml",
+    "price": 1900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382147060_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "슈가로로 스파클링복숭아350": {
-    "src_name": "슈가로로)스파클링복숭아350",
-    "price": null,
-    "promo": "",
+    "src_name": "슈가로로 스파클링복숭아350",
+    "price": 2000,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809403538248_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 펩시콜라캔 355ml": {
-    "src_name": "롯데)펩시콜라캔355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 펩시콜라캔 355ml",
+    "price": 2100,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056150013_008.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "ARIH 블러시베리 355ml": {
-    "src_name": "ARIH)블러시베리355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "ARIH 블러시베리 355ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809695255533_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "ARIH 트로피칼웨이브 355ml": {
-    "src_name": "ARIH)트로피칼웨이브355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "ARIH 트로피칼웨이브 355ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809695255625_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카콜라제로레몬라임캔 350ml": {
-    "src_name": "코카콜라제로레몬라임캔350ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카콜라제로레몬라임캔 350ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001780_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카콜라제로캔 350ml": {
-    "src_name": "코카콜라제로캔350ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카콜라제로캔 350ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094083205_004.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "하이트 블랙보리누룽지 500ml": {
-    "src_name": "하이트)블랙보리누룽지500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "하이트 블랙보리누룽지 500ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238391_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "하이트 블랙보리라이트 500ml": {
-    "src_name": "하이트)블랙보리라이트500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "하이트 블랙보리라이트 500ml",
+    "price": 2200,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238179_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동아 엑스코카스에너지캔 355ml": {
-    "src_name": "동아)엑스코카스에너지캔355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동아 엑스코카스에너지캔 355ml",
+    "price": 2300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801097824317_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동아제약 얼박사 355ml": {
-    "src_name": "동아제약)얼박사355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동아제약 얼박사 355ml",
+    "price": 2300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806011416685_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카 뱅체리바닐라 355ml": {
-    "src_name": "코카)뱅체리바닐라355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카 뱅체리바닐라 355ml",
+    "price": 2300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_4897036696446_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카 뱅피치망고 355ml": {
-    "src_name": "코카)뱅피치망고355ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카 뱅피치망고 355ml",
+    "price": 2300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_4897036696415_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 밀싹보리차 500ml": {
-    "src_name": "광동)밀싹보리차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 밀싹보리차 500ml",
+    "price": 2400,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002020174_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동원 양반유자제로 500ml": {
-    "src_name": "동원)양반유자제로500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동원 양반유자제로 500ml",
+    "price": 2400,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809848280085_002.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "브이톡 블루앤톡레몬에이드 500ml": {
-    "src_name": "브이톡)블루앤톡레몬에이드500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "브이톡 블루앤톡레몬에이드 500ml",
+    "price": 2400,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809859782240_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 옥수수수염차 500ml": {
-    "src_name": "웅진)옥수수수염차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 옥수수수염차 500ml",
+    "price": 2400,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382148449_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "BR 레인보우샤베트과즙워터 500ml": {
-    "src_name": "BR)레인보우샤베트과즙워터500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "BR 레인보우샤베트과즙워터 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809288634967_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "BR 망고탱고과즙워터 500ml": {
-    "src_name": "BR)망고탱고과즙워터500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "BR 망고탱고과즙워터 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809288635315_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "CJ 햇반레드빈호박차 500ml": {
-    "src_name": "CJ)햇반레드빈호박차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "CJ 햇반레드빈호박차 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801392186400_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "CJ 햇반루피니빈보리차 500ml": {
-    "src_name": "CJ)햇반루피니빈보리차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "CJ 햇반루피니빈보리차 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801392183874_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "CJ 햇반파로누룽지차 500ml": {
-    "src_name": "CJ)햇반파로누룽지차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "CJ 햇반파로누룽지차 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801392177118_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "HK 새싹보리블랙 500ml": {
-    "src_name": "HK)새싹보리블랙500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "HK 새싹보리블랙 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809422046106_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "HK 헛개수 500ml": {
-    "src_name": "HK)헛개수500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "HK 헛개수 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801007171210_214.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 V라인슬림핏 150ml": {
-    "src_name": "광동)V라인슬림핏150ML",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 V라인슬림핏 150ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002026039_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동화약품 부채표소다활 500ml": {
-    "src_name": "동화약품)부채표소다활500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동화약품 부채표소다활 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186491_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 칠성사이다리치복숭아 500ml": {
-    "src_name": "롯데)칠성사이다리치복숭아500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 칠성사이다리치복숭아 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056913281_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 칠성사이다리치포도 500ml": {
-    "src_name": "롯데)칠성사이다리치포도500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 칠성사이다리치포도 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056913298_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 칠성사이다제로 500ml": {
-    "src_name": "롯데)칠성사이다제로500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 칠성사이다제로 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056177584_006.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 칠성사이다제로라임 500ml": {
-    "src_name": "롯데)칠성사이다제로라임500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 칠성사이다제로라임 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056251727_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 칠성사이다제로유자 500ml": {
-    "src_name": "롯데)칠성사이다제로유자500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 칠성사이다제로유자 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056911270_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 펩시엑스트라피즈 500ml": {
-    "src_name": "롯데)펩시엑스트라피즈500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 펩시엑스트라피즈 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056911782_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 티즐제로자몽블랙티 500ml": {
-    "src_name": "웅진)티즐제로자몽블랙티500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 티즐제로자몽블랙티 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382149743_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 티즐제로피치우롱티 500ml": {
-    "src_name": "웅진)티즐제로피치우롱티500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 티즐제로피치우롱티 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382148500_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "유어스 덴마크드링킹레몬 500ml": {
-    "src_name": "유어스)덴마크드링킹레몬500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "유어스 덴마크드링킹레몬 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801155745707_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "하이트 블랙보리 500ml": {
-    "src_name": "하이트)블랙보리500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "하이트 블랙보리 500ml",
+    "price": 2500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238049_005.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "웅진 유기농하늘보리 500ml": {
-    "src_name": "웅진)유기농하늘보리500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "웅진 유기농하늘보리 500ml",
+    "price": 2600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801382151449_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카콜라제로레몬라임 500ml": {
-    "src_name": "코카콜라제로레몬라임500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카콜라제로레몬라임 500ml",
+    "price": 2600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001773_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카콜라제로제로 500ml": {
-    "src_name": "코카콜라제로제로500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카콜라제로제로 500ml",
+    "price": 2600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094000554_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "현대 헬씨올리고팝딸기바닐라350": {
-    "src_name": "현대)헬씨올리고팝딸기바닐라350",
-    "price": null,
-    "promo": "",
+    "src_name": "현대 헬씨올리고팝딸기바닐라350",
+    "price": 2600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806004001171_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "현대 헬씨올리고팝애플체리 350ml": {
-    "src_name": "현대)헬씨올리고팝애플체리350ML",
-    "price": null,
-    "promo": "",
+    "src_name": "현대 헬씨올리고팝애플체리 350ml",
+    "price": 2600,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806004001157_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 유기농옥수수수염차 500ml": {
-    "src_name": "광동)유기농옥수수수염차500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 유기농옥수수수염차 500ml",
+    "price": 2700,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025636_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 비타500이온킥제로 500ml": {
-    "src_name": "광동)비타500이온킥제로500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 비타500이온킥제로 500ml",
+    "price": 2900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025445_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "진격의거인 레몬부스트 500ml": {
-    "src_name": "진격의거인)레몬부스트500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "진격의거인 레몬부스트 500ml",
+    "price": 2900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389249_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "진격의거인 애플블라스트 500ml": {
-    "src_name": "진격의거인)애플블라스트500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "진격의거인 애플블라스트 500ml",
+    "price": 2900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389232_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "진격의거인 오렌지임팩트 500ml": {
-    "src_name": "진격의거인)오렌지임팩트500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "진격의거인 오렌지임팩트 500ml",
+    "price": 2900,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389263_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "HK 헛개수EX500ml": {
-    "src_name": "HK)헛개수EX500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "HK 헛개수EX500ml",
+    "price": 3000,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8809422041729_004.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 핫식스더킹제로 500ml": {
-    "src_name": "롯데)핫식스더킹제로500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 핫식스더킹제로 500ml",
+    "price": 3000,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056247997_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "롯데 핫식스더킹퍼플 500ml": {
-    "src_name": "롯데)핫식스더킹퍼플500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "롯데 핫식스더킹퍼플 500ml",
+    "price": 3000,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801056252243_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 더진한헛개차골드라벨 500ml": {
-    "src_name": "광동)더진한헛개차골드라벨500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 더진한헛개차골드라벨 500ml",
+    "price": 3300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002020334_003.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동화약품 배러애사비 120ml": {
-    "src_name": "동화약품)배러애사비120ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동화약품 배러애사비 120ml",
+    "price": 3500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186156_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동화약품 배러텐션 120ml": {
-    "src_name": "동화약품)배러텐션120ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동화약품 배러텐션 120ml",
+    "price": 3500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186170_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "동화약품 배러푸룬 120ml": {
-    "src_name": "동화약품)배러푸룬120ML",
-    "price": null,
-    "promo": "",
+    "src_name": "동화약품 배러푸룬 120ml",
+    "price": 3500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806016185289_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카콜라제로 1.5L": {
-    "src_name": "코카콜라제로1.5L",
-    "price": null,
-    "promo": "",
+    "src_name": "코카콜라제로 1.5L",
+    "price": 4300,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094082406_411.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "광동 비타500이온킥제로 1.5L": {
-    "src_name": "광동)비타500이온킥제로1.5L",
-    "price": null,
-    "promo": "",
+    "src_name": "광동 비타500이온킥제로 1.5L",
+    "price": 4500,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025469_001.jpg",
-    "match": "official",
+    "match": "exact",
     "source": "img_sources"
    },
    "코카 스프라이트제로티 500ml": {
-    "src_name": "코카)스프라이트제로티PET500ML",
-    "price": null,
-    "promo": "",
+    "src_name": "코카 스프라이트제로티 500ml",
+    "price": 2400,
+    "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001704_001.jpg",
-    "match": "official",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "에이스 해바라기씨아이스바53G": {
+    "src_name": "에이스 해바라기씨아이스바53G",
+    "price": 1500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809720823010_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "삼경 잔망리프올리보리 500ml": {
+    "src_name": "삼경 잔망리프올리보리 500ml",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809644084924_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "ARIH 레드루비소다 355ml": {
+    "src_name": "ARIH 레드루비소다 355ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801128284646_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "ARIH 클리어레몬소다 355ml": {
+    "src_name": "ARIH 클리어레몬소다 355ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801128284523_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "ARIH 피치망고소다 355ml": {
+    "src_name": "ARIH 피치망고소다 355ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801128284516_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 새싹차보리 500ml": {
+    "src_name": "HK 새싹차보리 500ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422041125_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "잔망클링 사워레몬 500ml": {
+    "src_name": "잔망클링 사워레몬 500ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809644084849_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "잔망클링 요거피치 500ml": {
+    "src_name": "잔망클링 요거피치 500ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809644084856_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "링티 제로에너지레몬라임 500ml": {
+    "src_name": "링티 제로에너지레몬라임 500ml",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809626922121_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "링티 제로에너지피치 500ml": {
+    "src_name": "링티 제로에너지피치 500ml",
+    "price": 3000,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809626922114_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 백산수 500ml": {
+    "src_name": "농심 백산수 500ml",
+    "price": 1000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801043022781.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화약품 까스명수골드 75ml": {
+    "src_name": "동화약품 까스명수골드 75ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806102400265_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동화약품 부채표미인활액 75ml": {
+    "src_name": "동화약품 부채표미인활액 75ml",
+    "price": 1200,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806016311015_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 검은콩두유 190ml": {
+    "src_name": "매일 검은콩두유 190ml",
+    "price": 1400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/BGD_8801121025710_264508.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "일화 천연사이다 350ml": {
+    "src_name": "일화 천연사이다 350ml",
+    "price": 1400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801223007478_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "정식품 베지밀데일리저당두유190": {
+    "src_name": "정식품 베지밀데일리저당두유190",
+    "price": 1400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801033812439_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 나랑드사이다그린애플 245ml": {
+    "src_name": "동아 나랑드사이다그린애플 245ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097136519_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 나랑드사이다제로 245ml": {
+    "src_name": "동아 나랑드사이다제로 245ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097135215_217.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 오로나민C120ml": {
+    "src_name": "동아 오로나민C120ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097280014_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 돼지바 70ml": {
+    "src_name": "롯데 돼지바 70ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801118250613_614.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 스크류바 75ml": {
+    "src_name": "롯데 스크류바 75ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801062417018_021.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "싱하 소다워터 325ml": {
+    "src_name": "싱하 소다워터 325ml",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8850999133003_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아제약 얼박에이드복숭아M": {
+    "src_name": "동아제약 얼박에이드복숭아M",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806011416241_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아제약 얼박에이드오리지날M": {
+    "src_name": "동아제약 얼박에이드오리지날M",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806011416111_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 트레비라임 500ml": {
+    "src_name": "롯데 트레비라임 500ml",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056055189_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 트레비레몬 500ml": {
+    "src_name": "롯데 트레비레몬 500ml",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056055202_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 트레비자몽 500ml": {
+    "src_name": "롯데 트레비자몽 500ml",
+    "price": 1800,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056069605_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "농심 백산수 2L": {
+    "src_name": "농심 백산수 2L",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801043020473_476.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "유어스 싱그런복숭아 340ml": {
+    "src_name": "유어스 싱그런복숭아 340ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382146766_003.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "유어스 싱그런청포도 340ml": {
+    "src_name": "유어스 싱그런청포도 340ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382147183_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "태원 트위스트드링크와일드베리": {
+    "src_name": "태원 트위스트드링크와일드베리",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_90153433_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "태원 트위스트앤드링크사과": {
+    "src_name": "태원 트위스트앤드링크사과",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_90153426_003.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "풀무원 특등급국산콩두유 190ml": {
+    "src_name": "풀무원 특등급국산콩두유 190ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801114183137_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "현대 미에로화이바 210ml": {
+    "src_name": "현대 미에로화이바 210ml",
+    "price": 1900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806004382119_122.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 나랑드사이다그린애플500": {
+    "src_name": "동아 나랑드사이다그린애플500",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097235632_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동아 나랑드사이다제로 500ml": {
+    "src_name": "동아 나랑드사이다제로 500ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097235014_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "땡모반 수박스파클링 350ml": {
+    "src_name": "땡모반 수박스파클링 350ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809713918907_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "미닛메이드 모과생강 280ml": {
+    "src_name": "미닛메이드 모과생강 280ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801105913231_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "미닛메이드 허니유자 280ml": {
+    "src_name": "미닛메이드 허니유자 280ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801105910391_394.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "천지개벽 한라봉스파클링 355ml": {
+    "src_name": "천지개벽 한라봉스파클링 355ml",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809329050473_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "DD 화이트피치홍차아이스티제로": {
+    "src_name": "DD 화이트피치홍차아이스티제로",
+    "price": 2200,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809288635476_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "일화 맥콜 500ml": {
+    "src_name": "일화 맥콜 500ml",
+    "price": 2200,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801223100261_263.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "광동 옥수수수염차 500ml": {
+    "src_name": "광동 옥수수수염차 500ml",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002006437_441.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "광동 옥수수수염차라이트 500ml": {
+    "src_name": "광동 옥수수수염차라이트 500ml",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025063_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울우유 왕짜요짜요(딸기)120ml": {
+    "src_name": "서울우유 왕짜요짜요(딸기)120ml",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801115720560_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "서울우유 왕짜요짜요(포도)120ml": {
+    "src_name": "서울우유 왕짜요짜요(포도)120ml",
+    "price": 2400,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801115720577_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CLOOP 제로소다복숭아 500ml": {
+    "src_name": "CLOOP 제로소다복숭아 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809495075485_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CLOOP 제로소다파인애플 500ml": {
+    "src_name": "CLOOP 제로소다파인애플 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809495075492_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "CLOOP 제로소다포도 500ml": {
+    "src_name": "CLOOP 제로소다포도 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809495075478_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "OKF 알로에베라킹 500ml": {
+    "src_name": "OKF 알로에베라킹 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809041427065_005.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "OKF 옐로우스무디 350ml": {
+    "src_name": "OKF 옐로우스무디 350ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809041429120_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "OKF 워터멜론 500ml": {
+    "src_name": "OKF 워터멜론 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809041429649_005.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 펩시제로피치 500ml": {
+    "src_name": "롯데 펩시제로피치 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056911027_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "롯데 펩시콜라600MLPET": {
+    "src_name": "롯데 펩시콜라600MLPET",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056193010_014.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "썬키스트 레몬에이드 500ml": {
+    "src_name": "썬키스트 레몬에이드 500ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002023205_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "현대 미에로화이바솔트레몬 350ml": {
+    "src_name": "현대 미에로화이바솔트레몬 350ml",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806004000969_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "현대 미에로화이바스파클링제로": {
+    "src_name": "현대 미에로화이바스파클링제로",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806004000587_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 바리스타그란데(라떼)475ml": {
+    "src_name": "매일 바리스타그란데(라떼)475ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801121031858_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "매일 바리스타그란데(아메)475ml": {
+    "src_name": "매일 바리스타그란데(아메)475ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801121031834_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP더블랙 275ml": {
+    "src_name": "맥심 TOP더블랙 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037087741_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP돌체라떼 275ml": {
+    "src_name": "맥심 TOP돌체라떼 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037006193_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP마스터라떼 275ml": {
+    "src_name": "맥심 TOP마스터라떼 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037087543_546.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP바닐라라떼 275ml": {
+    "src_name": "맥심 TOP바닐라라떼 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037026313_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP스모키블랙 275ml": {
+    "src_name": "맥심 TOP스모키블랙 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037001730_003.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP스위트아메리카노 275ml": {
+    "src_name": "맥심 TOP스위트아메리카노 275ml",
+    "price": 2700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037087550_554.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 맥스웰하우스라떼 500ml": {
+    "src_name": "동서 맥스웰하우스라떼 500ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037093766_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 맥스웰하우스블랙 500ml": {
+    "src_name": "동서 맥스웰하우스블랙 500ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037093742_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "동서 맥스웰하우스헤이즐넛 500ml": {
+    "src_name": "동서 맥스웰하우스헤이즐넛 500ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037096446_003.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "조지아 라떼 470ml": {
+    "src_name": "조지아 라떼 470ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094512668_007.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "조지아 저당라떼 470ml": {
+    "src_name": "조지아 저당라떼 470ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094512613_005.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "진로 토닉워터 600ml": {
+    "src_name": "진로 토닉워터 600ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801001236199_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "칸타타 콘트라베이스블랙샷 500ml": {
+    "src_name": "칸타타 콘트라베이스블랙샷 500ml",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056234027_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP더블랙 380ml": {
+    "src_name": "맥심 TOP더블랙 380ml",
+    "price": 3300,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037057867_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP마스터라떼 380ml": {
+    "src_name": "맥심 TOP마스터라떼 380ml",
+    "price": 3300,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037064346_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP배럴에이지드마일드380": {
+    "src_name": "맥심 TOP배럴에이지드마일드380",
+    "price": 3300,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037021981_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP배럴에이지드향볼드380": {
+    "src_name": "맥심 TOP배럴에이지드향볼드380",
+    "price": 3300,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037022056_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "맥심 TOP스위트아메리카노 380ml": {
+    "src_name": "맥심 TOP스위트아메리카노 380ml",
+    "price": 3300,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801037057843_004.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "웅진 푸룬부스터 200ml": {
+    "src_name": "웅진 푸룬부스터 200ml",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382150626_002.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션 100ml": {
+    "src_name": "HK 컨디션 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801007071046_051.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션레이디 100ml": {
+    "src_name": "HK 컨디션레이디 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801007178233_239.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션스파클링메론제로 100ml": {
+    "src_name": "HK 컨디션스파클링메론제로 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422046762_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션스파클링자몽제로 100ml": {
+    "src_name": "HK 컨디션스파클링자몽제로 100ml",
+    "price": 5000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422046045_001.jpg",
+    "match": "exact",
+    "source": "img_sources"
+   },
+   "HK 컨디션CEO150ml": {
+    "src_name": "HK 컨디션CEO150ml",
+    "price": 10000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422040876_006.jpg",
+    "match": "exact",
     "source": "img_sources"
    }
   },

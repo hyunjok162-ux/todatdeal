@@ -1,5 +1,5 @@
 # 오늘의 먹거리 & 꿀딜 (TodayDeal) — 편의점 1+1·2+1 행사 정보
-# https://hyunjok162-ux.github.io/todatdeal/
+# https://gguldeal.kr/
 
 User-agent: *
 Allow: /
@@ -8,4 +8,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://hyunjok162-ux.github.io/todatdeal/sitemap.xml
+Sitemap: https://gguldeal.kr/sitemap.xml
