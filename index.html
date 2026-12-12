@@ -502,7 +502,8 @@
   .seo-grid a.se::before { background: var(--se); }
   .seo-grid a.e24::before { background: var(--e24); }
   .seo-grid a:active { transform: scale(0.98); }
-  @media (max-width: 339px) { .seo-grid { grid-template-columns: 1fr; } }
+  .seo-grid.seo-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 339px) { .seo-grid { grid-template-columns: 1fr; } .seo-grid.seo-3 { grid-template-columns: 1fr; } }
   @media (prefers-color-scheme: dark) {
     .seo-grid a { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
   }
@@ -594,7 +595,7 @@
     <nav class="card seo-card" aria-label="편의점 행사·꿀딜 콘텐츠 바로가기">
       <div class="card-head">
         <h2 class="card-title">편의점 행사 한눈에 보기</h2>
-        <span class="hint">바로가기 14개</span>
+        <span class="hint">바로가기 17개</span>
       </div>
       <div class="seo-group">
         <p class="seo-cap">편의점 4사 1+1 · 2+1</p>
@@ -607,6 +608,14 @@
           <a class="se" href="/7eleven/2plus1/">세븐일레븐 2+1</a>
           <a class="e24" href="/emart24/1plus1/">이마트24 1+1</a>
           <a class="e24" href="/emart24/2plus1/">이마트24 2+1</a>
+        </div>
+      </div>
+      <div class="seo-group">
+        <p class="seo-cap">품목별로 보기</p>
+        <div class="seo-grid seo-3">
+          <a href="/item/drink/">음료·커피</a>
+          <a href="/item/ramen/">라면·컵라면</a>
+          <a href="/item/snack/">과자·스낵</a>
         </div>
       </div>
       <div class="seo-group">

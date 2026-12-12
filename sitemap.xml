@@ -121,6 +121,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://gguldeal.kr/item/drink/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gguldeal.kr/item/ramen/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gguldeal.kr/item/snack/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gguldeal.kr/compare/cj-100-통곡물밥-130g/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
