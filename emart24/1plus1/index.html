@@ -53,5 +53,6 @@ footer{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 40px;font
 <p><a href="/">꿀딜 전체 보기</a> · <a href="/guide.html">1+1 활용 가이드</a></p>
 </div></footer>
 </main>
+<script>/* 사진을 못 불러오면 깨진 아이콘 대신 장바구니 표시 */document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&t.parentNode&&t.parentNode.classList&&t.parentNode.classList.contains("thumb")){t.parentNode.textContent="🛍️";}},true);</script>
 </body>
 </html>
