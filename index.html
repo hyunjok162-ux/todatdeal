@@ -308,6 +308,72 @@
   .act.delivery { background: #ECF8F1; border-color: #CDEADA; color: #10693C; }
   .act.copy { background: var(--amber-soft); border-color: #F4DBAE; color: #8A5200; }
 
+  /* 📱 매장 재고 찾기 — 상품명 복사 → 4사 공식 앱 재고찾기 안내 */
+  .stock-tip {
+    display: flex; align-items: flex-start; gap: 7px; width: 100%; margin: 0;
+    padding: 9px 11px; border-radius: 12px; text-align: left; cursor: pointer;
+    font-family: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.5;
+    color: #1B4F9C; background: #EFF5FF; border: 1.5px solid #D3E2FB;
+    word-break: keep-all;
+  }
+  .stock-tip b { font-weight: 900; }
+  .stock-tip .st-ico { font-size: 14px; line-height: 1.25; flex: none; }
+  .stock-tip:active { transform: scale(0.99); filter: brightness(0.99); }
+
+  .stock-modal {
+    position: fixed; inset: 0; z-index: 45; display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(28, 15, 8, 0.52);
+  }
+  .stock-modal[hidden] { display: none; }
+  .stock-sheet {
+    width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #FFFDFB; border-radius: 20px 20px 0 0;
+    padding: 15px 15px calc(16px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .stock-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .stock-head h2 { margin: 0; font-size: 15.5px; font-weight: 900; letter-spacing: -0.3px; color: var(--ink); }
+  .stock-close {
+    flex: none; width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer;
+    background: #F3E7DC; color: #6B4426; font-family: inherit; font-size: 14px; font-weight: 900; line-height: 1;
+  }
+  .stock-prod {
+    margin: 0; padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    color: #6B4426; background: #FFF6EC; border: 1px solid #F5E2CE; word-break: keep-all;
+  }
+  .stock-prod b { color: #B8400F; }
+  .stock-copybtn {
+    width: 100%; border: 1.5px solid #F4DBAE; background: var(--amber-soft); color: #8A5200;
+    border-radius: 11px; padding: 11px; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+  }
+  .stock-copybtn:active { transform: scale(0.99); }
+  .stock-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .stock-list li {
+    display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 10px;
+    background: #FFF8F1; border: 1px solid var(--line);
+    font-size: 12px; font-weight: 700; line-height: 1.45; color: #4A3629; word-break: keep-all;
+  }
+  .stock-list li.on { background: #EFF5FF; border-color: #CBDEFB; color: #1B4F9C; }
+  .stock-list .ch { flex: none; min-width: 62px; font-weight: 900; }
+  .stock-note {
+    margin: 0; padding: 9px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 700;
+    line-height: 1.55; color: #7A4A12; background: #FFF6E5; border: 1px solid #F4DCAF; word-break: keep-all;
+  }
+  .stock-note b { font-weight: 900; }
+  .stock-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stock-acts a[hidden], .stock-copybtn[hidden] { display: none !important; }
+  @media (prefers-color-scheme: dark) {
+    .stock-sheet { background: #2A1D15; }
+    .stock-head h2 { color: var(--ink); }
+    .stock-close { background: #3B2A1F; color: #FFD9C2; }
+    .stock-prod { background: #3A2619; border-color: #52371F; color: #FFD9C2; }
+    .stock-list li { background: #33241A; color: #E8CDBC; }
+    .stock-list li.on { background: #1D2A44; border-color: #33477A; color: #CFE0FF; }
+    .stock-note { background: #3A2A12; border-color: #5A421C; color: #F6D9A4; }
+    .stock-tip { background: #1D2A44; border-color: #33477A; color: #CFE0FF; }
+  }
+
   .btn-more {
     width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px;
     background: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 900;
@@ -481,6 +547,8 @@
   .site-foot .foot-note { opacity: 0.9; }
   .site-foot .foot-copy { margin-top: 4px; opacity: 0.78; }
   .site-foot .foot-copy a { color: inherit; text-decoration: none; }
+  .site-foot .foot-disc { margin-top: 7px; opacity: 0.92; line-height: 1.65; word-break: keep-all; }
+  .site-foot .foot-disc a { color: #B8400F; font-weight: 900; text-decoration: underline; }
 
   /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
   .seo-card { gap: 10px; }
@@ -681,7 +749,11 @@
           <option value="unit">개당 싼 순</option>
         </select>
       </div>
-      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📦 재고확인</b>을 누르면 상품명이 복사되고 그 브랜드 앱이 열려요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
+      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📱 재고찾기</b>를 누르면 4사 공식 앱 재고 확인 경로와 주의사항이 한 번에 열려요. <b>📋 이름 복사</b>는 브랜드 빼고 상품명만 클립보드에 담아요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
+      <button class="stock-tip" type="button" data-stock-open>
+        <span class="st-ico" aria-hidden="true">📱</span>
+        <span><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 후 <b>공식 앱</b>(우리동네GS·포켓CU·세브일레브·이마토24)에서 검색하면 됩니다. 4사 방법 보기 ›</span>
+      </button>
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 2026-12-12 기준 시중가(묶음 단위 차이 있음)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
@@ -834,6 +906,7 @@
     </nav>
     <p class="foot-note">행사 정보는 각 편의점 공식 발표 기준이며, 매장 사정에 따라 변경·종료될 수 있습니다.</p>
     <p class="foot-copy">© 2026 TodayDeal · 오늘의 먹거리 &amp; 꿀딜</p>
+    <p class="foot-disc">꿀딜은 편의점 본사의 공식 서비스가 아닙니다. 행사 적용 여부는 방문할 매장에서 확인해 주세요. 잘못된 정보는 <a href="https://pf.kakao.com/_xhdxcxmX" target="_blank" rel="noopener noreferrer">카카오톡 '꿀딜편의점할인' 채널</a> 채팅으로 알려주세요.</p>
   </footer>
 </div>
 
@@ -841,6 +914,23 @@
   <button class="tab-btn on" data-tab="cvs">꿀딜 모음</button>
   <button class="tab-btn" data-tab="menu">오늘 뭐먹지</button>
   <button class="tab-btn" data-tab="cal">요일 할인</button>
+</div>
+
+<div class="stock-modal" id="stockModal" hidden>
+  <div class="stock-sheet" role="dialog" aria-modal="true" aria-labelledby="stockTitle">
+    <div class="stock-head">
+      <h2 id="stockTitle">📱 매장 재고 확인하는 법</h2>
+      <button class="stock-close" type="button" data-stock-close aria-label="닫기">✕</button>
+    </div>
+    <p class="stock-prod" id="stockProd">상품명을 복사해 공식 앱에서 검색하세요</p>
+    <button class="stock-copybtn" id="stockCopy" type="button" hidden>📋 상품명 복사</button>
+    <ul class="stock-list" id="stockList"></ul>
+    <p class="stock-note">행사 적용은 <b>1+1(2개)</b>·<b>2+1(3개)</b> 이상 재고가 있어야 하며, 방문 전 매장에 확인하는 게 가장 정확합니다.</p>
+    <div class="stock-acts">
+      <a class="act naver" id="stockMap" href="https://map.naver.com/p/search/%ED%8E%B8%EC%9D%98%EC%A0%90" target="_blank" rel="noopener noreferrer" data-map="편의점">📍 주변 편의점 매장</a>
+      <a class="act" id="stockApp" href="https://www.gs25.com/" target="_blank" rel="noopener noreferrer" hidden>📦 앱 열기</a>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1143,14 +1233,68 @@
     } catch (err) { clearTimeout(timer); go(base); }
   });
 
+  // 📱 재고찾기 — 4사 공식 앱 재고 확인 경로를 시트로 띄운다
+  const STOCK_PATHS = [
+    { c: 'GS25', t: '우리동네GS → 재고찾기' },
+    { c: 'CU',   t: '포켓CU → 재고조회' },
+    { c: '7E',   t: '세븐일레븐 앱 → 우리동네 상품찾기!' },
+    { c: 'E24',  t: '이마트24 앱 → 재고확인' }
+  ];
+  const stockModal = document.getElementById('stockModal');
+  const stockProdEl = document.getElementById('stockProd');
+  const stockListEl = document.getElementById('stockList');
+  const stockCopyBtn = document.getElementById('stockCopy');
+  const stockAppLink = document.getElementById('stockApp');
+  const stockMapLink = document.getElementById('stockMap');
+  let stockName = '';
+  function openStock(name, chain, appUrl) {
+    stockName = name || '';
+    stockProdEl.innerHTML = stockName
+      ? `‘<b>${ESC(stockName)}</b>’ 재고는 공식 앱에서 확인하세요`
+      : '상품명을 복사해 공식 앱에서 검색하면 됩니다';
+    stockCopyBtn.hidden = !stockName;
+    stockListEl.innerHTML = STOCK_PATHS.map(p => {
+      const b = BRANDS.find(x => x.code === p.c);
+      return `<li class="${p.c === chain ? 'on' : ''}"><b class="ch">${ESC(b.full)}</b><span>${ESC(p.t)}</span></li>`;
+    }).join('');
+    const b = BRANDS.find(x => x.code === chain);
+    if (b) {
+      stockAppLink.hidden = false;
+      stockAppLink.textContent = `📦 ${b.label} 앱 열기`;
+      stockAppLink.href = appUrl || ((IS_IOS && b.ios) ? b.ios : b.app);
+      stockMapLink.href = mapUrl(b.map);
+      stockMapLink.setAttribute('data-map', b.map);
+      stockMapLink.textContent = `📍 주변 ${b.label} 매장`;
+    } else {
+      stockAppLink.hidden = true;
+      stockMapLink.href = mapUrl('편의점');
+      stockMapLink.setAttribute('data-map', '편의점');
+      stockMapLink.textContent = '📍 주변 편의점 매장';
+    }
+    stockModal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeStock() {
+    stockModal.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  stockModal.addEventListener('click', e => {
+    if (e.target === stockModal || (e.target.closest && e.target.closest('[data-stock-close]'))) closeStock();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !stockModal.hidden) closeStock(); });
+  stockCopyBtn.addEventListener('click', () => {
+    if (!stockName) return;
+    if (copyText(stockName, true) || legacyCopy(stockName)) toast('📋 복사됨! 앱에서 검색해 보세요');
+    else toast('상품명을 길게 눌러 복사해 주세요');
+  });
+
   document.addEventListener('click', e => {
-    // 📦 재고확인 — 상품명을 복사하고, 링크는 그대로 열리게 둔다(가로채지 않는다)
-    const stock = e.target && e.target.closest ? e.target.closest('.btn-stock') : null;
-    if (stock) {
-      const name = stock.getAttribute('data-copy') || '';
-      if (copyText(name, true) || legacyCopy(name)) toast(`‘${name}’ 복사됨! 앱에서 붙여넣기 해 주세요`);
-      else toast(`‘${name}’ 앱에서 검색해 보세요`);
-      return; // 브라우저가 새 창으로 앱 페이지를 연다
+    // 📱 재고찾기 — 안내 시트를 연다
+    const stockOpen = e.target && e.target.closest ? e.target.closest('[data-stock-open]') : null;
+    if (stockOpen) {
+      e.preventDefault();
+      openStock(stockOpen.getAttribute('data-name') || '', stockOpen.getAttribute('data-chain') || '', stockOpen.getAttribute('data-app') || '');
+      return;
     }
     // ⭐ 찜 — 카드의 별을 누르면 localStorage 에 저장한다
     const fav = e.target && e.target.closest ? e.target.closest('.fav-btn') : null;
@@ -1170,8 +1314,10 @@
     const host = e.target && e.target.closest ? e.target.closest('[data-copy]') : null;
     if (!host) return;
     const txt = host.getAttribute('data-copy');
-    if (copyText(txt)) return;
-    if (legacyCopy(txt)) { toast(`📋 복사됨 · ${txt}`); return; }
+    const asName = host.getAttribute('data-msg') === 'name';
+    const doneMsg = asName ? '📋 복사됨! 앱에서 검색해 보세요' : `📋 복사됨 · ${txt}`;
+    if (copyText(txt, asName)) { if (asName) toast(doneMsg); return; }
+    if (legacyCopy(txt)) { toast(doneMsg); return; }
     let nm = host;
     if (!nm.classList.contains('nm')) {
       const row = host.closest('.deal-row, .alt-deal');
@@ -1269,9 +1415,10 @@
     const b = BRANDS.find(x => x.code === d.c) || BRANDS[0];
     // 아이폰은 앱스토어, 안드로이드·PC는 플레이스토어
     const appUrl = (IS_IOS && b.ios) ? b.ios : b.app;
-    return `<a class="btn-stock" href="${ATTR(appUrl)}" target="_blank" rel="noopener noreferrer" data-copy="${ATTR(search)}">📦 재고확인</a>`
+    return `<button class="btn-stock" type="button" data-stock-open data-name="${ATTR(search)}" data-chain="${ATTR(d.c)}" data-app="${ATTR(appUrl)}" aria-label="매장 재고 찾는 방법 보기">📱 재고찾기</button>`
       + `<a class="act naver" href="${ATTR(mapUrl(b.map))}" target="_blank" rel="noopener noreferrer" data-map="${ATTR(b.map)}">📍 가까운 매장</a>`
-      + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`;
+      + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`
+      + `<button class="copy-chip" type="button" data-copy="${ATTR(search)}" data-msg="name">📋 이름 복사</button>`;
   }
 
   // 카드 왼쪽 상품 사진. 사진 주소가 없거나 이미지를 못 받으면 파스텔 배경의 🛍️ 아이콘만 남는다.
@@ -1301,8 +1448,7 @@
       ? (d.links || []).map(l =>
           `<a class="act ${l.cls || ''}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
         + `<a class="act coupang" href="${ATTR(coupangUrl(cw))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`
-      : storeActions(d, search)
-        + `<button class="copy-chip" type="button" data-copy="${ATTR(d.n)}">📋 복사</button>`;
+      : storeActions(d, search);
     return `<div class="deal-row acc-${d.c}">
       ${thumbHtml(d)}
       <div class="deal-body">
@@ -1462,7 +1608,6 @@
              </div>
              <div class="action-row">
                ${storeActions(alt, cleanProductName(alt.n))}
-               <button class="copy-chip" type="button" data-copy="${ATTR(alt.n)}">📋 복사</button>
              </div>`;
         }
       }

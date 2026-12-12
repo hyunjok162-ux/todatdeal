@@ -224,8 +224,9 @@ details.faq .ans { margin: 8px 0 0; font-size: 13.4px; line-height: 1.72; color:
 }
 .site-foot .fnav a { color: #B8400F; text-decoration: none; }
 .site-foot .fnav a.on { color: var(--sub); }
-.site-foot .fmail { display: block; margin-top: 4px; color: var(--sub); }
 .site-foot .fcopy { display: block; margin-top: 6px; opacity: 0.8; }
+.site-foot .fdisc { display: block; margin-top: 7px; opacity: 0.9; line-height: 1.65; word-break: keep-all; }
+.site-foot .fdisc a { color: #B8400F; text-decoration: underline; }
 
 /* ── 다크 모드 ─────────────────────────────────── */
 @media (prefers-color-scheme: dark) {
