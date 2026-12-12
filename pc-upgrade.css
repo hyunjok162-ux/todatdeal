@@ -40,6 +40,15 @@
     align-items: stretch;
   }
   .deal-row { min-height: 76px; }
+  /* 4~5열로 좁아진 카드 안에서 상품명이 글자 단위로 끊기지 않게, 버튼은 두 줄에 모이게 */
+  .deal-row { padding: 8px 8px 8px 7px; gap: 8px; }
+  .deal-row .nm { word-break: keep-all; overflow-wrap: anywhere; }
+  .deal-thumb { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 10px; }
+  .deal-row .meta-line .act,
+  .deal-row .meta-line .btn-stock { font-size: 10px; padding: 4px 6px; border-radius: 7px; gap: 3px; }
+  .deal-row .meta-line .copy-chip { font-size: 10px; padding: 4px 6px; }
+  .deal-row .meta-line { gap: 4px; }
+  .deal-row > .promo-pill { font-size: 10.5px; padding: 3px 6px; }
 
   /* 4) 요약 통계 · 매장 링크 카드 */
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
