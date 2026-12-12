@@ -12,7 +12,7 @@ var p = new URLSearchParams(location.search);
 var w = +(p.get('w') || 1280), h = +(p.get('h') || 900);
 var f = document.createElement('iframe');
 f.width = w; f.height = h;
-f.src = '/?v=shot' + w + 'x' + h;
+f.src = '/?v=shot' + w + 'x' + h + '&r=' + Date.now();   // 캐시에 남은 옛 HTML·스크립트를 피하려고 매번 다른 주소로 연다
 document.body.appendChild(f);
 </script>
 </body></html>
