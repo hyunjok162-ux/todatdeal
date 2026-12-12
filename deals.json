@@ -80307,7 +80307,7 @@
   "guarded_at": "2026-12-12T14:07:28+09:00",
   "images": {
    "filled_at": "2026-12-12T15:17:11+09:00",
-   "source": "https://dongnemart.com/cvs/",
+   "source": "https://dongnemart.com/cvs/ + https://product.woodongs.com/items + https://cvsprice.com/ + img_sources/ + img_overrides.json",
    "added": 0,
    "count_with_img": 6317
   }

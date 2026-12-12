@@ -443,7 +443,8 @@ def main() -> int:
         meta = doc.get("meta") if isinstance(doc.get("meta"), dict) else {}
         meta["images"] = {
             "filled_at": iso(now_kst()),
-            "source": "https://dongnemart.com/cvs/",
+            "source": ("https://dongnemart.com/cvs/ + https://product.woodongs.com/items + "
+                       "https://cvsprice.com/ + img_sources/ + img_overrides.json"),
             "added": filled_exact + filled_contained + filled_fuzzy + filled_cross + filled_team + filled_override,
             "count_with_img": total_after,
         }
