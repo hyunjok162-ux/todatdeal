@@ -318,6 +318,11 @@
   }
   .stock-tip b { font-weight: 900; }
   .stock-tip .st-ico { font-size: 14px; line-height: 1.25; flex: none; }
+  .stock-tip .st-body { display: block; min-width: 0; }
+  .stock-tip .st-sub {
+    display: block; margin-top: 3px; font-size: 10.5px; font-weight: 700;
+    line-height: 1.45; opacity: 0.85;
+  }
   .stock-tip:active { transform: scale(0.99); filter: brightness(0.99); }
 
   .stock-modal {
@@ -557,29 +562,50 @@
   .site-foot .foot-disc a { color: #B8400F; font-weight: 900; text-decoration: underline; }
 
   /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
-  .seo-card { gap: 10px; }
-  .seo-group { display: flex; flex-direction: column; gap: 6px; }
+  .seo-card { gap: 9px; }
+  .seo-group { display: flex; flex-direction: column; gap: 5px; }
   .seo-cap { margin: 0; font-size: 10.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
-  .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .seo-grid a {
-    display: flex; align-items: center; gap: 7px; min-height: 40px;
-    padding: 8px 10px; border-radius: 11px; text-decoration: none;
-    font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.25;
+    display: flex; align-items: center; gap: 5px; min-height: 34px;
+    padding: 6px 9px; border-radius: 10px; text-decoration: none;
+    font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2;
     color: #6B4426; background: #FFF8F1; border: 1px solid var(--line);
+    word-break: keep-all;
   }
-  .seo-grid a::before {
-    content: ""; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--coral); flex: none;
-  }
-  .seo-grid a.gs::before { background: var(--gs); }
-  .seo-grid a.cu::before { background: var(--cu); }
-  .seo-grid a.se::before { background: var(--se); }
-  .seo-grid a.e24::before { background: var(--e24); }
+  .seo-e { font-size: 13px; line-height: 1; flex: none; }
+  .seo-grid a.gs { color: #0B4A86; background: #F1F8FF; border-color: #D3E7FB; }
+  .seo-grid a.cu { color: #5B2C82; background: #FAF3FF; border-color: #EBD9FB; }
+  .seo-grid a.se { color: #0D5B47; background: #EFFBF5; border-color: #CFEDE0; }
+  .seo-grid a.e24 { color: #8A4A10; background: #FFF7EC; border-color: #FAE3C2; }
   .seo-grid a:active { transform: scale(0.98); }
   .seo-grid.seo-3 { grid-template-columns: repeat(3, 1fr); }
+  /* 접기 — 비교·추천·이번 주/달 6개는 기본으로 접어 두되 17개 링크는 DOM 안에 그대로 둔다 */
+  .seo-fold { margin: 0; }
+  .seo-fold > summary { list-style: none; cursor: pointer; }
+  .seo-fold > summary::-webkit-details-marker { display: none; }
+  .seo-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 34px; padding: 7px 10px; border-radius: 10px;
+    font-size: 11.5px; font-weight: 900; color: #B4471A;
+    background: #FFF3EA; border: 1px dashed #F3C9AF;
+  }
+  .seo-toggle b { color: var(--coral); }
+  .seo-toggle .ar { font-size: 8px; line-height: 1; transition: transform .15s; }
+  .seo-toggle .seo-txt-less { display: none; }
+  .seo-fold[open] .seo-toggle .seo-txt-more { display: none; }
+  .seo-fold[open] .seo-toggle .seo-txt-less { display: inline; }
+  .seo-fold[open] .seo-toggle .ar { transform: rotate(180deg); }
+  .seo-more { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  @media (min-width: 560px) { .seo-brands { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 339px) { .seo-grid { grid-template-columns: 1fr; } .seo-grid.seo-3 { grid-template-columns: 1fr; } }
   @media (prefers-color-scheme: dark) {
     .seo-grid a { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .seo-grid a.gs { background: #13293D; border-color: #24425F; color: #BBD8FF; }
+    .seo-grid a.cu { background: #35213F; border-color: #4A2F5C; color: #E5C4FF; }
+    .seo-grid a.se { background: #10302A; border-color: #21493D; color: #A8E7CE; }
+    .seo-grid a.e24 { background: #352512; border-color: #4E3A18; color: #F3CC85; }
+    .seo-toggle { background: #3A2419; border-color: #6A4630; color: #FFB68E; }
   }
 
   /* 넓은 화면(데스크톱) */
@@ -674,7 +700,7 @@
   <!-- TAB 1: 꿀딜 모음 -->
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
 
-    <!-- 🔎 편의점별 행사·꿀딜 콘텐츠 바로가기 (검색 유입용 내부링크 14개) -->
+    <!-- 🔎 편의점별 행사·꿀딜 콘텐츠 바로가기 (검색 유입용 내부링크 17개 · 이모지 + 접기) -->
     <nav class="card seo-card" aria-label="편의점 행사·꿀딜 콘텐츠 바로가기">
       <div class="card-head">
         <h2 class="card-title">편의점 행사 한눈에 보기</h2>
@@ -682,65 +708,47 @@
       </div>
       <div class="seo-group">
         <p class="seo-cap">편의점 4사 1+1 · 2+1</p>
-        <div class="seo-grid">
-          <a class="gs" href="/gs25/1plus1/">GS25 1+1</a>
-          <a class="gs" href="/gs25/2plus1/">GS25 2+1</a>
-          <a class="cu" href="/cu/1plus1/">CU 1+1</a>
-          <a class="cu" href="/cu/2plus1/">CU 2+1</a>
-          <a class="se" href="/7eleven/1plus1/">세븐일레븐 1+1</a>
-          <a class="se" href="/7eleven/2plus1/">세븐일레븐 2+1</a>
-          <a class="e24" href="/emart24/1plus1/">이마트24 1+1</a>
-          <a class="e24" href="/emart24/2plus1/">이마트24 2+1</a>
+        <div class="seo-grid seo-brands">
+          <a class="gs" href="/gs25/1plus1/"><span class="seo-e" aria-hidden="true">💙</span>GS25 1+1</a>
+          <a class="gs" href="/gs25/2plus1/"><span class="seo-e" aria-hidden="true">💙</span>GS25 2+1</a>
+          <a class="cu" href="/cu/1plus1/"><span class="seo-e" aria-hidden="true">💜</span>CU 1+1</a>
+          <a class="cu" href="/cu/2plus1/"><span class="seo-e" aria-hidden="true">💜</span>CU 2+1</a>
+          <a class="se" href="/7eleven/1plus1/"><span class="seo-e" aria-hidden="true">💚</span>세븐일레븐 1+1</a>
+          <a class="se" href="/7eleven/2plus1/"><span class="seo-e" aria-hidden="true">💚</span>세븐일레븐 2+1</a>
+          <a class="e24" href="/emart24/1plus1/"><span class="seo-e" aria-hidden="true">🧡</span>이마트24 1+1</a>
+          <a class="e24" href="/emart24/2plus1/"><span class="seo-e" aria-hidden="true">🧡</span>이마트24 2+1</a>
         </div>
       </div>
       <div class="seo-group">
         <p class="seo-cap">품목별로 보기</p>
         <div class="seo-grid seo-3">
-          <a href="/item/drink/">음료·커피</a>
-          <a href="/item/ramen/">라면·컵라면</a>
-          <a href="/item/snack/">과자·스낵</a>
+          <a href="/item/drink/"><span class="seo-e" aria-hidden="true">🥤</span>음료·커피</a>
+          <a href="/item/ramen/"><span class="seo-e" aria-hidden="true">🍜</span>라면·컵라면</a>
+          <a href="/item/snack/"><span class="seo-e" aria-hidden="true">🍪</span>과자·스낵</a>
         </div>
       </div>
-      <div class="seo-group">
-        <p class="seo-cap">비교 · 추천</p>
-        <div class="seo-grid">
-          <a href="/compare/">브랜드 교차 비교</a>
-          <a href="/top/">가성비 TOP 20</a>
-          <a href="/night/">5천 원 야식 조합</a>
+      <details class="seo-fold">
+        <summary class="seo-toggle"><span class="seo-txt-more">비교·추천 · 이번 주/달 바로가기 <b>6개</b> 더 보기</span><span class="seo-txt-less">접기</span><span class="ar" aria-hidden="true">▼</span></summary>
+        <div class="seo-more">
+          <div class="seo-group">
+            <p class="seo-cap">비교 · 추천</p>
+            <div class="seo-grid">
+              <a href="/compare/"><span class="seo-e" aria-hidden="true">⚖️</span>브랜드 교차 비교</a>
+              <a href="/top/"><span class="seo-e" aria-hidden="true">🏆</span>가성비 TOP 20</a>
+              <a href="/night/"><span class="seo-e" aria-hidden="true">🌙</span>5천 원 야식 조합</a>
+            </div>
+          </div>
+          <div class="seo-group">
+            <p class="seo-cap">이번 주 · 이번 달</p>
+            <div class="seo-grid">
+              <a href="/apps/"><span class="seo-e" aria-hidden="true">🎟️</span>앱 쿠폰 총정리</a>
+              <a href="/weekly/"><span class="seo-e" aria-hidden="true">🔥</span>이번 주 1+1 세 개</a>
+              <a href="/new/"><span class="seo-e" aria-hidden="true">📅</span>이번 달 행사 캘린더</a>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="seo-group">
-        <p class="seo-cap">이번 주 · 이번 달</p>
-        <div class="seo-grid">
-          <a href="/apps/">앱 쿠폰 총정리</a>
-          <a href="/weekly/">이번 주 1+1 세 개</a>
-          <a href="/new/">이번 달 행사 캘린더</a>
-        </div>
-      </div>
+      </details>
     </nav>
-
-    <!-- 가까운 매장: 파일에 직접 쓴 정적 <a href> 만 이 화면에서 열린다(스크립트로 만들면 누를 수 없다) -->
-    <div class="card store-card">
-      <div class="card-head">
-        <h2 class="card-title">가까운 매장 바로 찾기</h2>
-        <span class="hint">내 위치 기준으로 열려요</span>
-      </div>
-      <div class="store-grid">
-        <a class="sb sb-cu" href="https://map.naver.com/p/search/CU%20%ED%8E%B8%EC%9D%98%EC%A0%90" data-map="CU 편의점" target="_blank" rel="noopener noreferrer">CU</a>
-        <a class="sb sb-gs" href="https://map.naver.com/p/search/GS25" data-map="GS25" target="_blank" rel="noopener noreferrer">GS25</a>
-        <a class="sb sb-se" href="https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%9D%BC%EB%A0%88%EB%B8%90" data-map="세븐일레븐" target="_blank" rel="noopener noreferrer">세븐일레븐</a>
-        <a class="sb sb-e24" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%88%ED%8A%B824" data-map="이마트24" target="_blank" rel="noopener noreferrer">이마트24</a>
-      </div>
-      <a class="sb sb-food" href="https://map.naver.com/p/search/%EB%A7%9B%EC%A7%91" data-map="맛집" target="_blank" rel="noopener noreferrer">내 주변 맛집</a>
-      <p class="sub" style="margin:0; font-weight:700;">브랜드를 누르면 지금 있는 곳 근처 매장이 네이버 지도로 열려요</p>
-      <div class="store-etc">
-        <a class="act" href="https://www.coupang.com/" target="_blank" rel="noopener noreferrer">쿠팡</a>
-        <a class="act" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer">네이버지도</a>
-        <a class="act" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">배민</a>
-        <a class="act" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">쿠팡이츠</a>
-        <a class="act" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">유튜브 레시피</a>
-      </div>
-    </div>
 
     <div class="card">
       <h2 class="card-title">이번 달 편의점 꿀딜</h2>
@@ -764,14 +772,37 @@
           <option value="unit">개당 싼 순</option>
         </select>
       </div>
-      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📱 재고찾기</b>를 누르면 4사 공식 앱 재고 확인 경로와 주의사항이 한 번에 열려요. <b>📋 이름 복사</b>는 브랜드 빼고 상품명만 클립보드에 담아요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
       <button class="stock-tip" type="button" data-stock-open>
         <span class="st-ico" aria-hidden="true">📱</span>
-        <span><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 후 <b>공식 앱</b>(우리동네GS·포켓CU·세븐일레븐·이마트24)에서 검색하면 됩니다. 4사 방법 보기 ›</span>
+        <span class="st-body"><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 뒤 <b>공식 앱</b>(우리동네GS·포켓CU·세븐일레븐·이마트24)에 붙여넣으면 끝! <b>4사 방법 보기 ›</b><small class="st-sub">재고찾기 = 4사 앱 경로·주의사항 · 📍 가까운 매장·🛒 쿠팡 검색은 새 창 · 사진은 각 사 공식 이미지(없으면 🛍️)</small></span>
       </button>
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 2026-12-12 기준 시중가(묶음 단위 차이 있음)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
+    </div>
+
+    <!-- 가까운 매장: 파일에 직접 쓴 정적 <a href> 만 이 화면에서 열린다(스크립트로 만들면 누를 수 없다)
+         상품 카드마다 📍 가까운 매장 버튼이 있어 첫 화면 중복을 피해 상품 목록 아래로 내렸다 — 링크·기능은 그대로 -->
+    <div class="card store-card">
+      <div class="card-head">
+        <h2 class="card-title">가까운 매장 바로 찾기</h2>
+        <span class="hint">내 위치 기준으로 열려요</span>
+      </div>
+      <div class="store-grid">
+        <a class="sb sb-cu" href="https://map.naver.com/p/search/CU%20%ED%8E%B8%EC%9D%98%EC%A0%90" data-map="CU 편의점" target="_blank" rel="noopener noreferrer">CU</a>
+        <a class="sb sb-gs" href="https://map.naver.com/p/search/GS25" data-map="GS25" target="_blank" rel="noopener noreferrer">GS25</a>
+        <a class="sb sb-se" href="https://map.naver.com/p/search/%EC%84%B8%EB%B8%90%EC%9D%BC%EB%A0%88%EB%B8%90" data-map="세븐일레븐" target="_blank" rel="noopener noreferrer">세븐일레븐</a>
+        <a class="sb sb-e24" href="https://map.naver.com/p/search/%EC%9D%B4%EB%A7%88%ED%8A%B824" data-map="이마트24" target="_blank" rel="noopener noreferrer">이마트24</a>
+      </div>
+      <a class="sb sb-food" href="https://map.naver.com/p/search/%EB%A7%9B%EC%A7%91" data-map="맛집" target="_blank" rel="noopener noreferrer">내 주변 맛집</a>
+      <p class="sub" style="margin:0; font-weight:700;">브랜드를 누르면 지금 있는 곳 근처 매장이 네이버 지도로 열려요</p>
+      <div class="store-etc">
+        <a class="act" href="https://www.coupang.com/" target="_blank" rel="noopener noreferrer">쿠팡</a>
+        <a class="act" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer">네이버지도</a>
+        <a class="act" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">배민</a>
+        <a class="act" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">쿠팡이츠</a>
+        <a class="act" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">유튜브 레시피</a>
+      </div>
     </div>
   </div>
 
