@@ -1,6 +1,6 @@
 {
  "note": "이름이 크게 달라 자동 대조로는 붙지 않는 GS25 상품 사진. 상품명·용량·가격을 하나씩 확인해 지정한다. match=official 은 편의점할인(편의점할인.com)에서 확인한 GS25 공식 사진(image.woodongs.com)을 내려받아 img/gs25/ 에 240px 로 줄여 둔 것.",
- "updated_at": "2026-12-12T15:00:00+09:00",
+ "updated_at": "2026-12-12T15:25:12+09:00",
  "maps": {
   "GS25": {
    "롯데 핫식스제로 250ml": {
@@ -458,6 +458,14 @@
     "img": "img/gs25/GD_4800519886340_001.jpg",
     "match": "official",
     "source": "pyeonhalin"
+   },
+   "코카 스프라이트제로티 500ml": {
+    "src_name": "코카)스프라이트제로티PET500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001704_001.jpg",
+    "match": "official",
+    "source": "img_sources"
    }
   }
  }

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T15:17:10+09:00",
+ "updated_at": "2026-12-12T15:25:12+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
  "source_checked": "12.12 09:05",
  "counts": {
@@ -9407,11 +9407,12 @@
     "match": "exact"
    },
    "동원 미네마인탄산수 500ml": {
-    "src_name": "동원)미네마인탄산수500ml",
-    "price": 1800,
-    "promo": "1+1",
-    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801047496687.jpg",
-    "match": "cross_brand"
+    "src_name": "동원)미네마인탄산수500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801047496687_002.jpg",
+    "match": "official",
+    "source": "img_sources"
    },
    "매일 고단백두유 190ml": {
     "src_name": "매일)고단백두유190ML",
@@ -14137,6 +14138,542 @@
     "promo": "2+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20250324_306985.jpg",
     "match": "exact"
+   },
+   "미성 미니볼로네피자향비스킷21G": {
+    "src_name": "미성)미니볼로네피자향비스킷21G",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8997210381734_002.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "미성 미니페페로니피자비스킷21G": {
+    "src_name": "미성)미니페페로니피자비스킷21G",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8997210380003_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "스코네 원데이클린키트": {
+    "src_name": "스코네)원데이클린키트",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809265910459_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 탐스제로파인애플 355ml": {
+    "src_name": "롯데)탐스제로파인애플355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056231682_002.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 탐스쥬시포도 355ml": {
+    "src_name": "롯데)탐스쥬시포도355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056248604_002.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "삼육 100%원액두유 190ml": {
+    "src_name": "삼육)100%원액두유190ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801136370676_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "삼육 검은콩호두와아몬드 190ml": {
+    "src_name": "삼육)검은콩호두와아몬드190ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801136361780_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "일화 맥콜제로 250ml": {
+    "src_name": "일화)맥콜제로250ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801223012717_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카 환타제로오렌지 350ml": {
+    "src_name": "코카)환타제로오렌지350ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094347208_002.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카 환타제로파인 350ml": {
+    "src_name": "코카)환타제로파인350ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094263218_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 빅토리아레몬 500ml": {
+    "src_name": "웅진)빅토리아레몬500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382145080_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 빅토리아청포도 500ml": {
+    "src_name": "웅진)빅토리아청포도500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382147060_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "슈가로로 스파클링복숭아350": {
+    "src_name": "슈가로로)스파클링복숭아350",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809403538248_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 펩시콜라캔 355ml": {
+    "src_name": "롯데)펩시콜라캔355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056150013_008.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "ARIH 블러시베리 355ml": {
+    "src_name": "ARIH)블러시베리355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809695255533_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "ARIH 트로피칼웨이브 355ml": {
+    "src_name": "ARIH)트로피칼웨이브355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809695255625_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카콜라제로레몬라임캔 350ml": {
+    "src_name": "코카콜라제로레몬라임캔350ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001780_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카콜라제로캔 350ml": {
+    "src_name": "코카콜라제로캔350ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094083205_004.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "하이트 블랙보리누룽지 500ml": {
+    "src_name": "하이트)블랙보리누룽지500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238391_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "하이트 블랙보리라이트 500ml": {
+    "src_name": "하이트)블랙보리라이트500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238179_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동아 엑스코카스에너지캔 355ml": {
+    "src_name": "동아)엑스코카스에너지캔355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801097824317_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동아제약 얼박사 355ml": {
+    "src_name": "동아제약)얼박사355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806011416685_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카 뱅체리바닐라 355ml": {
+    "src_name": "코카)뱅체리바닐라355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_4897036696446_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카 뱅피치망고 355ml": {
+    "src_name": "코카)뱅피치망고355ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_4897036696415_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 밀싹보리차 500ml": {
+    "src_name": "광동)밀싹보리차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002020174_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동원 양반유자제로 500ml": {
+    "src_name": "동원)양반유자제로500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809848280085_002.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "브이톡 블루앤톡레몬에이드 500ml": {
+    "src_name": "브이톡)블루앤톡레몬에이드500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809859782240_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 옥수수수염차 500ml": {
+    "src_name": "웅진)옥수수수염차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382148449_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "BR 레인보우샤베트과즙워터 500ml": {
+    "src_name": "BR)레인보우샤베트과즙워터500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809288634967_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "BR 망고탱고과즙워터 500ml": {
+    "src_name": "BR)망고탱고과즙워터500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809288635315_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "CJ 햇반레드빈호박차 500ml": {
+    "src_name": "CJ)햇반레드빈호박차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801392186400_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "CJ 햇반루피니빈보리차 500ml": {
+    "src_name": "CJ)햇반루피니빈보리차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801392183874_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "CJ 햇반파로누룽지차 500ml": {
+    "src_name": "CJ)햇반파로누룽지차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801392177118_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "HK 새싹보리블랙 500ml": {
+    "src_name": "HK)새싹보리블랙500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422046106_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "HK 헛개수 500ml": {
+    "src_name": "HK)헛개수500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801007171210_214.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 V라인슬림핏 150ml": {
+    "src_name": "광동)V라인슬림핏150ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002026039_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동화약품 부채표소다활 500ml": {
+    "src_name": "동화약품)부채표소다활500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186491_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다리치복숭아 500ml": {
+    "src_name": "롯데)칠성사이다리치복숭아500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056913281_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다리치포도 500ml": {
+    "src_name": "롯데)칠성사이다리치포도500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056913298_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다제로 500ml": {
+    "src_name": "롯데)칠성사이다제로500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056177584_006.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다제로라임 500ml": {
+    "src_name": "롯데)칠성사이다제로라임500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056251727_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 칠성사이다제로유자 500ml": {
+    "src_name": "롯데)칠성사이다제로유자500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056911270_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 펩시엑스트라피즈 500ml": {
+    "src_name": "롯데)펩시엑스트라피즈500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056911782_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 티즐제로자몽블랙티 500ml": {
+    "src_name": "웅진)티즐제로자몽블랙티500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382149743_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 티즐제로피치우롱티 500ml": {
+    "src_name": "웅진)티즐제로피치우롱티500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382148500_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "유어스 덴마크드링킹레몬 500ml": {
+    "src_name": "유어스)덴마크드링킹레몬500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801155745707_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "하이트 블랙보리 500ml": {
+    "src_name": "하이트)블랙보리500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801001238049_005.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "웅진 유기농하늘보리 500ml": {
+    "src_name": "웅진)유기농하늘보리500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801382151449_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카콜라제로레몬라임 500ml": {
+    "src_name": "코카콜라제로레몬라임500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001773_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카콜라제로제로 500ml": {
+    "src_name": "코카콜라제로제로500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094000554_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "현대 헬씨올리고팝딸기바닐라350": {
+    "src_name": "현대)헬씨올리고팝딸기바닐라350",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806004001171_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "현대 헬씨올리고팝애플체리 350ml": {
+    "src_name": "현대)헬씨올리고팝애플체리350ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806004001157_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 유기농옥수수수염차 500ml": {
+    "src_name": "광동)유기농옥수수수염차500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025636_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 비타500이온킥제로 500ml": {
+    "src_name": "광동)비타500이온킥제로500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025445_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "진격의거인 레몬부스트 500ml": {
+    "src_name": "진격의거인)레몬부스트500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389249_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "진격의거인 애플블라스트 500ml": {
+    "src_name": "진격의거인)애플블라스트500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389232_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "진격의거인 오렌지임팩트 500ml": {
+    "src_name": "진격의거인)오렌지임팩트500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8800261389263_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "HK 헛개수EX500ml": {
+    "src_name": "HK)헛개수EX500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8809422041729_004.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 핫식스더킹제로 500ml": {
+    "src_name": "롯데)핫식스더킹제로500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056247997_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "롯데 핫식스더킹퍼플 500ml": {
+    "src_name": "롯데)핫식스더킹퍼플500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801056252243_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 더진한헛개차골드라벨 500ml": {
+    "src_name": "광동)더진한헛개차골드라벨500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002020334_003.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동화약품 배러애사비 120ml": {
+    "src_name": "동화약품)배러애사비120ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186156_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동화약품 배러텐션 120ml": {
+    "src_name": "동화약품)배러텐션120ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806016186170_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "동화약품 배러푸룬 120ml": {
+    "src_name": "동화약품)배러푸룬120ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806016185289_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카콜라제로 1.5L": {
+    "src_name": "코카콜라제로1.5L",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094082406_411.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "광동 비타500이온킥제로 1.5L": {
+    "src_name": "광동)비타500이온킥제로1.5L",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8806002025469_001.jpg",
+    "match": "official",
+    "source": "img_sources"
+   },
+   "코카 스프라이트제로티 500ml": {
+    "src_name": "코카)스프라이트제로티PET500ML",
+    "price": null,
+    "promo": "",
+    "img": "https://image.woodongs.com/imgsvr/item/GD_8801094001704_001.jpg",
+    "match": "official",
+    "source": "img_sources"
    }
   },
   "7E": {
