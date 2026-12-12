@@ -1381,7 +1381,7 @@
     return total > 0 ? out : null;
   }
   // 모바일 데이터를 아끼려고 받은 목록은 3시간 동안 브라우저에 들고 있는다(하루 한 번 갱신되는 목록이다).
-  const CACHE_KEY = 'today-food-deals:deals:v4';
+  const CACHE_KEY = 'today-food-deals:deals:v5';
   const CACHE_MS = 3 * 60 * 60 * 1000;
   function applyFresh(fresh) {
     // 새 파일에서 비어 있는 체인은 지금 화면의 목록을 그대로 둔다(수집 실패로 통째로 사라지는 걸 막는다)
