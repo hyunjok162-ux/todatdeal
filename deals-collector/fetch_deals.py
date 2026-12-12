@@ -33,18 +33,29 @@ CU · GS25 · 세븐일레븐 · 이마트24 의 공식 홈페이지/공식 채�
   python3 deals-collector/fetch_deals.py --only CU,E24 --delay 1.0 --max-pages 5
   python3 deals-collector/fetch_deals.py --out deals-collector/deals.json
 
+상품 사진(img)
+  각 상품 행에 딸린 상품 이미지 주소를 함께 모아 item["img"] 에 넣는다.
+  - 편의점도감 목록 : <img class="pall-img" src=...> (없는 행도 많다 → 그 상품만 사진 없음)
+  - 이마트24 공식    : div.itemSpImg img
+  - CU/세븐일레븐 공식 : 행 안의 <img>
+  - GS25 블로그      : 상품별 사진이 아니라 행사 포스터 사진이라 넣지 않는다
+  상대 경로는 절대 URL 로 바꾸고, 이마트24 의 기본 자리표시 이미지(productPlaceHolder)는 버린다.
+  사진이 없는 상품은 사이트에서 파스텔 배경의 🛍️ 아이콘으로 대체된다.
+
 결과 파일 구조
   {
     "updated_at": "2026-12-09T02:10:00+09:00",
     "month": "2026-12",
     "count": 1599,
+    "count_with_img": 812,
     "items": [
       {"brand": "CU", "brand_code": "CU", "name": "코카)스프라이트P500ml",
        "price": 2400, "price_text": "2,400원", "promo": "1+1",
+       "img": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8801094000240.JPG",
        "source": "https://cu.bgfretail.com/event/plus.do",
        "fetched_at": "2026-12-09T02:08:31+09:00"}
     ],
-    "sources": [ {"brand": "CU", "url": ..., "status": "ok", "count": 1599, "note": ...} ]
+    "sources": [ {"brand": "CU", "url": ..., "status": "ok", "count": 1599, "img_count": 231, "note": ...} ]
   }
 """
 
@@ -179,6 +190,32 @@ def price_text(price: int | None) -> str | None:
     return f"{price:,}원" if price else None
 
 
+IMG_PLACEHOLDER = ("productplaceholder", "noimage", "no_image", "blank.gif")
+
+
+def img_url(src: str | None, base: str) -> str | None:
+    """상품 행의 <img src> 를 절대 URL 로 다듬는다. 쓸 수 없는 값이면 None."""
+    if not src:
+        return None
+    src = html_mod.unescape(src).strip()
+    if not src or src.startswith("data:"):
+        return None
+    low = src.lower()
+    if any(word in low for word in IMG_PLACEHOLDER):   # 이마트24 기본 자리표시 이미지 등
+        return None
+    if src.startswith("//"):
+        return "https:" + src
+    if not re.match(r"^https?://", src):
+        return urllib.parse.urljoin(base, src)
+    return src
+
+
+def row_img(row, base: str, prefer: str = "img") -> str | None:
+    """행(BeautifulSoup 태그)에서 상품 사진 주소를 꺼낸다."""
+    el = row.select_one(prefer) or row.select_one("img")
+    return img_url(el.get("src") if el is not None else None, base)
+
+
 def make_item(brand: str, name: str, price: int | None, promo: str,
               source: str, fetched_at: str, **extra) -> dict:
     item = {
@@ -203,6 +240,8 @@ def fetch_aggregator(brand: str, delay: float, log=print) -> tuple[list[dict], s
 
     목록은 <li class="pall-row" data-t="1+1" data-p="1000"> 형태로 상품명·가격·행사유형이
     모두 들어 있어 한 번의 요청으로 전부 받을 수 있다.
+    사진이 있는 행은 <li class="pall-row has-img"> 로 시작하고 <img class="pall-img" src=...> 를 갖는다.
+    (편의점도감이 바코드로 이어 붙인 공식 상품 사진이라, 상대 경로는 절대 URL 로 바꿔 둔다)
     """
     path = AGG_PATHS[brand]
     url = AGG_BASE + path
@@ -235,6 +274,7 @@ def fetch_aggregator(brand: str, delay: float, log=print) -> tuple[list[dict], s
             continue
         seen.add(key)
         items.append(make_item(brand, name, price, promo, url, fetched_at,
+                               img=row_img(row, AGG_BASE, "img.pall-img"),
                                post_title=f"편의점도감 {AGG_PATHS[brand].strip('/')} 행사 목록"))
 
     note = (f"편의점도감(pyeondogam.com)의 {AGG_PATHS[brand].strip('/')} 이번 달 행사 목록"
@@ -273,7 +313,8 @@ def fetch_cu(delay: float, max_pages: int, log=print) -> tuple[list[dict], str]:
             if key in seen:
                 continue
             seen.add(key)
-            items.append(make_item("CU", name, price, promo, referer, fetched_at))
+            items.append(make_item("CU", name, price, promo, referer, fetched_at,
+                                   img=row_img(row, referer)))
             new += 1
         log(f"    CU  page {page:>2}  +{new:<3} (누적 {len(items)})")
         if not rows:
@@ -316,7 +357,8 @@ def fetch_e24(delay: float, max_pages: int, log=print) -> tuple[list[dict], str]
                 if key in seen:
                     continue
                 seen.add(key)
-                items.append(make_item("E24", name, price, promo, base, fetched_at))
+                items.append(make_item("E24", name, price, promo, base, fetched_at,
+                                       img=row_img(row, base, "div.itemSpImg img")))
                 new += 1
             log(f"    E24 {promo} page {page:>2}  +{new:<3} (누적 {len(items)})")
             if not rows or new == 0:
@@ -459,8 +501,8 @@ def fetch_gs25(delay: float, max_pages: int, log=print) -> tuple[list[dict], str
 # --------------------------------------------------------------------------- #
 # 4. 세븐일레븐
 # --------------------------------------------------------------------------- #
-def parse_7e_list(body: str) -> list[tuple[str, int | None, str]]:
-    """7-Eleven 목록 HTML(조각)에서 (상품명, 가격, 행사유형)을 뽑는다.
+def parse_7e_list(body: str) -> list[tuple[str, int | None, str, str | None]]:
+    """7-Eleven 목록 HTML(조각)에서 (상품명, 가격, 행사유형, 사진)을 뽑는다.
 
     실제 페이지 마크업:
       <li><ul class="tag_list_01"><li class="ico_tag_06">1+1</li></ul>
@@ -469,7 +511,7 @@ def parse_7e_list(body: str) -> list[tuple[str, int | None, str]]:
         </div></div></li>
     """
     soup = BeautifulSoup(body, "html.parser")
-    rows: list[tuple[str, int | None, str]] = []
+    rows: list[tuple[str, int | None, str, str | None]] = []
     for node in soup.select("div.pic_product"):
         name_el = node.select_one("div.name")
         name = clean(name_el.get_text(" ", strip=True)) if name_el else ""
@@ -482,7 +524,8 @@ def parse_7e_list(body: str) -> list[tuple[str, int | None, str]]:
         if li is not None:
             tag = li.select_one("ul.tag_list_01 li") or li.select_one("li.ico_tag_06")
             promo = clean(tag.get_text()) if tag else ""
-        rows.append((name, price, promo))
+        # 사진은 div.pic_product 안에 없고 같은 li 의 div.pic 쪽에 있다
+        rows.append((name, price, promo, row_img(li or node, SOURCE_URLS["7E"])))
     return rows
 
 
@@ -502,12 +545,12 @@ def fetch_7e(delay: float, max_pages: int, log=print) -> tuple[list[dict], str]:
             }, referer=referer)
             rows = parse_7e_list(body)
             new = 0
-            for name, price, _badge in rows:
+            for name, price, _badge, image in rows:
                 key = (name, price, promo)
                 if key in seen:
                     continue
                 seen.add(key)
-                items.append(make_item("7E", name, price, promo, referer, fetched_at))
+                items.append(make_item("7E", name, price, promo, referer, fetched_at, img=image))
                 new += 1
             log(f"    7E  {promo} page {page:>2}  +{new:<3} (누적 {len(items)})")
             if not rows or new == 0:
@@ -592,7 +635,8 @@ def main() -> int:
             items, note, status, used = [], f"공식·집계 모두 실패 ({official_err or '목록 없음'})", "unreachable", "none"
 
         all_items.extend(items)
-        print(f"  ✓ {BRAND_NAMES[brand]}: {len(items)}개 ({used}, {time.time() - t0:.1f}s)")
+        n_img = sum(1 for it in items if it.get("img"))
+        print(f"  ✓ {BRAND_NAMES[brand]}: {len(items)}개 (사진 {n_img}개, {used}, {time.time() - t0:.1f}s)")
         sources.append({
             "brand": BRAND_NAMES[brand],
             "brand_code": brand,
@@ -601,6 +645,7 @@ def main() -> int:
             "source_used": used,
             "status": status,
             "count": len(items),
+            "img_count": n_img,
             "note": note,
             "checked_at": iso(now_kst()),
             "seconds": round(time.time() - t0, 1),
@@ -629,6 +674,7 @@ def main() -> int:
         "updated_at": iso(finished),
         "month": finished.strftime("%Y-%m"),
         "count": len(unique),
+        "count_with_img": sum(1 for it in unique if it.get("img")),
         "count_by_brand": {s["brand"]: s["count"] for s in sources},
         "items": unique,
         "sources": sources,
@@ -640,9 +686,10 @@ def main() -> int:
 
     print()
     print(f"[{iso(finished)}] 저장 완료 → {out_path}")
-    print(f"  전체 {len(unique)}개 / {finished.strftime('%Y-%m')}")
+    print(f"  전체 {len(unique)}개 / {finished.strftime('%Y-%m')} · 사진 {doc['count_with_img']}개 "
+          f"({doc['count_with_img'] / max(len(unique), 1) * 100:.0f}%)")
     for s in sources:
-        print(f"   - {s['brand']:<9} {s['status']:<11} {s['count']:>5}개  {s['note'][:70]}")
+        print(f"   - {s['brand']:<9} {s['status']:<11} {s['count']:>5}개 (사진 {s['img_count']:>5}개)  {s['note'][:60]}")
     print(f"  소요 {round((finished - started).total_seconds(), 1)}s")
 
     # 어떤 체인 하나도 못 모았으면 실패로 알린다 (기존 파일은 남겨 둔다)

@@ -171,6 +171,12 @@ def main() -> int:
     sort_items(final_items)
     doc['items'] = final_items
     doc['count'] = len(final_items)
+    # 항목을 되살리거나 갈아끼우면 사진이 달린 개수도 다시 센다(수집기가 넣은 값은 옛 목록 기준이라 어긋난다)
+    doc['count_with_img'] = sum(1 for it in final_items if it.get('img'))
+    for s in doc.get('sources') or []:
+        if isinstance(s, dict) and s.get('brand_code'):
+            code = code_of(s)
+            s['img_count'] = sum(1 for it in final_items if code_of(it) == code and it.get('img'))
     doc['count_by_brand'] = {
         'CU': sum(1 for it in final_items if code_of(it) == 'CU'),
         'GS25': sum(1 for it in final_items if code_of(it) == 'GS25'),
@@ -187,7 +193,10 @@ def main() -> int:
     tmp.replace(new_path)
 
     stale = [m['name'] for m in brands_meta.values() if m['stale']]
-    print(f'[guard] 총 {len(final_items)}개 저장 · ' + ('지연 ' + ', '.join(stale) if stale else '4사 모두 최신'))
+    with_img = doc['count_with_img']
+    print(f'[guard] 총 {len(final_items)}개 저장(사진 {with_img}개 · '
+          f'{with_img / max(len(final_items), 1) * 100:.0f}%) · '
+          + ('지연 ' + ', '.join(stale) if stale else '4사 모두 최신'))
     return 0
 
 

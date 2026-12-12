@@ -1,7 +1,7 @@
 /* 오늘의 먹거리 & 편의점 꿀딜 — 서비스 워커
    deals.json 은 매일 03:30(KST) 새로 올라온다. 그래서 캐시 먼저 주는 방식이 아니라
    '네트워크 먼저 → 실패하면 캐시' 로 둔다. 오프라인이거나 전파가 약할 때만 저장해 둔 화면이 뜬다. */
-const CACHE = 'today-food-deals-v1';
+const CACHE = 'today-food-deals-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 // 같은 파일을 ?t=... 로 다시 받아도 캐시에는 한 벌만 남게 주소의 물음표 뒤를 떼고 담는다.

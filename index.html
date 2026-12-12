@@ -220,6 +220,19 @@
   .deal-row .px { font-size: 11.5px; color: var(--sub); font-variant-numeric: tabular-nums; font-weight: 700; }
   .meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+  /* 상품 사진 — 카드 왼쪽 정사각형 썸네일. 사진이 없거나 못 받으면 🛍️ 아이콘만 남는다 */
+  .deal-thumb {
+    position: relative; flex: 0 0 56px; width: 56px; height: 56px;
+    border-radius: 12px; border: 1px solid #F0E6DE; background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .deal-thumb.ph { background: linear-gradient(160deg, #FFF8F2 0%, #FDEBE1 100%); border-color: #F3E2D6; }
+  .deal-thumb .thumb-ic { font-size: 21px; line-height: 1; opacity: 0.85; }
+  .deal-thumb img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; background: #FFFFFF;
+  }
+
   .copy-chip {
     font-family: inherit; font-size: 10.5px; font-weight: 900; line-height: 1;
     padding: 5px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;
@@ -475,6 +488,9 @@
     .st-E24 .stat-b { color: #F5C271; }
     .search-input { background: #2E1F17; }
     .deal-row .nm { color: var(--ink); }
+    .deal-thumb { background: #2E1F17; border-color: #4A3427; }
+    .deal-thumb.ph { background: linear-gradient(160deg, #33231A 0%, #2A1C14 100%); border-color: #4A3427; }
+    .deal-thumb img { background: #FFFFFF; }
     .copy-chip { background: #352512; border-color: #5A421C; color: #F3CB84; }
     .btn-stock { background: #16243B; border-color: #2C4166; color: #A9C9FF; }
     .act { background: #32211A; color: #FFD9C2; }
@@ -562,7 +578,7 @@
           <option value="unit">개당 싼 순</option>
         </select>
       </div>
-      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📦 재고확인</b>을 누르면 상품명이 복사되고 그 브랜드 앱이 열려요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요</p>
+      <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📦 재고확인</b>을 누르면 상품명이 복사되고 그 브랜드 앱이 열려요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
     </div>
@@ -914,8 +930,8 @@
     ALL = [];
     BRANDS.forEach(b => {
       (DATA.items[b.code] || []).forEach(it => {
-        if (Array.isArray(it)) ALL.push({ c: b.code, n: it[0], p: it[1], pr: it[2], cat: categorize(it[0]), u: unitPrice(it[1], it[2]) });
-        else if (it && it.name) ALL.push({ c: b.code, n: it.name, p: it.price || 0, pr: it.promo || '', cat: categorize(it.name), u: unitPrice(it.price, it.promo) });
+        if (Array.isArray(it)) ALL.push({ c: b.code, n: it[0], p: it[1], pr: it[2], img: it[3] || '', cat: categorize(it[0]), u: unitPrice(it[1], it[2]) });
+        else if (it && it.name) ALL.push({ c: b.code, n: it.name, p: it.price || 0, pr: it.promo || '', img: it.img || '', cat: categorize(it.name), u: unitPrice(it.price, it.promo) });
       });
     });
     FRANCHISE.forEach(f => ALL.push({ c: f.cat, n: f.name, p: 0, pr: f.promo, px: f.price, bn: f.brand, links: f.links, cat: '' }));
@@ -1120,6 +1136,17 @@
       + `<a class="act coupang" href="${ATTR(coupangUrl(search))}" target="_blank" rel="noopener noreferrer">🛒 쿠팡 검색</a>`;
   }
 
+  // 카드 왼쪽 상품 사진. 사진 주소가 없거나 이미지를 못 받으면 파스텔 배경의 🛍️ 아이콘만 남는다.
+  // (편의점 4사 상품만 — 카페·치킨·마트 카드는 사진 없이 그대로 둔다)
+  function thumbHtml(d) {
+    if (!CV_CODES[d.c]) return '';
+    const icon = '<span class="thumb-ic" aria-hidden="true">🛍️</span>';
+    if (!d.img) return `<span class="deal-thumb ph">${icon}</span>`;
+    return `<span class="deal-thumb">${icon}`
+      + `<img src="${ATTR(d.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`
+      + '</span>';
+  }
+
   function rowHtml(d) {
     const price = d.px ? d.px : won(d.p);
     const bn = d.bn ? `<span style="color:#8C6F60;font-weight:800">${ESC(d.bn)}</span> · ` : '';
@@ -1138,6 +1165,7 @@
       : storeActions(d, search)
         + `<button class="copy-chip" type="button" data-copy="${ATTR(d.n)}">📋 복사</button>`;
     return `<div class="deal-row acc-${d.c}">
+      ${thumbHtml(d)}
       <div class="deal-body">
         <div class="nm" data-copy="${ATTR(d.n)}"><span class="brand-tag ${brandClass(d.c)}">${brandName(d.c)}</span>${ESC(d.n)}</div>
         <div class="meta-line"><span class="px">${bn}${price}</span>${unit}${acts}</div>
@@ -1335,8 +1363,8 @@
     };
     const add = (code, it) => {
       if (!it) return;
-      if (Array.isArray(it)) { if (it[0]) out.items[code].push([it[0], Number(it[1]) || 0, it[2] || '']); }
-      else if (it.name) out.items[code].push([it.name, Number(it.price) || 0, it.promo || '']);
+      if (Array.isArray(it)) { if (it[0]) out.items[code].push([it[0], Number(it[1]) || 0, it[2] || '', it[3] || '']); }
+      else if (it.name) out.items[code].push([it.name, Number(it.price) || 0, it.promo || '', it.img || '']);
     };
     if (Array.isArray(doc.items)) {
       doc.items.forEach(it => {
@@ -1353,7 +1381,7 @@
     return total > 0 ? out : null;
   }
   // 모바일 데이터를 아끼려고 받은 목록은 3시간 동안 브라우저에 들고 있는다(하루 한 번 갱신되는 목록이다).
-  const CACHE_KEY = 'today-food-deals:deals:v1';
+  const CACHE_KEY = 'today-food-deals:deals:v2';
   const CACHE_MS = 3 * 60 * 60 * 1000;
   function applyFresh(fresh) {
     // 새 파일에서 비어 있는 체인은 지금 화면의 목록을 그대로 둔다(수집 실패로 통째로 사라지는 걸 막는다)
