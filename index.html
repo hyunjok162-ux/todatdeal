@@ -90,6 +90,20 @@
     background: rgba(255, 255, 255, 0.94); padding: 5px 9px; border-radius: 999px;
     white-space: nowrap; position: relative; z-index: 2;
   }
+  /* 💬 카카오톡 채널 — 히어로 안 노란 버튼 */
+  .hero-kakao {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    position: relative; z-index: 2; margin-top: 11px;
+    min-height: 44px; padding: 10px 14px; border-radius: 14px;
+    background: #FEE500; border: 1.5px solid #F5DA00;
+    color: #3C1E1E; text-decoration: none; text-align: center;
+    font-size: 13.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.25;
+    box-shadow: 0 4px 12px rgba(120, 74, 0, 0.22);
+    -webkit-user-select: none; user-select: none;
+  }
+  .hero-kakao .kakao-ico { font-size: 15px; line-height: 1; }
+  .hero-kakao:active { transform: scale(0.98); filter: brightness(0.96); }
+  @media (max-width: 360px) { .hero-kakao { font-size: 12.5px; min-height: 42px; padding: 9px 10px; } }
   .hero-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; position: relative; z-index: 2; }
   .hp {
     font-size: 10.5px; font-weight: 900; color: #fff;
@@ -540,6 +554,8 @@
       <div class="hero-title">오늘의 먹거리 &amp; 꿀딜<small id="srcLine">편의점 4사 공식 행사 목록</small></div>
       <span class="hero-badge" id="hdrBadge">불러오는 중</span>
     </div>
+    <!-- 💬 공식 카카오톡 채널(꿀딜편의점할인) — 정적 링크 -->
+    <a class="hero-kakao" href="https://pf.kakao.com/_xhdxcxmX" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 꿀딜편의점할인 추가"><span class="kakao-ico" aria-hidden="true">💬</span>카톡 채널 추가하고 꿀딜 소식 받기</a>
     <div class="hero-pills" id="heroPills"></div>
   </div>
 

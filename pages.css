@@ -68,6 +68,20 @@ body {
 }
 .home-btn:active { transform: scale(0.97); }
 
+/* 상단 카카오톡 채널 버튼 — 홈 히어로의 노란 버튼과 같은 톤 */
+.ka-bar {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: calc(100% - 32px); max-width: 688px; margin: 12px auto 0;
+  padding: 12px 15px; border-radius: 15px;
+  background: #FEE500; border: 1.5px solid #F5DA00; color: #3C1E1E;
+  text-decoration: none; text-align: center;
+  font-size: 13.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.25;
+  box-shadow: 0 4px 12px rgba(120, 74, 0, 0.16);
+}
+.ka-bar .ka-ico { font-size: 15px; line-height: 1; }
+.ka-bar:active { transform: scale(0.99); filter: brightness(0.96); }
+@media (max-width: 360px) { .ka-bar { font-size: 12.5px; padding: 11px 10px; } }
+
 /* ── 본문 ─────────────────────────────────────── */
 .pwrap {
   max-width: 720px; margin: 0 auto;
