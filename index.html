@@ -752,7 +752,7 @@
       <p class="sub" style="margin:-4px 0 0; font-weight:700;"><b>📱 재고찾기</b>를 누르면 4사 공식 앱 재고 확인 경로와 주의사항이 한 번에 열려요. <b>📋 이름 복사</b>는 브랜드 빼고 상품명만 클립보드에 담아요. <b>📍 가까운 매장</b>·<b>🛒 쿠팡 검색</b>도 새 창에서 바로 열려요<small style="display:block; margin-top:4px; opacity:0.8;">상품 사진은 각 편의점 공식 이미지이고, 사진이 없는 상품은 🛍️ 로 표시돼요</small></p>
       <button class="stock-tip" type="button" data-stock-open>
         <span class="st-ico" aria-hidden="true">📱</span>
-        <span><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 후 <b>공식 앱</b>(우리동네GS·포켓CU·세브일레브·이마토24)에서 검색하면 됩니다. 4사 방법 보기 ›</span>
+        <span><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 후 <b>공식 앱</b>(우리동네GS·포켓CU·세븐일레븐·이마트24)에서 검색하면 됩니다. 4사 방법 보기 ›</span>
       </button>
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 2026-12-12 기준 시중가(묶음 단위 차이 있음)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
@@ -961,7 +961,7 @@
     s = s.replace(/\s+/g, ' ').trim();
     return s || String(name || '').trim();
   }
-  // app: 공식 안드로이드 앱(구글 플레이), ios: 공식 아이폰 앱(앱스토어) — 📦 재고확인 버튼이 기기에 맞는 곳을 연다
+  // app: 공식 안드로이드 앱(구글 플레이), ios: 공식 아이폰 앱(앱스토어) — 📱 재고찾기 시트의 앱 열기 버튼이 기기에 맞는 곳을 연다
   const BRANDS = [
     { code: 'CU',   label: 'CU',        full: 'CU',        map: 'CU 편의점',
       app: 'https://play.google.com/store/apps/details?id=com.bgfcu.membership',
