@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 운세 — 12띠별 총운·금전운·애정운 무료로 보기 | 꿀딜</title>
+<meta name="description" content="내 띠만 누르면 오늘의 총운·금전운·애정운과 행운 색상, 행운 편의점 간식까지 한 번에 나오는 무료 띠별 운세. 12띠 운세가 매일 자정에 새로 바뀌고, 내 띠는 이 기기에 저장돼 다음 날에도 바로 보입니다. 재미로 보는 오늘의 운세예요.">
+<meta name="keywords" content="오늘의 운세, 띠별 운세, 무료 운세, 12띠 운세, 쥐띠 운세, 소띠 운세, 호랑이띠 운세, 토끼띠 운세, 용띠 운세, 뱀띠 운세, 말띠 운세, 양띠 운세, 원숭이띠 운세, 닭띠 운세, 개띠 운세, 돼지띠 운세, 오늘 운세, 행운 색, 행운 간식, 편의점 간식">
+<meta name="theme-color" content="#FF5E3A">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/fortune/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의 운세 — 내 띠만 누르면 총운·금전운·애정운">
+<meta property="og:description" content="쥐띠부터 돼지띠까지 12띠 오늘의 운세. 총운·금전운·애정운, 행운 색상과 행운 편의점 간식까지 탭 한 번에.">
+<meta property="og:url" content="https://gguldeal.kr/plus/fortune/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  /* ── 내 띠 고르기 ─────────────────────────────── */
+  .ft-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .ft-top h2 { margin: 0 !important; font-size: 16px !important; }
+  .ft-day { font-size: 11px; font-weight: 900; color: #B8400F; background: #FFF1E6; border: 1px solid #F6D8C2; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .zz-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 10px 0 10px; }
+  @media (max-width: 359px) { .zz-grid { grid-template-columns: repeat(3, 1fr); } }
+  .zz {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 10px 4px 8px; border-radius: 14px; border: 1.5px solid var(--line);
+    background: #FFFDF9; color: var(--ink); font-family: inherit; cursor: pointer;
+    transition: transform .12s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .zz .e { font-size: 22px; line-height: 1.15; }
+  .zz .n { font-size: 11.5px; font-weight: 900; letter-spacing: -0.2px; }
+  .zz .sc { font-size: 10px; font-weight: 800; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .zz:active { transform: scale(0.97); }
+  .zz.on { border-color: #F6A57C; background: linear-gradient(135deg, #FFE9DB, #FFF7EF); box-shadow: 0 4px 12px rgba(255, 94, 58, .16); }
+  .zz.on .sc { color: #C1390F; }
+  .zz .mine {
+    position: absolute; top: -7px; right: -5px; padding: 2px 6px; border-radius: 999px;
+    background: #FF5E3A; color: #fff; font-size: 8.5px; font-weight: 900; letter-spacing: -0.2px;
+    box-shadow: 0 2px 6px rgba(255, 94, 58, .35);
+  }
+
+  /* ── 결과 카드 ────────────────────────────────── */
+  .res-card { padding-top: 0 !important; overflow: hidden; }
+  .res-flag { height: 7px; margin: 0 -16px 13px; background: #FFE0CB; }
+  .res-card[hidden] { display: none; }
+  .res-head { display: flex; align-items: center; gap: 10px; }
+  .res-emoji { font-size: 31px; line-height: 1; flex: none; }
+  .res-name { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 18px; letter-spacing: -0.3px; line-height: 1.25; }
+  .res-date { display: block; font-size: 11.5px; font-weight: 800; color: var(--sub); margin-top: 1px; }
+  .res-open {
+    margin-left: auto; flex: none; font-family: inherit; font-size: 11px; font-weight: 900;
+    color: var(--sub); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 4px 0;
+  }
+  .score-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 13px 0 6px; }
+  .score-num { font-family: 'Jua', 'Pretendard', sans-serif; font-size: 42px; line-height: 0.95; color: #C1390F; font-variant-numeric: tabular-nums; }
+  .score-unit { font-size: 13px; font-weight: 900; color: var(--sub); margin-left: -3px; }
+  .score-grade { padding: 3px 9px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; font-size: 11px; font-weight: 900; color: #B8400F; }
+  .stars { color: #FF9500; font-size: 12.5px; letter-spacing: 1.5px; }
+  .score-line { margin: 4px 0 0 !important; font-size: 14px; font-weight: 800; line-height: 1.62; color: #4A3629; }
+  .srow { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; font-weight: 900; color: var(--sub); }
+  .srow .sl { flex: 0 0 68px; white-space: nowrap; }
+  .srow .sbar { position: relative; flex: 1 1 auto; height: 8px; border-radius: 999px; background: #F3E3D8; overflow: hidden; }
+  .srow .sbar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, #FFB56B, #FF5E3A); transition: width .5s ease; }
+  .srow b { flex: 0 0 26px; text-align: right; color: #C1390F; font-variant-numeric: tabular-nums; }
+  .sline { margin: 3px 0 0 76px !important; font-size: 12.5px; font-weight: 700; color: #6B5648; line-height: 1.55; }
+  .luck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 13px 0 0; }
+  .lbox { display: flex; flex-direction: column; gap: 3px; padding: 10px 11px; border-radius: 14px; background: #FFF8F1; border: 1px solid #F6E0C4; min-width: 0; }
+  .lbox .cap { font-size: 9.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
+  .lbox b { font-size: 13px; font-weight: 900; letter-spacing: -0.2px; }
+  .lbox small { font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.42; }
+  .sw { width: 100%; height: 25px; border-radius: 9px; border: 1px solid rgba(0, 0, 0, .07); margin: 2px 0 1px; }
+  .lbox .big { font-size: 21px; line-height: 1.1; }
+  .advice { margin-top: 10px; padding: 11px 12px; border-radius: 14px; border: 1px dashed #F0C7AE; background: #FFFDF9; }
+  .advice .cap { display: block; font-size: 9.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; margin-bottom: 2px; }
+  .advice p { margin: 0 !important; font-size: 13px; font-weight: 800; color: #4A3629; line-height: 1.6; }
+  .res-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px; }
+  .res-btns button {
+    display: inline-flex; align-items: center; gap: 4px; padding: 9px 11px; border-radius: 999px;
+    border: 1.5px solid #F6D6C6; background: #fff; color: #B8400F;
+    font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
+  }
+  .res-btns button:active { transform: scale(0.97); }
+  .res-btns .kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+  .mine-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 9px 0 0; font-size: 11.5px; font-weight: 800; color: var(--sub); }
+  .mine-line button { background: none; border: 0; padding: 0; font-family: inherit; font-size: 11.5px; font-weight: 900; color: #B8400F; text-decoration: underline; cursor: pointer; }
+
+  /* ── 12띠 한눈에 ──────────────────────────────── */
+  .lrow {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px;
+    width: 100%; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line);
+    background: #FFFDF9; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .lrow:active { transform: scale(0.99); }
+  .lrow + .lrow { margin-top: 6px; }
+  .lrow .le { font-size: 17px; line-height: 1; }
+  .lrow .ln { font-size: 12.5px; font-weight: 900; letter-spacing: -0.2px; display: block; }
+  .lrow .lk { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .lrow .lv { display: flex; align-items: center; gap: 6px; }
+  .lrow .lb { position: relative; width: 52px; height: 7px; border-radius: 999px; background: #F3E3D8; overflow: hidden; }
+  .lrow .lb i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: linear-gradient(90deg, #FFB56B, #FF5E3A); }
+  .lrow .ls { width: 22px; text-align: right; font-size: 11.5px; font-weight: 900; color: #C1390F; font-variant-numeric: tabular-nums; }
+  .lrow.on { border-color: #F6A57C; background: #FFF4EA; }
+
+  /* ── 내 띠 찾기 ───────────────────────────────── */
+  .yr { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 2px 0 8px; }
+  .yr input {
+    width: 112px; padding: 9px 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: #FFFDF9; color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .yr button {
+    padding: 9px 14px; border-radius: 11px; border: 0; background: linear-gradient(136deg, #FF5E3A, #FF8A2F);
+    color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer;
+  }
+  .yr button:active { transform: scale(0.98); }
+  .yr-out { font-size: 12.5px; font-weight: 900; color: #B8400F; }
+
+  /* ── 토스트 ───────────────────────────────────── */
+  .ft-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    max-width: 88vw; padding: 9px 16px; border-radius: 999px;
+    background: rgba(40, 22, 12, .95); color: #fff; font-size: 12.5px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 60;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ft-toast.on { opacity: 1; }
+
+  @media (prefers-color-scheme: dark) {
+    .ft-day { background: #3A2419; border-color: #7A4B33; color: #FFB68E; }
+    .zz { background: #2E1F17; border-color: #4A3427; color: #FFE6D5; }
+    .zz .sc { color: #C9A48F; }
+    .zz.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #A4623F; }
+    .res-flag { background-image: none; }
+    .score-num { color: #FFB68E; }
+    .score-grade { background: #33231A; border-color: #5A3D2B; color: #FFB68E; }
+    .score-line { color: #F0DACB; }
+    .srow .sbar { background: #433025; }
+    .sline { color: #D9BFB0; }
+    .lbox { background: #33231A; border-color: #5A3D2B; }
+    .lbox b { color: #FFE6D5; }
+    .advice { background: #2E1F17; border-color: #6B4632; }
+    .advice p { color: #F0DACB; }
+    .res-btns button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .res-btns .kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+    .lrow { background: #2E1F17; border-color: #4A3427; color: #FFE6D5; }
+    .lrow.on { background: #3A2419; border-color: #A4623F; }
+    .lrow .lb { background: #433025; }
+    .yr input { background: #2E1F17; border-color: #4A3427; color: #FFE6D5; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "같은 띠인데 친구와 결과가 똑같아요.",
+      "acceptedAnswer": { "@type": "Answer", "text": "네, 같습니다. 이 페이지는 이름·생년월일을 받지 않고 '날짜 + 띠'만으로 계산하는 재미용 운세라서, 같은 날 같은 띠라면 결과가 같습니다. 대신 매일 자정에 12띠 결과가 모두 새로 바뀝니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "띠별 운세는 언제 바뀌나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "한국 시간(KST) 자정에 바뀝니다. 기기의 날짜를 기준으로 계산하므로, 날짜가 바뀌면 다음에 페이지를 열었을 때 새 운세가 나옵니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "내 띠가 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "띠를 한 번 누르면 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 서버로 전송되지 않고 다른 기기와 동기화되지 않으며, 저장을 지우고 싶으면 결과 카드의 '저장 해제'를 누르면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "로또 번호나 길일도 알려 주나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 페이지는 재미로 보는 운세 콘텐츠로, 로또·복권 번호나 도박에 쓸 숫자는 제공하지 않습니다. 큰돈을 걸거나 결정을 미루는 데 쓰지 마세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "내 띠는 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "태어난 해로 정해집니다. (태어난 해 − 4)를 12로 나눈 나머지가 0이면 쥐띠, 1이면 소띠 … 순서로 이어집니다. 명리에서는 입춘, 일반적으로는 설날을 기준으로 보기도 해서 1~2월 초 생일은 앞 해 띠로 볼 수 있습니다. 이 페이지는 '태어난 해'만으로 계산합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<a class="ka-bar" href="https://pf.kakao.com/_xhdxcxmX/friend" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 꿀딜편의점할인 추가"><span class="ka-ico" aria-hidden="true">💬</span>카톡 채널 추가하고 꿀딜 소식 받기</a>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#FFF1E6;border:1px solid #F6D8C2;color:#B8400F;font-size:11.5px;font-weight:900;text-decoration:none;">#오늘의운세</a></p>
+  <h1 class="ptitle"><span class="emoji">🔮</span> 오늘의 운세<br>내 띠만 누르면 바로</h1>
+  <p class="plead">쥐띠부터 돼지띠까지 12띠. 내 띠를 한 번 누르면 <b>총운·금전운·애정운</b>과 <b>행운 색상·행운 편의점 간식</b>까지 한 화면에 나옵니다. 누른 띠는 이 기기에 저장돼요.</p>
+  <p class="pmeta" id="ftMeta">오늘의 운세 · 매일 자정에 새로 바뀝니다</p>
+
+  <!-- ── 내 띠 고르기 ─────────────────────────── -->
+  <section class="card" id="pickCard">
+    <div class="ft-top">
+      <h2>내 띠를 눌러 주세요</h2>
+      <span class="ft-day" id="ftDay">오늘</span>
+    </div>
+    <div class="zz-grid" id="zzGrid" role="group" aria-label="12띠 선택"></div>
+    <p class="muted" style="margin:0;">띠를 누르면 <b>내 띠로 저장</b>되고, 아래에 오늘의 운세가 펼쳐집니다. 다른 띠도 얼마든지 눌러 볼 수 있어요.</p>
+  </section>
+
+  <!-- ── 결과 ─────────────────────────────────── -->
+  <section class="card res-card" id="resCard" hidden aria-live="polite">
+    <div class="res-flag" id="resFlag" aria-hidden="true"></div>
+    <div class="res-head">
+      <span class="res-emoji" id="resEmoji" aria-hidden="true">🐭</span>
+      <div>
+        <span class="res-name" id="resName">쥐띠 · 오늘의 운세</span>
+        <span class="res-date" id="resDate"></span>
+      </div>
+      <button type="button" class="res-open" id="resOpen">다른 띠 보기</button>
+    </div>
+
+    <div class="score-main">
+      <span class="score-num" id="resScore">—</span>
+      <span class="score-unit">점</span>
+      <span class="stars" id="resStars" aria-hidden="true"></span>
+      <span class="score-grade" id="resGrade"></span>
+    </div>
+    <p class="score-line" id="resLine"></p>
+
+    <div class="srow">
+      <span class="sl">💰 금전운</span>
+      <span class="sbar" aria-hidden="true"><i id="barMoney"></i></span>
+      <b id="numMoney">—</b>
+    </div>
+    <p class="sline" id="lineMoney"></p>
+
+    <div class="srow">
+      <span class="sl">💗 애정운</span>
+      <span class="sbar" aria-hidden="true"><i id="barLove"></i></span>
+      <b id="numLove">—</b>
+    </div>
+    <p class="sline" id="lineLove"></p>
+
+    <div class="luck-grid">
+      <div class="lbox">
+        <span class="cap">오늘의 행운 색</span>
+        <span class="sw" id="luckSwatch" aria-hidden="true"></span>
+        <b id="luckColor">—</b>
+        <small id="luckColorTip"></small>
+      </div>
+      <div class="lbox">
+        <span class="cap">행운의 편의점 간식</span>
+        <span class="big" id="luckSnackEmoji" aria-hidden="true">🍙</span>
+        <b id="luckSnack">—</b>
+        <small id="luckSnackLine"></small>
+      </div>
+    </div>
+
+    <div class="advice">
+      <span class="cap">오늘의 한마디 · 행운의 시간대 <b id="luckTime" style="color:#B8400F;"></b></span>
+      <p id="resAdvice"></p>
+    </div>
+
+    <div class="res-btns">
+      <button type="button" class="kakao" data-act="kakao"><span aria-hidden="true">💬</span>카톡 공유</button>
+      <button type="button" data-act="share"><span aria-hidden="true">📤</span>결과 공유</button>
+      <button type="button" data-act="copy"><span aria-hidden="true">🔗</span>링크 복사</button>
+    </div>
+    <p class="mine-line" id="mineLine"></p>
+  </section>
+
+  <!-- ── 이 운세는 이렇게 만들어요 ─────────────── -->
+  <section class="card">
+    <h2><span class="num">1</span>이 운세, 이렇게 만들어요</h2>
+    <p>이름도, 생년월일도 받지 않습니다. <b>오늘 날짜와 띠</b>만으로 계산하는 재미용 운세예요. 그래서 같은 날 같은 띠라면 누구나 같은 결과가 나옵니다.</p>
+    <ul>
+      <li><b>매일 바뀝니다</b> — 한국 시간 자정에 12띠 결과가 모두 새로 나옵니다.</li>
+      <li><b>띠마다 다릅니다</b> — 쥐띠와 돼지띠는 같은 날에도 총운·금전운·애정운이 각각 다르게 나옵니다.</li>
+      <li><b>점수는 100점 만점</b> — 총운이 90점 이상이면 아주 좋은 날, 62점 아래면 쉬어 가는 날로 읽으면 됩니다.</li>
+    </ul>
+    <div class="note"><b>재미로 보는 운세입니다.</b> 돈을 걸거나, 계약·투자·진료 같은 중요한 결정을 미루는 데 쓰지 마세요. 이 페이지는 로또·복권 번호처럼 사행성을 부추기는 정보를 제공하지 않습니다. 행운 색과 행운 간식은 기분 전환용으로만 즐겨 주세요.</div>
+  </section>
+
+  <!-- ── 내 띠 찾기 ───────────────────────────── -->
+  <section class="card" id="yearCard">
+    <h2><span class="num">2</span>내 띠가 기억 안 난다면</h2>
+    <p>태어난 해만 넣으면 띠를 알려 드립니다. <b>(태어난 해 − 4)를 12로 나눈 나머지</b>가 0이면 쥐띠, 1이면 소띠 … 이런 순서로 정해져요.</p>
+    <div class="yr">
+      <label for="yrInput" style="font-size:12.5px;font-weight:900;color:var(--sub);">태어난 해</label>
+      <input id="yrInput" inputmode="numeric" placeholder="예: 1984" aria-label="태어난 해 네 자리">
+      <button type="button" id="yrBtn">내 띠 찾기</button>
+      <span class="yr-out" id="yrOut"></span>
+    </div>
+    <div class="note tip">명리(사주)에서는 <b>입춘</b>, 일반적으로는 <b>설날</b>을 기준으로 띠를 보기도 합니다. 그래서 1~2월 초 생일은 앞 해 띠로 볼 수 있어요. 이 페이지는 ‘태어난 해’만으로 계산합니다. 두 띠를 다 눌러 보셔도 좋아요.</div>
+  </section>
+
+  <!-- ── 12띠 한눈에 ──────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">3</span>12띠 오늘의 운세 한눈에</h2>
+    <p class="muted" style="margin-bottom:8px;">오늘 총운이 높은 순서는 아니고, 쥐띠부터 돼지띠까지 차례예요. 줄을 누르면 그 띠의 자세한 운세가 위에 펼쳐집니다.</p>
+    <div id="allList"></div>
+  </section>
+
+  <!-- ── 활용법 ───────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">4</span>오늘의 운세, 이렇게 쓰면 좋아요</h2>
+    <ul>
+      <li><b>아침에 한 줄만</b> — 내 띠의 총운 문장을 읽고, 오늘 할 일 하나를 정해 보세요. 운세를 다 읽는 것보다 하나를 정하는 쪽이 하루가 편합니다.</li>
+      <li><b>금전운이 낮은 날</b> — 큰 결제를 하루만 미뤄 보세요. 이건 운세라기보다 실제로 도움이 되는 습관이에요.</li>
+      <li><b>애정운이 낮은 날</b> — 얼굴 보고 길게 말하기보다 문자로 짧게. 감정이 앞서는 걸 막아 줍니다.</li>
+      <li><b>행운 색·행운 간식</b> — 편의점에서 하나 골라 보는 재미로 쓰세요. 이 페이지의 다른 코너에서 오늘의 1+1 행사도 같이 볼 수 있습니다.</li>
+      <li><b>중요한 결정은 따로</b> — 계약·투자·진료처럼 되돌리기 어려운 일은 운세가 아니라 정보와 전문가 의견으로 판단하세요.</li>
+    </ul>
+  </section>
+
+  <!-- ── FAQ ─────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">5</span>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>같은 띠인데 친구와 결과가 똑같아요.</summary>
+      <div class="ans">네, 같습니다. 이름·생년월일을 받지 않고 <b>날짜 + 띠</b>만으로 계산하는 재미용 운세라서, 같은 날 같은 띠면 누구나 같은 결과가 나옵니다. 대신 매일 자정에 12띠 결과가 모두 새로 바뀝니다.</div>
+    </details>
+    <details class="faq">
+      <summary>띠별 운세는 언제 바뀌나요?</summary>
+      <div class="ans">한국 시간(KST) 자정에 바뀝니다. 기기의 날짜를 기준으로 계산하므로, 날짜가 바뀐 뒤 페이지를 다시 열면 새 운세가 나옵니다. 페이지를 오래 열어 두어도 자정이 지나면 자동으로 새로 고쳐집니다.</div>
+    </details>
+    <details class="faq">
+      <summary>내 띠가 저장되나요? 다른 기기에서도 보이나요?</summary>
+      <div class="ans">띠를 누르면 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 서버로 전송되지 않고 다른 기기와 자동으로 동기화되지 않아요. 브라우저 기록을 지우거나 시크릿 모드로 열면 사라지고, 결과 카드의 <b>‘저장 해제’</b>로 직접 지울 수도 있습니다. 계정도, 개인정보 입력도 필요 없습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>로또 번호나 길일도 알려 주나요?</summary>
+      <div class="ans">아니요. 재미로 보는 운세 콘텐츠라서 <b>로또·복권 번호나 도박에 쓸 숫자는 제공하지 않습니다.</b> 총운·금전운·애정운 점수와 행운 색·행운 간식만 있어요.</div>
+    </details>
+    <details class="faq">
+      <summary>내 띠는 어떻게 정해지나요?</summary>
+      <div class="ans">태어난 해로 정해집니다. 위의 <b>내 띠 찾기</b>에 태어난 해를 넣으면 바로 확인할 수 있어요. 명리에서는 입춘, 일반적으로는 설날을 기준으로 보기도 해서 1~2월 초 생일은 앞 해 띠로 볼 수 있습니다.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2># 더보기 · 생활 볼거리</h2>
+    <div class="link-row">
+      <a href="/plus/free-deals/">🎁 #무료쿠폰·앱테크</a>
+      <a href="/plus/hot-items/">🧴 #다이소·올영품절템</a>
+      <a href="/plus/ott-top10/">📺 #오늘OTT순위</a>
+      <a href="/plus/balance-game/">⚖️ #1초밸런스게임</a>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/">오늘의 꿀딜 보기</a>
+      <a class="btn ghost" href="/plus/balance-game/">밸런스게임 하기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/balance-game/">밸런스게임</a>
+    <a href="/plus/fortune/" class="on">오늘의 운세</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 오늘의 운세는 재미로 즐기는 콘텐츠입니다.</span>
+  <span class="fdisc">띠 선택은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 쿠키·광고에 대한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</span>
+</footer>
+
+<div class="ft-toast" id="ftToast" role="status" aria-live="polite"></div>
+
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+/* 🔮 오늘의 운세 — 12띠 · 날짜 시드 기반 */
+(() => {
+  'use strict';
+
+  const ZODIAC = [
+    { key: 'rat',     name: '쥐띠',   e: '🐭', years: '2020·2008·1996·1984', trait: '부지런하고 눈치가 빨라서 분위기를 먼저 읽는 편' },
+    { key: 'ox',      name: '소띠',   e: '🐮', years: '2021·2009·1997·1985', trait: '묵묵히 해내는 힘이 있고 약속을 잘 지키는 편' },
+    { key: 'tiger',   name: '호랑이띠', e: '🐯', years: '2022·2010·1998·1986', trait: '기백이 있고 시원시원해서 앞장서는 걸 좋아하는 편' },
+    { key: 'rabbit',  name: '토끼띠', e: '🐰', years: '2023·2011·1999·1987', trait: '섬세하고 다정해서 사람 마음을 잘 헤아리는 편' },
+    { key: 'dragon',  name: '용띠',   e: '🐲', years: '2024·2012·2000·1988', trait: '큰 그림을 그리고 시작하는 힘이 있는 편' },
+    { key: 'snake',   name: '뱀띠',   e: '🐍', years: '2025·2013·2001·1989', trait: '차분하게 계산하고 때를 기다릴 줄 아는 편' },
+    { key: 'horse',   name: '말띠',   e: '🐴', years: '2026·2014·2002·1990', trait: '활발하고 추진력이 있어 멈추지 않고 달리는 편' },
+    { key: 'goat',    name: '양띠',   e: '🐑', years: '2027·2015·2003·1991', trait: '온화하고 배려가 깊어 주변을 편하게 하는 편' },
+    { key: 'monkey',  name: '원숭이띠', e: '🐵', years: '2028·2016·2004·1992', trait: '재치와 순발력이 좋아 위기를 잘 넘기는 편' },
+    { key: 'rooster', name: '닭띠',   e: '🐔', years: '2029·2017·2005·1993', trait: '꼼꼼하고 부지런해서 마무리가 깔끔한 편' },
+    { key: 'dog',     name: '개띠',   e: '🐶', years: '2030·2018·2006·1994', trait: '의리가 있고 정직해서 믿음이 가는 편' },
+    { key: 'pig',     name: '돼지띠', e: '🐷', years: '2031·2019·2007·1995', trait: '복이 많고 넉넉해서 사람을 편안하게 하는 편' }
+  ];
+
+  const TOTAL = [
+    '오늘은 미뤄 둔 일이 술술 풀려요. 연락 하나만 먼저 보내 보세요.',
+    '여유가 있는 하루예요. 서두르지 않아도 오늘 안에 다 됩니다.',
+    '작은 실수가 크게 보일 수 있어요. 보내기 전에 한 번만 확인하세요.',
+    '기분 좋은 소식이 들릴 수 있어요. 알림을 조금 열어 두면 좋아요.',
+    '몸이 먼저 피곤을 말하는 날이에요. 오늘은 일찍 자는 게 제일 좋은 선택이에요.',
+    '고민하던 답이 의외로 가까이 있어요. 아는 사람에게 가볍게 물어보세요.',
+    '사람을 만나는 자리가 잘 풀려요. 약속이 있다면 나가 보세요.',
+    '혼자 집중하기 좋은 날이에요. 복잡한 일은 오전에 끝내 두세요.',
+    '말이 잘 통하는 날이에요. 미뤄 둔 설명이 있다면 오늘이 기회예요.',
+    '예상보다 일이 늘어날 수 있어요. 우선순위 하나만 정하고 시작하세요.',
+    '마음이 조급해지기 쉬워요. 10분만 걸어 다니면 정리가 됩니다.',
+    '칭찬 한마디가 오늘의 운을 올려요. 먼저 건네 보세요.',
+    '결정을 미뤄도 괜찮은 날이에요. 내일 보면 더 분명해집니다.',
+    '정리 한 칸만 해 두면 하루가 가벼워져요. 서랍 하나부터 시작해 보세요.',
+    '몸이 가볍고 머리가 맑아요. 새로 배우는 일을 시작하기 좋습니다.',
+    '누군가의 부탁이 들어올 수 있어요. ‘언제까지’를 꼭 정하고 받으세요.',
+    '생각보다 주변이 나를 좋게 봐요. 자신 있게 말해도 됩니다.',
+    '느리게 가도 괜찮아요. 오늘은 완성보다 진행이 중요해요.',
+    '예상 밖의 변수가 있어도 금방 정리돼요. 당황하지 않으면 됩니다.',
+    '기분 전환이 필요한 날이에요. 익숙한 길 대신 다른 길로 가 보세요.',
+    '집중이 흐트러지기 쉬워요. 알림을 잠시 꺼 두세요.',
+    '오늘의 작은 선택이 다음 주를 편하게 만들어요. 하나만 골라 두세요.',
+    '도움을 청하면 오히려 관계가 좋아지는 날이에요. 혼자 하지 마세요.',
+    '마무리 짓기 좋은 날이에요. 미뤄 둔 답장을 오늘 다 보내면 개운합니다.'
+  ];
+
+  const MONEY = [
+    '지출이 생각보다 적게 끝나요. 남은 돈은 그대로 두세요.',
+    '작은 이득이 보여요. 1+1처럼 확실한 것만 챙기면 좋습니다.',
+    '충동구매가 올라오는 날이에요. 장바구니에 하루만 묵혀 두세요.',
+    '예상 못 한 지출이 있을 수 있어요. 카드 알림을 켜 두면 마음이 편해요.',
+    '미뤄 둔 환불·정산을 처리하기 좋은 날이에요. 오늘 끝내면 개운합니다.',
+    '큰 결제는 내일로 미루는 쪽이 좋아요. 오늘은 구경만 하세요.',
+    '필요한 것만 사면 오히려 이득이에요. 살 목록을 먼저 적어 두세요.',
+    '비교해 보고 사면 더 싼 쪽을 만나요. 한 곳만 보고 결정하지 마세요.',
+    '구독·자동결제를 한 번 점검해 보세요. 새는 돈이 보입니다.',
+    '값이 오르기 전에 사 두면 좋은 날이에요. 다만 정말 필요한 것만.',
+    '누군가와 나눠 내는 자리가 생겨요. 계산 방식은 미리 정해 두세요.',
+    '지갑보다 통장을 보세요. 숫자를 한 번 확인하면 마음이 놓입니다.',
+    '작은 선물이 좋은 흐름을 만들어요. 비싸지 않아도 됩니다.',
+    '오늘은 저축이 잘 맞는 날이에요. 금액이 작아도 옮겨 두세요.',
+    '부탁받은 돈 이야기는 오늘 정리해 두세요. 미루면 어려워집니다.',
+    '쓸 돈과 아낄 돈을 나눠 보세요. 경계만 정하면 편해집니다.'
+  ];
+
+  const LOVE = [
+    '말 한마디가 오래 남는 날이에요. 고맙다는 말을 먼저 꺼내 보세요.',
+    '오해는 풀고 싶을 때 푸는 게 좋아요. 오늘은 대화가 잘 통합니다.',
+    '혼자만의 시간이 필요한 날이에요. 그게 서운함을 줄여 줍니다.',
+    '먼저 연락하는 쪽이 오늘은 유리해요. 짧은 안부면 충분합니다.',
+    '표현이 서툴러도 괜찮아요. 문자 한 줄이 마음을 전합니다.',
+    '상대의 말을 끝까지 듣는 게 오늘의 열쇠예요. 끊지 말고 들어보세요.',
+    '함께 먹는 한 끼가 관계를 부드럽게 만들어요. 메뉴는 가볍게 골라요.',
+    '기대를 조금 낮추면 편해지는 날이에요. 있는 그대로가 좋습니다.',
+    '좋아하는 마음을 숨기지 않아도 되는 날이에요. 한 번은 말해 보세요.',
+    '가족과의 통화가 생각보다 힘이 됩니다. 5분이면 충분해요.',
+    '사과할 일이 있다면 오늘이 좋아요. 짧게, 변명 없이.',
+    '약속 시간을 지키는 것만으로 신뢰가 쌓여요. 5분 먼저 도착해 보세요.',
+    '서운한 건 그날 말하는 게 좋아요. 쌓아 두면 더 커집니다.',
+    '함께 걷는 시간이 대화를 만들어요. 목적지 없이 걸어 보세요.',
+    '상대가 원하는 걸 한 번 더 물어보세요. 짐작보다 정확합니다.',
+    '혼자인 시간도 좋은 날이에요. 나를 챙기는 게 먼저입니다.'
+  ];
+
+  const ADVICE = [
+    '결정은 오후로 미뤄도 됩니다.',
+    '물 한 잔, 창밖 5분. 이 두 가지가 오늘을 바꿔요.',
+    '‘왜’를 한 번만 더 물어보세요.',
+    '정리 한 칸만 해 두면 내일이 가벼워집니다.',
+    '하루에 하나만 고르세요. 둘 다는 욕심이에요.',
+    '답장은 짧게, 대신 바로.',
+    '지금 하는 일 하나에만 집중해 보세요.',
+    '산책 10분을 일정에 넣어 두세요.',
+    '아끼는 물건 하나를 오늘 꺼내 쓰세요.',
+    '내일 할 일은 세 개까지만 적으세요.',
+    '누군가에게 고맙다고 먼저 말해 보세요.',
+    '잠들기 전 휴대폰을 조금 멀리 두세요.',
+    '오늘 산 것 중 하나는 내일 다시 보세요.',
+    '시작이 무거우면 5분만 해 보세요.',
+    '말하기 전에 한 번 숨을 고르세요.',
+    '잘한 일 하나를 스스로에게 말해 주세요.'
+  ];
+
+  const KEYWORDS = ['정리', '산책', '연락', '확인', '휴식', '집중', '대화', '저축', '정돈', '설렘',
+                    '회복', '도전', '용기', '인내', '감사', '기회', '균형', '시작', '마무리', '나눔'];
+
+  const TIMES = ['이른 아침 6~8시', '오전 9~11시', '점심 12~2시', '오후 3~5시', '저녁 6~8시', '밤 9~11시'];
+
+  const COLORS = [
+    { name: '크림 아이보리', hex: '#FFF6E8', tip: '양말이나 손수건으로 하나만' },
+    { name: '살구빛',       hex: '#FFD9B8', tip: '휴대폰 배경으로 잠깐' },
+    { name: '버터 옐로',    hex: '#FFE9A3', tip: '포스트잇 한 장' },
+    { name: '올리브 라임',  hex: '#DDEBA8', tip: '가방 속 파우치 하나' },
+    { name: '민트 그린',    hex: '#C5EFD9', tip: '머그컵 하나' },
+    { name: '스카이 블루',  hex: '#CDE7FF', tip: '메모지 색으로' },
+    { name: '라벤더',       hex: '#DED6FA', tip: '립밤·손크림 톤으로' },
+    { name: '로즈 핑크',    hex: '#FFD5E0', tip: '스티커 한 장' },
+    { name: '코코아 브라운', hex: '#D7BCA9', tip: '가죽 소품 하나' },
+    { name: '토마토 레드',  hex: '#FFB4A8', tip: '작은 키링 하나' },
+    { name: '바닐라 베이지', hex: '#F3E2C7', tip: '노트 표지 색으로' },
+    { name: '청록 아쿠아',  hex: '#BFEDEA', tip: '물병 하나' },
+    { name: '자두 퍼플',    hex: '#D3BFE8', tip: '이어폰 케이스로' },
+    { name: '머스터드',     hex: '#EFC96B', tip: '볼펜 한 자루' },
+    { name: '밀크 화이트',  hex: '#FBF7F1', tip: '손 닦는 수건으로' },
+    { name: '체리 레드',    hex: '#F79AA6', tip: '작은 리본 하나' }
+  ];
+
+  const SNACKS = [
+    { e: '🍙', n: '참치마요 삼각김밥', line: '한입에 든든, 오늘의 결정을 가볍게' },
+    { e: '🍜', n: '컵라면',           line: '따뜻한 국물이 긴장을 풀어 줘요' },
+    { e: '🥛', n: '초코우유',         line: '당충전이 필요할 때 딱' },
+    { e: '🍌', n: '바나나맛 우유',     line: '달콤함이 말랑한 기분을 만들어요' },
+    { e: '🍡', n: '핫바',             line: '한 손에 들고 다니기 좋은 행운' },
+    { e: '🍠', n: '군고구마',         line: '겨울 편의점 앞, 따뜻한 행운' },
+    { e: '🥟', n: '호떡',             line: '달콤한 씨앗 하나가 오늘의 복' },
+    { e: '🍱', n: '도시락',           line: '천천히 먹는 점심이 좋은 하루를 만들어요' },
+    { e: '🍟', n: '감자칩',           line: '바삭함으로 스트레스 한 번 깨기' },
+    { e: '🍫', n: '초코파이',         line: '나눠 먹으면 대화운이 같이 올라요' },
+    { e: '🍦', n: '아이스크림',       line: '추운 날의 반전, 기분 전환용' },
+    { e: '🧁', n: '마카롱',           line: '색이 예뻐서 기분이 먼저 좋아져요' },
+    { e: '🥤', n: '이온음료',         line: '물 대신 한 모금, 머리를 맑게' },
+    { e: '🍶', n: '요구르트',         line: '속을 편하게 하는 작은 선택' },
+    { e: '🥨', n: '츄러스',           line: '길게 이어지는 행운을 닮은 간식' },
+    { e: '☕', n: '핫초코',           line: '손을 녹이면 마음도 같이 풀려요' },
+    { e: '🌰', n: '군밤',             line: '한 알씩 집어 먹는 재미' },
+    { e: '🍢', n: '어묵',             line: '국물 한 모금이 오늘의 온기' },
+    { e: '🥪', n: '에그 샌드위치',     line: '든든하게 시작하면 오후가 편해요' },
+    { e: '🍓', n: '딸기우유',         line: '분홍색이 설렘을 데려와요' },
+    { e: '🍰', n: '카스텔라',         line: '커피 옆에 두면 대화가 길어져요' },
+    { e: '🌶️', n: '컵떡볶이',         line: '매콤함이 결단력을 올려요' },
+    { e: '🧇', n: '와플',             line: '격자무늬처럼 반듯한 하루' },
+    { e: '🍬', n: '알사탕',           line: '말이 막힐 때 하나, 대화의 윤활유' }
+  ];
+
+  /* ── 날짜 (한국 시간) ───────────────────────── */
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function todayKST() {
+    let y, m, d;
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date()).split('-');
+      y = +parts[0]; m = +parts[1]; d = +parts[2];
+    } catch (err) {
+      const now = new Date();
+      y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+    }
+    const wd = WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return {
+      ymd: '' + y + (m < 10 ? '0' : '') + m + (d < 10 ? '0' : '') + d,
+      short: m + '월 ' + d + '일 (' + wd + ')',
+      full: y + '년 ' + m + '월 ' + d + '일 ' + wd + '요일'
+    };
+  }
+
+  /* ── 시드 난수 — 같은 날 같은 띠면 항상 같은 결과 ── */
+  function hash32(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function makeRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), 1 | t);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gradeOf(s) {
+    if (s >= 90) return '아주 좋은 날';
+    if (s >= 80) return '좋은 날';
+    if (s >= 70) return '무난한 날';
+    if (s >= 62) return '차분한 날';
+    return '쉬어 가는 날';
+  }
+  function starsOf(s) {
+    const n = s >= 90 ? 5 : s >= 80 ? 4 : s >= 70 ? 3 : 2;
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function build(ymd) {
+    return ZODIAC.map((z, i) => {
+      const r = makeRng(hash32(ymd + '::' + z.key + '::' + i));
+      const pick = (arr) => arr[Math.floor(r() * arr.length)];
+      // 12띠가 같은 날 같은 색·간식만 받지 않도록 띠 순서만큼 돌려 고른다
+      const pickTurn = (arr) => arr[(Math.floor(r() * arr.length) + i) % arr.length];
+      const score = 55 + Math.floor(r() * 43);
+      const money = 55 + Math.floor(r() * 43);
+      const love = 55 + Math.floor(r() * 43);
+      return {
+        z: z,
+        score: score, money: money, love: love,
+        grade: gradeOf(score), stars: starsOf(score),
+        line: pick(TOTAL),
+        moneyLine: pick(MONEY),
+        loveLine: pick(LOVE),
+        advice: pick(ADVICE),
+        keyword: pickTurn(KEYWORDS),
+        color: pickTurn(COLORS),
+        snack: pickTurn(SNACKS),
+        time: pickTurn(TIMES)
+      };
+    });
+  }
+
+  /* ── 상태 ──────────────────────────────────── */
+  const LS_MINE = 'ggul_fortune_mine_v1';
+  const $ = (id) => document.getElementById(id);
+  let DATA = [];
+  let DAY = todayKST();
+  let mine = null;
+  let cur = null;
+
+  function readMine() {
+    try {
+      const v = localStorage.getItem(LS_MINE);
+      if (v === null) return null;
+      const n = parseInt(v, 10);
+      return (n >= 0 && n < ZODIAC.length) ? n : null;
+    } catch (e) { return null; }
+  }
+  function writeMine(i) {
+    try { localStorage.setItem(LS_MINE, String(i)); } catch (e) {}
+  }
+  function dropMine() {
+    try { localStorage.removeItem(LS_MINE); } catch (e) {}
+  }
+
+  const toastEl = $('ftToast');
+  let toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2000);
+  }
+
+  /* ── 띠 그리드 ──────────────────────────────── */
+  function buildGrid() {
+    const grid = $('zzGrid');
+    grid.innerHTML = '';
+    DATA.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'zz';
+      b.dataset.i = String(i);
+      b.setAttribute('aria-label', d.z.name + ' 오늘의 운세 보기');
+      b.innerHTML = '<span class="e" aria-hidden="true">' + d.z.e + '</span>' +
+                    '<span class="n">' + d.z.name + '</span>' +
+                    '<span class="sc">' + d.score + '점</span>';
+      b.addEventListener('click', () => select(i, true));
+      grid.appendChild(b);
+    });
+  }
+
+  function buildList() {
+    const wrap = $('allList');
+    wrap.innerHTML = '';
+    DATA.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lrow';
+      b.dataset.i = String(i);
+      b.innerHTML =
+        '<span class="le" aria-hidden="true">' + d.z.e + '</span>' +
+        '<span><span class="ln">' + d.z.name + ' <span class="lk">· ' + d.keyword + '</span></span></span>' +
+        '<span class="lv"><span class="lb" aria-hidden="true"><i style="width:' + d.score + '%"></i></span>' +
+        '<span class="ls">' + d.score + '</span></span>';
+      b.addEventListener('click', () => select(i, true));
+      wrap.appendChild(b);
+    });
+  }
+
+  function paintGrid() {
+    document.querySelectorAll('.zz').forEach((el) => {
+      const i = +el.dataset.i;
+      el.classList.toggle('on', cur === i);
+      const old = el.querySelector('.mine');
+      if (old) old.remove();
+      if (mine === i) {
+        const tag = document.createElement('span');
+        tag.className = 'mine';
+        tag.textContent = '내 띠';
+        el.appendChild(tag);
+      }
+      el.setAttribute('aria-pressed', cur === i ? 'true' : 'false');
+    });
+    document.querySelectorAll('.lrow').forEach((el) => {
+      el.classList.toggle('on', cur === +el.dataset.i);
+    });
+  }
+
+  /* ── 결과 그리기 ────────────────────────────── */
+  function renderResult(i) {
+    const d = DATA[i];
+    const card = $('resCard');
+    $('resFlag').style.background = d.color.hex;
+    $('resEmoji').textContent = d.z.e;
+    $('resName').textContent = d.z.name + ' · 오늘의 운세';
+    $('resDate').textContent = DAY.full + ' 기준';
+    $('resScore').textContent = d.score;
+    $('resStars').textContent = d.stars;
+    $('resGrade').textContent = d.grade;
+    $('resLine').textContent = d.line;
+    $('numMoney').textContent = d.money;
+    $('numLove').textContent = d.love;
+    $('lineMoney').textContent = d.moneyLine;
+    $('lineLove').textContent = d.loveLine;
+    $('barMoney').style.width = '0%';
+    $('barLove').style.width = '0%';
+    $('luckSwatch').style.background = d.color.hex;
+    $('luckColor').textContent = d.color.name;
+    $('luckColorTip').textContent = d.color.hex.toUpperCase() + ' · ' + d.color.tip;
+    $('luckSnackEmoji').textContent = d.snack.e;
+    $('luckSnack').textContent = d.snack.n;
+    $('luckSnackLine').textContent = d.snack.line;
+    $('luckTime').textContent = d.time;
+    $('resAdvice').textContent = d.advice;
+    card.hidden = false;
+    // 막대는 조금 늦게 채워 애니메이션
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        $('barMoney').style.width = d.money + '%';
+        $('barLove').style.width = d.love + '%';
+      });
+    });
+    paintMineLine(i);
+  }
+
+  function paintMineLine(i) {
+    const box = $('mineLine');
+    box.innerHTML = '';
+    if (mine === i) {
+      const s = document.createElement('span');
+      s.textContent = '⭐ 내 띠로 저장했어요 — 다음에 와도 이 띠의 오늘 운세가 먼저 보입니다.';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '저장 해제';
+      b.addEventListener('click', () => {
+        dropMine();
+        mine = null;
+        paintGrid();
+        paintMineLine(cur);
+        toast('내 띠 저장을 지웠어요');
+      });
+      box.appendChild(s);
+      box.appendChild(b);
+    } else {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '⭐ 이 띠를 내 띠로 저장';
+      b.addEventListener('click', () => {
+        mine = i;
+        writeMine(i);
+        paintGrid();
+        paintMineLine(i);
+        toast('⭐ ' + DATA[i].z.name + '를 내 띠로 저장했어요');
+      });
+      box.appendChild(b);
+      box.appendChild(document.createTextNode('내 띠를 저장하면 다음에 와도 바로 보여요.'));
+    }
+  }
+
+  function select(i, byUser) {
+    const changedMine = byUser && mine !== i;
+    cur = i;
+    if (byUser) {
+      mine = i;
+      writeMine(i);
+    }
+    renderResult(i);
+    paintGrid();
+    if (byUser) {
+      if (changedMine) toast('⭐ ' + DATA[i].z.name + '를 내 띠로 저장했어요');
+      const card = $('resCard');
+      const y = card.getBoundingClientRect().top + window.pageYOffset - 8;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+      if (typeof gtag === 'function') {
+        try { gtag('event', 'fortune_view', { zodiac: DATA[i].z.key, score: DATA[i].score }); } catch (e) {}
+      }
+    }
+  }
+
+  /* ── 내 띠 찾기 ────────────────────────────── */
+  function findZodiac() {
+    const el = $('yrInput');
+    const out = $('yrOut');
+    const v = (el.value || '').replace(/[^0-9]/g, '');
+    const y = parseInt(v, 10);
+    if (!y || y < 1900 || y > 2100) {
+      out.textContent = '태어난 해 네 자리를 넣어 주세요.';
+      out.style.color = '#B8402B';
+      return;
+    }
+    const idx = (((y - 4) % 12) + 12) % 12;
+    const z = ZODIAC[idx];
+    out.textContent = y + '년생은 ' + z.e + ' ' + z.name;
+    out.style.color = '#B8400F';
+    select(idx, true);
+  }
+
+  /* ── 공유 ──────────────────────────────────── */
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function pageBase() { return location.origin + location.pathname; }
+
+  function shareText() {
+    if (cur === null) return '오늘의 운세 — 내 띠만 누르면 총운·금전운·애정운';
+    const d = DATA[cur];
+    return d.z.e + ' ' + d.z.name + ' 오늘의 운세 — 총운 ' + d.score + '점 (' + d.grade + ')\n' +
+           '오늘의 키워드는 ‘' + d.keyword + '’, 행운 간식은 ' + d.snack.n + ' ' + d.snack.e + '\n' + pageBase();
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    const d = cur === null ? null : DATA[cur];
+    const title = d ? (d.z.e + ' ' + d.z.name + ' 오늘의 운세 ' + d.score + '점') : '오늘의 운세 — 12띠 총운·금전운·애정운';
+    const desc = d
+      ? ('오늘의 키워드는 ‘' + d.keyword + '’ · 행운 색 ' + d.color.name + ' · 행운 간식 ' + d.snack.n)
+      : '내 띠만 누르면 총운·금전운·애정운과 행운 색·행운 간식까지 바로 나와요.';
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: {
+          title: title,
+          description: desc,
+          imageUrl: 'https://gguldeal.kr/og-image.png',
+          link: { mobileWebUrl: pageBase(), webUrl: pageBase() }
+        },
+        buttons: [{ title: '내 띠 운세 보기', link: { mobileWebUrl: pageBase(), webUrl: pageBase() } }]
+      });
+      if (res && typeof res.catch === 'function') {
+        res.catch((err) => { if (window.console && console.warn) console.warn('[kakao share]', err); });
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function bindShare() {
+    document.querySelectorAll('.res-btns [data-act]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.act;
+        if (act === 'copy') {
+          copyText(shareText()).then((ok) => toast(ok ? '🔗 링크와 결과를 복사했어요' : '복사가 막혔어요'));
+          return;
+        }
+        if (act === 'kakao') {
+          if (shareKakao()) { toast('💬 카카오톡 공유 창을 열었어요'); return; }
+          // SDK가 없으면 공유 시트 → 복사 순으로
+        }
+        const text = shareText();
+        if (navigator.share) {
+          navigator.share({ title: '오늘의 운세 — 12띠', text: text, url: pageBase() }).catch(() => {});
+        } else {
+          copyText(text).then((ok) => toast(ok ? '📤 공유 문구를 복사했어요 — 붙여넣기!' : '복사가 막혔어요'));
+        }
+      });
+    });
+  }
+
+  /* ── 하루 갱신 ─────────────────────────────── */
+  function refreshDay(keepSelection) {
+    DAY = todayKST();
+    DATA = build(DAY.ymd);
+    $('ftDay').textContent = DAY.short;
+    $('ftMeta').textContent = DAY.full + ' 기준 · 매일 한국 시간 자정에 새로 바뀝니다';
+    buildGrid();
+    buildList();
+    paintGrid();
+    if (keepSelection && cur !== null) {
+      renderResult(cur);
+    }
+  }
+
+  function start() {
+    mine = readMine();
+    cur = mine;
+    refreshDay(false);
+    if (cur === null) {
+      // 저장된 띠가 없으면 안내만 하고, 결과는 첫 탭에
+      $('resCard').hidden = true;
+    } else {
+      renderResult(cur);
+    }
+    bindShare();
+    $('resOpen').addEventListener('click', () => {
+      $('pickCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('yrBtn').addEventListener('click', findZodiac);
+    $('yrInput').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') { ev.preventDefault(); findZodiac(); }
+    });
+    // 자정이 지나면 자동 갱신
+    setInterval(() => {
+      const d = todayKST();
+      if (d.ymd !== DAY.ymd) refreshDay(true);
+    }, 60000);
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
