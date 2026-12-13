@@ -1046,7 +1046,7 @@
       <span class="share-cap">오늘 꿀딜 챙겼다면</span>
     </div>
     <div class="share-btns">
-      <button type="button" class="s-kakao" data-share="native"><span class="s-ico" aria-hidden="true">💬</span>카톡·더보기</button>
+      <button type="button" class="s-kakao" data-share="kakao"><span class="s-ico" aria-hidden="true">💬</span>카톡 공유</button>
       <a class="s-threads" data-share="threads" href="https://www.threads.net/intent/post?text=%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%A8%B9%EA%B1%B0%EB%A6%AC%20%26%20%EA%BF%80%EB%94%9C" target="_blank" rel="noopener noreferrer"><span class="s-ico" aria-hidden="true">🧵</span>스레드</a>
       <a class="s-x" data-share="x" href="https://twitter.com/intent/tweet?text=%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%A8%B9%EA%B1%B0%EB%A6%AC%20%26%20%EA%BF%80%EB%94%9C" target="_blank" rel="noopener noreferrer">X에 공유</a>
       <button type="button" class="s-copy" data-share="copy"><span class="s-ico" aria-hidden="true">🔗</span>링크 복사</button>
@@ -1162,6 +1162,8 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 🔔 현재 페이지 공유하기 + #생활 볼거리 태그 이동 */
 (() => {
@@ -1176,6 +1178,37 @@
   };
   const pageUrl = () => location.href.split('#')[0];
   const TITLE = '오늘의 먹거리 & 꿀딜 — 편의점 1+1·2+1 한눈에';
+
+  // ── 카카오톡 공유 (카카오 JavaScript SDK v2) ──
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const KAKAO_SHARE = {
+    objectType: 'feed',
+    content: {
+      title: '오늘의 먹거리 & 꿀딜 | 편의점 4사 1+1·2+1 모음',
+      description: 'CU·GS25·세븐일레븐·이마트24 행사부터 다이소 품절템·무료 앱테크까지 한눈에!',
+      imageUrl: 'https://gguldeal.kr/og-image.png',
+      link: { mobileWebUrl: 'https://gguldeal.kr/', webUrl: 'https://gguldeal.kr/' }
+    },
+    buttons: [{ title: '꿀딜 바로 보기', link: { mobileWebUrl: 'https://gguldeal.kr/', webUrl: 'https://gguldeal.kr/' } }]
+  };
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareToKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault(KAKAO_SHARE);
+      if (res && typeof res.catch === 'function') {
+        res.catch((err) => { if (window.console && console.warn) console.warn('[kakao share]', err); });
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
   const TEXT = '편의점 4사 1+1·2+1 6,000여 개를 개당 가격으로 비교해 주는 꿀딜. 오늘 뭐 살지 3초 만에 확인!';
 
   function copy(text) {
@@ -1221,8 +1254,9 @@
         copy(url).then((ok) => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
         return;
       }
-      // 카톡·더보기 — Web Share API, 안 되면 링크 복사
+      // 카톡 공유 — 카카오 SDK, SDK를 못 쓰면(로드 실패 등) Web Share API → 링크 복사
       ev.preventDefault();
+      if (shareToKakao()) return;
       if (navigator.share) {
         navigator.share({ title: TITLE, text: TEXT, url }).catch(() => { /* 사용자가 닫은 경우 */ });
       } else {
