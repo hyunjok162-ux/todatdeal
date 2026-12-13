@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1초 밸런스게임 — 붕어빵 팥 vs 슈크림, 10문제로 취향 확인 | 꿀딜</title>
+<meta name="description" content="붕어빵 팥 vs 슈크림, 편의점 1+1 음료 vs 과자, 겨울 아이스 아메리카노 vs 핫 아메리카노 — 10문제를 1초에 탭하면 바로 결과 비율이 나오는 밸런스게임. 결과 저장과 공유, 취향 유형까지.">
+<meta name="theme-color" content="#FF5E3A">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/balance-game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1초 밸런스게임 — 10문제로 취향 확인">
+<meta property="og:description" content="붕어빵 팥 vs 슈크림부터 크리스마스 집콕 vs 나들이까지. 탭하면 바로 결과 비율.">
+<meta property="og:url" content="https://gguldeal.kr/plus/balance-game/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  .bg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 900; color: var(--sub); }
+  .bg-top b { color: #C1390F; font-variant-numeric: tabular-nums; }
+  .bg-prog { position: relative; height: 9px; border-radius: 999px; background: #F3E3D8; overflow: hidden; }
+  .bg-prog i { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF9500, #FF5E3A); transition: width .25s ease; }
+  .qcard { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #FFFDF9; }
+  .qcard .qq { font-size: 14px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.4; }
+  .qcard .qs { font-size: 11px; font-weight: 900; color: var(--sub); }
+  .duel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 6px; }
+  .duel button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 12px 6px; border-radius: 12px; border: 1.5px solid var(--line); background: #FFFFFF;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; color: #6B4426; line-height: 1.3; cursor: pointer; word-break: keep-all;
+  }
+  .duel button .e { font-size: 20px; line-height: 1; }
+  .duel .vs { display: flex; align-items: center; font-size: 10.5px; font-weight: 900; color: #C9A48F; }
+  .duel button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6A57C; color: #B8400F; box-shadow: 0 3px 10px rgba(255,94,58,.14); }
+  .duel button:active { transform: scale(0.98); }
+  .bar2 { display: flex; height: 22px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #F7EDE6; }
+  .bar2 .a, .bar2 .b { display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap; transition: width .3s ease; }
+  .bar2 .a { background: linear-gradient(90deg, #FF9500, #FF7043); }
+  .bar2 .b { background: linear-gradient(90deg, #4E7CF6, #3557C7); }
+  .pickline { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 900; color: var(--sub); }
+  .pickline .me { color: #B8400F; }
+  .qcard.done { border-color: #F6C6A8; }
+  .sum { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 13px; border: 1.5px solid #F6D8C2; background: #FFF8F1; }
+  .sum .type { font-size: 17px; font-weight: 900; letter-spacing: -0.3px; color: #B8400F; }
+  .sum .sub { font-size: 12.5px; font-weight: 800; color: var(--sub); }
+  .sum .desc { font-size: 13px; }
+  .sum .cnt { font-size: 12px; font-weight: 900; color: #17672F; }
+  .btn-row.tight { margin-top: 4px; }
+  .reset-btn { font-family: inherit; font-size: 12px; font-weight: 900; color: var(--sub); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .xlink { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .xlink a { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line); background: #FFFDF9; text-decoration: none; border-bottom: 1px solid var(--line) !important; }
+  .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
+  .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+  .friend { display: none; padding: 9px 11px; border-radius: 11px; background: #EFF5FF; border: 1px solid #D3E2FB; color: #1B4F9C; font-size: 12.5px; font-weight: 800; }
+  .friend.on { display: block; }
+  @media (prefers-color-scheme: dark) {
+    .bg-prog { background: #433025; }
+    .qcard { background: #2E1F17; border-color: #4A3427; }
+    .qcard .qq { color: #FFE6D5; }
+    .duel button { background: #241710; border-color: #4A3427; color: #FFD9C2; }
+    .duel button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #A4623F; color: #FFB68E; }
+    .bar2 { background: #3A2A20; border-color: #4A3427; }
+    .sum { background: #33231A; border-color: #5A3D2B; }
+    .sum .type { color: #FFB68E; }
+    .sum .desc { color: #EBD2C2; }
+    .sum .cnt { color: #A8E7CE; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .xlink a { background: #2E1F17; border-color: #4A3427; }
+    .xlink a b { color: #FFD9C2; }
+    .xlink a small { color: #C9A48F; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .friend { background: #1D2A44; border-color: #33477A; color: #CFE0FF; }
+  }
+</style>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<a class="ka-bar" href="https://pf.kakao.com/_xhdxcxmX/friend" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 꿀딜편의점할인 추가"><span class="ka-ico" aria-hidden="true">💬</span>카톡 채널 추가하고 꿀딜 소식 받기</a>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#1초밸런스게임</a></p>
+  <h1 class="ptitle">1초 밸런스게임<br>당신의 선택은?</h1>
+  <p class="plead">붕어빵 팥이냐 슈크림이냐. 고민할 필요 없이 <b>끌리는 쪽을 탭</b>하면 바로 결과 비율이 나옵니다. 10문제면 30초, 결과는 이 기기에 저장돼요.</p>
+  <p class="pmeta">총 10문제 · 정답 없음 · 2026년 12월 기준</p>
+
+  <p class="friend" id="friendBox"></p>
+
+  <section class="card">
+    <div class="bg-top">
+      <span>참여 <b id="bgDone">0</b> / 10</span>
+      <button type="button" class="reset-btn" id="bgReset">처음부터</button>
+    </div>
+    <div class="bg-prog" aria-hidden="true"><i id="bgProg"></i></div>
+    <div id="qwrap" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <p class="muted" style="margin:2px 0 0;">비율은 <b>꿀딜이 정한 재미용 기준값</b>에 이 기기에서 고른 표를 더해 계산합니다. 전국 투표 결과가 아니에요. 친구에게 공유하면 친구 결과와 나란히 볼 수 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="sum" id="sumBox">
+      <span class="sub">내 선택 요약</span>
+      <span class="type" id="sumType">아직 시작 전</span>
+      <span class="desc" id="sumDesc">문제를 하나씩 눌러 보면 취향 유형이 나옵니다.</span>
+      <span class="cnt" id="sumCnt"></span>
+    </div>
+    <div class="share-row">
+      <button type="button" data-share="result">📤 결과 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+  </section>
+
+  <!-- ── 게임 설명 ─────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">1</span>이 게임, 이렇게 쓰면 재밌습니다</h2>
+    <p>밸런스게임은 <b>정답이 없는 두 선택지 중 하나를 고르는 것</b>만으로 대화가 시작되는 놀이입니다. 준비물도, 시간도 필요 없어서 밥 먹을 때·이동할 때·단체 채팅방에서 쓰기 좋아요.</p>
+    <ul>
+      <li><b>밥 메뉴 정할 때</b> — “치킨 후라이드 vs 양념”으로 시작해 메뉴를 정하면, 서로 눈치 보는 시간이 줄어듭니다.</li>
+      <li><b>단체 채팅방</b> — 결과를 공유하면 각자 고른 답이 모입니다. ‘다수 의견’을 확인하는 용도로 딱 좋아요.</li>
+      <li><b>아이와 대화할 때</b> — 붕어빵 머리부터 vs 꼬리부터 같은 질문은 정답이 없어서 아이가 편하게 말합니다.</li>
+      <li><b>모임에서 처음 만난 사람과</b> — 취향 질문은 나이·직업을 묻지 않아도 대화가 이어집니다.</li>
+    </ul>
+    <div class="note tip"><b>규칙은 하나.</b> 고민하지 말고 <b>1초 안에</b> 누르세요. 고민해서 고른 답보다 ‘본능’이 더 재밌습니다.</div>
+  </section>
+
+  <!-- ── 결과 유형 ─────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">2</span>결과 유형은 이렇게 읽습니다</h2>
+    <p>10문제를 다 고르면 위 요약 카드에 유형이 나옵니다. 왼쪽(주황) 선택을 많이 고를수록 ‘내 취향이 확실한 쪽’, 오른쪽(파랑)을 많이 고를수록 ‘새로움을 먼저 시도하는 쪽’으로 읽습니다. 물론 재미용이니 너무 진지하게 받아들이지 마세요.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>왼쪽 선택</th><th>유형</th><th>이런 사람</th></tr>
+        </thead>
+        <tbody>
+          <tr class="win"><td class="num">8~10</td><td>찐 취향파</td><td>좋아하는 게 분명하고, 남이 뭐라 해도 내 입맛대로. 메뉴 고를 때 제일 빠름.</td></tr>
+          <tr><td class="num">6~7</td><td>내 취향 확실파</td><td>취향은 있지만 새로움도 열려 있음. 추천은 하되 강요는 안 함.</td></tr>
+          <tr><td class="num">4~5</td><td>균형 중도파</td><td>상황 따라 갈아타는 타입. 모임에서 의견 조율을 잘함.</td></tr>
+          <tr><td class="num">2~3</td><td>새로움 추구파</td><td>안 가 본 쪽, 안 먹어 본 쪽을 먼저 시도. 신제품 리뷰 담당.</td></tr>
+          <tr><td class="num">0~1</td><td>반대편 탐험가</td><td>늘 반대쪽을 골라 봄. 취향이 아니라 ‘호기심’으로 움직이는 사람.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── 질문 더 만들기 ────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">3</span>질문 하나 더 만들고 싶다면</h2>
+    <p>좋은 밸런스게임 질문에는 공통점이 있습니다. 두 선택지가 <b>비슷한 무게</b>여야 하고, <b>설명 없이 이해</b>돼야 하며, <b>정답이 없어야</b> 합니다.</p>
+    <ul>
+      <li><b>무게를 맞춘다</b> — “치킨 vs 샐러드”는 답이 정해진 느낌이라 재미가 없습니다. “후라이드 vs 양념”처럼 둘 다 좋아 보여야 고민이 생깁니다.</li>
+      <li><b>구체적으로</b> — “여행 vs 집”보다 “비행기 3시간 vs 기차 6시간”이 대화를 만듭니다.</li>
+      <li><b>판단을 피한다</b> — 사람을 평가하는 질문(누가 더 예쁜가)은 분위기를 망칩니다. 음식·습관·돈 쓰는 방식처럼 가벼운 주제가 안전합니다.</li>
+    </ul>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">4</span>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>결과 비율은 실제 투표인가요?</summary>
+      <div class="ans">아닙니다. 이 페이지는 서버 없이 동작하는 <b>혼자 하는 게임</b>이라, 비율은 ‘꿀딜이 정한 재미용 기준값 + 이 기기에서 고른 표’로 계산합니다. 전국 사용자 투표가 아니에요. 대신 <b>결과 공유</b>를 누르면 내 점수가 담긴 링크가 만들어져, 친구가 열었을 때 내 결과와 자기 결과를 나란히 볼 수 있습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>선택을 바꾸면 어떻게 되나요?</summary>
+      <div class="ans">언제든 바꿀 수 있습니다. 같은 문제에서 다른 쪽을 누르면 마지막 선택으로 덮어써지고, 요약·비율도 바로 다시 계산됩니다. ‘처음부터’를 누르면 이 기기의 기록이 지워집니다.</div>
+    </details>
+    <details class="faq">
+      <summary>기록이 저장되나요? 다른 기기에서도 보이나요?</summary>
+      <div class="ans">이 브라우저에만 저장됩니다(로컬 저장소). 앱·브라우저 기록을 지우거나 시크릿 모드로 열면 사라지고, 다른 기기와 자동으로 동기화되지 않습니다. 계정도, 개인정보 입력도 필요 없습니다.</div>
+    </details>
+    <details class="faq">
+      <summary>질문을 더 넣어 달라고 할 수 있나요?</summary>
+      <div class="ans">좋습니다. 재미있는 질문이 있으면 <a href="/contact.html">문의하기</a>로 보내 주세요. 다만 특정 개인·집단을 평가하거나 비하하는 질문은 넣지 않습니다.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2># 더보기 · 생활 볼거리</h2>
+    <div class="xlink">
+      <a href="/plus/free-deals/"><b>🎁 #무료쿠폰·앱테크</b><small>오늘 챙길 포인트</small></a>
+      <a href="/plus/hot-items/"><b>🧴 #다이소·올영품절템</b><small>12월 품절대란</small></a>
+      <a href="/plus/ott-top10/"><b>📺 #오늘OTT순위</b><small>넷플·티빙·쿠팡 TOP 10</small></a>
+      <a href="/"><b>🛒 오늘의 꿀딜</b><small>편의점 1+1·2+1</small></a>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/">오늘의 행사 보기</a>
+      <a class="btn ghost" href="/plus/ott-top10/">오늘 볼 것 고르기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/balance-game/" class="on">밸런스게임</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 이 게임은 재미로 즐기는 콘텐츠입니다.</span>
+  <span class="fdisc">선택 기록은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 쿠키·광고에 대한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</span>
+</footer>
+
+<script>
+/* ⚖️ 1초 밸런스게임 */
+(() => {
+  const QS = [
+    { id: 'q1',  label: '붕어빵',        q: '붕어빵, 하나만 고른다면?',            a: { e: '🥮', t: '팥' },        b: { e: '🍮', t: '슈크림' },        base: [62, 38] },
+    { id: 'q2',  label: '1+1',          q: '편의점 1+1, 최애는?',                a: { e: '🥤', t: '음료' },      b: { e: '🍪', t: '과자' },          base: [54, 46] },
+    { id: 'q3',  label: '겨울 아메리카노', q: '영하 5도, 아메리카노는?',             a: { e: '🧊', t: '아이스' },    b: { e: '☕', t: '핫' },            base: [47, 53] },
+    { id: 'q4',  label: '치킨',          q: '치킨 한 마리, 딱 하나만?',             a: { e: '🍗', t: '후라이드' },  b: { e: '🌶', t: '양념' },          base: [58, 42] },
+    { id: 'q5',  label: '민트초코',      q: '민트초코, 당신은?',                   a: { e: '🌿', t: '찬성' },      b: { e: '🚫', t: '반대' },          base: [41, 59] },
+    { id: 'q6',  label: '붕어빵 순서',   q: '붕어빵은 어디부터 먹나요?',            a: { e: '🐟', t: '머리부터' },  b: { e: '🎏', t: '꼬리부터' },      base: [67, 33] },
+    { id: 'q7',  label: '편의점 야식',   q: '밤 11시 편의점, 손에 드는 건?',        a: { e: '🍜', t: '컵라면' },    b: { e: '🍙', t: '삼각김밥+도시락' }, base: [56, 44] },
+    { id: 'q8',  label: '겨울 간식',     q: '겨울 길거리 간식, 하나만?',            a: { e: '🍠', t: '군고구마' },  b: { e: '🥞', t: '호떡' },          base: [49, 51] },
+    { id: 'q9',  label: '크리스마스',    q: '크리스마스, 어떻게 보낼까요?',         a: { e: '🏠', t: '집콕' },      b: { e: '🎡', t: '나들이' },        base: [44, 56] },
+    { id: 'q10', label: '연말 선물',     q: '연말 선물, 어느 쪽이 좋나요?',         a: { e: '🎁', t: '직접 고른 선물' }, b: { e: '💳', t: '상품권·현금' }, base: [52, 48] }
+  ];
+  const KEY = 'ggul_balance_v1';
+  const wrap = document.getElementById('qwrap');
+  if (!wrap) return;
+
+  let picks = {};
+  try { picks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { picks = {}; }
+
+  const doneEl = document.getElementById('bgDone');
+  const progEl = document.getElementById('bgProg');
+  const sumType = document.getElementById('sumType');
+  const sumDesc = document.getElementById('sumDesc');
+  const sumCnt = document.getElementById('sumCnt');
+
+  const TYPES = [
+    { min: 8, name: '찐 취향파',      desc: '좋아하는 게 분명한 사람. 메뉴 고르는 속도가 가장 빠르고, 남의 취향에 흔들리지 않아요.' },
+    { min: 6, name: '내 취향 확실파', desc: '취향은 확실하지만 새로운 것도 열려 있는 타입. 추천은 하되 강요하지 않는 쪽.' },
+    { min: 4, name: '균형 중도파',    desc: '그날 기분과 상황에 따라 갈아타는 타입. 모임에서 의견을 조율하는 역할을 맡기 좋아요.' },
+    { min: 2, name: '새로움 추구파',  desc: '안 가 본 쪽, 안 먹어 본 쪽을 먼저 시도하는 사람. 신제품은 늘 이쪽이 먼저 삽니다.' },
+    { min: 0, name: '반대편 탐험가',  desc: '늘 반대쪽을 골라 보는 호기심형. 취향보다 “궁금해서” 움직이는 타입이에요.' }
+  ];
+
+  function pct(q) {
+    const pick = picks[q.id];
+    let a = q.base[0], b = q.base[1];
+    if (pick === 'a') a += 1;
+    if (pick === 'b') b += 1;
+    const t = a + b;
+    return [Math.round(a / t * 100), Math.round(b / t * 100)];
+  }
+
+  function paintSummary() {
+    const answered = QS.filter(q => picks[q.id]).length;
+    const aCount = QS.filter(q => picks[q.id] === 'a').length;
+    doneEl.textContent = answered;
+    progEl.style.width = (answered / QS.length * 100) + '%';
+
+    if (answered === 0) {
+      sumType.textContent = '아직 시작 전';
+      sumDesc.textContent = '문제를 하나씩 눌러 보면 취향 유형이 나옵니다.';
+      sumCnt.textContent = '';
+      return;
+    }
+    if (answered < 5) {
+      sumType.textContent = '진행 중';
+      sumDesc.textContent = '5문제를 넘기면 취향 유형이 나옵니다. 지금까지는 ' + (picksMoreLeft(aCount, answered) ? '왼쪽' : '오른쪽') + ' 쪽이 조금 많아요.';
+      sumCnt.textContent = '10문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount) + ' (남은 ' + (10 - answered) + '문제)';
+      return;
+    }
+    const t = TYPES.find(x => aCount >= x.min) || TYPES[TYPES.length - 1];
+    sumType.textContent = t.name;
+    sumDesc.textContent = t.desc;
+    sumCnt.textContent = '10문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount)
+      + (answered < 10 ? ' (남은 ' + (10 - answered) + '문제)' : ' · 완료!');
+  }
+
+  function picksMoreLeft(aCount, answered) { return aCount * 2 >= answered; }
+
+  function paintCard(q, card) {
+    const pick = picks[q.id];
+    const [pa, pb] = pct(q);
+    card.classList.toggle('done', !!pick);
+    card.querySelector('.bar2').innerHTML =
+      '<span class="a" style="width:' + pa + '%">' + pa + '%</span>' +
+      '<span class="b" style="width:' + pb + '%">' + pb + '%</span>';
+    const line = card.querySelector('.pickline');
+    line.innerHTML = pick
+      ? '<span class="me">내 선택 · ' + (pick === 'a' ? q.a.t : q.b.t) + '</span><span>다시 눌러 바꿀 수 있어요</span>'
+      : '<span>아직 고르지 않음</span><span>1초 안에!</span>';
+    card.querySelectorAll('.duel button').forEach(btn => {
+      btn.classList.toggle('on', btn.dataset.v === pick);
+    });
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
+  }
+
+  QS.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.dataset.id = q.id;
+    card.innerHTML =
+      '<span class="qs">Q' + (i + 1) + ' · ' + q.label + '</span>' +
+      '<span class="qq">' + q.q + '</span>' +
+      '<div class="duel">' +
+        '<button type="button" data-v="a"><span class="e" aria-hidden="true">' + q.a.e + '</span>' + q.a.t + '</button>' +
+        '<span class="vs">VS</span>' +
+        '<button type="button" data-v="b"><span class="e" aria-hidden="true">' + q.b.e + '</span>' + q.b.t + '</button>' +
+      '</div>' +
+      '<div class="bar2" aria-hidden="true"></div>' +
+      '<div class="pickline"></div>';
+    card.querySelectorAll('.duel button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        picks[q.id] = btn.dataset.v;
+        save();
+        paintCard(q, card);
+        paintSummary();
+      });
+    });
+    wrap.appendChild(card);
+    paintCard(q, card);
+  });
+  paintSummary();
+
+  document.getElementById('bgReset').addEventListener('click', () => {
+    picks = {};
+    save();
+    QS.forEach(q => {
+      const card = wrap.querySelector('.qcard[data-id="' + q.id + '"]');
+      if (card) paintCard(q, card);
+    });
+    paintSummary();
+  });
+
+  /* 친구 결과 비교 — 공유 링크의 ?r=A7B3 을 읽는다 */
+  (() => {
+    const m = new URLSearchParams(location.search).get('r');
+    const box = document.getElementById('friendBox');
+    if (!m) return;
+    const ma = m.match(/^A(\d{1,2})B(\d{1,2})$/i);
+    if (!ma) return;
+    box.textContent = '👀 친구는 왼쪽 ' + ma[1] + '개 · 오른쪽 ' + ma[2] + '개를 골랐어요. 나는 몇 개일까요?';
+    box.classList.add('on');
+  })();
+
+  /* 공유 */
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(40,22,12,.95);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+  document.body.appendChild(box);
+  let t = null;
+  const toast = (msg) => { box.textContent = msg; box.style.opacity = '1'; clearTimeout(t); t = setTimeout(() => { box.style.opacity = '0'; }, 1900); };
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea'); ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-1000px'; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+
+  document.querySelectorAll('[data-share]').forEach(el => {
+    el.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      const base = location.href.split('?')[0].split('#')[0];
+      if (el.dataset.share === 'copy') {
+        copy(base).then(ok => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요'));
+        return;
+      }
+      const answered = QS.filter(q => picks[q.id]).length;
+      const aCount = QS.filter(q => picks[q.id] === 'a').length;
+      const bCount = answered - aCount;
+      const code = 'A' + aCount + 'B' + bCount;
+      const url = base + '?r=' + code;
+      const typeName = answered < 5 ? '진행 중' : (TYPES.find(x => aCount >= x.min) || TYPES[TYPES.length - 1]).name;
+      const text = answered
+        ? '나는 10문제 중 왼쪽 ' + aCount + ' · 오른쪽 ' + bCount + ' — “' + typeName + '”. 너는?'
+        : '1초 밸런스게임 — 붕어빵 팥 vs 슈크림, 너는?';
+      if (navigator.share) {
+        navigator.share({ title: '1초 밸런스게임 — 당신의 선택은?', text, url }).catch(() => {});
+      } else {
+        copy(text + ' ' + url).then(ok => toast(ok ? '🔗 결과 복사 완료 — 붙여넣기!' : '복사가 막혔어요'));
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

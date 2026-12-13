@@ -582,6 +582,41 @@
   .site-foot .foot-disc { margin-top: 7px; opacity: 0.92; line-height: 1.65; word-break: keep-all; }
   .site-foot .foot-disc a { color: #B8400F; font-weight: 900; text-decoration: underline; }
 
+  /* ── 🔔 현재 페이지 공유하기 + #생활 볼거리 태그 (푸터 위) ── */
+  .share-card { gap: 9px; }
+  .share-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .share-title { margin: 0; font-size: 13.5px; font-weight: 900; letter-spacing: -0.2px; }
+  .share-cap { font-size: 10.5px; font-weight: 900; color: var(--sub); white-space: nowrap; }
+  .share-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .share-btns a, .share-btns button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 9px 3px; border-radius: 12px; border: 1px solid var(--line);
+    background: #FFF8F1; color: #6B4426; font-family: inherit; font-size: 11px; font-weight: 900;
+    line-height: 1.15; cursor: pointer; text-decoration: none;
+  }
+  .share-btns .s-ico { font-size: 16px; line-height: 1; }
+  .share-btns .s-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+  .share-btns .s-threads { background: #1C1C1C; border-color: #1C1C1C; color: #FFFFFF; }
+  .share-btns .s-x { background: #111111; border-color: #111111; color: #FFFFFF; }
+  .share-btns .s-copy { background: #FFF1E6; border-color: var(--line); color: #B8400F; }
+  .share-btns :active { transform: scale(0.97); }
+
+  .plus-card { gap: 9px; }
+  .plus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .plus-tile {
+    display: flex; align-items: flex-start; gap: 7px; min-height: 46px;
+    padding: 8px 9px; border-radius: 12px; text-align: left;
+    background: #FFFDF9; border: 1px solid var(--line); text-decoration: none;
+    font-family: inherit; cursor: pointer; color: var(--ink);
+  }
+  .plus-tile .tg-ico { font-size: 15px; line-height: 1.25; flex: none; }
+  .plus-tile .tg-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .plus-tile b { font-size: 12px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.25; word-break: keep-all; }
+  .plus-tile small { font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.25; word-break: keep-all; }
+  .plus-tile.new { background: linear-gradient(135deg, #FFF3E6, #FFFBF4); border-color: #F6C6A8; }
+  .plus-tile.new b { color: #B8400F; }
+  .plus-tile:active { transform: scale(0.98); }
+
   /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
   .seo-card { gap: 9px; }
   .seo-group { display: flex; flex-direction: column; gap: 5px; }
@@ -675,6 +710,14 @@
     .tips-list li { color: #DDC0AE; }
     .tips-more { color: #FFB68E; background: #33231A; border-color: #4A3128; }
     .site-foot .fnav a { color: #FFB68E; }
+    .share-btns a, .share-btns button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .share-btns .s-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+    .share-btns .s-threads, .share-btns .s-x { background: #ECECEC; border-color: #ECECEC; color: #111111; }
+    .share-btns .s-copy { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .plus-tile { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .plus-tile small { color: #C9A48F; }
+    .plus-tile.new { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
+    .plus-tile.new b { color: #FFB68E; }
   }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
@@ -953,6 +996,40 @@
     <a class="tips-more" href="guide.html">자세한 활용 가이드 · FAQ 보기 →</a>
   </div>
 
+  <!-- 🔔 현재 페이지 공유하기 -->
+  <section class="card share-card" aria-label="현재 페이지 공유하기">
+    <div class="share-head">
+      <h2 class="share-title">🔔 이 페이지, 친구에게 공유하기</h2>
+      <span class="share-cap">오늘 꿀딜 챙겼다면</span>
+    </div>
+    <div class="share-btns">
+      <button type="button" class="s-kakao" data-share="native"><span class="s-ico" aria-hidden="true">💬</span>카톡·더보기</button>
+      <a class="s-threads" data-share="threads" href="https://www.threads.net/intent/post?text=%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%A8%B9%EA%B1%B0%EB%A6%AC%20%26%20%EA%BF%80%EB%94%9C" target="_blank" rel="noopener noreferrer"><span class="s-ico" aria-hidden="true">🧵</span>스레드</a>
+      <a class="s-x" data-share="x" href="https://twitter.com/intent/tweet?text=%EC%98%A4%EB%8A%98%EC%9D%98%20%EB%A8%B9%EA%B1%B0%EB%A6%AC%20%26%20%EA%BF%80%EB%94%9C" target="_blank" rel="noopener noreferrer"><span class="s-ico" aria-hidden="true">𝕏</span>X에 공유</a>
+      <button type="button" class="s-copy" data-share="copy"><span class="s-ico" aria-hidden="true">🔗</span>링크 복사</button>
+    </div>
+  </section>
+
+  <!-- # 더보기 · 생활 볼거리 태그 -->
+  <nav class="card plus-card" aria-label="생활 볼거리 태그 메뉴">
+    <div class="card-head">
+      <h2 class="card-title"># 더보기 · 생활 볼거리</h2>
+      <span class="hint">태그로 바로가기</span>
+    </div>
+    <div class="plus-grid">
+      <a class="plus-tile new" href="/plus/free-deals/"><span class="tg-ico" aria-hidden="true">🎁</span><span class="tg-txt"><b>#무료쿠폰·앱테크</b><small>오늘 챙길 포인트</small></span></a>
+      <a class="plus-tile new" href="/plus/hot-items/"><span class="tg-ico" aria-hidden="true">🧴</span><span class="tg-txt"><b>#다이소·올영품절템</b><small>12월 품절대란</small></span></a>
+      <a class="plus-tile new" href="/plus/ott-top10/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#오늘OTT순위</b><small>넷플·티빙·쿠팡</small></span></a>
+      <a class="plus-tile new" href="/plus/balance-game/"><span class="tg-ico" aria-hidden="true">⚖️</span><span class="tg-txt"><b>#1초밸런스게임</b><small>탭하면 바로 결과</small></span></a>
+      <a class="plus-tile" href="/top/"><span class="tg-ico" aria-hidden="true">🏆</span><span class="tg-txt"><b>#가성비TOP</b><small>이번 달 최저가</small></span></a>
+      <button type="button" class="plus-tile" data-jump-tab="cal"><span class="tg-ico" aria-hidden="true">📅</span><span class="tg-txt"><b>#요일별꿀딜</b><small>오늘 무슨 요일?</small></span></button>
+      <a class="plus-tile" href="/apps/"><span class="tg-ico" aria-hidden="true">📱</span><span class="tg-txt"><b>#편의점앱모음</b><small>4사 앱 쿠폰</small></span></a>
+      <a class="plus-tile" href="/guide.html"><span class="tg-ico" aria-hidden="true">🔎</span><span class="tg-txt"><b>#재고확인팁</b><small>헛걸음 줄이기</small></span></a>
+      <a class="plus-tile" href="/night/"><span class="tg-ico" aria-hidden="true">🍜</span><span class="tg-txt"><b>#5천원야식</b><small>야식 조합</small></span></a>
+      <a class="plus-tile" href="/compare/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#브랜드교차비교</b><small>같은 상품 비교</small></span></a>
+    </div>
+  </nav>
+
   <footer class="site-foot">
     <nav class="fnav" aria-label="사이트 안내">
       <a href="guide.html">이용 가이드</a>
@@ -991,6 +1068,88 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<script>
+/* 🔔 현재 페이지 공유하기 + #생활 볼거리 태그 이동 */
+(() => {
+  const host = document.getElementById('toast');
+  let timer = null;
+  const toast = (msg) => {
+    if (!host) return;
+    host.textContent = msg;
+    host.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => host.classList.remove('on'), 1900);
+  };
+  const pageUrl = () => location.href.split('#')[0];
+  const TITLE = '오늘의 먹거리 & 꿀딜 — 편의점 1+1·2+1 한눈에';
+  const TEXT = '편의점 4사 1+1·2+1 6,000여 개를 개당 가격으로 비교해 주는 꿀딜. 오늘 뭐 살지 3초 만에 확인!';
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacy(text));
+    }
+    return Promise.resolve(legacy(text));
+  }
+  function legacy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  // 스레드·X 인텐트 링크에 지금 페이지 주소를 붙인다
+  const enc = (s) => encodeURIComponent(s);
+  const url = pageUrl();
+  const th = document.querySelector('[data-share="threads"]');
+  const x = document.querySelector('[data-share="x"]');
+  if (th) th.href = 'https://www.threads.net/intent/post?text=' + enc(TEXT + ' ' + url);
+  if (x) x.href = 'https://twitter.com/intent/tweet?text=' + enc(TEXT) + '&url=' + enc(url);
+
+  document.querySelectorAll('[data-share]').forEach((el) => {
+    el.addEventListener('click', (ev) => {
+      const kind = el.dataset.share;
+      if (kind === 'threads' || kind === 'x') {
+        // 인텐트 링크는 새 창으로 연다(팝업 차단 시 복사로 안내)
+        ev.preventDefault();
+        const w = window.open(el.href, '_blank', 'noopener');
+        if (!w) copy(url).then(() => toast('📋 링크를 복사했어요 — 붙여넣기 해 주세요'));
+        return;
+      }
+      if (kind === 'copy') {
+        ev.preventDefault();
+        copy(url).then((ok) => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+        return;
+      }
+      // 카톡·더보기 — Web Share API, 안 되면 링크 복사
+      ev.preventDefault();
+      if (navigator.share) {
+        navigator.share({ title: TITLE, text: TEXT, url }).catch(() => { /* 사용자가 닫은 경우 */ });
+      } else {
+        copy(url).then((ok) => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
+      }
+    });
+  });
+
+  // #요일별꿀딜 — 아래 탭(요일 할인)으로 전환
+  document.querySelectorAll('[data-jump-tab]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const tab = el.dataset.jumpTab;
+      const btn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
+      if (btn) btn.click();
+      const view = document.getElementById('view-' + tab);
+      if (view) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  });
+})();
+</script>
 
 <script>
 (() => {
