@@ -380,12 +380,28 @@
   }
 
   .btn-more {
-    width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px;
+    width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 13px;
     background: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 900;
     cursor: pointer; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   }
   .btn-more:active { background: var(--bg2); }
   .btn-more:disabled { color: var(--sub); }
+  .btn-more .more-main { font-size: 14px; font-weight: 900; letter-spacing: -0.2px; }
+  .btn-more .more-main b { color: var(--coral); }
+  .btn-more .more-sub { font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: -0.1px; }
+  .list-jump { margin: 10px 0 2px; text-align: center; }
+  #gganbo { scroll-margin-top: 14px; }
+  .list-jump a {
+    display: inline-block; padding: 7px 12px; border-radius: 999px; text-decoration: none;
+    font-size: 12px; font-weight: 800; color: var(--sub); background: var(--bg2); border: 1px solid var(--line);
+  }
+  .list-jump a:active { background: var(--card); }
+  @media (prefers-color-scheme: dark) {
+    .btn-more .more-sub { color: #C9A48F; }
+    .btn-more .more-main b { color: #FFB68E; }
+    .list-jump a { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+  }
 
   /* ── 룰렛 ─────────────────────────────── */
   .slot-box {
@@ -825,7 +841,8 @@
       </button>
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 2026-12-12 기준 시중가(묶음 단위 차이 있음)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
-      <button class="btn-more" id="moreBtn" style="display:none;">더 보기</button>
+      <button class="btn-more" id="moreBtn" style="display:none;">더보기</button>
+      <div class="list-jump"><a href="#gganbo">생활 볼거리 · 공유 바로 보기 ↓</a></div>
     </div>
 
     <!-- 가까운 매장: 파일에 직접 쓴 정적 <a href> 만 이 화면에서 열린다(스크립트로 만들면 누를 수 없다)
@@ -997,7 +1014,7 @@
   </div>
 
   <!-- 🔔 현재 페이지 공유하기 -->
-  <section class="card share-card" aria-label="현재 페이지 공유하기">
+  <section class="card share-card" id="gganbo" aria-label="현재 페이지 공유하기">
     <div class="share-head">
       <h2 class="share-title">🔔 이 페이지, 친구에게 공유하기</h2>
       <span class="share-cap">오늘 꿀딜 챙겼다면</span>
@@ -1588,8 +1605,10 @@
     });
   }
 
-  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 60, filtered = [];
-  const PAGE = 60;
+  // 목록은 처음 30개만 그리고, 아래 '더 보기' 버튼을 누를 때마다 30개씩 더 그린다.
+  // (60개씩 한 번에 그리면 첫 화면이 너무 길어져 하단 생활 볼거리·공유바에 닿기 어렵다)
+  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 30, filtered = [];
+  const PAGE = 30;
 
   // 브랜드 선택 상태를 위쪽 요약 카드와 아래 필터 칩에 똑같이 반영한다.
   function syncBrandUI() {
@@ -1687,14 +1706,18 @@
       ? `찜 <b>${num(filtered.length)}</b>개`
       : `총 <b>${num(filtered.length)}</b>개`;
     document.getElementById('shownLine').textContent =
-      filtered.length > shown ? `${num(shown)}개 표시 중` : (filtered.length ? '전체 표시' : '');
+      filtered.length > shown
+        ? `${num(shown)}개 표시 중 · 남은 ${num(filtered.length - shown)}개`
+        : (filtered.length ? '전체 표시' : '');
 
     const btn = document.getElementById('moreBtn');
     const rest = filtered.length - shown;
     if (rest > 0) {
-      btn.style.display = 'block';
+      btn.style.display = 'flex';
       btn.disabled = false;
-      btn.textContent = `더 보기 (+${Math.min(PAGE, rest)}개) · 남은 ${num(rest)}개`;
+      btn.innerHTML = `<span class="more-main">더보기 <b>+${Math.min(PAGE, rest)}개</b></span>`
+        + `<span class="more-sub">${num(shown)} / ${num(filtered.length)}개 · 남은 ${num(rest)}개</span>`;
+      btn.setAttribute('aria-label', `상품 ${Math.min(PAGE, rest)}개 더 보기 (${num(shown)} / ${num(filtered.length)}개 표시 중, 남은 ${num(rest)}개)`);
     } else {
       btn.style.display = 'none';
     }
