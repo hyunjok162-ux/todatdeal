@@ -27,8 +27,30 @@
   gtag('config', 'G-KQHZQHY57F');
 </script>
 <style>
-  .pick { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #FFFDF9; }
-  .pick h3 { margin: 0; font-size: 14.5px; font-weight: 900; letter-spacing: -0.2px; }
+  .pick { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; border: 1px solid var(--line); background: #FFFDF9; }
+  .pick h3 { margin: 0; font-size: 14.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.35; }
+  .pick-top { display: flex; gap: 10px; align-items: flex-start; }
+  .pick-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  .pick .price { font-size: 13.5px; font-weight: 900; color: #C1390F; font-variant-numeric: tabular-nums; }
+  .thumb { position: relative; flex: none; width: 88px; height: 88px; border-radius: 12px; overflow: hidden; border: 1px solid #EFE1D5; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .thumb .ph { display: none; font-size: 30px; line-height: 1; }
+  .thumb.is-fb { background: #FFF1E6; }
+  .thumb.is-fb .ph { display: block; }
+  .thumbs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px; }
+  .thumbs3 figure { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .thumbs3 .thumb { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 10px; }
+  .thumbs3 figcaption { font-size: 10.5px; font-weight: 800; color: var(--sub); text-align: center; letter-spacing: -0.2px; }
+  .olist { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 0; }
+  .orow { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; border: 1px solid var(--line); background: #FFFDF9; }
+  .orow.win { background: #FFF6EC; border-color: #F6C6A8; }
+  .orow .rk { flex: none; width: 18px; text-align: center; font-size: 12px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  .orow .thumb { width: 62px; height: 62px; border-radius: 10px; }
+  .orow .nm { flex: 1; min-width: 0; font-size: 12.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.2px; }
+  .orow .nm small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--sub); }
+  .orow .pr { flex: none; font-size: 12px; font-weight: 900; color: #C1390F; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .orow.bump .thumb { width: 54px; height: 54px; border-radius: 9px; }
+  .orow.bump .nm em { font-style: normal; display: inline-block; margin-bottom: 2px; padding: 2px 6px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 10px; font-weight: 900; }
   .pick .meta { display: flex; flex-wrap: wrap; gap: 5px; }
   .pick .meta span { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; }
   .pick .meta span.ds { background: #EEF6FF; border-color: #D2E5FB; color: #14538F; }
@@ -60,7 +82,12 @@
   .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
   .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
   @media (prefers-color-scheme: dark) {
-    .pick, .basket label, .xlink a { background: #2E1F17; border-color: #4A3427; }
+    .pick, .basket label, .xlink a, .orow { background: #2E1F17; border-color: #4A3427; }
+    .orow.win { background: #3A2419; border-color: #7A4B33; }
+    .thumb { background: #241710; border-color: #4A3427; }
+    .thumb.is-fb { background: #33231A; }
+    .pick .price, .orow .pr { color: #FFB68E; }
+    .orow .nm small, .thumbs3 figcaption { color: #C9A48F; }
     .pick h3 { color: #FFD9C2; }
     .pick .meta span { background: #33231A; border-color: #4A3128; color: #FFB68E; }
     .pick .meta span.ds { background: #16283D; border-color: #24425F; color: #9CC6FF; }
@@ -96,6 +123,7 @@
     <h2><span class="num">!</span>먼저 알아둘 것</h2>
     <p>이 페이지의 순위는 <b>다이소몰·올리브영이 공개한 판매·조회 순위</b>와 <b>다이소 연말결산</b>을 근거로 정리했습니다. 품절템은 재고가 하루 단위로 바뀌니, 아래 가격은 ‘이 페이지를 정리한 날의 화면 가격’으로 보고 <b>구매 직전 앱에서 다시 확인</b>하세요.</p>
     <div class="note"><b>품절템에 대한 솔직한 기준.</b> 5,000원짜리라도 내 피부·생활에 필요 없으면 손해입니다. 이 페이지는 ‘일단 사야 한다’가 아니라 <b>왜 인기인지·어디에 쓰는지</b>를 먼저 적었습니다.</div>
+    <p class="muted">상품 사진은 다이소몰·브랜드가 공개한 상품 이미지를 썸네일로 쓴 것입니다. 기획 구성·패키지가 바뀌면 사진과 실제 상품이 조금 다를 수 있습니다.</p>
   </section>
 
   <!-- ── 다이소 ─────────────────────────────────── -->
@@ -104,15 +132,25 @@
 
     <div class="picks">
       <div class="pick">
-        <h3>🥇 마미케어 바다포도 스킨팩 80매 — 5,000원</h3>
-        <div class="meta"><span class="ds">다이소</span><span>5,000원</span><span>1인 2개 제한</span><span>재입고 대기 5만 명대</span></div>
+        <div class="pick-top">
+          <div class="thumb"><img src="/img/hot-items/h_mami.webp" alt="마미케어 바다포도 스킨팩 80매" width="320" height="320" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧖‍♀️</span></div>
+          <div class="pick-main">
+            <h3>🥇 마미케어 바다포도 스킨팩 80매 — 5,000원</h3>
+            <div class="meta"><span class="ds">다이소</span><span>5,000원</span><span>1인 2개 제한</span><span>재입고 대기 5만 명대</span></div>
+          </div>
+        </div>
         <p>2026년 다이소몰 <b>뷰티 판매량 1위 + 전체 조회수 1위</b>. 9월 말 기준 누적 <b>160만 개</b>가 팔렸고, 전국 품절 사태로 다이소몰이 1인당 2개로 제한했는데도 구하기 어려웠습니다.</p>
         <p class="why">쓰는 법 — 샤워 후 머리 말리는 동안, 또는 화장 전 3~5분. 얇은 겔 시트라 밀착이 좋고 열감을 낮춰 ‘화장이 잘 먹는’ 용도로 입소문이 났습니다. 80매라 하루 하나 써도 두 달 넘게 갑니다.</p>
       </div>
 
       <div class="pick">
-        <h3>🥈 더마푸라민 Rx 판테놀 베리어 올인원 멀티밤 — 5,000원</h3>
-        <div class="meta"><span class="ds">다이소</span><span>5,000원</span><span>별점 4.8</span><span>재입고 알림 쇄도</span></div>
+        <div class="pick-top">
+          <div class="thumb"><img src="/img/hot-items/h_dermafuramin.webp" alt="더마푸라민 Rx 판테놀 베리어 올인원 멀티밤 9g" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
+          <div class="pick-main">
+            <h3>🥈 더마푸라민 Rx 판테놀 베리어 올인원 멀티밤 — 5,000원</h3>
+            <div class="meta"><span class="ds">다이소</span><span>5,000원</span><span>별점 4.8</span><span>재입고 알림 쇄도</span></div>
+          </div>
+        </div>
         <p>겨울 건조 시즌에 재입고 대란이 난 스틱형 멀티밤. 시카 카밍 콤플렉스·세라마이드 5종·하이드롤라이즈드콜라겐을 내세우고, 민감성 피부 임상과 시술 후 사용 시험 결과를 함께 안내합니다.</p>
         <p class="why">고가 스틱 멀티밤의 대체로 보는 사람이 많습니다. 다만 ‘시술 후 케어’는 개인차가 크니, 시술 직후에는 피부과 안내를 우선하세요.</p>
       </div>
@@ -120,6 +158,11 @@
       <div class="pick">
         <h3>5,000원대 신상 3종 — VT PDRN 톤온 젤리 스킨팩 · 본셉 레티놀 500 IU 세럼 · 더마펌 NAD+ 판테놀 크림</h3>
         <div class="meta"><span class="ds">다이소</span><span>5,000원대</span><span>2026년 12월 화제</span></div>
+        <div class="thumbs3">
+          <figure><div class="thumb"><img src="/img/hot-items/h_vt.webp" alt="VT PDRN 톤온 젤리 스킨팩 60매입" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧊</span></div><figcaption>VT PDRN 젤리 스킨팩</figcaption></figure>
+          <figure><div class="thumb"><img src="/img/hot-items/h_bonsep.webp" alt="본셉 레티놀 500 IU 세럼 30ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💜</span></div><figcaption>본셉 레티놀 500 IU</figcaption></figure>
+          <figure><div class="thumb"><img src="/img/hot-items/h_dermafirm.webp" alt="더마펌 NAD+ 판테놀 스킨부스터 진정 크림" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div><figcaption>더마펌 NAD+ 크림</figcaption></figure>
+        </div>
         <p>올리브영 어워즈 시즌과 맞물려 ‘다이소 대안’으로 비교되는 라인입니다. PDRN 젤리 팩은 아침 3~5분 퀵팩, 본셉 레티놀은 <b>레티놀 입문용 소용량</b>, 더마펌 판테놀 크림은 수분 위주 데일리로 소개됩니다.</p>
         <p class="why">레티놀은 처음 쓸 때 홍조·각질이 날 수 있어, 고함량 본품보다 <b>소용량으로 2주 적응</b>하는 편이 손실이 적습니다.</p>
       </div>
@@ -134,6 +177,11 @@
       <div class="pick">
         <h3>겨울 생활템 — 5,000원 패딩 조끼 · 베러핏 쉐이크 · 어드벤트 캘린더</h3>
         <div class="meta"><span class="ds">다이소</span><span>시즌</span><span>오픈런 주의</span></div>
+        <div class="thumbs3">
+          <figure><div class="thumb"><img src="/img/hot-items/h_vest.webp" alt="다이소 패딩 조끼" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧥</span></div><figcaption>패딩 조끼</figcaption></figure>
+          <figure><div class="thumb"><img src="/img/hot-items/h_betterfit.webp" alt="베러핏 고단백 저당쉐이크" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🥤</span></div><figcaption>베러핏 쉐이크</figcaption></figure>
+          <figure><div class="thumb"><img src="/img/hot-items/h_advent.webp" alt="다이소 크리스마스 어드벤트 캘린더" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🎄</span></div><figcaption>어드벤트 캘린더</figcaption></figure>
+        </div>
         <p>사람용 패딩 조끼 9종 중 6종이 택배 일시품절을 오갔고, 고단백 저당쉐이크 ‘베러핏’은 낱개 5맛이 막혔다가 <b>10개 묶음부터</b> 풀리는 식으로 재고가 오갑니다. 12월 초에는 어드벤트 캘린더 14종 중 13종이 품절이었습니다.</p>
         <p class="why">이런 시즌템은 <b>다이소몰 오전 9시 오픈런</b> 시간에 맞춰야 잡힙니다. 매장 픽업이 열려 있으면 택배보다 빠른 경우가 많아요.</p>
       </div>
@@ -144,32 +192,91 @@
   <section class="card">
     <h2><span class="num">2</span>올리브영 — 지금 상위 랭크</h2>
     <p>12월은 <b>2026 어워즈 수상 기획</b>이 순위를 점령하는 시기입니다. 본품보다 기획세트의 용량·구성이 좋아 ‘어차피 살 거면 어워즈 기획’이 되는 달이에요. 아래는 12월 13일 전후 공개 랭킹 기준입니다.</p>
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead>
-          <tr><th>순위</th><th>제품</th><th>가격</th><th>한 줄</th></tr>
-        </thead>
-        <tbody>
-          <tr class="win"><td>1</td><td>메디힐 에센셜 마스크팩 10+2매 (7종 택)</td><td class="num">10,000원</td><td>15년 연속 1위, 장당 800원대</td></tr>
-          <tr><td>2</td><td>에스트라 아토베리어365 크림 80ml 기획 (+립밤)</td><td class="num">25,400원</td><td>건조·장벽용 스테디셀러</td></tr>
-          <tr><td>3</td><td>라로슈포제 시카플라스트 밤 B5+ 100ml (+토너·세럼)</td><td class="num">29,400원</td><td>자극 받은 날 두꺼운 보습</td></tr>
-          <tr><td>4</td><td>오호라 시럽 네일강화제 15ml (23컬러)</td><td class="num">14,200원</td><td>SNS ‘손끝 광’ 아이템</td></tr>
-          <tr><td>5</td><td>에스네이처 아쿠아 스쿠알란 수분크림 60ml 더블</td><td class="num">21,900원</td><td>수분 위주 데일리 크림</td></tr>
-          <tr><td>6</td><td>아누아 PDRN 히알루론산 캡슐100 세럼 30ml 더블</td><td class="num">27,400원</td><td>PDRN 라인 대표</td></tr>
-          <tr><td>7</td><td>포카삿포로 키레토 레몬 155ml (6입)</td><td class="num">9,990원</td><td>정식 수입, 6캔 묶음</td></tr>
-          <tr><td>8</td><td>토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 기획</td><td class="num">34,900원</td><td>리필 50ml×2 포함</td></tr>
-          <tr><td>9</td><td>정샘물 에센셜 스킨 누더 쿠션 (미니블러+퍼프2p)</td><td class="num">38,400원</td><td>쿠션 1위, 기획 구성</td></tr>
-          <tr><td>10</td><td>메디힐 더마 토너패드 100+100매 (7종 택)</td><td class="num">28,600원</td><td>3년 연속 1위, 200매</td></tr>
-        </tbody>
-      </table>
+    <div class="olist">
+      <div class="orow win">
+        <span class="rk">1</span>
+        <div class="thumb"><img src="/img/hot-items/h_mediheal.webp" alt="메디힐 에센셜 마스크팩 10+2매" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🎭</span></div>
+        <div class="nm">메디힐 에센셜 마스크팩 10+2매 (7종 택)<small>15년 연속 1위 · 장당 800원대</small></div>
+        <span class="pr">10,000원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">2</span>
+        <div class="thumb"><img src="/img/hot-items/h_aestura.webp" alt="에스트라 아토베리어365 크림 80ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
+        <div class="nm">에스트라 아토베리어365 크림 80ml 기획 (+립밤)<small>건조·장벽용 스테디셀러</small></div>
+        <span class="pr">25,400원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">3</span>
+        <div class="thumb"><img src="/img/hot-items/h_laroche.webp" alt="라로슈포제 시카플라스트 밤 B5+ 100ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
+        <div class="nm">라로슈포제 시카플라스트 밤 B5+ 100ml (+토너·세럼)<small>자극 받은 날 두꺼운 보습</small></div>
+        <span class="pr">29,400원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">4</span>
+        <div class="thumb"><img src="/img/hot-items/h_ohora.webp" alt="오호라 시럽 네일강화제 15ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💅</span></div>
+        <div class="nm">오호라 시럽 네일강화제 15ml (23컬러)<small>SNS '손끝 광' 아이템</small></div>
+        <span class="pr">14,200원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">5</span>
+        <div class="thumb"><img src="/img/hot-items/h_snature.webp" alt="에스네이처 아쿠아 스쿠알란 수분크림 60ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
+        <div class="nm">에스네이처 아쿠아 스쿠알란 수분크림 60ml 더블<small>수분 위주 데일리 크림</small></div>
+        <span class="pr">21,900원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">6</span>
+        <div class="thumb"><img src="/img/hot-items/h_anua.webp" alt="아누아 PDRN 히알루론산 캡슐100 세럼" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💧</span></div>
+        <div class="nm">아누아 PDRN 히알루론산 캡슐100 세럼 30ml 더블<small>PDRN 라인 대표</small></div>
+        <span class="pr">27,400원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">7</span>
+        <div class="thumb"><img src="/img/hot-items/h_pokka.webp" alt="포카삿포로 키레토 레몬 155ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🍋</span></div>
+        <div class="nm">포카삿포로 키레토 레몬 155ml (6입)<small>정식 수입, 6캔 묶음</small></div>
+        <span class="pr">9,990원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">8</span>
+        <div class="thumb"><img src="/img/hot-items/h_torriden.webp" alt="토리든 다이브인 저분자 히알루론산 세럼 50ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💧</span></div>
+        <div class="nm">토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 기획<small>리필 50ml×2 포함</small></div>
+        <span class="pr">34,900원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">9</span>
+        <div class="thumb"><img src="/img/hot-items/h_jungsaemmul.webp" alt="정샘물 에센셜 스킨 누더 쿠션" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🪞</span></div>
+        <div class="nm">정샘물 에센셜 스킨 누더 쿠션 (미니블러+퍼프2p)<small>쿠션 1위, 기획 구성</small></div>
+        <span class="pr">38,400원</span>
+      </div>
+      <div class="orow">
+        <span class="rk">10</span>
+        <div class="thumb"><img src="/img/hot-items/h_toenerpad.webp" alt="메디힐 더마 토너패드 100+100매" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧻</span></div>
+        <div class="nm">메디힐 더마 토너패드 100+100매 (7종 택)<small>3년 연속 1위, 200매</small></div>
+        <span class="pr">28,600원</span>
+      </div>
     </div>
     <h3>급상승으로 눈에 띈 것</h3>
-    <ul>
-      <li><b>브링그린 대나무히알루 립에센스 3입</b> — 약 9,500원. 12월 11일 랭킹에서 22위 → 1위로 올라온 립 케어. 3입이라 나눠 쓰기 좋습니다.</li>
-      <li><b>달바 퍼플 톤업 선크림 50ml+50ml</b> — 33,900원. 2년 연속 어워즈 수상 기획, 12월 9일 81위 → 13위.</li>
-      <li><b>헤트라스 고체탈취제 300g 2개입</b> — 18,300원. ‘품절대란템’으로 불리는 생활용품 쪽 강자.</li>
-      <li><b>셀리맥스 더 비타 A 레티날 샷</b> — 21,800원. 어워즈 한정 기획에 3ml×2 + 크림 7ml가 붙습니다.</li>
-    </ul>
+    <div class="olist">
+      <div class="orow bump">
+        <div class="thumb"><img src="/img/hot-items/h_bringgreen.webp" alt="브링그린 대나무히알루 립에센스 3입" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💋</span></div>
+        <div class="nm"><em>22위 → 1위</em><br>브링그린 대나무히알루 립에센스 3입<small>3입이라 나눠 쓰기 좋은 립 케어</small></div>
+        <span class="pr">9,500원</span>
+      </div>
+      <div class="orow bump">
+        <div class="thumb"><img src="/img/hot-items/h_dalba.webp" alt="달바 퍼플 톤업 선크림 50ml+50ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">☂️</span></div>
+        <div class="nm"><em>81위 → 13위</em><br>달바 퍼플 톤업 선크림 50ml+50ml<small>2년 연속 어워즈 수상 기획</small></div>
+        <span class="pr">33,900원</span>
+      </div>
+      <div class="orow bump">
+        <div class="thumb"><img src="/img/hot-items/h_hetrace.webp" alt="헤트라스 고체탈취제 300g 2개입" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🌿</span></div>
+        <div class="nm"><em>품절대란</em><br>헤트라스 고체탈취제 300g 2개입<small>생활용품 쪽 강자</small></div>
+        <span class="pr">18,300원</span>
+      </div>
+      <div class="orow bump">
+        <div class="thumb"><img src="/img/hot-items/h_celimax.webp" alt="셀리맥스 더 비타 A 레티날 샷" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">✨</span></div>
+        <div class="nm"><em>어워즈 한정</em><br>셀리맥스 더 비타 A 레티날 샷<small>3ml×2 + 크림 7ml 구성</small></div>
+        <span class="pr">21,800원</span>
+      </div>
+    </div>
     <p class="muted">어워즈 기획은 <b>한정 수량</b>이라 순위가 올라간 뒤 며칠 안에 기획 구성이 바뀌는 일이 많습니다. 같은 제품이라도 ‘기획/단품’이 따로 있으니, 결제 전 구성과 용량을 확인하세요.</p>
   </section>
 
@@ -263,10 +370,18 @@
     <a href="/contact.html">문의하기</a>
   </nav>
   <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 가격·재고는 각 판매처 공개 정보 기준입니다.</span>
-  <span class="fdisc">이 페이지는 다이소몰·올리브영이 공개한 판매·조회 순위와 상품 정보를 정리한 것이며, 해당 브랜드의 공식 서비스가 아닙니다. 가격·재고·기획 구성은 수시로 바뀌니 구매 전 판매처에서 확인해 주세요.</span>
+  <span class="fdisc">이 페이지는 다이소몰·올리브영이 공개한 판매·조회 순위와 상품 정보를 정리한 것이며, 해당 브랜드의 공식 서비스가 아닙니다. 상품 사진은 각 판매처·브랜드 공개 이미지를 썸네일로 사용했습니다. 가격·재고·기획 구성은 수시로 바뀌니 구매 전 판매처에서 확인해 주세요.</span>
 </footer>
 
 <script>
+/* 상품 사진 로드 실패 시 깜끔한 아이콘 폴백 */
+function hotImgFail(el) {
+  var box = el.parentNode;
+  if (!box) return;
+  box.classList.add('is-fb');
+  if (el.parentNode) el.parentNode.removeChild(el);
+}
+
 /* 예산 계산기 */
 (() => {
   const list = document.getElementById('basket');
