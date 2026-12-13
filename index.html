@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="편의점 할인·편의점 1+1·2+1 행사 상품 모음! CU·GS25·세븐일레븐·이마트24 전 품목 개당 가격 비교부터 다이어트 간식, 오늘 뭐 먹지 추천까지 한눈에 확인하세요.">
+<meta name="description" content="편의점 1+1·2+1 행사 상품 6,500여 개를 개당 가격으로 비교! CU·GS25·세븐일레븐·이마트24 할인에 짠테크·무료 앱테크, 다이소·올리브영 품절템, 넷플릭스·티빙 순위, 오늘 뭐 먹지·생활 꿀팁까지 한눈에.">
+<meta name="keywords" content="편의점 1+1, 편의점 2+1, 편의점 할인, CU 행사, GS25 행사, 세븐일레븐 행사, 이마트24 행사, 편의점 신상, 오늘 뭐 먹지, 자취 요리, 짠테크, 무료 앱테크, 생활 꿀팁, 다이소 품절템, 올리브영 추천템, 넷플릭스 순위, 티빙 인기작, 가성비 간식, 주말 할인, 밸런스게임">
 <meta name="theme-color" content="#FF5E3A">
 <meta name="naver-site-verification" content="ba24d5077a0e188048deb1e78e009a2c17c455c8" />
 <link rel="manifest" href="manifest.webmanifest">
@@ -633,6 +634,31 @@
   .plus-tile.new b { color: #B8400F; }
   .plus-tile:active { transform: scale(0.98); }
 
+  /* ── 🔍 자주 찾는 생활·절약 태그 (파스텔 알약) ── */
+  .tag-card { gap: 10px; }
+  .tag-group { display: flex; flex-direction: column; gap: 6px; }
+  .tag-cap { margin: 0; font-size: 10.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-cloud a, .tag-cloud button {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 7px 11px; border-radius: 999px; border: 1px solid #F6D9C8;
+    background: #FFF6EF; color: #B8400F; font-family: inherit; font-size: 12px; font-weight: 900;
+    line-height: 1.2; text-decoration: none; cursor: pointer; letter-spacing: -0.2px; word-break: keep-all;
+  }
+  .tag-cloud .t-mint { background: #EFFAF5; border-color: #CBEBDE; color: #0D6B51; }
+  .tag-cloud .t-lav  { background: #F7F1FF; border-color: #E4D6FA; color: #5B2C82; }
+  .tag-cloud .t-butter { background: #FFF9E4; border-color: #F6E7B0; color: #8A6A00; }
+  .tag-cloud .t-sky { background: #EFF7FF; border-color: #D3E7FB; color: #0B4A86; }
+  .tag-cloud a:active, .tag-cloud button:active { transform: scale(0.96); }
+  .tag-note { margin: 0; font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.65; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) {
+    .tag-cloud a, .tag-cloud button { background: #352512; border-color: #4E3A18; color: #F3CC85; }
+    .tag-cloud .t-mint { background: #10302A; border-color: #21493D; color: #A8E7CE; }
+    .tag-cloud .t-lav { background: #2E203B; border-color: #46305C; color: #E1C8FF; }
+    .tag-cloud .t-butter { background: #352512; border-color: #5A421C; color: #F6DA9A; }
+    .tag-cloud .t-sky { background: #13293D; border-color: #24425F; color: #BBD8FF; }
+  }
+
   /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
   .seo-card { gap: 9px; }
   .seo-group { display: flex; flex-direction: column; gap: 5px; }
@@ -1047,6 +1073,56 @@
     </div>
   </nav>
 
+  <!-- 🔍 자주 찾는 생활·절약 태그 — 검색 유입 + 누르면 바로 걸러 보기 -->
+  <nav class="card tag-card" aria-label="자주 찾는 생활·절약 태그">
+    <div class="card-head">
+      <h2 class="card-title">🔍 자주 찾는 생활·절약 태그</h2>
+      <span class="hint">누르면 바로 모아 보기</span>
+    </div>
+
+    <div class="tag-group">
+      <p class="tag-cap">편의점 행사</p>
+      <div class="tag-cloud">
+        <button type="button" data-tag-promo="1+1">#편의점1+1</button>
+        <button type="button" data-tag-promo="2+1">#편의점2+1</button>
+        <button type="button" class="t-sky" data-tag-brand="CU">#CU행사</button>
+        <button type="button" class="t-sky" data-tag-brand="GS25">#GS25행사</button>
+        <button type="button" class="t-mint" data-tag-brand="7E">#세븐일레븐</button>
+        <button type="button" class="t-butter" data-tag-brand="E24">#이마트24</button>
+        <a class="t-mint" href="/weekly/">#주말할인</a>
+        <a class="t-lav" href="/new/">#12월행사캘린더</a>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <p class="tag-cap">생활·절약</p>
+      <div class="tag-cloud">
+        <a class="t-butter" href="/plus/free-deals/">#짠테크</a>
+        <a class="t-mint" href="/plus/free-deals/">#무료앱테크</a>
+        <a href="/top/">#가성비간식</a>
+        <a class="t-lav" href="/plus/hot-items/">#다이소품절템</a>
+        <a class="t-lav" href="/plus/hot-items/">#올리브영추천템</a>
+        <a class="t-sky" href="/night/">#5천원야식</a>
+        <a href="/apps/">#편의점앱쿠폰</a>
+        <a class="t-mint" href="/guide.html">#생활꿀팁</a>
+      </div>
+    </div>
+
+    <div class="tag-group">
+      <p class="tag-cap">오늘 뭐 먹지 · 볼거리</p>
+      <div class="tag-cloud">
+        <button type="button" data-jump-tab="menu">#오늘뭐먹지</button>
+        <button type="button" class="t-butter" data-jump-tab="menu">#자취요리</button>
+        <a class="t-sky" href="/plus/ott-top10/">#넷플릭스순위</a>
+        <a class="t-lav" href="/plus/ott-top10/">#티빙인기작</a>
+        <a class="t-mint" href="/plus/balance-game/">#밸런스게임</a>
+        <a href="/compare/">#편의점가격비교</a>
+      </div>
+    </div>
+
+    <p class="tag-note">태그를 누르면 이 화면에서 <b>그 조건의 상품만</b> 바로 모아 보여 드려요. 행사는 각 사 본사 발표 기준이라 매장 진열에 따라 다를 수 있습니다.</p>
+  </nav>
+
   <footer class="site-foot">
     <nav class="fnav" aria-label="사이트 안내">
       <a href="guide.html">이용 가이드</a>
@@ -1163,6 +1239,29 @@
       if (btn) btn.click();
       const view = document.getElementById('view-' + tab);
       if (view) view.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  });
+
+  // 🔍 자주 찾는 생활·절약 태그 — 해당 조건으로 아래 목록을 바로 걸러 보여준다
+  function tagJump(target) {
+    const cvsTab = document.querySelector('.tab-btn[data-tab="cvs"]');
+    if (cvsTab && !cvsTab.classList.contains('on')) cvsTab.click();
+    const box = document.getElementById('cvsSearch');
+    if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (target) toast('#' + target + ' 상품만 모아 봤어요');
+  }
+  document.querySelectorAll('[data-tag-promo]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const chip = document.querySelector('#promoChips .chip[data-p="' + el.dataset.tagPromo + '"]');
+      if (chip) chip.click();
+      tagJump(el.textContent.replace(/^#/, ''));
+    });
+  });
+  document.querySelectorAll('[data-tag-brand]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const chip = document.querySelector('#brandChips .chip[data-b="' + el.dataset.tagBrand + '"]');
+      if (chip) chip.click();
+      tagJump(el.textContent.replace(/^#/, ''));
     });
   });
 })();
