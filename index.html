@@ -618,45 +618,61 @@
   .share-btns .s-copy { background: #FFF1E6; border-color: var(--line); color: #B8400F; }
   .share-btns :active { transform: scale(0.97); }
 
-  .plus-card { gap: 9px; }
-  .plus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .plus-card { gap: 14px; padding: 18px 16px 20px; }
+  .plus-card .card-head { align-items: center; }
+  .plus-card .card-title { font-size: 20px; letter-spacing: -0.6px; line-height: 1.2; }
+  .plus-card .hint { font-size: 11.5px; }
+  .plus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .plus-tile {
-    display: flex; align-items: flex-start; gap: 7px; min-height: 46px;
-    padding: 8px 9px; border-radius: 12px; text-align: left;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    gap: 8px; min-height: 104px;
+    padding: 15px 13px; border-radius: 16px; text-align: left;
     background: #FFFDF9; border: 1px solid var(--line); text-decoration: none;
     font-family: inherit; cursor: pointer; color: var(--ink);
   }
-  .plus-tile .tg-ico { font-size: 15px; line-height: 1.25; flex: none; }
-  .plus-tile .tg-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .plus-tile b { font-size: 12px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.25; word-break: keep-all; }
-  .plus-tile small { font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.25; word-break: keep-all; }
+  .plus-tile .tg-ico { font-size: 27px; line-height: 1; flex: none; }
+  .plus-tile .tg-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .plus-tile b {
+    font-size: 15px; font-weight: 900; letter-spacing: -0.45px; line-height: 1.3;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .plus-tile small {
+    font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.35;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
   .plus-tile.new { background: linear-gradient(135deg, #FFF3E6, #FFFBF4); border-color: #F6C6A8; }
   .plus-tile.new b { color: #B8400F; }
   .plus-tile:active { transform: scale(0.98); }
 
   /* ── 🔍 자주 찾는 생활·절약 태그 (파스텔 알약) ── */
-  .tag-card { gap: 10px; }
+  .tag-card { gap: 7px; padding: 12px 13px 13px; }
+  .tag-card .card-title { font-size: 13.5px; }
+  .tag-card .hint { font-size: 10px; }
   .tag-group { display: flex; flex-direction: column; gap: 6px; }
   .tag-cap { margin: 0; font-size: 10.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
-  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 4px 5px; }
   .tag-cloud a, .tag-cloud button {
     display: inline-flex; align-items: center; gap: 3px;
-    padding: 7px 11px; border-radius: 999px; border: 1px solid #F6D9C8;
-    background: #FFF6EF; color: #B8400F; font-family: inherit; font-size: 12px; font-weight: 900;
-    line-height: 1.2; text-decoration: none; cursor: pointer; letter-spacing: -0.2px; word-break: keep-all;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid #F6D9C8;
+    background: #FFF6EF; color: #B8400F; font-family: inherit; font-size: 11px; font-weight: 900;
+    line-height: 1.25; text-decoration: none; cursor: pointer; letter-spacing: -0.2px; word-break: keep-all;
   }
   .tag-cloud .t-mint { background: #EFFAF5; border-color: #CBEBDE; color: #0D6B51; }
   .tag-cloud .t-lav  { background: #F7F1FF; border-color: #E4D6FA; color: #5B2C82; }
   .tag-cloud .t-butter { background: #FFF9E4; border-color: #F6E7B0; color: #8A6A00; }
   .tag-cloud .t-sky { background: #EFF7FF; border-color: #D3E7FB; color: #0B4A86; }
   .tag-cloud a:active, .tag-cloud button:active { transform: scale(0.96); }
-  .tag-note { margin: 0; font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.65; word-break: keep-all; }
+  .tag-note { margin: 0; font-size: 9px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
   @media (prefers-color-scheme: dark) {
     .tag-cloud a, .tag-cloud button { background: #352512; border-color: #4E3A18; color: #F3CC85; }
     .tag-cloud .t-mint { background: #10302A; border-color: #21493D; color: #A8E7CE; }
     .tag-cloud .t-lav { background: #2E203B; border-color: #46305C; color: #E1C8FF; }
     .tag-cloud .t-butter { background: #352512; border-color: #5A421C; color: #F6DA9A; }
     .tag-cloud .t-sky { background: #13293D; border-color: #24425F; color: #BBD8FF; }
+  }
+  /* PC: 넓어진 폭에 맞춰 타일을 4~5열로 — 타일이 옆으로 늘어나 보이지 않게 */
+  @media (min-width: 1024px) {
+    .plus-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
   }
 
   /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
@@ -1080,47 +1096,20 @@
       <span class="hint">누르면 바로 모아 보기</span>
     </div>
 
-    <div class="tag-group">
-      <p class="tag-cap">편의점 행사</p>
-      <div class="tag-cloud">
-        <button type="button" data-tag-promo="1+1">#편의점1+1</button>
-        <button type="button" data-tag-promo="2+1">#편의점2+1</button>
-        <button type="button" class="t-sky" data-tag-brand="CU">#CU행사</button>
-        <button type="button" class="t-sky" data-tag-brand="GS25">#GS25행사</button>
-        <button type="button" class="t-mint" data-tag-brand="7E">#세븐일레븐</button>
-        <button type="button" class="t-butter" data-tag-brand="E24">#이마트24</button>
-        <a class="t-mint" href="/weekly/">#주말할인</a>
-        <a class="t-lav" href="/new/">#12월행사캘린더</a>
-      </div>
+    <div class="tag-cloud">
+      <button type="button" data-tag-promo="1+1">#편의점1+1</button>
+      <button type="button" class="t-sky" data-tag-brand="CU">#CU행사</button>
+      <button type="button" class="t-sky" data-tag-brand="GS25">#GS25행사</button>
+      <a class="t-butter" href="/plus/free-deals/">#짠테크</a>
+      <a class="t-mint" href="/plus/free-deals/">#무료앱테크</a>
+      <a class="t-lav" href="/plus/hot-items/">#다이소품절템</a>
+      <a class="t-lav" href="/plus/hot-items/">#올리브영추천템</a>
+      <a class="t-lav" href="/plus/fortune/">#오늘의운세</a>
+      <a class="t-sky" href="/plus/ott-top10/">#넷플릭스순위</a>
+      <button type="button" data-jump-tab="menu">#오늘뭐먹지</button>
     </div>
 
-    <div class="tag-group">
-      <p class="tag-cap">생활·절약</p>
-      <div class="tag-cloud">
-        <a class="t-butter" href="/plus/free-deals/">#짠테크</a>
-        <a class="t-mint" href="/plus/free-deals/">#무료앱테크</a>
-        <a href="/top/">#가성비간식</a>
-        <a class="t-lav" href="/plus/hot-items/">#다이소품절템</a>
-        <a class="t-lav" href="/plus/hot-items/">#올리브영추천템</a>
-        <a class="t-lav" href="/plus/fortune/">#오늘의운세</a>
-        <a href="/apps/">#편의점앱쿠폰</a>
-        <a class="t-mint" href="/guide.html">#생활꿀팁</a>
-      </div>
-    </div>
-
-    <div class="tag-group">
-      <p class="tag-cap">오늘 뭐 먹지 · 볼거리</p>
-      <div class="tag-cloud">
-        <button type="button" data-jump-tab="menu">#오늘뭐먹지</button>
-        <button type="button" class="t-butter" data-jump-tab="menu">#자취요리</button>
-        <a class="t-sky" href="/plus/ott-top10/">#넷플릭스순위</a>
-        <a class="t-lav" href="/plus/ott-top10/">#티빙인기작</a>
-        <a class="t-mint" href="/plus/balance-game/">#밸런스게임</a>
-        <a href="/compare/">#편의점가격비교</a>
-      </div>
-    </div>
-
-    <p class="tag-note">태그를 누르면 이 화면에서 <b>그 조건의 상품만</b> 바로 모아 보여 드려요. 행사는 각 사 본사 발표 기준이라 매장 진열에 따라 다를 수 있습니다.</p>
+    <p class="tag-note">태그를 누르면 그 조건 상품만 모아 보여요 · 행사는 매장마다 다를 수 있어요</p>
   </nav>
 
   <footer class="site-foot">
