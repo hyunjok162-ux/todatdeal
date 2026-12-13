@@ -1738,10 +1738,10 @@
     });
   }
 
-  // 목록은 처음 30개만 그리고, 아래 '더 보기' 버튼을 누를 때마다 30개씩 더 그린다.
+  // 목록은 처음 20개만 그리고, 아래 '더 보기' 버튼을 누를 때마다 20개씩 더 그린다.
   // (60개씩 한 번에 그리면 첫 화면이 너무 길어져 하단 생활 볼거리·공유바에 닿기 어렵다)
-  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 30, filtered = [];
-  const PAGE = 30;
+  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 20, filtered = [];
+  const PAGE = 20;
 
   // 브랜드 선택 상태를 위쪽 요약 카드와 아래 필터 칩에 똑같이 반영한다.
   function syncBrandUI() {
