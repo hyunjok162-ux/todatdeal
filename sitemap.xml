@@ -3211,6 +3211,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gguldeal.kr/plus/live-tv/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gguldeal.kr/plus/hot-items/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
