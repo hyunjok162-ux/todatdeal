@@ -1054,7 +1054,7 @@
       <a class="plus-tile" href="/top/"><span class="tg-ico" aria-hidden="true">🏆</span><span class="tg-txt"><b>#가성비TOP</b><small>이번 달 최저가</small></span></a>
       <button type="button" class="plus-tile" data-jump-tab="cal"><span class="tg-ico" aria-hidden="true">📅</span><span class="tg-txt"><b>#요일별꿀딜</b><small>오늘 무슨 요일?</small></span></button>
       <a class="plus-tile" href="/plus/free-deals/#cvs"><span class="tg-ico" aria-hidden="true">📱</span><span class="tg-txt"><b>#편의점앱모음</b><small>4사 앱 쿠폰</small></span></a>
-      <a class="plus-tile" href="/guide.html"><span class="tg-ico" aria-hidden="true">🔎</span><span class="tg-txt"><b>#재고확인팁</b><small>헛걸음 줄이기</small></span></a>
+      <a class="plus-tile new" href="/plus/fridge/"><span class="tg-ico" aria-hidden="true">🧊</span><span class="tg-txt"><b>#냉털레시피</b><small>남은 재료로 뭐 만들지?</small></span></a>
       <a class="plus-tile new" href="/plus/fortune/"><span class="tg-ico" aria-hidden="true">🔮</span><span class="tg-txt"><b>#오늘의운세</b><small>오늘 내 띠별 운세</small></span></a>
       <a class="plus-tile" href="/compare/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#브랜드교차비교</b><small>같은 상품 비교</small></span></a>
     </div>
@@ -1108,6 +1108,7 @@
       <a class="t-lav" href="/plus/fortune/">#오늘의운세</a>
       <a class="t-sky" href="/plus/ott-top10/">#넷플릭스순위</a>
       <a class="t-lav" href="/plus/live-tv/">#무료TV다시보기</a>
+      <a class="t-mint" href="/plus/fridge/">#냉털레시피</a>
       <button type="button" data-jump-tab="menu">#오늘뭐먹지</button>
     </div>
 
@@ -1824,7 +1825,9 @@
     const slice = filtered.slice(0, shown);
     list.innerHTML = slice.length
       ? slice.map(rowHtml).join('')
-      : '<p class="sub" style="text-align:center; padding:18px 0;">조건에 맞는 상품이 없어요.</p>';
+      : (q.trim()
+        ? `<p class="sub" style="text-align:center; padding:18px 6px; line-height:1.75;">편의점 행사 목록엔 ‘<b>${ESC(q.trim())}</b>’ 상품이 없어요.<br>오늘 4사 행사에는 없는 재료예요.<br><a class="act coupang" href="${ATTR(coupangUrl(q.trim()))}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px;">🛒 쿠팡에서 검색</a> <button class="chip" type="button" data-clear-q style="margin-top:8px;">전체 상품 보기</button></p>`
+        : '<p class="sub" style="text-align:center; padding:18px 0;">조건에 맞는 상품이 없어요.</p>');
 
     document.getElementById('countLine').innerHTML = selCat === 'fav'
       ? `찜 <b>${num(filtered.length)}</b>개`
@@ -2051,7 +2054,40 @@
   paintHeader();
   paintCats();
   paintFresh(DATA.meta || null);
+
+  // 다른 페이지(냉털 레시피 등)에서 /?q=재료 로 들어오면 그 검색어로 목록을 바로 걸러 보여준다
+  const urlQ = (new URLSearchParams(location.search).get('q') || '').trim();
+  if (urlQ) {
+    q = urlQ;
+    const qBox = document.getElementById('cvsSearch');
+    if (qBox) qBox.value = urlQ;
+    const cvsTab = document.querySelector('.tab-btn[data-tab="cvs"]');
+    if (cvsTab && !cvsTab.classList.contains('on')) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+      cvsTab.classList.add('on');
+      ['cvs', 'menu', 'cal'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.style.display = v === 'cvs' ? 'flex' : 'none';
+      });
+    }
+  }
   applyFilter();
+  // 결과가 0개일 때 안내에 달린 '전체 상품 보기' — 검색어를 비우고 다시 그린다
+  document.getElementById('dealList').addEventListener('click', e => {
+    if (!e.target.closest('[data-clear-q]')) return;
+    q = '';
+    const qBox = document.getElementById('cvsSearch');
+    if (qBox) qBox.value = '';
+    applyFilter();
+  });
+  if (urlQ) {
+    setTimeout(() => {
+      const anchor = document.getElementById('cvsSearch');
+      const card = anchor && anchor.closest('.card');
+      if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      toast(`‘${urlQ}’ 상품만 모아 봤어요`);
+    }, 200);
+  }
 
   // ── 저장소의 deals.json 으로 최신 목록 갈아끼우기 ──────────────
   // GitHub Actions 가 매일 03:30(KST) deals.json 을 새로 커밋한다.
