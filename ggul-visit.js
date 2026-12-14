@@ -126,13 +126,14 @@
 
     var rows = picks.map(function (i) {
       var b = BRAND_NAME[i.brand_code] || i.brand_code;
-      return '<div class="ggul-pick" style="display:flex;align-items:baseline;gap:6px;' +
+      var qUrl = '?q=' + encodeURIComponent(i.name);
+      return '<a class="ggul-pick" href="' + qUrl + '" data-q="' + esc(i.name) + '" style="display:flex;align-items:baseline;gap:6px;' +
         'background:' + SOFT_BG + ';border:1px solid ' + SOFT_LINE + ';border-radius:10px;padding:7px 10px;' +
-        'color:' + INK + ';font-size:13px;">' +
+        'color:' + INK + ';font-size:13px;text-decoration:none;cursor:pointer;">' +
         '<b style="color:' + ACCENT + ';font-size:11px;flex:none;">' + esc(b) + '</b>' +
         '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(i.name) + '</span>' +
         '<span style="color:' + SUB + ';font-size:12px;margin-left:auto;flex:none;">' +
-          esc(i.promo) + ' · 개당 ' + won(unitPrice(i.price, i.promo)) + '</span></div>';
+          esc(i.promo) + ' · 개당 ' + won(unitPrice(i.price, i.promo)) + ' ›</span></a>';
     }).join('');
 
     var el = document.createElement('div');
@@ -412,6 +413,19 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var pick = t.closest('.ggul-pick');
+    if (pick) {
+      var qName = pick.getAttribute('data-q') || '';
+      var box = document.getElementById('cvsSearch');
+      if (qName && box) {
+        ev.preventDefault();
+        box.value = qName;
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        var list = document.getElementById('dealList') || box;
+        if (list && list.scrollIntoView) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
     var row = t.closest('.deal-row');
     if (row) {
       var el = row.querySelector('[data-copy]');
