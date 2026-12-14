@@ -233,6 +233,15 @@
     background: linear-gradient(136deg, #FF5E3A, #FF8A2F);
     box-shadow: 0 4px 12px rgba(255, 94, 58, 0.3);
   }
+  .fbar button.ghost {
+    background: #fff; color: #B8400F; border: 1.5px solid #F3C9A8; box-shadow: none;
+    padding: 10px 12px;
+  }
+  .sel-clear {
+    margin-left: auto; border: 1px solid #F3C9A8; background: #fff; color: #B8400F;
+    border-radius: 999px; padding: 3px 10px; font-family: inherit; font-size: 11px;
+    font-weight: 900; cursor: pointer;
+  }
   body.has-fbar .pwrap { padding-bottom: 92px; }
   body.has-fbar .site-foot { padding-bottom: 100px; }
 
@@ -448,6 +457,7 @@
 
 <div class="fbar" id="fbar" hidden>
   <span class="fb-info" id="fbInfo">고른 재료 <b>0</b>개</span>
+  <button type="button" class="ghost" id="fbClear">초기화</button>
   <button type="button" id="fbCopy">📋 복사</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -486,7 +496,10 @@ const SITE = "https://gguldeal.kr/plus/fridge/";
 const ALMOST_PAGE = 8;
 
 let sel = new Set();
-try { sel = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (e) { sel = new Set(); }
+try {
+  localStorage.removeItem(KEY);
+  sel = new Set(JSON.parse(sessionStorage.getItem(KEY) || "[]"));
+} catch (e) { sel = new Set(); }
 
 const catsEl = document.getElementById("cats");
 const selSum = document.getElementById("selSum");
@@ -503,7 +516,7 @@ let openSet = new Set();     // 레시피가 펼쳐진 음식 이름
 let userToggled = false;     // 사용자가 직접 카드를 열고 닫았는지
 
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {}
+  try { sessionStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {}
 }
 
 function toast(msg) {
@@ -635,10 +648,12 @@ function render() {
   // 고른 재료 줄
   if (picked.length) {
     selSum.hidden = false;
-    selSum.innerHTML = "고른 재료 <b>" + picked.length + "개</b> " + picked.map(n =>
+    selSum.innerHTML = '<div style="display:flex;align-items:center;width:100%;gap:6px;margin-bottom:2px;"><span>고른 재료 <b>' + picked.length + '개</b></span><button type="button" class="sel-clear" id="selClearBtn">전체 초기화</button></div>' + picked.map(n =>
       '<button type="button" class="sel-chip" data-rm="' + n.replace(/"/g, "&quot;") + '">' + n +
       ' <span class="x" aria-hidden="true">×</span></button>').join("");
     selSum.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => toggle(b.dataset.rm)));
+    const sc = document.getElementById("selClearBtn");
+    if (sc) sc.addEventListener("click", clearAll);
   } else {
     selSum.hidden = true;
     selSum.innerHTML = "";
@@ -840,6 +855,7 @@ function clearAll() {
 document.getElementById("btnCopy").addEventListener("click", copyResult);
 document.getElementById("fbCopy").addEventListener("click", copyResult);
 document.getElementById("btnClear").addEventListener("click", clearAll);
+document.getElementById("fbClear").addEventListener("click", clearAll);
 
 buildCats();
 render();
