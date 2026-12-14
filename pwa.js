@@ -199,17 +199,22 @@
   }
 
   // ── 설치 버튼 ───────────────────────────────────────────────
-  var deferred = null;
+  // <head>의 인라인 스크립트가 페이지 맨 처음부터 beforeinstallprompt 를 잡아
+  // window.__pwaPrompt 에 담아 둔다. 이 파일은 defer 로 늦게 실행되므로,
+  // 빠른 모바일 브라우저에서 신호를 놓치지 않도록 그 값을 먼저 물려받는다.
+  var deferred = window.__pwaPrompt || null;
 
   window.addEventListener('beforeinstallprompt', function (e) {
     if (standalone) return;
     e.preventDefault();
+    window.__pwaPrompt = e;
     deferred = e;
   });
 
   window.addEventListener('appinstalled', function () {
     standalone = true;
     deferred = null;
+    window.__pwaPrompt = null;
     hide();
     closeGuide();
   });
@@ -222,6 +227,7 @@
     if (!deferred) { openGuide(); return; }
     var prompt = deferred;
     deferred = null;
+    window.__pwaPrompt = null;
     try {
       prompt.prompt();
       if (prompt.userChoice && prompt.userChoice.then) {

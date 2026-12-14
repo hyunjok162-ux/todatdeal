@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
 <meta name="theme-color" content="#FEE500">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -313,6 +314,7 @@
   .act.yt { background: #FDEEEE; border-color: #F8D2D2; color: #AC231B; }
   .act.delivery { background: #ECF8F1; border-color: #CDEADA; color: #10693C; }
   .act.copy { background: var(--amber-soft); border-color: #F4DBAE; color: #8A5200; }
+  .act.deal { background: #FFF8DC; border-color: #F2DFA0; color: #8A5A00; }
 
   /* 📱 매장 재고 찾기 — 상품명 복사 → 4사 공식 앱 재고찾기 안내 */
   .stock-tip {
@@ -442,6 +444,23 @@
   }
   .menu-row.on { border-color: #FFB08C; background: #FFF2E8; box-shadow: inset 0 0 0 1px #FFD6C2; }
   .menu-empty { font-size: 12.5px; font-weight: 800; color: var(--sub); padding: 10px 2px; }
+  /* 메뉴 줄을 누르면 그 줄 바로 밑에 펼쳐지는 🛒 쿠팡 · 🏪 꿀딜 · 📍 주변 맛집 */
+  .menu-item { display: flex; flex-direction: column; min-width: 0; }
+  .menu-inline { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 3px; padding: 0 1px; }
+  .menu-inline[hidden] { display: none; }
+  .mact {
+    flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center;
+    gap: 3px; min-height: 34px; padding: 7px 4px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: #FFFCF8;
+    font-family: inherit; font-size: 11.5px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px;
+    color: var(--ink); text-decoration: none; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mact:active { transform: scale(0.97); filter: brightness(0.97); }
+  .mact.coupang { background: #FFF1E8; border-color: #F9D3BE; color: #AC3F13; }
+  .mact.deal { background: #FFF8DC; border-color: #F2DFA0; color: #8A5A00; }
+  .mact.naver { background: #EFF9F1; border-color: #CDEBD6; color: #17672F; }
   .btn-primary {
     width: 100%; border: none; border-radius: 15px; padding: 15px;
     background: linear-gradient(135deg, #FF5E3A, #FF9500);
@@ -757,6 +776,11 @@
     .act.yt { background: #351A1A; border-color: #5C2A2A; color: #FFB4AE; }
     .act.delivery { background: #14291F; border-color: #27513A; color: #9BE6BC; }
     .act.copy { background: #352512; border-color: #5A421C; color: #F3CB84; }
+    .act.deal { background: #332912; border-color: #5A4A1C; color: #F3CB84; }
+    .mact { background: #2E1F17; border-color: #4A3226; color: #F5E3D6; }
+    .mact.coupang { background: #35200F; border-color: #5C3A1E; color: #FFC49B; }
+    .mact.deal { background: #332912; border-color: #5A4A1C; color: #F3CB84; }
+    .mact.naver { background: #14291C; border-color: #275137; color: #9BE6B2; }
     .slot-box { background: linear-gradient(135deg, #31201A, #271A13); border-color: #6A4630; }
     .menu-row { background: #2E1F17; }
     .menu-row.on { background: #3A2419; border-color: #7A4B33; box-shadow: none; }
@@ -915,8 +939,8 @@
     </div>
     <div class="card" id="menuListCard">
       <div class="card-head">
-        <h3 class="card-title" style="font-size:14px;" id="menuListTitle">전체 메뉴 22개</h3>
-        <span class="hint">눌러도 바로 바뀌어요</span>
+        <h3 class="card-title" style="font-size:14px;" id="menuListTitle">혼밥 메뉴 50개</h3>
+        <span class="hint">누르면 쿠팡·꿀딜·맛집이 바로 떠요</span>
       </div>
       <div class="menu-list" id="menuList"></div>
     </div>
@@ -1130,7 +1154,7 @@
     </nav>
     <p class="foot-note">행사 정보는 각 편의점 공식 발표 기준이며, 매장 사정에 따라 변경·종료될 수 있습니다.</p>
     <p class="foot-copy">© 2026 TodayDeal · 오늘의 먹거리 &amp; 꿀딜</p>
-    <p class="foot-disc">꿀딜은 편의점 본사의 공식 서비스가 아닙니다. 행사 적용 여부는 방문할 매장에서 확인해 주세요. 잘못된 정보는 <a href="https://pf.kakao.com/_xhdxcxmX" target="_blank" rel="noopener noreferrer">카카오톡 '꿀딜편의점할인' 채널</a> 채팅으로 알려주세요.</p>
+    <p class="foot-disc">꿀딜은 편의점 본사의 공식 서비스가 아닙니다. 행사 적용 여부는 방문할 매장에서 확인해 주세요. 잘못된 정보·광고 제휴 문의: <a href="mailto:hyunjok162@gmail.com?subject=%5B%EA%BF%80%EB%94%9C%20%EB%AC%B8%EC%9D%98%5D">hyunjok162@gmail.com</a></p>
   </footer>
 </div>
 
@@ -1304,7 +1328,9 @@
   DATA.meta = {"brands":{"CU":{"name":"CU","count":1598,"last_success_at":"2026-12-14T03:35:28+09:00","status":"ok","age_days":0,"stale":false},"GS25":{"name":"GS25","count":1877,"last_success_at":"2026-12-14T03:35:28+09:00","status":"ok","age_days":0,"stale":false},"7E":{"name":"세븐일레븐","count":1693,"last_success_at":"2026-12-14T03:35:28+09:00","status":"ok","age_days":0,"stale":false},"E24":{"name":"이마트24","count":1418,"last_success_at":"2026-12-14T03:35:28+09:00","status":"ok","age_days":0,"stale":false}},"guarded_at":"2026-12-14T03:35:32+09:00","images":{"filled_at":"2026-12-14T03:35:54+09:00","source":"https://dongnemart.com/cvs/ + https://product.woodongs.com/items + https://cvsprice.com/ + img_sources/ + img_overrides.json","added":503,"count_with_img":6324}};
 
   // "김치찌개 + 계란말이" → "김치찌개" 처럼 검색할 이름을 다듬는다
-  const dishName = s => String(s).split('+')[0].replace(/반마리|한마리|정식|세트/g, '').replace(/\\s+/g, ' ').trim();
+  const dishName = s => String(s).split('+')[0]
+    .replace(/반마리|한마리|정식|세트|1인분|\d+인/g, ' ')
+    .replace(/\s+/g, ' ').trim();
 
   // ── 링크 만들기 ──────────────────────────────────────────────
   const enc = s => encodeURIComponent(String(s).replace(/\s+/g, ' ').trim());
@@ -1893,31 +1919,145 @@
     };
   });
 
-  // 룰렛
+  // 룰렛 — 혼밥 메뉴 50가지 (tags 에 'solo' 가 붙은 메뉴가 정확히 50개)
   const MENUS = [
-    { name: '김치찌개 + 계란말이', price: '9,500원',  tags: ['solo','under10k','hangover'] },
-    { name: '제육덮밥',            price: '9,000원',  tags: ['solo','under10k'] },
-    { name: '포케 샐러드',          price: '11,500원', tags: ['solo','diet'] },
-    { name: '얼큰 순대국밥',        price: '10,000원', tags: ['solo','under10k','hangover'] },
-    { name: '매운 떡볶이 + 순대',   price: '8,500원',  tags: ['solo','under10k','night'] },
-    { name: '돈까스 정식',          price: '11,000원', tags: ['solo'] },
-    { name: '닭가슴살 소바',        price: '9,500원',  tags: ['diet','under10k','solo'] },
-    { name: '치킨 반마리 + 맥주',   price: '14,000원', tags: ['night'] },
-    { name: '쌀국수',              price: '10,000원', tags: ['hangover','diet','under10k','solo'] },
-    { name: '부대찌개 밀키트',      price: '9,900원',  tags: ['meal','solo','hangover','under10k'] },
-    { name: '밀푀유나배',          price: '12,900원', tags: ['meal','solo'] },
-    { name: '감바스 알 아히요',     price: '11,900원', tags: ['meal','night'] },
-    { name: '소고기 샤브샤브',      price: '13,900원', tags: ['meal','diet'] },
-    { name: '즉석떡볶이',          price: '7,900원',  tags: ['meal','under10k','night'] },
-    { name: '마라탕 밀키트',        price: '10,900원', tags: ['meal','night','hangover'] },
-    { name: '새우볶음밥 + 계란후라이', price: '8,900원',  tags: ['frozen','solo','under10k'] },
-    { name: '군만두 한 접시',        price: '6,900원',  tags: ['frozen','under10k','night'] },
-    { name: '순살치킨 + 콜라',       price: '11,900원', tags: ['frozen','night'] },
-    { name: '냉동피자',            price: '6,900원',  tags: ['frozen','under10k','night'] },
-    { name: '핫도그 + 감자튀김',     price: '6,500원',  tags: ['frozen','under10k'] },
-    { name: '닭가슴살 샐러드',       price: '8,900원',  tags: ['diet','under10k','solo'] },
-    { name: '그릭요거트 볼',        price: '7,900원',  tags: ['diet','under10k'] }
+    // ── 혼밥 50 ──────────────────────────────────────────────
+    { name: '김치찌개 + 계란말이',   price: '9,500원',  tags: ['solo','under10k','hangover'] },
+    { name: '제육덮밥',              price: '9,000원',  tags: ['solo','under10k'] },
+    { name: '포케 샐러드',            price: '11,500원', tags: ['solo','diet'] },
+    { name: '얼큰 순대국밥',          price: '10,000원', tags: ['solo','under10k','hangover'] },
+    { name: '매운 떡볶이 + 순대',     price: '8,500원',  tags: ['solo','under10k','night'] },
+    { name: '돈까스 정식',            price: '11,000원', tags: ['solo'] },
+    { name: '닭가슴살 소바',          price: '9,500원',  tags: ['solo','under10k','diet'] },
+    { name: '쌀국수',                price: '10,000원', tags: ['solo','under10k','hangover','diet'] },
+    { name: '부대찌개 밀키트',        price: '9,900원',  tags: ['solo','meal','under10k','hangover'] },
+    { name: '밀푀유나배',            price: '12,900원', tags: ['solo','meal'] },
+    { name: '새우볶음밥 + 계란후라이', price: '8,900원',  tags: ['solo','frozen','under10k'] },
+    { name: '닭가슴살 샐러드',        price: '8,900원',  tags: ['solo','diet','under10k'] },
+    { name: '된장찌개 정식',          price: '9,500원',  tags: ['solo','under10k'] },
+    { name: '비빔밥',                price: '9,000원',  tags: ['solo','under10k'] },
+    { name: '물냉면',                price: '9,500원',  tags: ['solo','under10k'] },
+    { name: '칼국수',                price: '8,500원',  tags: ['solo','under10k'] },
+    { name: '우동',                  price: '8,000원',  tags: ['solo','under10k'] },
+    { name: '라멘',                  price: '9,500원',  tags: ['solo','under10k','night'] },
+    { name: '카레라이스',            price: '8,500원',  tags: ['solo','under10k'] },
+    { name: '오므라이스',            price: '9,500원',  tags: ['solo','under10k'] },
+    { name: '참치김밥 + 라면',        price: '7,500원',  tags: ['solo','under10k','night'] },
+    { name: '햄버거 세트',            price: '8,900원',  tags: ['solo','under10k'] },
+    { name: '샌드위치 + 아메리카노',  price: '7,900원',  tags: ['solo','under10k'] },
+    { name: '서브웨이 샌드위치',      price: '8,500원',  tags: ['solo','under10k'] },
+    { name: '마라샹궈',              price: '12,900원', tags: ['solo','night'] },
+    { name: '짬뽕',                  price: '10,000원', tags: ['solo','under10k','hangover'] },
+    { name: '짜장면',                price: '8,000원',  tags: ['solo','under10k'] },
+    { name: '탕수육 1인세트',        price: '13,900원', tags: ['solo'] },
+    { name: '규동',                  price: '9,500원',  tags: ['solo','under10k'] },
+    { name: '가츠동',                price: '10,500원', tags: ['solo'] },
+    { name: '연어덮밥',              price: '13,900원', tags: ['solo'] },
+    { name: '초밥 1인세트',          price: '14,900원', tags: ['solo'] },
+    { name: '뼈해장국',              price: '10,000원', tags: ['solo','under10k','hangover'] },
+    { name: '갈비탕',                price: '12,000원', tags: ['solo','hangover'] },
+    { name: '육개장',                price: '10,000원', tags: ['solo','hangover'] },
+    { name: '콩나물국밥',            price: '8,000원',  tags: ['solo','under10k','hangover'] },
+    { name: '쫄면 + 만두',            price: '8,500원',  tags: ['solo','under10k'] },
+    { name: '비빔국수',              price: '8,000원',  tags: ['solo','under10k'] },
+    { name: '잔치국수',              price: '7,000원',  tags: ['solo','under10k'] },
+    { name: '크림파스타',            price: '11,900원', tags: ['solo'] },
+    { name: '토마토파스타',          price: '10,900원', tags: ['solo'] },
+    { name: '1인 피자',              price: '9,900원',  tags: ['solo','under10k','night'] },
+    { name: '훈제오리 볶음밥',        price: '9,500원',  tags: ['solo','under10k'] },
+    { name: '두부김치',              price: '9,000원',  tags: ['solo','under10k','night'] },
+    { name: '계란찜 + 스팸구이',      price: '8,500원',  tags: ['solo','under10k'] },
+    { name: '뚝배기 불고기',          price: '12,900원', tags: ['solo'] },
+    { name: '낙지덮밥',              price: '11,000원', tags: ['solo'] },
+    { name: '오징어덮밥',            price: '10,000원', tags: ['solo','under10k'] },
+    { name: '회덮밥',                price: '13,000원', tags: ['solo'] },
+    { name: '브리또 볼',              price: '7,900원',  tags: ['solo','under10k'] },
+    // ── 여럿이·야식·간편식 (혼밥 50에는 넣지 않는다) ──────────
+    { name: '치킨 반마리 + 맥주',     price: '14,000원', tags: ['night'] },
+    { name: '감바스 알 아히요',       price: '11,900원', tags: ['meal','night'] },
+    { name: '소고기 샤브샤브',        price: '13,900원', tags: ['meal','diet'] },
+    { name: '즉석떡볶이',            price: '7,900원',  tags: ['meal','under10k','night'] },
+    { name: '마라탕 밀키트',          price: '10,900원', tags: ['meal','night','hangover'] },
+    { name: '군만두 한 접시',          price: '6,900원',  tags: ['frozen','under10k','night'] },
+    { name: '순살치킨 + 콜라',         price: '11,900원', tags: ['frozen','night'] },
+    { name: '냉동피자',              price: '6,900원',  tags: ['frozen','under10k','night'] },
+    { name: '핫도그 + 감자튀김',       price: '6,500원',  tags: ['frozen','under10k'] },
+    { name: '그릭요거트 볼',          price: '7,900원',  tags: ['diet','under10k'] }
   ];
+
+  // ── 메뉴 → 편의점 행사 검색어 ────────────────────────────────
+  // '김치찌개'는 편의점에 '김치찌개' 상품이 있고, '돈까스'는 없어서 '치킨'으로 내려가는 식.
+  // 앞에서부터 실제 4사 상품에 걸리는 말을 고르고, 사전에 없는 메뉴는 이름 조각과 태그로 찾는다.
+  const CVS_KW = {
+    '김치찌개': ['김치찌개','김치'],
+    '제육덮밥': ['제육','덮밥'],
+    '포케 샐러드': ['샐러드','닭가슴살'],
+    '얼큰 순대국밥': ['순대국밥','국밥','순대'],
+    '매운 떡볶이': ['떡볶이'],
+    '돈까스': ['돈까스','치킨'],
+    '닭가슴살 소바': ['닭가슴살','소바'],
+    '쌀국수': ['쌀국수','국수'],
+    '부대찌개 밀키트': ['부대찌개'],
+    '밀푀유나배': ['배추','쌈','불고기'],
+    '새우볶음밥': ['새우볶음밥','볶음밥'],
+    '닭가슴살 샐러드': ['닭가슴살','샐러드'],
+    '된장찌개': ['된장찌개','된장'],
+    '비빔밥': ['비빔밥','햇반'],
+    '물냉면': ['냉면'],
+    '칼국수': ['칼국수','국수'],
+    '우동': ['우동'],
+    '라멘': ['라멘','라면'],
+    '카레라이스': ['카레'],
+    '오므라이스': ['오므라이스','볶음밥'],
+    '참치김밥': ['김밥','참치'],
+    '햄버거': ['햄버거','버거','핫도그','치킨'],
+    '샌드위치': ['샌드위치'],
+    '서브웨이 샌드위치': ['샌드위치'],
+    '마라샹궈': ['마라','마라탕'],
+    '짬뽕': ['짬뽕','라면'],
+    '짜장면': ['짜장'],
+    '탕수육': ['탕수육','치킨'],
+    '규동': ['규동','덮밥','불고기'],
+    '가츠동': ['가츠동','돈까스','덮밥'],
+    '연어덮밥': ['연어','덮밥'],
+    '초밥': ['초밥','김밥'],
+    '뼈해장국': ['해장국','국밥'],
+    '갈비탕': ['갈비탕','탕'],
+    '육개장': ['육개장','국밥'],
+    '콩나물국밥': ['콩나물국밥','국밥','콩나물'],
+    '쫄면': ['쫄면','만두'],
+    '비빔국수': ['비빔국수','국수'],
+    '잔치국수': ['잔치국수','국수'],
+    '크림파스타': ['크림파스타','파스타'],
+    '토마토파스타': ['토마토파스타','파스타'],
+    '피자': ['피자'],
+    '훈제오리 볶음밥': ['볶음밥','오리'],
+    '두부김치': ['두부김치','두부','김치'],
+    '계란찜': ['계란찜','계란','스팸'],
+    '뚝배기 불고기': ['불고기'],
+    '낙지덮밥': ['낙지','덮밥'],
+    '오징어덮밥': ['오징어','덮밥'],
+    '회덮밥': ['회덮밥','덮밥','연어'],
+    '브리또 볼': ['브리또']
+  };
+  // 사전에 없는 메뉴·여럿이 메뉴까지 같은 방식으로 검색어를 만든다
+  function cvsKeyword(m) {
+    const dish = dishName(m.name);
+    const tags = m.tags || [];
+    const cands = (CVS_KW[dish] || []).slice();
+    if (!cands.length) {
+      cands.push(dish);
+      dish.split(/\s+/).forEach(t => { if (t.length >= 2 && cands.indexOf(t) < 0) cands.push(t); });
+      if (tags.includes('diet')) cands.push('닭가슴살');
+      if (tags.includes('hangover')) cands.push('국밥');
+      if (tags.includes('night')) cands.push('안주');
+      if (tags.includes('frozen')) cands.push('냉동');
+      if (tags.includes('meal')) cands.push('밀키트');
+    }
+    const hit = k => ALL.some(d => CV_CODES[d.c] && d.n.replace(/\s/g, '').includes(String(k).replace(/\s/g, '')));
+    for (let i = 0; i < cands.length; i++) { if (hit(cands[i])) return cands[i]; }
+    return cands[0] || dish;
+  }
   const MOOD_LABEL = {
     all: '전체', solo: '혼밥', under10k: '1만 원 이하', hangover: '해장',
     diet: '다이어트', night: '야식', meal: '밀키트', frozen: '간편식'
@@ -1931,6 +2071,29 @@
     document.getElementById('slotMeta').textContent = meta;
   }
 
+  // 🏪 관련 꿀딜 — 그 메뉴 재료의 편의점 행사 상품을 찾아 꿀딜 모음 탭으로 넘어간다
+  function jumpToDeals(kw, label) {
+    const cvsTab = document.querySelector('.tab-btn[data-tab="cvs"]');
+    if (cvsTab && !cvsTab.classList.contains('on')) cvsTab.click();
+    // 목록을 좁혀 둔 필터가 남아 있으면 결과가 0개가 되니, 검색어만 남기고 다 풀어 준다
+    if (selCat !== 'all') { selCat = 'all'; paintCats(); }
+    if (selBrand !== 'all') { selBrand = 'all'; syncBrandUI(); }
+    if (selPromo !== 'all') {
+      selPromo = 'all';
+      document.querySelectorAll('#promoChips .chip').forEach(x => x.classList.toggle('on', x.dataset.p === 'all'));
+    }
+    q = kw;
+    const box = document.getElementById('cvsSearch');
+    if (box) box.value = kw;
+    applyFilter();
+    const list = document.getElementById('dealList');
+    const card = list && list.closest('.card');
+    if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const n = filtered.length;
+    if (n) toast(`🏪 꿀딜에서 ‘${kw}’ ${num(n)}개 찾았어요`);
+    else toast(`🏪 ‘${kw}’ 상품은 이번 달 행사에 없어요`);
+  }
+
   // 뽑기 버튼·목록 탭·칩 클릭이 모두 이 함수를 거친다.
   // 슬롯(이름·가격) → 링크(지도·레시피·쿠팡·배민·쿠팡이츠) → 대체 꿀딜 → 목록 선택 표시를 한 번에 갱신.
   function applySlotPick(pick) {
@@ -1939,17 +2102,20 @@
     const host = document.getElementById('slotLinks');
     // 밀키트 태그가 붙은 메뉴만 '쿠팡 밀키트'로, 나머지는 품목 이름 그대로 '쿠팡 검색'
     const isMeal = Array.isArray(pick.tags) && pick.tags.includes('meal');
+    const dealKw = cvsKeyword(pick);
     const picks = [
       { t: '🗺️ 근처 맛집', h: mapUrl(dish + ' 맛집'), cls: 'naver' },
       { t: '🎬 1분 레시피', h: ytUrl(dish + ' 레시피'), cls: 'yt' },
       isMeal
         ? { t: '🛒 쿠팡 밀키트', h: coupangUrl(dish + ' 밀키트'), cls: 'coupang' }
         : { t: '🛒 쿠팡 검색', h: coupangUrl(dish), cls: 'coupang' },
+      { t: '🏪 관련 꿀딜', btn: true, kw: dealKw, cls: 'deal' },
       { t: '🛵 배민', h: 'https://www.baemin.com/', cls: 'delivery' },
       { t: '🚀 쿠팡이츠', h: 'https://www.coupangeats.com/', cls: 'delivery' }
     ];
-    host.innerHTML = picks.map(l =>
-      `<a class="act ${l.cls}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
+    host.innerHTML = picks.map(l => l.btn
+      ? `<button class="act ${l.cls}" type="button" data-deal-kw="${ATTR(l.kw)}">${l.t}</button>`
+      : `<a class="act ${l.cls}" href="${ATTR(l.h)}" target="_blank" rel="noopener noreferrer">${l.t}</a>`).join('')
       + `<button class="act copy" type="button" data-copy="${ATTR(dish)}">📋 복사</button>`;
     host.style.display = 'flex';
 
@@ -1984,6 +2150,23 @@
     });
   }
 
+  // 그 메뉴 줄 바로 밑에 펼쳐지는 3개 버튼 — 🛒 쿠팡 · 🏪 꿀딜 · 📍 주변 맛집
+  // 🏪 꿀딜 검색어는 누를 때 그때그때 고른다 (목록이 deals.json 으로 새로 바뀔 수 있어서)
+  function inlineLinks(m) {
+    const dish = dishName(m.name);
+    return `<a class="mact coupang" href="${ATTR(coupangUrl(dish))}" target="_blank" rel="noopener noreferrer" aria-label="${ATTR(dish)} 쿠팡 검색">🛒 쿠팡</a>`
+      + `<button class="mact deal" type="button" data-deal-name="${ATTR(m.name)}" aria-label="${ATTR(dish)} 관련 편의점 꿀딜 보기">🏪 꿀딜</button>`
+      + `<a class="mact naver" href="${ATTR(mapUrl(dish + ' 맛집'))}" target="_blank" rel="noopener noreferrer" aria-label="${ATTR(dish)} 주변 맛집">📍 주변 맛집</a>`;
+  }
+
+  // 한 번에 한 줄만 펼친다 (다른 줄은 접는다)
+  function openInline(item) {
+    document.querySelectorAll('#menuList .menu-item').forEach(el => {
+      const box = el.querySelector('.menu-inline');
+      if (box) box.hidden = (el !== item);
+    });
+  }
+
   // 선택한 칩 조건에 맞는 메뉴 전체 목록 — 목록의 메뉴를 눌러도 위 슬롯·링크가 바로 바뀐다
   function renderMenuList(pool) {
     document.getElementById('menuListTitle').textContent =
@@ -1994,20 +2177,41 @@
       return;
     }
     list.innerHTML = pool.map((m, i) =>
-      `<button class="menu-row" type="button" data-i="${i}" data-nm="${ATTR(m.name)}">`
+      `<div class="menu-item" data-i="${i}">`
+      + `<button class="menu-row" type="button" data-i="${i}" data-nm="${ATTR(m.name)}">`
       + `<span class="menu-row-name">${ESC(m.name)}</span>`
       + `<span class="menu-row-price">${ESC(m.price)}</span>`
-      + `</button>`).join('');
+      + `</button>`
+      + `<div class="menu-inline" hidden>${inlineLinks(m)}</div>`
+      + `</div>`).join('');
     list.querySelectorAll('.menu-row').forEach(row => {
       row.onclick = () => {
         const m = pool[Number(row.dataset.i)];
         if (!m) return;
         applySlotPick(m);
+        openInline(row.closest('.menu-item'));
         toast(`${m.name} 골랐어요`);
       };
     });
     list.scrollTop = 0;
   }
+
+  // 줄 밑 · 위 슬롯의 🏪 꿀딜 버튼은 둘 다 꿀딜 모음 탭으로 검색해서 넘어간다
+  ['menuList', 'slotLinks'].forEach(id => {
+    const host = document.getElementById(id);
+    if (!host) return;
+    host.addEventListener('click', e => {
+      if (!e.target || !e.target.closest) return;
+      const byName = e.target.closest('[data-deal-name]');
+      const byKw = e.target.closest('[data-deal-kw]');
+      if (!byName && !byKw) return;
+      e.preventDefault();
+      if (byKw) { jumpToDeals(byKw.getAttribute('data-deal-kw')); return; }
+      const nm = byName.getAttribute('data-deal-name');
+      const m = MENUS.find(x => x.name === nm) || { name: nm, tags: [] };
+      jumpToDeals(cvsKeyword(m));
+    });
+  });
 
   // 칩을 누르면 그 조건에서 바로 1개를 골라 슬롯에 반영하고, 해당 조건 목록도 같이 보여준다
   document.querySelectorAll('#moodChips .chip').forEach(ch => {
@@ -2176,6 +2380,6 @@
 })();
 </script>
 <script src="/ggul-visit.js?v=2"></script>
-<script src="/pwa.js?v=3" defer></script>
+<script src="/pwa.js?v=4" defer></script>
 </body>
 </html>
