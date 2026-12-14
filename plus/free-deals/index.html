@@ -52,14 +52,18 @@
   .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
   .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
   .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+  /* 편의점 4사 앱 열기 버튼 */
+  .appopen { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 5px 10px; border-radius: 9px; background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff !important; font-size: 12px; font-weight: 900; text-decoration: none !important; border: 0 !important; white-space: nowrap; box-shadow: 0 2px 6px rgba(255,94,58,.22); }
+  .appopen:active { transform: translateY(1px); }
+  .apphint { font-size: 12px; color: var(--sub); font-weight: 700; margin: -4px 0 6px; line-height: 1.55; }
   /* 새로 넣은 앱쿠폰 섹션 — 3열 표를 2열로 줄여 390px에서도 잘리지 않게 */
   #delivery table.tbl, #cafe table.tbl, #mart table.tbl, #firstbuy table.tbl { min-width: 0; }
   #delivery table.tbl td, #cafe table.tbl td, #mart table.tbl td, #firstbuy table.tbl td { line-height: 1.6; }
   #delivery table.tbl td:first-child, #cafe table.tbl td:first-child, #mart table.tbl td:first-child, #firstbuy table.tbl td:first-child { font-weight: 900; width: 84px; }
   /* 새로 넣은 앱테크 섹션 — 2열 표로 줄여 390px에서도 잘리지 않게 */
-  #walk table.tbl, #green table.tbl, #money table.tbl, #now table.tbl { min-width: 0; }
-  #walk table.tbl td, #green table.tbl td, #money table.tbl td, #now table.tbl td { line-height: 1.6; }
-  #walk table.tbl td:first-child, #green table.tbl td:first-child, #money table.tbl td:first-child, #now table.tbl td:first-child { font-weight: 900; width: 72px; font-size: 12.2px; letter-spacing: -0.3px; padding: 8px 7px; }
+  #walk table.tbl, #green table.tbl, #money table.tbl, #now table.tbl, #cvs table.tbl { min-width: 0; }
+  #walk table.tbl td, #green table.tbl td, #money table.tbl td, #now table.tbl td, #cvs table.tbl td { line-height: 1.6; }
+  #walk table.tbl td:first-child, #green table.tbl td:first-child, #money table.tbl td:first-child, #now table.tbl td:first-child, #cvs table.tbl td:first-child { font-weight: 900; width: 72px; font-size: 12.2px; letter-spacing: -0.3px; padding: 8px 7px; }
   #money table.tbl td:first-child br { display: block; }
   @media (prefers-color-scheme: dark) {
     .chk-bar { background: #433025; }
@@ -125,6 +129,7 @@
       <a href="#delivery">🍔 배달·패스트푸드 앱쿠폰</a>
       <a href="#cafe">☕ 카페·디저트 앱쿠폰</a>
       <a href="#mart">🧴 올리브영·다이소·마트</a>
+      <a href="#cvs">🏪 편의점 4사 앱 쿠폰</a>
       <a href="#firstbuy">🎁 첫 구매 100~990원</a>
     </div>
   </section>
@@ -169,7 +174,7 @@
     <ul>
       <li><b>주소지가 맞아야 돈이 됩니다.</b> 손목닥터9988 포인트는 서울페이에서만, 기후행동 기회소득은 경기지역화폐에서만 씁니다. 다른 지역에 산다면 이 두 앱은 건너뛰고, 아래 전국 앱(캐시워크·야핏무브·은행 앱)으로 걷는 게 맞습니다. 전국 앱과 은행 앱 만보기는 <b>같은 걸음으로 동시에</b> 적립되니 겹쳐 써도 됩니다.</li>
       <li><b>'받기'를 눌러야 들어옵니다.</b> 손목닥터9988 걷기 포인트는 당일 24시, 캐시워크는 자정, 야핏무브는 자정까지 에너지를 마일리지로 바꿔야 합니다. 셋 다 그날 안에 손대지 않으면 사라집니다.</li>
-      <li><b>유효기간</b> — 손목닥터9988 적립일부터 1년, 캐시워크 캐시 12개월, 가맹점 없는 포인트는 모아 두면 그대로 사라집니다. 목표 금액을 정해 두고 도달하면 바로 교환하세요.</li>
+      <li><b>유효기간</b> — 손목닥터9988 적립일부터 1년, 캐시워크 캐시 12개월입니다. 어느 쪽이든 모아 두면 그대로 사라지니, 목표 금액을 정해 두고 도달하면 바로 교환하세요.</li>
     </ul>
     <div class="note"><b>기후행동 기회소득은 2026년 12월 31일 24:00에 플랫폼이 문을 닫습니다.</b> 경기도가 정책을 재편하면서 운영 종료를 공지했습니다. 이미 받은 경기지역화폐는 지급일부터 5년간 그대로 쓸 수 있지만, 새로 참여해 쌓는 것은 12월이 사실상 마지막입니다. 남은 리워드는 지역화폐 카드 연결을 확인하고 12월 안에 정리하세요.</div>
   </section>
@@ -412,9 +417,46 @@
     <p class="muted">전단은 보통 목요일부터 다음 주 수요일까지 한 주 단위로 바뀝니다(지금은 12월 10~16일 전단). 앱 쿠폰은 계산 전에 <b>쿠폰함에서 ‘받기’를 눌러야</b> 적용되고, 매장마다 취급 상품이 달라 같은 전단이라도 가격이 다를 수 있습니다.</p>
   </section>
 
-  <!-- ── 7. 신규 첫 구매 100~990원 딜 ───────── -->
+  <!-- ── 11. 편의점 4사 앱 쿠폰 ──────────────── -->
+  <section class="card" id="cvs">
+    <h2><span class="num">11</span>편의점 4사 앱 쿠폰 — 어디를 눌러야 나오나</h2>
+    <p>편의점 쿠폰은 <b>앱 안에서만</b> 받을 수 있고, 사이트가 대신 받아 줄 수는 없습니다. 대신 <b>어디를 누르면 나오는지</b>와 <b>언제 확인해야 하는지</b>만 알아 두면 매달 1일에 5분이면 끝납니다.</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>브랜드</th><th>앱 · 어디서 · 언제</th></tr></thead>
+        <tbody>
+          <tr><td>GS25</td><td><b>우리동네GS</b> — 앱 하단 <b>혜택 → 쿠폰함</b>. 매월 1일 행사 교체와 함께 갱신되고, 신상 2+1 쿠폰이 여기 먼저 뜹니다. <a class="appopen" href="https://play.google.com/store/apps/details?id=com.gsr.gs25" data-ios="https://apps.apple.com/kr/app/id426644449">📲 앱 열기</a></td></tr>
+          <tr><td>CU</td><td><b>포켓CU</b> — 앱 하단 <b>쿠폰</b>. 월초 신상 쿠폰과 증정 이벤트 응모가 같이 열립니다. 멤버십 적립과는 별도라 둘 다 받아야 합니다. <a class="appopen" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" data-ios="https://apps.apple.com/kr/app/id573144133">📲 앱 열기</a></td></tr>
+          <tr><td>세븐일레븐</td><td><b>세븐일레븐 앱</b> — 앱 <b>쿠폰</b> 메뉴. 매장 POP에 붙은 행사와 앱 쿠폰이 다를 때가 있어 <b>양쪽 다</b> 확인하는 게 좋습니다. <a class="appopen" href="https://play.google.com/store/apps/details?id=kr.co.kork7app" data-ios="https://apps.apple.com/kr/app/id1253773772">📲 앱 열기</a></td></tr>
+          <tr><td>이마트24</td><td><b>이마트24 앱</b> — 앱 <b>쿠폰</b> 메뉴. 이마트 계열 카드 할인과 겹치는 경우가 있어 결제 전에 한 번 더 보세요. <a class="appopen" href="https://play.google.com/store/apps/details?id=kr.co.emart24.everse" data-ios="https://apps.apple.com/kr/app/id1636816705">📲 앱 열기</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="apphint">📲 버튼은 기종에 맞는 공식 스토어(구글 플레이·앱스토어)로 열립니다. 이미 설치돼 있으면 스토어의 <b>열기</b>를 누르면 바로 실행됩니다.</p>
+
+    <h3>쿠폰보다 먼저 챙길 것 — 마감할인</h3>
+    <div class="note tip"><b>오전 11시 30분~12시 사이</b>에 4사 앱에 마감할인 상품이 올라옵니다. 소비기한이 임박한 도시락·김밥·샐러드가 최대 절반 가까이 떨어집니다. 앱의 <b>마감할인</b> 메뉴에서 매장을 고르면 되고, 1+1과는 겹치지 않으니 <b>그날 먹을 것은 마감할인, 쟁여둘 것은 1+1</b>로 나누면 이득입니다.</div>
+
+    <h3>겹쳐 쓰는 순서</h3>
+    <ul>
+      <li><b>① 앱 쿠폰 → ② 멤버십 적립 → ③ 카드 청구할인</b> 순서로 확인하세요. 순서를 바꾸면 적립이 빠지는 경우가 있습니다.</li>
+      <li>통신사 할인(T day·KT·U+)은 <b>행사 상품이 제외</b>되는 경우가 많습니다. 1+1 상품에 통신사 할인을 기대하면 안 됩니다.</li>
+      <li>카드사 할인은 보통 <b>월 1회·건당 한도</b>가 있어, 큰 결제 한 번에 몰아 쓰는 게 유리합니다.</li>
+      <li>1+1·2+1은 <b>한 번에 계산</b>해야 적용됩니다. 나눠 계산하면 정가로 나오고, 쿠폰 유효기간은 대개 <b>7~30일</b>이라 받아만 두면 사라집니다.</li>
+    </ul>
+
+    <h3>이번 달 쿠폰 체크 날짜</h3>
+    <ul>
+      <li><b>1일</b> — 4사 앱 쿠폰·행사가 동시에 갱신됩니다. 오전에 한 번에 확인.</li>
+      <li><b>매주 목요일</b> — 카페·버거 앱 1+1 쿠폰이 갱신되는 날이 많습니다.</li>
+      <li><b>월말</b> — 안 쓴 쿠폰이 소멸하기 전에 정리. 1일 새 쿠폰과 비교해 남길 것만 고르세요.</li>
+    </ul>
+    <p class="muted">쿠폰 내용은 브랜드 사정으로 수시로 바뀝니다. 계산 전에 앱 화면의 조건을 마지막으로 확인하세요.</p>
+  </section>
+
+  <!-- ── 12. 신규 첫 구매 100~990원 딜 ───────── -->
   <section class="card" id="firstbuy">
-    <h2><span class="num">11</span>신규 첫 구매 100원~990원 딜</h2>
+    <h2><span class="num">12</span>신규 첫 구매 100원~990원 딜</h2>
     <p>이름은 ‘100원 딜’이지만 실제 조건은 대개 <b>다른 상품을 일정 금액 이상 함께 담기</b>입니다. 신규 고객 유치용이라 기한이 짧고, 재가입은 대상이 아닙니다.</p>
     <div class="tbl-wrap">
       <table class="tbl">
@@ -432,7 +474,7 @@
 
   <!-- ── 8. 함정 ─────────────────────────────── -->
   <section class="card">
-    <h2><span class="num">12</span>포인트가 ‘현금’이 아닐 때 — 함정 다섯 가지</h2>
+    <h2><span class="num">13</span>포인트가 ‘현금’이 아닐 때 — 함정 다섯 가지</h2>
     <ul>
       <li><b>출금 수수료·최소 금액</b> — 토스포인트는 1P=1원 가치로 안내되지만 계좌 출금에 수수료(약 10%)가 붙는 경우가 있고, 앱마다 최소 교환 금액이 있습니다. 모자라면 출금이 막히니 <b>결제에 쓰는 쪽</b>이 손해가 적습니다.</li>
       <li><b>현금화가 안 되는 포인트</b> — 카카오페이 포인트는 현금 출금이 되지 않고 결제에만 씁니다. 네이버페이 포인트는 유효기간이 길지만(마지막 적립·사용일 기준 10년) 이마트 e머니처럼 <b>30일</b>짜리도 있어요.</li>
@@ -445,7 +487,7 @@
 
   <!-- ── 9. 공식 경로 ──────────────────────────── -->
   <section class="card">
-    <h2><span class="num">13</span>공식 경로 — 여기서 확인하세요</h2>
+    <h2><span class="num">14</span>공식 경로 — 여기서 확인하세요</h2>
     <p>포인트·쿠폰은 <b>각 사 공식 앱·홈페이지</b>가 기준입니다. 아래 링크는 모두 공식 도메인이고, 이 페이지는 어떤 쿠폰도 대신 발급하지 않습니다.</p>
     <h3>앱테크 — 걷기·친환경·금융</h3>
     <div class="link-row">
@@ -511,7 +553,7 @@
 
   <!-- ── 10. FAQ ────────────────────────────── -->
   <section class="card">
-    <h2><span class="num">14</span>자주 묻는 질문</h2>
+    <h2><span class="num">15</span>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>하루에 얼마나 모이나요?</summary>
       <div class="ans">앱마다 지급액이 랜덤이거나 이벤트 기간에 따라 달라서 한 값으로 단정할 수 없습니다. 토스 만보기는 구간별 보상이 시기마다 바뀌고, 카카오페이 퀴즈타임은 최대 1만 원 또는 복권으로 안내됩니다. 정확한 금액은 <b>앱 화면에 표시된 값</b>이 기준입니다. 목록에 적힌 것처럼 하루 10분, 한 달 3,000~10,000원을 기준선으로 보세요.</div>
@@ -656,6 +698,14 @@
     if (navigator.share) navigator.share({ title: TITLE, url }).catch(() => {});
     else copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
   }));
+})();
+
+/* 📲 편의점 앱 열기 — 아이폰·아이패드는 앱스토어, 그 밖에는 구글 플레이 */
+(() => {
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  if (!isIOS) return;
+  document.querySelectorAll('a.appopen[data-ios]').forEach(a => { a.href = a.getAttribute('data-ios'); });
 })();
 </script>
 </body>
