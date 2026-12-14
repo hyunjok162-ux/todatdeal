@@ -1,23 +1,53 @@
 {
-  "name": "오늘의 먹거리 & 편의점 꿀딜",
-  "short_name": "오늘의먹거리",
+  "id": "/",
+  "name": "꿀딜 · 편의점 1+1·무료쿠폰·생활 꿀정보",
+  "short_name": "꿀딜",
+  "description": "편의점 4사 1+1·2+1, 무료쿠폰·앱테크, 냉털 레시피, 실시간 무료 TV까지 한 번에",
   "lang": "ko",
-  "start_url": "/todatdeal/",
-  "scope": "/todatdeal/",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#FFF8F3",
-  "theme_color": "#FF5E3A",
+  "background_color": "#FFFDF7",
+  "theme_color": "#FEE500",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "무료쿠폰·앱테크",
+      "short_name": "무료쿠폰",
+      "url": "/plus/free-deals/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "냉털 레시피",
+      "short_name": "냉털",
+      "url": "/plus/fridge/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "실시간 무료 TV",
+      "short_name": "무료TV",
+      "url": "/plus/live-tv/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

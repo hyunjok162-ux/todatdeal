@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="편의점 1+1·2+1 행사 상품 6,500여 개를 개당 가격으로 비교! CU·GS25·세븐일레븐·이마트24 할인에 짠테크·무료 앱테크, 다이소·올리브영 품절템, 넷플릭스·티빙 순위, 오늘 뭐 먹지·생활 꿀팁, 12띠 오늘의 운세까지 한눈에.">
-<meta name="keywords" content="편의점 1+1, 편의점 2+1, 편의점 할인, CU 행사, GS25 행사, 세븐일레븐 행사, 이마트24 행사, 편의점 신상, 오늘 뭐 먹지, 자취 요리, 짠테크, 무료 앱테크, 생활 꿀팁, 다이소 품절템, 올리브영 추천템, 넷플릭스 순위, 티빙 인기작, 가성비 간식, 주말 할인, 밸런스게임, 오늘의 운세, 띠별 운세, 무료 운세">
-<meta name="theme-color" content="#FF5E3A">
-<meta name="naver-site-verification" content="ba24d5077a0e188048deb1e78e009a2c17c455c8" />
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="오늘의먹거리">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<meta name="description" content="편의점 1+1·2+1 행사 상품 6,500여 개를 개당 가격으로 비교! CU·GS25·세븐일레븐·이마트24 할인에 짠테크·무료 앱테크, 다이소·올리브영 품절템, 넷플릭스·티빙 순위, 오늘 뭐 먹지·생활 꿀팁, 12띠 오늘의 운세까지 한눈에.">
+<meta name="keywords" content="편의점 1+1, 편의점 2+1, 편의점 할인, CU 행사, GS25 행사, 세븐일레븐 행사, 이마트24 행사, 편의점 신상, 오늘 뭐 먹지, 자취 요리, 짠테크, 무료 앱테크, 생활 꿀팁, 다이소 품절템, 올리브영 추천템, 넷플릭스 순위, 티빙 인기작, 가성비 간식, 주말 할인, 밸런스게임, 오늘의 운세, 띠별 운세, 무료 운세">
+<meta name="naver-site-verification" content="ba24d5077a0e188048deb1e78e009a2c17c455c8" />
 <link rel="canonical" href="https://gguldeal.kr/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gguldeal.kr/">
@@ -788,6 +789,26 @@
   gtag('js', new Date());
   gtag('config', 'G-KQHZQHY57F');
 </script>
+<style>
+  /* 📲 홈 화면 앱 설치 — 크롬이 설치를 제안할 때(beforeinstallprompt)만 나타난다 */
+  .pwa-install {
+    align-self: center;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 15px; border-radius: 999px;
+    background: #FFFDF2; border: 1.5px solid #EFD97A; color: #3A2A00;
+    font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px;
+    line-height: 1.2; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(180, 130, 0, 0.12);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pwa-install[hidden] { display: none; }
+  .pwa-install:active { transform: translateY(1px); }
+  .pwa-install .pwa-ico { font-size: 14px; line-height: 1; }
+  .pwa-install b { font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .pwa-install { background: #2C2410; border-color: #6A5A20; color: #FFE98A; box-shadow: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -801,6 +822,12 @@
     <a class="hero-kakao" href="https://pf.kakao.com/_xhdxcxmX/friend" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 채널 꿀딜편의점할인 추가"><span class="kakao-ico" aria-hidden="true">💬</span>카톡 채널 추가하고 꿀딜 소식 받기</a>
     <div class="hero-pills" id="heroPills"></div>
   </div>
+
+  <!-- 📲 홈 화면 앱 설치 (크롬이 설치를 제안할 때만 보인다) -->
+  <button class="pwa-install" type="button" data-pwa-install hidden>
+    <span class="pwa-ico" aria-hidden="true">📲</span>
+    <span>홈 화면에 <b>꿀딜 앱</b>으로 설치</span>
+  </button>
 
   <!-- 자료 기준일 · 지연 경고 -->
   <div class="fresh-bar" id="freshBar" hidden></div>
@@ -2167,16 +2194,10 @@
     }
   })();
 
-  // ── 홈 화면 앱(PWA) ─────────────────────────────────────────────
-  // https·http 로 열렸을 때만 서비스 워커를 붙인다. 파일을 그냥 열었을 때(file://)는
-  // 등록할 수 없으므로 건너뛰고, 등록에 실패해도 화면은 그대로 쓴다.
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* 오프라인 저장만 못 할 뿐 */ });
-    });
-  }
+  // 홈 화면 앱(PWA) — 서비스 워커 등록과 설치 버튼은 /pwa.js 가 맡는다.
 })();
 </script>
 <script src="/ggul-visit.js?v=2"></script>
+<script src="/pwa.js?v=1" defer></script>
 </body>
 </html>
