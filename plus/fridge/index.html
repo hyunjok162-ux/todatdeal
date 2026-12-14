@@ -611,12 +611,14 @@ searchEl.addEventListener("input", () => {
 
 // ── 결과 그리기 ──────────────────────────────
 function buyLink(ing) {
+  const cHref = "https://www.coupang.com/np/search?q=" + encodeURIComponent(ing);
   if (NOHIT.has(ing)) {
-    const href = "https://www.coupang.com/np/search?q=" + encodeURIComponent(ing);
-    return '<a class="buy-alt" href="' + href + '" target="_blank" rel="noopener noreferrer">🛒 편의점 행사엔 없어요 · 쿠팡에서 보기</a>';
+    return '<a class="buy-alt" href="/?q=' + encodeURIComponent(ing) + '">🏪 꿀딜 검색</a>' +
+      '<a class="buy" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 ' + esc(ing) + ' 보기 →</a>';
   }
   const q = ALIAS[ing] || ing;
-  return '<a class="buy" href="/?q=' + encodeURIComponent(q) + '">오늘 ' + ing + ' 행사 보기 →</a>';
+  return '<a class="buy" href="/?q=' + encodeURIComponent(q) + '">🏪 꿀딜 ' + esc(ing) + ' 행사 →</a>' +
+    '<a class="buy-alt" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 보기 →</a>';
 }
 
 function render() {
