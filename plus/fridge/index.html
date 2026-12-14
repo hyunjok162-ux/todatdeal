@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>냉털 레시피 — 냉장고 파먹기·남은 재료 요리 추천 | 꿀딜</title>
-<meta name="description" content="냉장고에 남은 재료를 고르면 지금 바로 만들 수 있는 음식과 하나만 더 사면 되는 음식을 알려줘요. 부족한 재료는 편의점 1+1·2+1 행사 상품으로 바로 연결되는 냉털 레시피.">
+<meta name="description" content="냉장고에 남은 재료를 고르면 지금 바로 만들 수 있는 음식과 하나만 더 사면 되는 음식을 알려줘요. 요리마다 조리시간·계량 재료·단계별 만드는 법과 실제 음식 사진까지. 부족한 재료는 편의점 1+1·2+1 행사 상품으로 바로 연결됩니다.">
 <meta name="keywords" content="냉털레시피, 냉장고 털이, 냉장고 파먹기, 남은 재료 요리, 냉장고 재료 요리 추천, 자취 요리, 간단 레시피, 재료 조합 요리, 계란 요리, 김치 요리, 두부 요리, 라면 응용, 편의점 1+1, 편의점 2+1, 꿀딜, 생활 꿀팁">
 <meta name="theme-color" content="#FF5E3A">
 <meta name="robots" content="index, follow">
@@ -97,14 +97,95 @@
   .res-h .cap { font-size: 11.5px; font-weight: 800; color: var(--sub); }
   .res-group + .res-group { margin-top: 16px; padding-top: 13px; border-top: 1px dashed #F0DFCB; }
   .dish {
-    padding: 10px 12px; border-radius: 13px; background: #FFFDF9;
-    border: 1px solid var(--line);
+    border-radius: 13px; background: #FFFDF9;
+    border: 1px solid var(--line); overflow: hidden;
   }
   .dish + .dish { margin-top: 7px; }
-  .dish-top { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
-  .dish b { font-size: 14.5px; font-weight: 900; letter-spacing: -0.3px; }
-  .dish .tip { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--sub); line-height: 1.5; }
-  .dish .miss { margin-top: 4px; font-size: 12.5px; font-weight: 900; color: #C1390F; }
+  .dish[data-open="1"] { border-color: #F3C9A8; box-shadow: 0 5px 16px rgba(255, 110, 50, 0.10); }
+  .dish-h {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    padding: 9px 10px; background: none; border: 0; cursor: pointer;
+    font-family: inherit; color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dish-h:active { background: #FFF7EF; }
+  .dthumb {
+    position: relative; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 11px;
+    overflow: hidden; background: linear-gradient(135deg, #FFE7D3, #FFD1B0);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dthumb .demoji { display: none; font-size: 27px; line-height: 1; }
+  .dthumb.noimg img { display: none; }
+  .dthumb.noimg .demoji { display: block; }
+  .dh-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .dh-name { font-size: 14.5px; font-weight: 900; letter-spacing: -0.3px; }
+  .dh-sub {
+    font-size: 12px; font-weight: 700; color: var(--sub); line-height: 1.42;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .dh-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 1px; }
+  .dh-chips span {
+    font-size: 10.5px; font-weight: 900; color: #8A4A20; background: #FFF1E6;
+    border: 1px solid #F6D8C2; border-radius: 999px; padding: 1px 7px; line-height: 1.6;
+  }
+  .dh-right { flex: 0 0 auto; display: flex; align-items: center; gap: 3px; }
+  .dh-cta {
+    font-size: 10px; font-weight: 900; color: #C1390F; background: #FFF3E6;
+    border: 1px solid #FFD9B3; border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+  }
+  .dh-chev { font-size: 9px; color: var(--sub); transition: transform .2s ease; line-height: 1; }
+  .dish[data-open="1"] .dh-chev { transform: rotate(180deg); }
+  .dish[data-open="1"] .dh-cta { background: linear-gradient(136deg, #FF5E3A, #FF9500); color: #fff; border-color: transparent; }
+
+  .dish-extra { padding: 0 12px 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .dish-extra .miss { flex: 1 1 100%; }
+  .dish-extra .buy, .dish-extra .buy-alt { margin-top: 0; }
+  .dish .miss { margin-top: 0; font-size: 12.5px; font-weight: 900; color: #C1390F; }
+
+  /* 레시피 펼침 */
+  .dish-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s ease; }
+  .dish[data-open="1"] .dish-b { grid-template-rows: 1fr; }
+  .dish-bin { overflow: hidden; min-height: 0; }
+  .dp-in { padding: 0 12px 13px; }
+  .dp-photo {
+    position: relative; border-radius: 11px; overflow: hidden; background: #FFEEDF;
+    aspect-ratio: 16 / 10;
+  }
+  .dp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dp-photo.noimg { display: flex; align-items: center; justify-content: center; }
+  .dp-photo .demoji { display: none; font-size: 40px; }
+  .dp-photo.noimg img { display: none; }
+  .dp-photo.noimg .demoji { display: block; }
+  .dp-meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 2px; }
+  .dp-meta span {
+    font-size: 11px; font-weight: 900; color: #8A4A20; background: #FFF6EC;
+    border: 1px solid #F6E0C4; border-radius: 999px; padding: 2px 8px;
+  }
+  .dp-h {
+    margin: 12px 0 6px; font-size: 12.5px; font-weight: 900; color: #B8400F;
+    letter-spacing: -0.2px; display: flex; align-items: center; gap: 5px;
+  }
+  .dp-h::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: linear-gradient(#FF5E3A, #FF9500); }
+  .dp-ing { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .dp-ing li {
+    display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 6px;
+    font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink);
+  }
+  .dp-ing li::before { content: "·"; color: #FF7A46; font-weight: 900; text-align: center; }
+  .dp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; counter-reset: st; }
+  .dp-steps li {
+    display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px;
+    font-size: 13px; font-weight: 700; line-height: 1.6; color: var(--ink);
+  }
+  .dp-steps li .no {
+    width: 20px; height: 20px; margin-top: 1px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; color: #fff;
+    background: linear-gradient(136deg, #FF5E3A, #FF9500);
+  }
+  .dp-credit { margin: 11px 0 0; font-size: 10px; font-weight: 700; color: #A98A79; line-height: 1.5; }
+  .dp-credit a { color: #A98A79; text-decoration: underline; }
   .dish .buy, .dish .buy-alt {
     display: inline-flex; align-items: center; gap: 3px; margin-top: 7px;
     border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 900;
@@ -215,8 +296,20 @@
     .res-h .n { color: #FFB68E; }
     .res-group + .res-group { border-top-color: #4A3427; }
     .dish { background: #2A1D15; border-color: #4A3427; }
-    .dish .tip { color: #C7A392; }
+    .dish[data-open="1"] { border-color: #6A4632; }
+    .dish-h { color: #FFE3D2; }
+    .dish-h:active { background: #33231A; }
+    .dh-sub { color: #C7A392; }
+    .dh-chips span { background: #3A2419; border-color: #5A4032; color: #FFC29B; }
+    .dh-cta { background: #3A2419; border-color: #5A4032; color: #FFC29B; }
+    .dish[data-open="1"] .dh-cta { background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff; }
+    .dthumb, .dp-photo { background: linear-gradient(135deg, #3A2419, #4A2E1E); }
     .dish .miss { color: #FFB68E; }
+    .dp-meta span { background: #3A2419; border-color: #5A4032; color: #FFC29B; }
+    .dp-h { color: #FFB68E; }
+    .dp-ing li, .dp-steps li { color: #FFE3D2; }
+    .dp-credit { color: #A98A79; }
+    .dp-credit a { color: #C9A48F; }
     .dish .buy { background: #3A2419; border-color: #5A4032 !important; color: #FFC29B !important; }
     .dish .buy-alt { background: #1D2538; border-color: #2E3B58 !important; color: #B7C6E8 !important; }
     .more-btn { background: #2A1D15; border-color: #5A4032; color: #FFC29B; }
@@ -250,8 +343,8 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a href="/" style="color:#C1390F; font-weight:900; text-decoration:none;">홈</a> › 냉털 레시피</p>
   <h1 class="ptitle">🧊 냉털 레시피<br>냉장고 털어 한 끼</h1>
-  <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나만 더 사면 되는 음식</b>을 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요.</p>
-  <p class="pmeta">재료 200가지 · 레시피 <span id="rcCount">100</span>개 · 최종 확인 2026년 12월 14일</p>
+  <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나만 더 사면 되는 음식</b>을 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요. <b>요리를 누르면 사진과 함께 조리시간·계량 재료·단계별 만드는 법</b>이 펼쳐집니다.</p>
+  <p class="pmeta">재료 200가지 · 레시피 <span id="rcCount">107</span>개 · 음식 사진 107장 · 최종 확인 2026년 12월 14일</p>
 
   <div class="stat-row">
     <div class="st"><b id="stIng">0</b><small>고른 재료</small></div>
@@ -283,6 +376,7 @@
   </section>
 
   <p class="note">🛒 <b>부족한 재료 링크는 꿀딜의 오늘 편의점 행사 목록으로 연결</b>됩니다. 행사 목록은 상품 이름으로 찾기 때문에 <b>같은 이름이 들어간 과자·음료 같은 가공식품도 함께 나올 수 있어요</b>. 편의점 행사에 아예 없는 재료는 쿠팡 검색으로 안내합니다.</p>
+  <p class="note">📷 <b>음식 사진은 위키미디어 공용(Wikimedia Commons)의 자유 이용 사진</b>(CC0·퍼블릭도메인·CC BY·CC BY-SA)입니다. AI로 만든 이미지가 아니라 실제 요리 사진이고, 각 레시피 아래에 사진 출처와 라이선스를 적어 두었습니다.</p>
 
   <!-- ── 쓰는 법 ─────────────────────────── -->
   <section class="card" aria-labelledby="how-h">
@@ -290,6 +384,7 @@
     <ul class="steps">
       <li><span class="no" aria-hidden="true">1</span><span><b>눈에 보이는 것부터 누르세요.</b> 냉장고 문을 열고 재료를 훑으면서 고르면 30초면 끝나요. 냉동실·찬장에 있는 것도 같이 고르면 후보가 확 늘어납니다.</span></li>
       <li><span class="no" aria-hidden="true">2</span><span><b>‘지금 바로 만들 수 있어요’부터 보세요.</b> 재료가 다 있는 음식입니다. 위에 있을수록 재료가 적게 드는 간단한 요리예요.</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span><b>음식을 누르면 레시피가 펼쳐져요.</b> 실제 음식 사진과 <b>조리시간·인분·계량 재료·단계별 만드는 법</b>이 한 번에 나옵니다. 제일 위 요리는 열린 채로 보여 드려요.</span></li>
       <li><span class="no" aria-hidden="true">3</span><span><b>‘하나만 더 있으면’에서 한 가지만 사 오세요.</b> 버튼을 누르면 오늘 그 재료가 들어간 편의점 행사 상품이 나옵니다. 1+1이면 두 개를 받으니 다음 냉털에도 쓸 수 있어요.</span></li>
       <li><span class="no" aria-hidden="true">4</span><span><b>결과 복사하기</b>로 장보기 메모를 만들어 두면 마트에서 헤매지 않아요. 친구에게 붙여넣어 공유해도 됩니다.</span></li>
     </ul>
@@ -332,7 +427,7 @@
     </div>
   </section>
 
-  <p class="pmeta" style="margin:0 2px;">※ 레시피는 집에서 흔히 만드는 조합을 정리한 참고용 안내입니다. 알레르기·소비기한은 직접 확인해 주세요.</p>
+  <p class="pmeta" style="margin:0 2px;">※ 레시피는 집에서 흔히 만드는 조합을 정리한 참고용 안내입니다. 알레르기·소비기한은 직접 확인해 주세요. 계량은 계란밥숟가락(큰술)·작은술 기준입니다.</p>
 </main>
 
 <footer class="site-foot">
@@ -357,6 +452,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/plus/fridge/recipes.js?v=2"></script>
 <script>
 // ── 재료 카테고리 ───────────────────────────────
 const CATS = {
@@ -368,117 +464,9 @@ const CATS = {
   "냉동·기타": ["만두","두부","고추장","된장","간장","마요네즈","케첩","카레가루","짜장가루","밀가루","부침가루","설탕","식초","참기름","버터","잼","꿀","요거트","아이스크림","냉동피자","떡갈비","돈까스","치킨너겟","핫도그","김말이","굴소스","당면","유부","크래미","청국장","쌈장","초고추장","머스타드","올리브유","들기름","고춧가루","후추","카레","짜장","미숫가루","선식","프로틴","콜라","사이다","주스","커피","녹차","홍차","맥주","소주","막걸리","와인","식혜","수정과","두유","아몬드우유","코코넛밀크","연유","생크림","크림치즈","모짜렐라","체다치즈","파마산","햄버거빵","핫도그빵","바게트","사워도우","베이컨칩","육포","쥐포","오징어채","멸치볶음","김자반","단무지","피클","할라피뇨","올리브","케이퍼","트러플오일","바질","로즈마리","파슬리","오레가노","시나몬","바닐라"]
 };
 
-// ── 레시피: need=필수 재료, tip=한 줄 팁 ─────────────
-const RECIPES = [
-  {name:"김치볶음밥", need:["김치","밥"], tip:"계란 프라이 올리면 완성"},
-  {name:"계란볶음밥", need:["계란","밥","파"], tip:"간장 한 숟가락이 포인트"},
-  {name:"참치마요덮밥", need:["참치캔","밥","마요네즈"], tip:"김치 썰어 올리면 느끼함 잡아요"},
-  {name:"스팸김치볶음밥", need:["스팸","김치","밥"], tip:"스팸 먼저 구워 기름 내기"},
-  {name:"계란말이", need:["계란","파"], tip:"치즈 넣으면 치즈계란말이"},
-  {name:"햄치즈토스트", need:["식빵","햄","치즈"], tip:"계란 프라이 추가하면 든든해요"},
-  {name:"프렌치토스트", need:["식빵","계란","우유"], tip:"설탕 솔솔 뿌려 먹기"},
-  {name:"떡볶이", need:["떡","고추장","어묵"], tip:"치즈 올려도 좋아요"},
-  {name:"라볶이", need:["라면","떡","고추장"], tip:"어묵 넣으면 분식집 맛"},
-  {name:"라면볶음밥", need:["라면","밥","계란"], tip:"김치 넣으면 더 맛있어요"},
-  {name:"참치김치찌개", need:["참치캔","김치","두부"], tip:"파로 마무리"},
-  {name:"된장찌개", need:["된장","두부","애호박"], tip:"버섯 넣으면 깊은 맛"},
-  {name:"콩나물국", need:["콩나물","파"], tip:"계란 풀어 넣기"},
-  {name:"감자전", need:["감자","양파"], tip:"치즈 갈아 넣기"},
-  {name:"감자조림", need:["감자","간장","마늘"], tip:"꿀 한 숟가락이면 윤기 나요"},
-  {name:"만두전골", need:["만두","버섯","파"], tip:"어묵 추가"},
-  {name:"군만두", need:["만두"], tip:"간장+고추장 소스"},
-  {name:"소시지야채볶음", need:["소시지","양파","케첩"], tip:"밥이랑 같이"},
-  {name:"두부김치", need:["두부","김치"], tip:"참치캔 볶아 곁들이기"},
-  {name:"두부조림", need:["두부","간장","파"], tip:"고추장 한 숟가락 추가"},
-  {name:"우유계란찜", need:["계란","우유"], tip:"파 송송"},
-  {name:"닭가슴살샐러드", need:["닭가슴살","양파"], tip:"마요네즈 드레싱"},
-  {name:"베이컨볶음밥", need:["베이컨","밥","계란"], tip:"파 많이 넣기"},
-  {name:"버섯볶음", need:["버섯","마늘","간장"], tip:"밥 반찬으로 딱"},
-  {name:"당근라페", need:["당근"], tip:"식초+설탕에 절이기"},
-  {name:"어묵볶음", need:["어묵","간장","양파"], tip:"고추장 버전도 가능"},
-  {name:"김치전", need:["김치","파"], tip:"부침가루 없으면 밀가루·계란으로 반죽"},
-  {name:"계란국", need:["계란","파"], tip:"5분 완성 해장국"},
-  {name:"카레라이스", need:["카레가루","감자","양파","밥"], tip:"당근 넣으면 색이 예뻐요"},
-  {name:"김치찌개", need:["김치","돼지고기","두부"], tip:"파로 마무리"},
-  {name:"제육볶음", need:["돼지고기","고추장","양파"], tip:"깻잎에 싸 먹기"},
-  {name:"불고기", need:["소고기","양파","간장"], tip:"버섯 넣으면 더 맛있어요"},
-  {name:"닭볶음탕", need:["닭고기","감자","고추장"], tip:"당근 추가"},
-  {name:"찜닭", need:["닭고기","감자","간장"], tip:"당면 있으면 최고"},
-  {name:"비빔국수", need:["국수","고추장","오이"], tip:"계란 올리기"},
-  {name:"잔치국수", need:["국수","멸치","애호박"], tip:"김가루 뿌리기"},
-  {name:"미역국", need:["미역","소고기","마늘"], tip:"참기름에 볶아 끓이기"},
-  {name:"새우볶음밥", need:["새우","밥","계란"], tip:"파 많이"},
-  {name:"오징어볶음", need:["오징어","고추장","양파"], tip:"밥 비벼 먹기"},
-  {name:"해물파전", need:["부침가루","파","오징어"], tip:"새우 넣으면 더 좋아요"},
-  {name:"감자채전", need:["감자","부침가루"], tip:"치즈 올려도 좋아요"},
-  {name:"토마토계란볶음", need:["토마토","계란"], tip:"설탕 살짝"},
-  {name:"양배추볶음", need:["양배추","간장","마늘"], tip:"베이컨 넣으면 업그레이드"},
-  {name:"파스타", need:["파스타면","토마토","마늘"], tip:"베이컨 넣으면 아마트리치아나"},
-  {name:"크림파스타", need:["파스타면","우유","버섯"], tip:"치즈 갈아 넣기"},
-  {name:"알리오올리오", need:["파스타면","마늘"], tip:"새우 넣으면 감바스 파스타"},
-  {name:"골뱅이무침", need:["골뱅이캔","오이","고추장"], tip:"국수랑 비벼 먹기"},
-  {name:"순대볶음", need:["순대","양배추","고추장"], tip:"깻잎 넣기"},
-  {name:"고등어조림", need:["고등어","무","간장"], tip:"김치 넣으면 김치고등어"},
-  {name:"연어덮밥", need:["연어","밥","간장"], tip:"아보카도 올리기"},
-  {name:"굴전", need:["굴","계란","밀가루"], tip:"파 송송"},
-  {name:"조개탕", need:["조개","마늘","고추"], tip:"시원한 국물"},
-  {name:"낙지볶음", need:["낙지","고추장","양파"], tip:"밥 비벼 먹기"},
-  {name:"가지볶음", need:["가지","간장","마늘"], tip:"돼지고기 넣으면 메인"},
-  {name:"시금치무침", need:["시금치","마늘","참기름"], tip:"데쳐서 무치기"},
-  {name:"옥수수전", need:["옥수수","부침가루"], tip:"치즈 올려도 좋아요"},
-  {name:"청경채볶음", need:["청경채","마늘","굴소스"], tip:"새우 넣기"},
-  {name:"아보카도토스트", need:["식빵","아보카도","계란"], tip:"레몬즙 살짝"},
-  {name:"바나나팬케이크", need:["바나나","밀가루","계란"], tip:"꿀 뿌리기"},
-  {name:"딸기요거트", need:["딸기","요거트"], tip:"시리얼 토핑"},
-  {name:"사과샐러드", need:["사과","요거트","양배추"], tip:"마요네즈 드레싱"},
-  {name:"돈까스덮밥", need:["돈까스","밥","계란","양파"], tip:"간장 소스"},
-  {name:"떡갈비버거", need:["떡갈비","모닝빵","상추"], tip:"치즈 추가"},
-  {name:"핫도그", need:["핫도그"], tip:"케첩+마요네즈"},
-  {name:"치킨너겟", need:["치킨너겟"], tip:"케첩 찍어 먹기"},
-  {name:"김말이튀김", need:["김말이","굴소스","당면","유부","크래미"], tip:"떡볶이 국물에 찍기"},
-  {name:"크루아상샌드위치", need:["크루아상","햄","치즈"], tip:"상추 넣기"},
-  {name:"오트밀죽", need:["오트밀","우유"], tip:"바나나 넣기"},
-  {name:"짜장밥", need:["짜장가루","양파","밥"], tip:"계란 프라이 올리기"},
-  {name:"또띠아피자", need:["또띠아","치즈","케첩"], tip:"햄 올리면 완성"},
-  {name:"요거트볼", need:["요거트","시리얼"], tip:"꿀 한 숟가락"},
-  {name:"잼토스트", need:["식빵","잼","버터"], tip:"우유랑 같이"},
-  {name:"아포가토", need:["아이스크림"], tip:"커피 부어 먹기"},
-  {name:"냉동피자", need:["냉동피자"], tip:"치즈 더 올려 굽기"},
-  {name:"맛살전", need:["맛살","계란"], tip:"파 썰어 넣기"},
-  // ── 추가: 냉장고 단골 재료 보강 ──
-  {name:"누룽지차", need:["누룽지"], tip:"누룽지를 살짝 태워 물 붓고 끓이면 숭늉"},
-  {name:"수제비", need:["수제비","애호박","감자"], tip:"반죽은 손가락 두께로 떼어 넣기"},
-  {name:"베이글샌드위치", need:["베이글","크림치즈","상추"], tip:"계란 프라이 끼우면 든든"},
-  {name:"김자반볶음", need:["김","간장","참기름"], tip:"김은 구워 부숴야 고소해요"},
-  {name:"홍합탕", need:["홍합","파","마늘"], tip:"끓기만 하면 시원한 국물"},
-  {name:"바지락칼국수", need:["바지락","국수","애호박"], tip:"바지락 먼저 끓여 국물 우리기"},
-  {name:"갈치구이", need:["갈치","밀가루"], tip:"소금 간 후 밀가루 살짝 묻혀 굽기"},
-  {name:"꽁치김치찌개", need:["꽁치","김치","무"], tip:"꽁치 통조림이면 더 간단해요"},
-  {name:"삼치된장구이", need:["삼치","된장","마늘"], tip:"된장 양념 발라 노릇하게"},
-  {name:"명태해장국", need:["명태","콩나물","파"], tip:"명태 대신 황태도 좋아요"},
-  {name:"문어숙회", need:["문어"], tip:"끓는 물에 살짝 데쳐 초고추장에"},
-  {name:"전복죽", need:["전복","밥","참기름"], tip:"참기름에 볶다 물 붓고 죽 쑤기"},
-  {name:"고구마버터구이", need:["고구마","버터","꿀"], tip:"전자레인지 5분 익힌 뒤 버터"},
-  {name:"숙주나물무침", need:["숙주","마늘","참기름"], tip:"데친 뒤 물기 꽉 짜기"},
-  {name:"깻잎장아찌", need:["깻잎","간장","마늘"], tip:"간장·식초·설탕 양념에 담가 두기"},
-  {name:"피망잡채", need:["피망","당면","간장"], tip:"당면 불려서 마지막에 넣기"},
-  {name:"브로콜리볶음", need:["브로콜리","마늘","올리브유"], tip:"끓는 물에 30초 데친 뒤 볶기"},
-  {name:"배추겉절이", need:["배추","고춧가루","마늘"], tip:"절인 배추에 양념 버무리기"},
-  {name:"부추전", need:["부추","부침가루"], tip:"반죽은 되직하게 해야 바삭해요"},
-  {name:"연근조림", need:["연근","간장","설탕"], tip:"식초 물에 담가 두면 색이 예뻐요"},
-  {name:"콩자반", need:["콩","간장","설탕"], tip:"콩을 불려 두면 빨리 조려져요"},
-  {name:"아스파라거스구이", need:["아스파라거스","올리브유","후추"], tip:"팬에 굴려 굽고 소금만"},
-  {name:"생강차", need:["생강","꿀"], tip:"생강 즙에 꿀 타서 따뜻하게"},
-  {name:"레몬에이드", need:["레몬","사이다"], tip:"레몬즙+꿀 넣으면 카페 맛"},
-  {name:"귤화채", need:["귤","사이다"], tip:"얼음 넣고 시원하게"},
-  {name:"키위주스", need:["키위","우유"], tip:"꿀 조금 넣고 갈기"},
-  {name:"블루베리요거트볼", need:["블루베리","요거트","시리얼"], tip:"꿀 뿌려 마무리"},
-  {name:"망고라씨", need:["망고","우유"], tip:"우유 얼려 갈면 더 진해요"},
-  {name:"파인애플볶음밥", need:["파인애플","밥","계란"], tip:"파인애플은 마지막에 넣기"},
-  {name:"사골떡국", need:["사골","떡","계란"], tip:"사골 국물에 떡 넣고 끓이기"},
-  {name:"갈비찜", need:["갈비","간장","양파"], tip:"핏물 빼고 조리면 잡내가 없어요"},
-  {name:"오리주물럭", need:["오리고기","간장","마늘"], tip:"센 불에 빠르게 볶기"}
-];
+// ── 레시피 데이터 (recipes.js) — need=필수 재료, tip=한 줄 팁,
+//    time=조리시간, serv=기준 인분, ing=계량 재료, steps=만드는 법, img=사진
+const RECIPES = (window.FRIDGE_RECIPES || []);
 
 // 재료 이름 → 검색어 (재료 이름이 상품 이름에 그대로 없어서 다른 말로 찾아야 하는 것)
 const ALIAS = {
@@ -511,6 +499,8 @@ document.getElementById("rcCount").textContent = RECIPES.length;
 
 let almostLimit = ALMOST_PAGE;
 let openCats = new Set(["기본"]);
+let openSet = new Set();     // 레시피가 펼쳐진 음식 이름
+let userToggled = false;     // 사용자가 직접 카드를 열고 닫았는지
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {}
@@ -663,22 +653,19 @@ function render() {
     return;
   }
 
+  // 첫 결과는 레시피를 펼친 채로 보여 준다 (사용자가 직접 열고 닫기 전까지)
+  if (!userToggled && can.length) { openSet = new Set([can[0].name]); }
+
   let h = "";
   if (can.length) {
-    h += '<div class="res-group"><p class="res-h"><span class="n">🍳 ' + can.length + '개</span> 지금 바로 만들 수 있어요 <span class="cap">재료가 다 있어요</span></p>' +
-      can.map(r => '<div class="dish"><div class="dish-top"><b>' + r.name + '</b></div>' +
-        '<div class="tip">' + r.tip + '</div></div>').join("") + '</div>';
+    h += '<div class="res-group"><p class="res-h"><span class="n">🍳 ' + can.length + '개</span> 지금 바로 만들 수 있어요 <span class="cap">재료가 다 있어요 · 눌러서 레시피 보기</span></p>' +
+      can.map(r => dishCard(r, null)).join("") + '</div>';
   }
   if (almost.length) {
     const shown = almost.slice(0, almostLimit);
     const rest = almost.length - shown.length;
     h += '<div class="res-group"><p class="res-h"><span class="n">🛒 ' + almost.length + '개</span> 하나만 더 있으면 <span class="cap">한 가지만 사 오면 완성</span></p>' +
-      shown.map(r => {
-        const miss = r.need.filter(n => !sel.has(n))[0];
-        return '<div class="dish"><div class="dish-top"><b>' + r.name + '</b></div>' +
-          '<div class="miss">' + miss + '만 있으면 돼요</div>' +
-          '<div class="tip">' + r.tip + '</div>' + buyLink(miss) + '</div>';
-      }).join("") +
+      shown.map(r => dishCard(r, r.need.filter(n => !sel.has(n))[0])).join("") +
       (rest > 0 ? '<button type="button" class="more-btn" id="moreAlmost">' + rest + '개 더 보기 ▾</button>' : '') +
       '</div>';
   }
@@ -686,9 +673,111 @@ function render() {
     h = '<p class="empty">재료를 두세 개만 더 골라 보세요. 지금 고른 재료로는 만들 수 있는 요리가 아직 없어요.<br>양념(간장·소금·식용유)은 기본으로 있다고 보고 레시피를 짰습니다.</p>';
   }
   resWrap.innerHTML = h;
+  resWrap.querySelectorAll('.dish[data-open="1"]').forEach(openPanel);
   const more = document.getElementById("moreAlmost");
   if (more) more.addEventListener("click", () => { almostLimit += ALMOST_PAGE; render(); });
 }
+
+// ── 음식 카드: 사진 + 레시피 펼침 ────────────────
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// 사진 로드 실패 시 음식 이모지 썸네일로 대체
+function dishImgFail(img) {
+  const box = img.closest(".dthumb, .dp-photo");
+  if (box) box.classList.add("noimg");
+  img.remove();
+}
+
+function dishEmoji(n) {
+  if (/(국수|칼국수|파스타|라면|라볶이|수제비|올리오|우동)/.test(n)) return "🍜";
+  if (/(찌개|탕|해장국|국$|국\(|만두전골)/.test(n)) return "🍲";
+  if (/(볶음밥|덮밥|밥$|죽$|누룽지)/.test(n)) return "🍚";
+  if (/전$/.test(n)) return "🥘";
+  if (/(토스트|샌드위치|버거|핫도그|피자|베이글|크루아상)/.test(n)) return "🍔";
+  if (/(차$|에이드|화채|주스|라씨|아포가토|식혜)/.test(n)) return "🥤";
+  if (/(요거트|아이스크림|샐러드)/.test(n)) return "🍨";
+  return "🍳";
+}
+
+function dishCard(r, miss) {
+  const isOpen = openSet.has(r.name);
+  const em = dishEmoji(r.name);
+  const pid = "dp-" + r.name;
+  const thumb = '<span class="dthumb">' +
+    (r.img ? '<img src="' + esc(r.imgThumb || r.img) + '" alt="" loading="lazy" decoding="async" onerror="dishImgFail(this)">' : '') +
+    '<span class="demoji" aria-hidden="true">' + em + '</span></span>';
+
+  let extra = "";
+  if (miss) {
+    extra = '<div class="dish-extra"><div class="miss">' + esc(miss) + '만 있으면 돼요</div>' + buyLink(miss) + '</div>';
+  }
+
+  const meta = '<div class="dp-meta"><span>⏱ ' + esc(r.time) + '</span><span>🍚 ' + esc(r.serv) +
+    '</span><span>재료 ' + (r.ing || []).length + '가지</span></div>';
+  const ing = '<ul class="dp-ing">' + (r.ing || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
+  const steps = '<ol class="dp-steps">' + (r.steps || []).map((x, i) =>
+    '<li><span class="no" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>').join("") + '</ol>';
+  let credit = "";
+  if (r.credit) {
+    const parts = String(r.credit).split(" · ");
+    const lic = parts[1] || "";
+    const artist = parts.slice(2).join(" ");
+    credit = '<p class="dp-credit">사진 ' + (r.src
+      ? '<a href="' + esc(r.src) + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>' : 'Wikimedia Commons') +
+      (lic ? ' · ' + esc(lic) : '') + (artist ? ' · ' + esc(artist) : '') + '</p>';
+  }
+
+  return '<div class="dish" data-open="' + (isOpen ? "1" : "0") + '">' +
+    '<button class="dish-h" type="button" data-dish="' + esc(r.name) + '" aria-expanded="' + (isOpen ? "true" : "false") + '" aria-controls="' + pid + '">' +
+      thumb +
+      '<span class="dh-main"><b class="dh-name">' + esc(r.name) + '</b>' +
+        '<span class="dh-sub">' + esc(r.tip) + '</span>' +
+        '<span class="dh-chips"><span>⏱ ' + esc(r.time) + '</span><span>' + esc(r.serv) + '</span></span>' +
+      '</span>' +
+      '<span class="dh-right"><span class="dh-cta">' + (isOpen ? "접기 \u25b4" : "레시피 \u25be") + '</span></span>' +
+    '</button>' + extra +
+    '<div class="dish-b" id="' + pid + '"><div class="dish-bin"><div class="dp-in">' +
+      '<div class="dp-photo" data-src="' + esc(r.imgBig || r.img || "") + '" data-alt="' + esc(r.name) + ' 사진"><span class="demoji" aria-hidden="true">' + em + '</span></div>' +
+      meta +
+      '<h4 class="dp-h">재료 <span style="font-weight:800;color:#A98A79;font-size:11px;">기준 ' + esc(r.serv) + '</span></h4>' + ing +
+      '<h4 class="dp-h">만드는 법</h4>' + steps +
+      credit +
+    '</div></div></div>' +
+  '</div>';
+}
+
+// 펼칠 때 사진을 그때 불러온다 (닫힌 카드의 사진을 미리 받지 않도록)
+function openPanel(card) {
+  const ph = card.querySelector(".dp-photo");
+  if (!ph || !ph.dataset.src || ph.querySelector("img")) return;
+  const im = document.createElement("img");
+  im.alt = ph.dataset.alt || "";
+  im.decoding = "async";
+  im.addEventListener("error", () => ph.classList.add("noimg"));
+  im.src = ph.dataset.src;
+  ph.prepend(im);
+}
+
+// 카드 눌러 펼치기 / 접기
+resWrap.addEventListener("click", e => {
+  const btn = e.target.closest(".dish-h");
+  if (!btn) return;
+  const name = btn.dataset.dish;
+  const card = btn.closest(".dish");
+  const open = !openSet.has(name);
+  userToggled = true;
+  if (open) openSet.add(name); else openSet.delete(name);
+  card.dataset.open = open ? "1" : "0";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) {
+    openPanel(card);
+    // 펼친 카드가 화면 위쪽으로 넘어갔으면 제목이 보이게 살짝 올려 준다
+    const top = card.getBoundingClientRect().top;
+    if (top < 8) window.scrollBy({ top: top - 12, behavior: "smooth" });
+  }
+});
 
 // ── 복사 / 초기화 ────────────────────────────
 function buildText() {
@@ -739,6 +828,8 @@ function clearAll() {
     b.setAttribute("aria-pressed", "false");
   });
   almostLimit = ALMOST_PAGE;
+  openSet.clear();
+  userToggled = false;
   render();
   paintCatCounts();
   toast("냉장고를 비웠어요 — 처음부터 다시 골라 주세요");
