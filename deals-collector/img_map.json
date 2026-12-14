@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-14T04:22:29+09:00",
+ "updated_at": "2026-12-15T03:41:11+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.13 09:05",
+ "source_checked": "12.14 09:06",
  "counts": {
-  "CU": 1563,
-  "GS25": 1304,
-  "7E": 278,
+  "CU": 1568,
+  "GS25": 1307,
+  "7E": 279,
   "E24": 0
  },
  "maps": {
@@ -11194,6 +11194,46 @@
     "img": "https://cvsprice.com/images/63daeabee98762b601743d2159d70d61.jpg",
     "match": "exact",
     "source": "cvsprice"
+   },
+   "광동 비타500에너지 355ml": {
+    "src_name": "광동)비타500에너지355ml",
+    "price": 2300,
+    "promo": "1+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8806002026640.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "롯데 스크류바": {
+    "src_name": "롯데)스크류바",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801062417018.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "남양 테이크핏프로틴딸기": {
+    "src_name": "남양)테이크핏프로틴딸기",
+    "price": 2900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8801069424071.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "PBICK 학교앞라볶이": {
+    "src_name": "PBICK)학교앞라볶이",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752170.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "PBICK 학교앞쌀떡볶이": {
+    "src_name": "PBICK)학교앞쌀떡볶이",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752163.jpg",
+    "match": "exact",
+    "source": "dongnemart"
    }
   },
   "GS25": {
@@ -20931,6 +20971,30 @@
     "img": "https://cvsprice.com/images/5687c131febae9aecfd018f2e548d2ce.jpg",
     "match": "exact",
     "source": "cvsprice"
+   },
+   "로로멜로 딸기꾸덕바 90ml": {
+    "src_name": "로로멜로)딸기꾸덕바90ML",
+    "price": 3300,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261207_477763.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "리얼 닭가슴살핫도그80G": {
+    "src_name": "리얼)닭가슴살핫도그80G",
+    "price": 3500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261207_477747.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "장호준 건강한야채바 70g": {
+    "src_name": "장호준)건강한야채바70g",
+    "price": 3600,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261109_468365.jpg",
+    "match": "exact",
+    "source": "dongnemart"
    }
   },
   "7E": {
@@ -22879,6 +22943,14 @@
     "promo": "2+1",
     "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
     "match": "exact"
+   },
+   "트롤리 핑구미 100g": {
+    "src_name": "트롤리)핑구미100g",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
    }
   },
   "E24": {}
