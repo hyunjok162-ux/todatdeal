@@ -84,6 +84,15 @@
   #walk table.tbl td, #green table.tbl td, #money table.tbl td, #now table.tbl td, #cvs table.tbl td { line-height: 1.6; }
   #walk table.tbl td:first-child, #green table.tbl td:first-child, #money table.tbl td:first-child, #now table.tbl td:first-child, #cvs table.tbl td:first-child { font-weight: 900; width: 72px; font-size: 12.2px; letter-spacing: -0.3px; padding: 8px 7px; }
   #money table.tbl td:first-child br { display: block; }
+  /* 홈 화면에 추가 안내 — 상단 컴팩트 박스 */
+  .card.hs-card { padding: 12px 13px 13px; border-radius: 16px; background: linear-gradient(180deg, #FFEFE3, #FFE4D0); border-color: #F5CBA9; box-shadow: 0 2px 10px rgba(214, 122, 62, .07); }
+  .hs-card .hs-title { margin: 0 0 2px; font-size: 13px; font-weight: 900; color: #B8400F; letter-spacing: -0.3px; line-height: 1.45; }
+  .hs-card .hs-sub { margin: 0 0 8px; font-size: 11.5px; font-weight: 700; color: #96603C; line-height: 1.5; letter-spacing: -0.2px; }
+  .hs-card ul.hs-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .hs-card .hs-list li { margin: 0; display: grid; grid-template-columns: 68px minmax(0, 1fr); align-items: start; gap: 7px; }
+  .hs-card .hs-os { display: block; padding: 3px 0 4px; border-radius: 7px; background: #fff; border: 1px solid #F3D2BD; color: #A9491A; font-size: 10.5px; font-weight: 900; text-align: center; letter-spacing: -0.3px; line-height: 1.3; }
+  .hs-card .hs-d { font-size: 11.8px; font-weight: 700; color: #7A4B33; line-height: 1.55; letter-spacing: -0.2px; }
+  .hs-card .hs-d b { color: #B8400F; }
   @media (prefers-color-scheme: dark) {
     .chk-bar { background: #433025; }
     .chk-item { background: #2E1F17; border-color: #4A3427; }
@@ -101,6 +110,12 @@
     .toc a b { color: #FFD9C2; }
     .toc a small { color: #C9A48F; }
     .go { background: #33231A; border-color: #4A3128 !important; color: #FFB68E !important; }
+    .card.hs-card { background: linear-gradient(180deg, #2E1F17, #33231A); border-color: #4A3427; }
+    .hs-card .hs-title { color: #FFB68E; }
+    .hs-card .hs-sub { color: #C9A48F; }
+    .hs-card .hs-os { background: #241710; border-color: #6A4630; color: #FFC9A8; }
+    .hs-card .hs-d { color: #E2BFA8; }
+    .hs-card .hs-d b { color: #FFC29B; }
   }
 </style>
 </head>
@@ -121,6 +136,16 @@
   <h1 class="ptitle">오늘 바로 챙기는<br>무료 포인트 · 앱테크</h1>
   <p class="plead">돈 안 들이고 하루 5분. 출석·걷기·퀴즈로 쌓이는 포인트에 <b>걷기·친환경·금융 앱테크 9가지</b>와 이번 달 통신사·카드 혜택, 무료 이모티콘, 배달·카페·마트·첫 구매 앱 쿠폰 4종을 더해 한 장에 모았습니다.</p>
   <p class="pmeta">최종 정리 2026년 12월 14일 · 확인한 공식 안내 기준 · 읽는 시간 약 13분</p>
+
+  <!-- ── 홈 화면 저장 안내 ─────────────────────────── -->
+  <section class="card hs-card" aria-label="홈 화면에 추가하는 방법">
+    <p class="hs-title"><span aria-hidden="true">📌</span> 매일 10초 만에 보려면 <b>홈 화면에 추가</b>해 두세요</p>
+    <p class="hs-sub">카톡·스레드에서 열렸다면 먼저<br><b>다른 브라우저(사파리·크롬)로 열기</b>부터.</p>
+    <ul class="hs-list">
+      <li><span class="hs-os">안드로이드</span><span class="hs-d">크롬·삼성인터넷 → 오른쪽 위 <b>⋮</b> 또는 아래 <b>≡</b> → <b>홈 화면에 추가</b></span></li>
+      <li><span class="hs-os">아이폰</span><span class="hs-d">사파리 → 아래 가운데 <b>공유 □↑</b> → <b>홈 화면에 추가</b></span></li>
+    </ul>
+  </section>
 
   <!-- ── 목차 (카테고리 점프) ────────────────────── -->
   <section class="card toc-card">
