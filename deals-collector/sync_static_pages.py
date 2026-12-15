@@ -111,26 +111,28 @@ def sync_home(deals: dict, dry: bool) -> list[str]:
         logs.append("index.html: 첫 화면 목록(DATA)을 deals.json 으로 교체")
 
     # 2) 개수 표시에 구성을 함께 보이게 — '총 6,652개' 뒤에 '· 편의점 6,591 + 쿠폰·프랜차이즈 61'
-    if "cvsCount" not in s:
+    #    (render() 안에서도 쓸 수 있도록 applyFilter 밖의 cvsTotal() 로 센다)
+    if "function cvsTotal()" not in s:
+        s = s.replace("    const cvsCount = BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);\n", "")
         s2 = s.replace("function applyFilter() {",
-                       "function applyFilter() {\n"
-                       "    const cvsCount = BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);",
-                       1)
+                       "function cvsTotal() {\n"
+                       "    return BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);\n"
+                       "  }\n\n"
+                       "  function applyFilter() {", 1)
         if s2 == s:
             sys.exit("index.html 에서 applyFilter 를 찾지 못했습니다.")
         s = s2
-        m = re.search(r"document\.getElementById\('countLine'\)\.innerHTML = selCat === 'fav'\s*"
-                      r"\?\s*`찜 <b>\$\{num\(filtered\.length\)\}</b>개`\s*"
-                      r":\s*`총 <b>\$\{num\(filtered\.length\)\}</b>개`?;", s)
+        m = re.search(r"document\.getElementById\('countLine'\)\.innerHTML = selCat === 'fav'"
+                      r"[\s\S]*?;\n(?=\s*document\.getElementById\('shownLine'\))", s)
         if not m:
             sys.exit("index.html 에서 개수 표시(countLine) 코드를 찾지 못했습니다.")
         new = ("document.getElementById('countLine').innerHTML = selCat === 'fav'\n"
                "      ? `찜 <b>${num(filtered.length)}</b>개`\n"
-               "      : (selBrand === 'all' && selCat === 'all' && !q.trim() && ALL.length > cvsCount\n"
+               "      : (selBrand === 'all' && selCat === 'all' && !q.trim() && ALL.length > cvsTotal()\n"
                "        ? `총 <b>${num(filtered.length)}</b>개`\n"
                "        + ` <span style=\"font-size:11px;color:#999;font-weight:700\">"
-               "· 편의점 ${num(cvsCount)} + 쿠폰·프랜차이즈 ${num(ALL.length - cvsCount)}</span>`\n"
-               "        : `총 <b>${num(filtered.length)}</b>개`);")
+               "· 편의점 ${num(cvsTotal())} + 쿠폰·프랜차이즈 ${num(ALL.length - cvsTotal())}</span>`\n"
+               "        : `총 <b>${num(filtered.length)}</b>개`);\n")
         s = s[:m.start()] + new + s[m.end():]
         logs.append("index.html: 개수 표시에 '· 편의점 N + 쿠폰·프랜차이즈 M' 구성 표기 추가")
 

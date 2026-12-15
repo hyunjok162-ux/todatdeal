@@ -1780,8 +1780,11 @@
     applyFilter();
   }
 
+  function cvsTotal() {
+    return BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);
+  }
+
   function applyFilter() {
-    const cvsCount = BRANDS.reduce((s, b) => s + (DATA.items[b.code] || []).length, 0);
     const needle = q.trim().toLowerCase();
     filtered = ALL.filter(d => {
       if (selCat === 'fav') { if (!FAVS.has(favKeyOf(d))) return false; }
@@ -1862,9 +1865,9 @@
 
     document.getElementById('countLine').innerHTML = selCat === 'fav'
       ? `찜 <b>${num(filtered.length)}</b>개`
-      : (selBrand === 'all' && selCat === 'all' && !q.trim() && ALL.length > cvsCount
+      : (selBrand === 'all' && selCat === 'all' && !q.trim() && ALL.length > cvsTotal()
         ? `총 <b>${num(filtered.length)}</b>개`
-        + ` <span style="font-size:11px;color:#999;font-weight:700">· 편의점 ${num(cvsCount)} + 쿠폰·프랜차이즈 ${num(ALL.length - cvsCount)}</span>`
+        + ` <span style="font-size:11px;color:#999;font-weight:700">· 편의점 ${num(cvsTotal())} + 쿠폰·프랜차이즈 ${num(ALL.length - cvsTotal())}</span>`
         : `총 <b>${num(filtered.length)}</b>개`);
     document.getElementById('shownLine').textContent =
       filtered.length > shown
