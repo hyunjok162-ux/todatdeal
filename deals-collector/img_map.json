@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-15T04:21:56+09:00",
+ "updated_at": "2026-12-16T04:20:38+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.14 09:06",
+ "source_checked": "12.15 09:06",
  "counts": {
   "CU": 1568,
-  "GS25": 1307,
+  "GS25": 1309,
   "7E": 279,
   "E24": 0
  },
@@ -20993,6 +20993,22 @@
     "price": 3600,
     "promo": "2+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261109_468365.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "진성 꼬수운누룽지스낵420G": {
+    "src_name": "진성)꼬수운누룽지스낵420G",
+    "price": 9500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260608_410294.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "청정 돈코츠향라멘(소컵)": {
+    "src_name": "청정)돈코츠향라멘(소컵)",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20211216_105014.JPG",
     "match": "exact",
     "source": "dongnemart"
    }
