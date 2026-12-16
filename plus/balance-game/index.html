@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>1초 밸런스게임 — 붕어빵 팥 vs 슈크림, 10문제로 취향 확인 | 꿀딜</title>
-<meta name="description" content="붕어빵 팥 vs 슈크림, 편의점 1+1 음료 vs 과자, 겨울 아이스 아메리카노 vs 핫 아메리카노 — 10문제를 1초에 탭하면 바로 결과 비율이 나오는 밸런스게임. 결과 저장과 공유, 취향 유형까지. 오늘 뭐 먹지 고를 때도 써먹는 취향 테스트.">
+<meta name="description" content="붕어빵 팥 vs 슈크림, 편의점 1+1 음료 vs 과자, 겨울 아이스 아메리카노 vs 핫 아메리카노 — 60가지 질문 중 랜덤 10문제를 1초에 탭하면 바로 결과 비율이 나오는 밸런스게임. 결과 저장과 공유, 취향 유형까지. 오늘 뭐 먹지 고를 때도 써먹는 취향 테스트.">
 <meta name="keywords" content="밸런스게임, 1초 밸런스게임, 취향 테스트, 오늘 뭐 먹지, 자취 요리, 심심할 때 할 것, 붕어빵 팥 슈크림, 편의점 신상, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/balance-game/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1초 밸런스게임 — 10문제로 취향 확인">
-<meta property="og:description" content="붕어빵 팥 vs 슈크림부터 크리스마스 집콕 vs 나들이까지. 탭하면 바로 결과 비율.">
+<meta property="og:description" content="붕어빵 팥 vs 슈크림부터 크리스마스 집콕 vs 나들이까지, 60가지 질문 중 랜덤 10문제. 탭하면 바로 결과 비율.">
 <meta property="og:url" content="https://gguldeal.kr/plus/balance-game/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -36,6 +36,9 @@
 <style>
   .bg-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 900; color: var(--sub); }
   .bg-top b { color: #C1390F; font-variant-numeric: tabular-nums; }
+  .bg-btns { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .shuffle-btn { font-family: inherit; font-size: 12px; font-weight: 900; color: #C1390F; background: #FFF1E6; border: 1px solid #F6D8C2; border-radius: 999px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+  .shuffle-btn:active { transform: scale(0.97); }
   .bg-prog { position: relative; height: 9px; border-radius: 999px; background: #F3E3D8; overflow: hidden; }
   .bg-prog i { position: absolute; inset: 0 auto 0 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FF9500, #FF5E3A); transition: width .25s ease; }
   .qcard { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #FFFDF9; }
@@ -91,6 +94,7 @@
     .xlink a small { color: #C9A48F; }
     .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
     .friend { background: #1D2A44; border-color: #33477A; color: #CFE0FF; }
+    .shuffle-btn { background: #33231A; border-color: #4A3128; color: #FFB68E; }
   }
 </style>
 </head>
@@ -109,14 +113,17 @@
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#1초밸런스게임</a></p>
   <h1 class="ptitle">1초 밸런스게임<br>당신의 선택은?</h1>
   <p class="plead">붕어빵 팥이냐 슈크림이냐. 고민할 필요 없이 <b>끌리는 쪽을 탭</b>하면 바로 결과 비율이 나옵니다. 10문제면 30초, 결과는 이 기기에 저장돼요.</p>
-  <p class="pmeta">총 10문제 · 정답 없음 · 2026년 12월 기준</p>
+  <p class="pmeta">60개 질문 중 랜덤 10문제 · 정답 없음 · 2026년 12월 기준</p>
 
   <p class="friend" id="friendBox"></p>
 
   <section class="card">
     <div class="bg-top">
       <span>참여 <b id="bgDone">0</b> / 10</span>
-      <button type="button" class="reset-btn" id="bgReset">처음부터</button>
+      <span class="bg-btns">
+        <button type="button" class="shuffle-btn" id="bgNew">🎲 다른 질문 뽑기</button>
+        <button type="button" class="reset-btn" id="bgReset">처음부터</button>
+      </span>
     </div>
     <div class="bg-prog" aria-hidden="true"><i id="bgProg"></i></div>
     <div id="qwrap" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -232,20 +239,71 @@
 </footer>
 
 <script>
-/* ⚖️ 1초 밸런스게임 */
+/* ⚖️ 1초 밸런스게임 — 60개 질문 풀에서 매번 랜덤 10문제 */
 (() => {
-  const QS = [
-    { id: 'q1',  label: '붕어빵',        q: '붕어빵, 하나만 고른다면?',            a: { e: '🥮', t: '팥' },        b: { e: '🍮', t: '슈크림' },        base: [62, 38] },
-    { id: 'q2',  label: '1+1',          q: '편의점 1+1, 최애는?',                a: { e: '🥤', t: '음료' },      b: { e: '🍪', t: '과자' },          base: [54, 46] },
-    { id: 'q3',  label: '겨울 아메리카노', q: '영하 5도, 아메리카노는?',             a: { e: '🧊', t: '아이스' },    b: { e: '☕', t: '핫' },            base: [47, 53] },
-    { id: 'q4',  label: '치킨',          q: '치킨 한 마리, 딱 하나만?',             a: { e: '🍗', t: '후라이드' },  b: { e: '🌶', t: '양념' },          base: [58, 42] },
-    { id: 'q5',  label: '민트초코',      q: '민트초코, 당신은?',                   a: { e: '🌿', t: '찬성' },      b: { e: '🚫', t: '반대' },          base: [41, 59] },
-    { id: 'q6',  label: '붕어빵 순서',   q: '붕어빵은 어디부터 먹나요?',            a: { e: '🐟', t: '머리부터' },  b: { e: '🎏', t: '꼬리부터' },      base: [67, 33] },
-    { id: 'q7',  label: '편의점 야식',   q: '밤 11시 편의점, 손에 드는 건?',        a: { e: '🍜', t: '컵라면' },    b: { e: '🍙', t: '삼각김밥+도시락' }, base: [56, 44] },
-    { id: 'q8',  label: '겨울 간식',     q: '겨울 길거리 간식, 하나만?',            a: { e: '🍠', t: '군고구마' },  b: { e: '🥞', t: '호떡' },          base: [49, 51] },
-    { id: 'q9',  label: '크리스마스',    q: '크리스마스, 어떻게 보낼까요?',         a: { e: '🏠', t: '집콕' },      b: { e: '🎡', t: '나들이' },        base: [44, 56] },
-    { id: 'q10', label: '연말 선물',     q: '연말 선물, 어느 쪽이 좋나요?',         a: { e: '🎁', t: '직접 고른 선물' }, b: { e: '💳', t: '상품권·현금' }, base: [52, 48] }
+  const POOL = [
+    { id: 'q1',  label: '붕어빵',        q: '붕어빵, 하나만 고른다면?',            a: { e: '🥮', t: '팥' },          b: { e: '🍮', t: '슈크림' },        base: [62, 38] },
+    { id: 'q2',  label: '1+1',          q: '편의점 1+1, 최애는?',                a: { e: '🥤', t: '음료' },        b: { e: '🍪', t: '과자' },          base: [54, 46] },
+    { id: 'q3',  label: '겨울 아메리카노', q: '영하 5도, 아메리카노는?',             a: { e: '🧊', t: '아이스' },      b: { e: '☕', t: '핫' },            base: [47, 53] },
+    { id: 'q4',  label: '치킨',          q: '치킨 한 마리, 딱 하나만?',             a: { e: '🍗', t: '후라이드' },    b: { e: '🌶', t: '양념' },          base: [58, 42] },
+    { id: 'q5',  label: '민트초코',      q: '민트초코, 당신은?',                   a: { e: '🌿', t: '찬성' },        b: { e: '🚫', t: '반대' },          base: [41, 59] },
+    { id: 'q6',  label: '붕어빵 순서',   q: '붕어빵은 어디부터 먹나요?',            a: { e: '🐟', t: '머리부터' },    b: { e: '🎏', t: '꼬리부터' },      base: [67, 33] },
+    { id: 'q7',  label: '편의점 야식',   q: '밤 11시 편의점, 손에 드는 건?',        a: { e: '🍜', t: '컵라면' },      b: { e: '🍙', t: '삼각김밥+도시락' }, base: [56, 44] },
+    { id: 'q8',  label: '겨울 간식',     q: '겨울 길거리 간식, 하나만?',            a: { e: '🍠', t: '군고구마' },    b: { e: '🥞', t: '호떡' },          base: [49, 51] },
+    { id: 'q9',  label: '크리스마스',    q: '크리스마스, 어떻게 보낼까요?',         a: { e: '🏠', t: '집콕' },        b: { e: '🎡', t: '나들이' },        base: [44, 56] },
+    { id: 'q10', label: '연말 선물',     q: '연말 선물, 어느 쪽이 좋나요?',         a: { e: '🎁', t: '직접 고른 선물' }, b: { e: '💳', t: '상품권·현금' }, base: [52, 48] },
+    { id: 'q11', label: '피자',          q: '피자 한 판, 딱 하나만 고른다면?',      a: { e: '🥔', t: '포테이토' },    b: { e: '🍕', t: '페퍼로니' },      base: [48, 52] },
+    { id: 'q12', label: '중식',          q: '중국집에서 하나만 주문한다면?',        a: { e: '🍜', t: '짜장면' },      b: { e: '🌶', t: '짬뽕' },          base: [50, 50] },
+    { id: 'q13', label: '탕수육',        q: '탕수육, 소스는 어떻게?',              a: { e: '🍯', t: '부먹' },        b: { e: '🥢', t: '찍먹' },          base: [41, 59] },
+    { id: 'q14', label: '떡볶이',        q: '떡볶이, 어떤 스타일?',                a: { e: '🌶', t: '고추장 떡볶이' }, b: { e: '🍝', t: '로제 떡볶이' },  base: [57, 43] },
+    { id: 'q15', label: '김밥',          q: '김밥집에서 하나만?',                  a: { e: '🐟', t: '참치마요' },    b: { e: '🥩', t: '소고기' },        base: [52, 48] },
+    { id: 'q16', label: '계란',          q: '계란 프라이, 어느 쪽?',                a: { e: '🍳', t: '반숙' },        b: { e: '🥚', t: '완숙' },          base: [58, 42] },
+    { id: 'q17', label: '겨울 과일',     q: '겨울 과일, 하나만 고른다면?',          a: { e: '🍎', t: '사과' },        b: { e: '🍊', t: '귤' },            base: [37, 63] },
+    { id: 'q18', label: '샌드위치',      q: '편의점 샌드위치, 최애는?',             a: { e: '🥓', t: '햄치즈' },      b: { e: '🥚', t: '에그' },          base: [49, 51] },
+    { id: 'q19', label: '커피',          q: '카페 커피, 하나만?',                   a: { e: '☕', t: '아메리카노' },  b: { e: '🥛', t: '라떼' },          base: [57, 43] },
+    { id: 'q20', label: '카페 디저트',   q: '카페 디저트, 하나만 고른다면?',        a: { e: '🍰', t: '케이크' },      b: { e: '🍪', t: '쿠키' },          base: [54, 46] },
+    { id: 'q21', label: '편의점 점심',   q: '편의점에서 점심 해결할 때?',           a: { e: '🍙', t: '삼각김밥+우유' }, b: { e: '🍱', t: '도시락' },      base: [45, 55] },
+    { id: 'q22', label: '편의점 디저트', q: '편의점 디저트, 손이 가는 건?',         a: { e: '🍩', t: '도넛' },        b: { e: '🍮', t: '푸딩' },          base: [50, 50] },
+    { id: 'q23', label: '아이스크림',    q: '아이스크림, 어떤 모양으로?',           a: { e: '🍦', t: '콘' },          b: { e: '🍧', t: '바' },            base: [47, 53] },
+    { id: 'q24', label: '빙수',          q: '여름 빙수, 하나만?',                   a: { e: '🫘', t: '팥빙수' },      b: { e: '🥛', t: '우유빙수' },      base: [55, 45] },
+    { id: 'q25', label: '치킨 부위',     q: '치킨, 이 부위부터?',                   a: { e: '🍗', t: '다리' },        b: { e: '🪽', t: '날개' },          base: [62, 38] },
+    { id: 'q26', label: '치킨무',        q: '치킨 먹을 때 무는?',                   a: { e: '🥗', t: '먹는다' },      b: { e: '🚫', t: '안 먹는다' },     base: [58, 42] },
+    { id: 'q27', label: '파인애플 피자', q: '파인애플 피자, 당신은?',               a: { e: '🍍', t: '찬성' },        b: { e: '🚫', t: '반대' },          base: [38, 62] },
+    { id: 'q28', label: '고수',          q: '고수, 당신은?',                        a: { e: '🌿', t: '찬성' },        b: { e: '🚫', t: '반대' },          base: [33, 67] },
+    { id: 'q29', label: '매운맛',        q: '매운 음식, 어느 정도가 좋아요?',       a: { e: '🌶', t: '매운맛' },      b: { e: '🍼', t: '순한맛' },        base: [44, 56] },
+    { id: 'q30', label: '분식',          q: '분식집, 하나만 고른다면?',             a: { e: '🍢', t: '떡볶이' },      b: { e: '🥟', t: '튀김' },          base: [53, 47] },
+    { id: 'q31', label: '야식',          q: '야식 메뉴, 하나만?',                   a: { e: '🍗', t: '치킨' },        b: { e: '🐷', t: '족발' },          base: [59, 41] },
+    { id: 'q32', label: '배달',          q: '배달 시킬 때, 어느 쪽?',               a: { e: '🛵', t: '배달비 내고 빨리' }, b: { e: '💸', t: '무료배달 기다리기' }, base: [42, 58] },
+    { id: 'q33', label: '퇴근 후 저녁',  q: '퇴근 후 저녁, 어느 쪽?',               a: { e: '🍚', t: '집밥' },        b: { e: '🛵', t: '배달' },          base: [46, 54] },
+    { id: 'q34', label: '점심 메뉴',     q: '점심 메뉴 고를 때?',                   a: { e: '🍲', t: '국물 있는 메뉴' }, b: { e: '🥣', t: '비벼 먹는 메뉴' }, base: [52, 48] },
+    { id: 'q35', label: '간식',          q: '책상 위 간식, 하나만?',                a: { e: '🍬', t: '젤리' },        b: { e: '🍫', t: '초콜릿' },        base: [49, 51] },
+    { id: 'q36', label: '초콜릿',        q: '초콜릿, 어느 쪽?',                     a: { e: '🍫', t: '다크' },        b: { e: '🥛', t: '밀크' },          base: [45, 55] },
+    { id: 'q37', label: '빵',            q: '빵집에서 하나만?',                     a: { e: '🥯', t: '소보로' },      b: { e: '🥐', t: '크루아상' },      base: [51, 49] },
+    { id: 'q38', label: '꿀조합',        q: '치킨과 함께라면?',                     a: { e: '🥤', t: '콜라' },        b: { e: '🍺', t: '맥주' },          base: [54, 46] },
+    { id: 'q39', label: '우유',          q: '우유, 하나만?',                        a: { e: '🥛', t: '흰우유' },      b: { e: '🍫', t: '초코우유' },      base: [55, 45] },
+    { id: 'q40', label: '탄산',          q: '탄산음료, 하나만?',                    a: { e: '🥤', t: '콜라' },        b: { e: '🍋', t: '사이다' },        base: [52, 48] },
+    { id: 'q41', label: '세일',          q: '세일, 어느 쪽이 더 좋아요?',           a: { e: '➕', t: '1+1' },          b: { e: '🏷', t: '30% 할인' },      base: [48, 52] },
+    { id: 'q42', label: '쿠폰',          q: '쿠폰 두 개 중 하나만?',                a: { e: '💵', t: '바로 쓰는 5천원' }, b: { e: '🎟', t: '조건 채우면 1만원' }, base: [63, 37] },
+    { id: 'q43', label: '쇼핑',          q: '쇼핑은 어디서?',                       a: { e: '🛒', t: '온라인' },      b: { e: '🏬', t: '오프라인 매장' }, base: [58, 42] },
+    { id: 'q44', label: '옷 살 때',      q: '옷 고를 때, 어느 쪽?',                 a: { e: '👕', t: '무난한 기본템' }, b: { e: '✨', t: '눈에 띄는 도전템' }, base: [55, 45] },
+    { id: 'q45', label: '영화',          q: '영화 한 편 볼 때, 어디서?',            a: { e: '🍿', t: '영화관' },      b: { e: '🛋', t: '집에서 OTT' },    base: [43, 57] },
+    { id: 'q46', label: '결제',          q: '결제할 때, 어느 쪽?',                  a: { e: '💳', t: '포인트 적립' }, b: { e: '🏷', t: '즉시 할인' },     base: [50, 50] },
+    { id: 'q47', label: '배송',          q: '택배, 어느 쪽이 좋나요?',              a: { e: '🚚', t: '무료배송 3일' }, b: { e: '⚡', t: '배송비 내고 내일' }, base: [44, 56] },
+    { id: 'q48', label: '장보기',        q: '장 볼 때, 어느 쪽?',                   a: { e: '🛍', t: '한 번에 왕창' }, b: { e: '🚶', t: '조금씩 자주' },   base: [47, 53] },
+    { id: 'q49', label: '알람',          q: '아침 알람, 당신은?',                   a: { e: '⏰', t: '한 번에 벌떡' }, b: { e: '😴', t: '5분마다 다시' },  base: [34, 66] },
+    { id: 'q50', label: '샤워',          q: '샤워 시간, 어느 쪽?',                  a: { e: '🌅', t: '아침에' },      b: { e: '🌙', t: '저녁에' },        base: [30, 70] },
+    { id: 'q51', label: '설거지',        q: '밥 먹고 난 설거지?',                   a: { e: '🧽', t: '먹고 바로' },   b: { e: '🍽', t: '나중에 몰아서' }, base: [42, 58] },
+    { id: 'q52', label: '빨래',          q: '빨래, 어느 쪽?',                       a: { e: '🗓', t: '주말에 몰아서' }, b: { e: '🧺', t: '매일 조금씩' },  base: [64, 36] },
+    { id: 'q53', label: '청소',          q: '집 청소, 어느 쪽?',                    a: { e: '🧹', t: '조금씩 자주' }, b: { e: '🧼', t: '주말에 한 번' },  base: [39, 61] },
+    { id: 'q54', label: '사진',          q: '사진 찍을 때, 당신은?',                a: { e: '📸', t: '많이 찍고 고르기' }, b: { e: '🖼', t: '딱 한 장만' }, base: [71, 29] },
+    { id: 'q55', label: '답장',          q: '메시지 답장, 어느 쪽?',                a: { e: '💬', t: '보자마자 바로' }, b: { e: '📥', t: '나중에 몰아서' }, base: [36, 64] },
+    { id: 'q56', label: '여행 계획',     q: '여행 떠날 때, 당신은?',                a: { e: '🗺', t: '빼곡한 계획' }, b: { e: '🎒', t: '즉흥 여행' },     base: [44, 56] },
+    { id: 'q57', label: '여행지',        q: '여행 가면, 어디?',                     a: { e: '🌊', t: '바다' },        b: { e: '⛰', t: '산' },            base: [61, 39] },
+    { id: 'q58', label: '여행 짐',       q: '여행 짐, 뭘로?',                       a: { e: '🧳', t: '캐리어' },      b: { e: '🎒', t: '백팩' },          base: [53, 47] },
+    { id: 'q59', label: '계절',          q: '봄과 가을 중 하나만?',                 a: { e: '🌸', t: '봄' },          b: { e: '🍂', t: '가을' },          base: [51, 49] },
+    { id: 'q60', label: '여름 vs 겨울',  q: '여름과 겨울 중 하나만?',               a: { e: '☀️', t: '여름' },        b: { e: '❄️', t: '겨울' },          base: [46, 54] }
   ];
+  const PICK_N = 10;
   const KEY = 'ggul_balance_v1';
   const wrap = document.getElementById('qwrap');
   if (!wrap) return;
@@ -267,6 +325,21 @@
     { min: 0, name: '반대편 탐험가',  desc: '늘 반대쪽을 골라 보는 호기심형. 취향보다 “궁금해서” 움직이는 타입이에요.' }
   ];
 
+  /* Fisher-Yates 셔플로 POOL에서 10문제를 뽑는다 */
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function draw() {
+    return shuffle(POOL.slice()).slice(0, PICK_N);
+  }
+
+  let QS = [];
+
   function pct(q) {
     const pick = picks[q.id];
     let a = q.base[0], b = q.base[1];
@@ -280,7 +353,7 @@
     const answered = QS.filter(q => picks[q.id]).length;
     const aCount = QS.filter(q => picks[q.id] === 'a').length;
     doneEl.textContent = answered;
-    progEl.style.width = (answered / QS.length * 100) + '%';
+    progEl.style.width = (QS.length ? answered / QS.length * 100 : 0) + '%';
 
     if (answered === 0) {
       sumType.textContent = '아직 시작 전';
@@ -291,14 +364,14 @@
     if (answered < 5) {
       sumType.textContent = '진행 중';
       sumDesc.textContent = '5문제를 넘기면 취향 유형이 나옵니다. 지금까지는 ' + (picksMoreLeft(aCount, answered) ? '왼쪽' : '오른쪽') + ' 쪽이 조금 많아요.';
-      sumCnt.textContent = '10문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount) + ' (남은 ' + (10 - answered) + '문제)';
+      sumCnt.textContent = QS.length + '문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount) + ' (남은 ' + (QS.length - answered) + '문제)';
       return;
     }
     const t = TYPES.find(x => aCount >= x.min) || TYPES[TYPES.length - 1];
     sumType.textContent = t.name;
     sumDesc.textContent = t.desc;
-    sumCnt.textContent = '10문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount)
-      + (answered < 10 ? ' (남은 ' + (10 - answered) + '문제)' : ' · 완료!');
+    sumCnt.textContent = QS.length + '문제 중 ' + answered + '개 참여 · 왼쪽 ' + aCount + ' · 오른쪽 ' + (answered - aCount)
+      + (answered < QS.length ? ' (남은 ' + (QS.length - answered) + '문제)' : ' · 완료!');
   }
 
   function picksMoreLeft(aCount, answered) { return aCount * 2 >= answered; }
@@ -323,32 +396,39 @@
     try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {}
   }
 
-  QS.forEach((q, i) => {
-    const card = document.createElement('div');
-    card.className = 'qcard';
-    card.dataset.id = q.id;
-    card.innerHTML =
-      '<span class="qs">Q' + (i + 1) + ' · ' + q.label + '</span>' +
-      '<span class="qq">' + q.q + '</span>' +
-      '<div class="duel">' +
-        '<button type="button" data-v="a"><span class="e" aria-hidden="true">' + q.a.e + '</span>' + q.a.t + '</button>' +
-        '<span class="vs">VS</span>' +
-        '<button type="button" data-v="b"><span class="e" aria-hidden="true">' + q.b.e + '</span>' + q.b.t + '</button>' +
-      '</div>' +
-      '<div class="bar2" aria-hidden="true"></div>' +
-      '<div class="pickline"></div>';
-    card.querySelectorAll('.duel button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        picks[q.id] = btn.dataset.v;
-        save();
-        paintCard(q, card);
-        paintSummary();
+  function render() {
+    wrap.innerHTML = '';
+    QS.forEach((q, i) => {
+      const card = document.createElement('div');
+      card.className = 'qcard';
+      card.dataset.id = q.id;
+      card.innerHTML =
+        '<span class="qs">Q' + (i + 1) + ' · ' + q.label + '</span>' +
+        '<span class="qq">' + q.q + '</span>' +
+        '<div class="duel">' +
+          '<button type="button" data-v="a"><span class="e" aria-hidden="true">' + q.a.e + '</span>' + q.a.t + '</button>' +
+          '<span class="vs">VS</span>' +
+          '<button type="button" data-v="b"><span class="e" aria-hidden="true">' + q.b.e + '</span>' + q.b.t + '</button>' +
+        '</div>' +
+        '<div class="bar2" aria-hidden="true"></div>' +
+        '<div class="pickline"></div>';
+      card.querySelectorAll('.duel button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          picks[q.id] = btn.dataset.v;
+          save();
+          paintCard(q, card);
+          paintSummary();
+        });
       });
+      wrap.appendChild(card);
+      paintCard(q, card);
     });
-    wrap.appendChild(card);
-    paintCard(q, card);
-  });
-  paintSummary();
+    paintSummary();
+  }
+
+  /* 첫 진입: POOL에서 랜덤 10문제 */
+  QS = draw();
+  render();
 
   document.getElementById('bgReset').addEventListener('click', () => {
     picks = {};
@@ -377,6 +457,16 @@
   document.body.appendChild(box);
   let t = null;
   const toast = (msg) => { box.textContent = msg; box.style.opacity = '1'; clearTimeout(t); t = setTimeout(() => { box.style.opacity = '0'; }, 1900); };
+
+  /* 🎲 다른 질문 뽑기 — 선택 초기화 후 POOL에서 새 랜덤 10문제 */
+  document.getElementById('bgNew').addEventListener('click', () => {
+    picks = {};
+    save();
+    QS = draw();
+    render();
+    if (wrap.scrollIntoView) wrap.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    toast('🎲 새로운 10문제를 뽑았어요!');
+  });
 
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
