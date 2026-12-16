@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-16T04:20:38+09:00",
+ "updated_at": "2026-12-17T03:38:01+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.15 09:06",
+ "source_checked": "12.16 09:06",
  "counts": {
   "CU": 1568,
   "GS25": 1309,
-  "7E": 279,
+  "7E": 282,
   "E24": 0
  },
  "maps": {
@@ -22964,6 +22964,30 @@
     "src_name": "트롤리)핑구미100g",
     "price": 2500,
     "promo": "1+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "네슬레 킷캣말차 35g": {
+    "src_name": "네슬레)킷캣말차35g",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "농심 이카후라이 40g": {
+    "src_name": "농심)이카후라이40g",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "MDS 베이컨로제파스타 230g": {
+    "src_name": "MDS)베이컨로제파스타230g",
+    "price": 4200,
+    "promo": "2+1",
     "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
     "match": "exact",
     "source": "dongnemart"
