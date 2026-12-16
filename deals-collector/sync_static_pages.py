@@ -12,6 +12,12 @@
   4. compare/<상품>/   — 교차 비교 상세 페이지를 현재 상품군에 맞춰 만들고, 없어진 상품 페이지는 치운다.
   5. sitemap.xml       — compare 상세 URL 과 /, /top/, /compare/ 의 lastmod 를 맞춘다.
 
+  4. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1·2+1 전체 목록(카드)을 다시 그린다.
+  5. new/index.html    — 이번 달 이용 행사 캘린더: 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
+  6. night/index.html  — 5천 원 이하 야식 조합 15가지.
+  7. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·상위 60개 표·기준 날짜).
+  8. sitemap.xml — 위 일일 페이지들의 <lastmod> 도 deals.json 날짜로 맞춘다.
+
 표준 라이브러리만 쓴다.  사용법:
   python3 deals-collector/sync_static_pages.py            # 실제로 고침
   python3 deals-collector/sync_static_pages.py --dry-run  # 바뀌는 것만 보고 끝냄
@@ -390,6 +396,461 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
     return logs
 
 
+# ──────────────────────────────────────────────── 4~7. 일일 행사 하위 페이지
+#
+#  4. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1 · 2+1 전체 목록
+#  5. new/index.html            — 이번 달 행사 캘린더(브랜드 요약 표 + 주목할 행사 5개씩)
+#  6. night/index.html          — 5천 원 이하 야식 조합 15가지
+#  7. item/<품목>/index.html    — 음료 · 라면 · 과자 품목별 모음
+#
+# 아래 페이지들은 손으로 만든 정적 HTML 이라 머리(스타일·광고·계측)·바닥(푸터) 구조를
+# 그대로 두고, 날짜·개수·목록이 들어가는 부분만 바꾼다. 구조를 찾지 못하면 조용히 넘어가지
+# 않고 멈춘다 — 그래야 다음 실행에서 페이지가 옛 날짜로 남는 일이 드러난다.
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def _apply(path: Path, before: str, s: str, dry: bool, logs: list[str], label: str) -> None:
+    if s != before:
+        if not dry:
+            path.write_text(s, encoding="utf-8")
+        logs.append(label)
+
+
+def _sub1(s: str, pattern: str, repl: str, what: str) -> str:
+    """한 군데만 바뀌는 자리를 바꾼다. 못 찾으면 멈춘다."""
+    new, n = re.subn(pattern, lambda m: repl, s, count=1, flags=re.S)
+    if n != 1:
+        sys.exit(f"{what} 를 찾지 못했습니다 — 페이지 구조를 확인하세요.")
+    return new
+
+
+def _replace_table_after(s: str, anchor: int, new_table: str, what: str) -> str:
+    t = s.find("<table>", anchor)
+    end = s.find("</tbody></table>", t) if t != -1 else -1
+    if t == -1 or end == -1:
+        sys.exit(f"{what} 의 표를 찾지 못했습니다 — 페이지 구조를 확인하세요.")
+    end += len("</tbody></table>")
+    return s[:t] + new_table + s[end:]
+
+
+def ph_img(src: str | None, alt: str, size: int) -> str:
+    """사진 틀(.ph) 안에 겹쳐 놓는 <img>. 없으면 빈 문자열."""
+    return img_tag(src, alt, size)
+
+
+def photo_src(it: dict) -> str | None:
+    """deals.json 의 img 를 페이지 어느 깊이에서든 통하는 주소로 바꾼다."""
+    src = (it.get("img") or "").strip()
+    if not src:
+        return None
+    return src if src.startswith(("http://", "https://", "//", "/")) else "/" + src
+
+PROMOS = ["1+1", "2+1"]
+
+
+# ── 4. 브랜드별 행사 페이지
+def sync_brand_pages(deals: dict, dry: bool) -> list[str]:
+    logs: list[str] = []
+    for code in BRAND_ORDER:
+        label = BRAND_LABEL[code]
+        for promo in PROMOS:
+            items = [it for it in deals["items"]
+                     if it.get("brand_code") == code and (it.get("promo") or "") == promo]
+            path = ROOT / BRAND_PATH[code] / promo_path(promo) / "index.html"
+            if not path.is_file():
+                sys.exit(f"{path.relative_to(ROOT)} 가 없습니다 — 브랜드 행사 페이지를 확인하세요.")
+            before = path.read_text(encoding="utf-8")
+            s = before
+            n = len(items)
+            ym, date = deals["kor_ym"], deals["date"]
+
+            title = f"{label} {promo} 행사 상품 {n:,}개 · {ym} 기준 | 꿀딜"
+            desc = (f"{label} {promo} 행사 상품 전체 목록입니다. {ym} 기준 {n:,}개 상품의 "
+                    f"이름·가격·개당 가격을 한 번에 비교하세요. {date} 갱신.")
+            s = _sub1(s, r"<title>.*?</title>", f"<title>{esc(title)}</title>", f"{path.parent.name} 제목")
+            s = _sub1(s, r'(<meta name="description" content=")[^"]*(")',
+                      f'<meta name="description" content="{esc(desc)}"', f"{path.parent.name} 설명")
+            s = _sub1(s, r'(<meta property="og:title" content=")[^"]*(")',
+                      f'<meta property="og:title" content="{esc(title)}"', f"{path.parent.name} og 제목")
+            s = _sub1(s, r'(<meta property="og:description" content=")[^"]*(")',
+                      f'<meta property="og:description" content="{esc(desc)}"', f"{path.parent.name} og 설명")
+            s = _sub1(s, r'<div class="meta">[^<]*</div>',
+                      f'<div class="meta">{ym} 기준 {n:,}개 · {date} 갱신</div>', f"{path.parent.name} 기준 줄")
+            s = _sub1(s, r'<p class="lead">.*?</p>',
+                      f'<p class="lead">{label}에서 지금 {promo} 행사 중인 상품 {n:,}개를 모았습니다. '
+                      f'정가와 개당 가격을 함께 표시했으니 같은 {promo}라도 실제로 더 싼 쪽을 고르세요.</p>',
+                      f"{path.parent.name} 안내문")
+
+            # 상품 카드 전체 목록 (deals.json 순서 그대로)
+            i = s.find('<div class="grid">')
+            k = s.find('<h2 class="related">', i) if i != -1 else -1
+            j = s.rfind("</div>", i, k) if (i != -1 and k != -1) else -1
+            if i == -1 or k == -1 or j == -1:
+                sys.exit(f"{path.relative_to(ROOT)} 에서 상품 목록(grid)을 찾지 못했습니다.")
+            cards = []
+            for it in items:
+                src = photo_src(it)
+                thumb = (f'<img loading="lazy" src="{esc(src)}" alt="{esc(it["name"])}" '
+                         f'width="150" height="150">') if src else "🛍️"
+                cards.append(f'<article class="card"><div class="thumb">{thumb}</div>'
+                             f'<span class="badge">{promo}</span>'
+                             f'<div class="nm">{esc(it["name"])}</div>'
+                             + ((f'<div class="pr">{won(it["price"])}</div>'
+                                 f'<div class="unit">2개 기준 개당 {won(unit_price(it["price"], promo))}</div>')
+                                if it.get("price") else
+                                '<div class="pr">정가 미확인</div><div class="unit">행사 상품 · 매장 가격 확인</div>')
+                             + '</article>')
+            s = s[:i] + '<div class="grid">' + "".join(cards) + "</div>" + s[j + len("</div>"):]
+
+            # 구조화 데이터(ItemList) — 화면에 보이는 앞 50개
+            ld = {"@context": "https://schema.org", "@type": "ItemList",
+                  "name": f"{label} {promo} 행사 상품", "numberOfItems": n,
+                  "itemListElement": [
+                      {"@type": "ListItem", "position": pos,
+                       "item": {"@type": "Product", "name": it["name"],
+                                "offers": {"@type": "Offer", "price": it["price"], "priceCurrency": "KRW"}}}
+                      for pos, it in enumerate(items[:50], 1)]}
+            s = _sub1(s, r'<script type="application/ld\+json">.*?</script>',
+                      '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>",
+                      f"{path.parent.name} 구조화 데이터")
+            s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+
+            _apply(path, before, s, dry, logs, f"{path.parent.parent.name}/{path.parent.name}/: "
+                                                   f"{n:,}개 · {date} 기준으로 다시 그림")
+    return logs
+
+
+# ── 5. 이번 달 행사 캘린더 (/new/)
+#    브랜드별로 "주목할 할인" 5개를 고르는 규칙 — 먹거리(생활용품·화장품 제외) 중 개당 8천 원 이하,
+#    아끼는 금액이 큰 순서, 같은 상품군(이름 앞 10자)은 한 번만.
+NEW_BAD = re.compile(
+    r"화장지|티슈|세제|샴푸|삼푸|린스|비누|칫솔|치약|치실|가글|기저귀|생리|섬유유연제|주방세제|물티슈|"
+    r"마스크|건전지|면도|팬티|숙면|클렌징|로션|크림|립|틴트|네일|염색|컨디셔너|핸드워시|소독|연고|파스|"
+    r"밴드|휴지|키친타월|호일|랩|수세미|행주|세정|구강|볼펜|노트|양말|우산")
+NEW_FOOD = re.compile(
+    r"라면|컵면|우동|과자|칩|음료|탄산|커피|우유|요거트|요구르트|빵|베이커리|김밥|삼각|도시락|초콜릿|초코|"
+    r"젤리|캔디|아이스크림|바 |안주|육포|햄|소시지|닭|치킨|만두|떡볶이|핫도그|찌개|국밥|햇반|즉석밥|주류|"
+    r"맥주|소주|하이볼|김치|반찬|떡|주먹밥|샌드위치|버거|피자")
+
+
+def saving_amount(price: int, promo: str) -> int:
+    """행사로 아끼는 금액 — 1+1 은 반값(버림), 2+1 은 3분의 1(버림)."""
+    if promo == "1+1":
+        return price // 2
+    if promo == "2+1":
+        return price // 3
+    return 0
+
+
+def family_key(name: str) -> str:
+    """같은 상품군을 하나로 보기 위한 키(브랜드마다 붙는 CJ·NEW 표기는 무시)."""
+    return re.sub(r"[^0-9a-z가-힣]", "", name.lower().replace("cj", "").replace("new", ""))
+
+
+def pick_brand_highlights(deals: dict, code: str, n: int = 5) -> list[dict]:
+    cands = [it for it in deals["priced"]
+             if it["brand_code"] == code and NEW_FOOD.search(it["name"]) and not NEW_BAD.search(it["name"])
+             and unit_price(it["price"], it.get("promo") or "") <= 8000]
+    cands.sort(key=lambda it: (-saving_amount(it["price"], it.get("promo") or ""),
+                               unit_price(it["price"], it.get("promo") or "")))
+    picked, fam = [], set()
+    for it in cands:
+        key = family_key(it["name"])[:10]
+        if key in fam:
+            continue
+        fam.add(key)
+        picked.append(it)
+        if len(picked) >= n:
+            break
+    return picked
+
+
+def sync_new(deals: dict, dry: bool) -> list[str]:
+    path = ROOT / "new" / "index.html"
+    if not path.is_file():
+        sys.exit("new/index.html 이 없습니다 — 행사 캘린더 페이지를 확인하세요.")
+    before = path.read_text(encoding="utf-8")
+    s = before
+    items = deals["items"]  # 가격 미확인 상품도 행사 건수에는 들어간다(브랜드 페이지·홈과 같은 기준)
+    ym, date, month = deals["kor_ym"], deals["date"], deals["month"]
+    n11 = sum(1 for it in items if it.get("promo") == "1+1")
+    n21 = sum(1 for it in items if it.get("promo") == "2+1")
+
+    title = f"{ym} 편의점 행사 캘린더 — 4사 1+1·2+1 총정리 | 꿀딜"
+    desc = f"{month} 기준 편의점 4사 행사 {len(items):,}개를 브랜드별로 정리했습니다."
+    s = _sub1(s, r"<title>.*?</title>", f"<title>{esc(title)}</title>", "new 제목")
+    s = _sub1(s, r'(<meta name="description" content=")[^"]*(")',
+              f'<meta name="description" content="{esc(desc)}"', "new 설명")
+    s = _sub1(s, r"<h1>.*?</h1>", f"<h1>{ym} 편의점 행사 캘린더</h1>", "new 제목줄")
+    s = _sub1(s, r'<div class="meta">[^<]*</div>',
+              f'<div class="meta">{date} 기준 · 4사 {len(items):,}개 행사 상품</div>', "new 기준 줄")
+    s = _sub1(s, r'<p class="lead">.*?</p>',
+              f'<p class="lead">이번 달 편의점 4사 행사를 한 장에 정리했습니다. '
+              f'1+1이 {n11:,}개, 2+1이 {n21:,}개이고, 브랜드별로 주목할 만한 것만 골라 실었습니다.</p>',
+              "new 안내문")
+
+    rows = []
+    for code in BRAND_ORDER:
+        mine = [it for it in items if it["brand_code"] == code]
+        rows.append(f'<tr><td><b>{BRAND_LABEL[code]}</b></td><td>{len(mine):,}개</td>'
+                    f'<td>{sum(1 for it in mine if it.get("promo") == "1+1"):,}개</td>'
+                    f'<td>{sum(1 for it in mine if it.get("promo") == "2+1"):,}개</td></tr>')
+    table = ('<table><thead><tr><th>브랜드</th><th>전체</th><th>1+1</th><th>2+1</th></tr></thead>'
+             "<tbody>" + "".join(rows) + "</tbody></table>")
+    s = _replace_table_after(s, s.find("<h1>"), table, "new")
+
+    # 브랜드별 주목할 행사 — 첫 <h2> 부터 '다음 갱신' 앞까지를 다시 그린다
+    start = s.find("<h2>", s.find("</table>") + len("</table>"))
+    end = s.find('<h2>다음 갱신</h2>')
+    if start == -1 or end == -1 or end < start:
+        sys.exit("new/index.html 에서 브랜드별 구간을 찾지 못했습니다.")
+    sections = []
+    for code in BRAND_ORDER:
+        label = BRAND_LABEL[code]
+        cards = []
+        for it in pick_brand_highlights(deals, code):
+            cards.append(f'<div class="card ncard"><span class="ph">🛍️{ph_img(photo_src(it), it["name"], 56)}</span>'
+                         f'<div class="bd"><b>{esc(it["name"])}</b><div class="sub">{it.get("promo")} · '
+                         f'정가 {won(it["price"])} → 개당 <span class="price">'
+                         f'{won(unit_price(it["price"], it.get("promo") or ""))}</span> · '
+                         f'{won(saving_amount(it["price"], it.get("promo") or ""))} 절약</div></div></div>')
+        if not cards:
+            continue
+        slug = BRAND_PATH[code]
+        sections.append(f'<h2>{label} — 이번 달 주목할 행사</h2>' + "".join(cards) +
+                        f'<div class="links"><a href="/{slug}/1plus1/">{label} 1+1 전체</a>'
+                        f'<a href="/{slug}/2plus1/">{label} 2+1 전체</a></div>')
+    s = s[:start] + "".join(sections) + s[end:]
+    s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+
+    logs: list[str] = []
+    _apply(path, before, s, dry, logs, "new/index.html: 브랜드 요약·주목할 행사·기준 날짜 갱신")
+    return logs
+
+
+# ── 6. 5천 원 이하 야식 조합 (/night/)
+NIGHT_PICK = re.compile(
+    r"라면|컵라면|우동|볶음면|김밥|삼각|도시락|햄|소시지|치킨|닭|만두|떡볶이|핫도그|과자|감자칩|나쵸|맥주|"
+    r"하이볼|안주|육포|오뎅|어묵")
+NIGHT_MAIN = re.compile(r"라면|우동|김밥|삼각|도시락|볶음면|만두|떡볶이|핫도그|볶음밥|햇반|즉석밥")
+NIGHT_SIDE = re.compile(r"과자|감자칩|나쵸|육포|소시지|햄|치킨|닭|어묵|오뎅|맥주|하이볼|김|계란")
+
+
+def build_night_combos(deals: dict, limit: int = 15) -> list[tuple[int, dict, dict]]:
+    pool = [it for it in deals["priced"] if NIGHT_PICK.search(it["name"])
+            and unit_price(it["price"], it.get("promo") or "") <= 3000]
+    pool.sort(key=lambda it: unit_price(it["price"], it.get("promo") or ""))
+    mains = [it for it in pool if NIGHT_MAIN.search(it["name"])
+             and unit_price(it["price"], it.get("promo") or "") >= 1200]
+    sides = [it for it in pool if NIGHT_SIDE.search(it["name"])
+             and unit_price(it["price"], it.get("promo") or "") >= 600]
+    combos, seen = [], set()
+    for m in mains:
+        for sd in sides:
+            if m["brand_code"] != sd["brand_code"]:
+                continue
+            cost = unit_price(m["price"], m.get("promo") or "") + unit_price(sd["price"], sd.get("promo") or "")
+            if cost > 5000 or cost < 3500:
+                continue
+            key = (m["name"], sd["name"])
+            if key in seen:
+                continue
+            seen.add(key)
+            combos.append((cost, m, sd))
+    combos.sort(key=lambda c: -(saving_amount(c[1]["price"], c[1].get("promo") or "")
+                                + saving_amount(c[2]["price"], c[2].get("promo") or "")))
+    picked, used = [], set()
+    for c in combos:
+        if c[1]["name"] in used or c[2]["name"] in used:
+            continue
+        used.update({c[1]["name"], c[2]["name"]})
+        picked.append(c)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def sync_night(deals: dict, dry: bool) -> list[str]:
+    path = ROOT / "night" / "index.html"
+    if not path.is_file():
+        sys.exit("night/index.html 이 없습니다 — 야식 조합 페이지를 확인하세요.")
+    before = path.read_text(encoding="utf-8")
+    s = before
+    ym, date = deals["kor_ym"], deals["date"]
+    picked = build_night_combos(deals)
+
+    title = f"5천 원 이하 편의점 야식 조합 {len(picked)}가지 | 꿀딜"
+    s = _sub1(s, r"<title>.*?</title>", f"<title>{esc(title)}</title>", "night 제목")
+    s = _sub1(s, r'<div class="meta">[^<]*</div>',
+              f'<div class="meta">{ym} 행사 기준 · {len(picked)}가지</div>', "night 기준 줄")
+
+    ad = s.find('<div class="ad">광고 · 스폰서 지면</div>')
+    links = s.find('<div class="links">', ad) if ad != -1 else -1
+    if ad == -1 or links == -1:
+        sys.exit("night/index.html 에서 조합 카드 구간을 찾지 못했습니다.")
+    ad_end = ad + len('<div class="ad">광고 · 스폰서 지면</div>')
+    cards = []
+    for cost, m, sd in picked:
+        cards.append(f'<div class="card"><div class="ths">'
+                     f'<span class="ph">🛍️{ph_img(photo_src(m), m["name"], 56)}</span>'
+                     f'<span class="plus">+</span>'
+                     f'<span class="ph">🛍️{ph_img(photo_src(sd), sd["name"], 56)}</span></div>'
+                     f'<b>{esc(m["name"])} + {esc(sd["name"])}</b>'
+                     f'<div class="sub">{BRAND_LABEL[m["brand_code"]]} · {m.get("promo")} / {sd.get("promo")}</div>'
+                     f'<div>합계 <span class="price">{won(cost)}</span> '
+                     f'<span class="sub">(정가 {won(m["price"] + sd["price"])} → '
+                     f'{won(m["price"] + sd["price"] - cost)} 절약)</span></div></div>')
+    s = s[:ad_end] + "".join(cards) + s[links:]
+    s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+
+    logs = []
+    _apply(path, before, s, dry, logs, f"night/index.html: 조합 {len(picked)}가지 · {date} 기준으로 다시 그림")
+    return logs
+
+
+# ── 7. 품목별 페이지 (/item/drink/ · /item/ramen/ · /item/snack/)
+#    이름에 품목 낱말이 있는 상품을 음료 → 라면 → 과자 순서로 한 번씩만 담는다(원래 분류 그대로).
+ITEM_BAD = re.compile(
+    r"화장지|티슈|세제|샴푸|삼푸|린스|비누|칫솔|치약|치실|가글|기저귀|생리|섬유유연제|주방세제|물티슈|마스크|"
+    r"건전지|면도|팬티|숙면|클렌징|로션|크림|립|틴트|네일|염색|컨디셔너|핸드워시|소독|연고|파스|밴드|휴지|"
+    r"키친타월|호일|수세미|행주|세정|구강|볼펜|노트|양말|우산|완구|장난감")
+ITEM_CATS = [
+    ("drink", "음료", "음료·커피·주스",
+     re.compile(r"콜라|사이다|탄산|주스|쥬스|에이드|워터|생수|보리차|홍차|녹차|커피|라떼|아메리카노|스무디|우유|"
+                r"요거트|드링킹|식혜|수정과|에너지|이온|스파클링|맥콜|게토|포카리|데미소다|밀키스|코코아|샷"),
+     "편의점 음료·커피·주스 1+1·2+1 행사"),
+    ("ramen", "라면", "라면·컵라면",
+     re.compile(r"라면|누들|국수|우동|짬뽕|짜장|스파게티|파스타|쌀국수|냉면|막국수|칼국수|비빔면"),
+     "편의점 라면·컵라면 1+1·2+1 행사"),
+    ("snack", "과자", "과자·스낵",
+     re.compile(r"과자|스낵|초콜릿|초코|젤리|캔디|껌|빼빼로|쿠키|크래커|칩|육포|쥐포|마카롱|와플|파이|케이크|브라우니"),
+     "편의점 과자·스낵 1+1·2+1 행사"),
+]
+ITEM_ROWS_PER_PROMO = 60
+
+
+def item_pools(deals: dict) -> dict[str, list[dict]]:
+    pools: dict[str, list[dict]] = {c[0]: [] for c in ITEM_CATS}
+    for it in deals["priced"]:
+        if ITEM_BAD.search(it["name"]):
+            continue
+        for slug, _name, _kw, rx, _phrase in ITEM_CATS:
+            if rx.search(it["name"]):
+                pools[slug].append(it)
+                break
+    return pools
+
+
+def item_table(items: list[dict], promo: str) -> str:
+    picked = [it for it in items if it.get("promo") == promo]
+    picked.sort(key=lambda it: (-saving_amount(it["price"], promo), it["price"]))
+    picked = picked[:ITEM_ROWS_PER_PROMO]
+    rows = []
+    for it in picked:
+        badge = ' class="badge p21"' if promo == "2+1" else ' class="badge"'
+        name = it["name"]
+        rows.append(f'<tr><td class="nm"><div class="nmw"><span class="ph ph-s" aria-hidden="true">🛍️'
+                    f'{img_tag(photo_src(it), name + " 상품 사진", 36)}</span>'
+                    f'<span class="nmx"><span{badge}>{BRAND_LABEL[it["brand_code"]]}</span>'
+                    f'{esc(name)}</span></div></td>'
+                    f'<td class="num">{won(it["price"])}</td>'
+                    f'<td class="num price">{won(unit_price(it["price"], promo))}</td>'
+                    f'<td class="num">{won(saving_amount(it["price"], promo))}</td></tr>')
+    return ('<table><thead><tr><th>상품</th><th class="num">정가</th><th class="num">개당</th>'
+            f'<th class="num">절약</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+
+
+def sync_item_pages(deals: dict, dry: bool) -> list[str]:
+    logs: list[str] = []
+    pools = item_pools(deals)
+    ym, date = deals["kor_ym"], deals["date"]
+    for slug, name, kw, _rx, phrase in ITEM_CATS:
+        path = ROOT / "item" / slug / "index.html"
+        if not path.is_file():
+            sys.exit(f"item/{slug}/index.html 이 없습니다 — 품목 페이지를 확인하세요.")
+        before = path.read_text(encoding="utf-8")
+        s = before
+        pool = [it for it in pools[slug] if it.get("price") and it["price"] >= 500]
+        n = len(pool)
+        n21 = sum(1 for it in pool if it.get("promo") == "2+1")
+        n11 = n - n21
+        title = f"{ym} 편의점 {kw} 1+1 2+1 모음 | 꿀딜"
+        desc = (f"{ym} 기준 편의점 4사 {name} 1+1·2+1 행사 {n:,}개를 정리했습니다. "
+                f"2+1 {n21:,}개, 1+1 {n11:,}개, 정가와 개당 가격을 함께 표기.")
+        s = _sub1(s, r"<title>.*?</title>", f"<title>{esc(title)}</title>", f"item/{slug} 제목")
+        s = _sub1(s, r'(<meta name="description" content=")[^"]*(")',
+                  f'<meta name="description" content="{esc(desc)}"', f"item/{slug} 설명")
+        s = _sub1(s, r"<h1>.*?</h1>", f"<h1>{ym} 편의점 {name} 1+1 2+1 모음</h1>", f"item/{slug} 제목줄")
+        s = _sub1(s, r'<div class="meta">[^<]*</div>',
+                  f'<div class="meta">{date} 기준 · {n:,}개 상품 · 2+1 {n21:,}개 / 1+1 {n11:,}개</div>',
+                  f"item/{slug} 기준 줄")
+        more = (f"이번 달은 2+1이 {n21:,}개로 1+1({n11:,}개)보다 많습니다." if n21 >= n11
+                else f"이번 달은 1+1이 {n11:,}개로 2+1({n21:,}개)보다 많습니다.")
+        s = _sub1(s, r'<p class="lead">.*?</p>',
+                  f'<p class="lead">{phrase}를 브랜드 구분 없이 한 장에 모았습니다. '
+                  f'정가와 개당 가격을 같이 적었으니, 1+1은 반값, 2+1은 3분의 2 가격으로 계산해 비교하시면 됩니다. {more}</p>',
+                  f"item/{slug} 안내문")
+
+        rows = []
+        for code in BRAND_ORDER:
+            mine = [it for it in pool if it["brand_code"] == code]
+            if not mine:
+                continue
+            rows.append(f'<tr><td><b>{BRAND_LABEL[code]}</b></td><td class="num">{len(mine):,}개</td>'
+                        f'<td class="num">{sum(1 for it in mine if it.get("promo") == "2+1"):,}개</td>'
+                        f'<td class="num">{sum(1 for it in mine if it.get("promo") == "1+1"):,}개</td></tr>')
+        table = ('<table><thead><tr><th>브랜드</th><th class="num">전체</th><th class="num">2+1</th>'
+                 f'<th class="num">1+1</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table>")
+        s = _replace_table_after(s, s.find("<h1>"), table, f"item/{slug}")
+
+        for promo, head in (("2+1", "<h2>2+1 행사"), ("1+1", "<h2>1+1 행사")):
+            anchor = s.find(head)
+            if anchor == -1:
+                sys.exit(f"item/{slug}/index.html 에서 {promo} 표 구간을 찾지 못했습니다.")
+            s = _replace_table_after(s, anchor, item_table(pool, promo), f"item/{slug} {promo} 표")
+
+        ld = {"@context": "https://schema.org", "@type": "ItemList",
+              "name": f"{ym} 편의점 {name} 1+1 2+1 모음", "numberOfItems": n}
+        s = _sub1(s, r'<script type="application/ld\+json">.*?</script>',
+                  '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>",
+                  f"item/{slug} 구조화 데이터")
+        s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+        _apply(path, before, s, dry, logs,
+               f"item/{slug}/: {n:,}개(2+1 {n21:,}·1+1 {n11:,}) · {date} 기준으로 다시 그림")
+    return logs
+
+
+def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
+    """일일 행사 페이지(/new/·/night/·브랜드·품목)의 lastmod 를 deals.json 날짜로 맞춘다."""
+    path = ROOT / "sitemap.xml"
+    before = path.read_text(encoding="utf-8")
+    urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/"}
+    urls |= {f"https://gguldeal.kr/{BRAND_PATH[c]}/{promo_path(p)}/" for c in BRAND_ORDER for p in PROMOS}
+    urls |= {f"https://gguldeal.kr/item/{c[0]}/" for c in ITEM_CATS}
+    changed = 0
+    out = []
+    for block in re.findall(r"  <url>\n.*?\n  </url>\n", before, flags=re.S):
+        loc = re.search(r"<loc>([^<]+)</loc>", block).group(1)
+        if loc in urls:
+            new = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{deals['date']}</lastmod>", block)
+            if new != block:
+                changed += 1
+            block = new
+        out.append(block)
+    head = before[:before.find("  <url>")]
+    s = head + "".join(out)
+    if s.count("  <url>") != before.count("  <url>"):
+        sys.exit("sitemap.xml 일일 페이지 lastmod 갱신에 실패했습니다 — 항목 수가 맞지 않습니다.")
+    logs = []
+    if changed:
+        if not dry:
+            path.write_text(s, encoding="utf-8")
+        logs.append(f"sitemap.xml: 일일 행사 페이지 {changed}개 lastmod → {deals['date']}")
+    return logs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deals", default=str(ROOT / "deals.json"))
@@ -401,6 +862,11 @@ def main() -> int:
     logs += sync_home(deals, args.dry_run)
     logs += sync_top(deals, args.dry_run)
     logs += sync_compare(deals, args.dry_run)
+    logs += sync_brand_pages(deals, args.dry_run)
+    logs += sync_new(deals, args.dry_run)
+    logs += sync_night(deals, args.dry_run)
+    logs += sync_item_pages(deals, args.dry_run)
+    logs += sync_sitemap_daily(deals, args.dry_run)
     tag = "[미리보기] " if args.dry_run else ""
     print(f'{tag}deals.json {deals["date"]} 기준 · 편의점 {len(deals["items"]):,}개')
     for line in logs:
