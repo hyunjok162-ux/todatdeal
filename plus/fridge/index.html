@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>냉털 레시피 — 냉장고 파먹기·남은 재료 요리 추천 | 꿀딜</title>
-<meta name="description" content="냉장고에 남은 재료를 고르면 지금 바로 만들 수 있는 음식과 하나만 더 사면 되는 음식을 알려줘요. 요리마다 조리시간·계량 재료·단계별 만드는 법과 실제 음식 사진까지. 부족한 재료는 편의점 1+1·2+1 행사 상품으로 바로 연결됩니다.">
+<meta name="description" content="냉장고에 남은 재료를 고르면 지금 바로 만들 수 있는 음식과 하나·둘만 더 사면 되는 음식, 고른 재료가 들어가는 요리까지 알려줘요. 요리마다 조리시간·계량 재료·단계별 만드는 법과 실제 음식 사진까지. 부족한 재료는 편의점 1+1·2+1 행사 상품으로 바로 연결됩니다.">
 <meta name="keywords" content="냉털레시피, 냉장고 털이, 냉장고 파먹기, 남은 재료 요리, 냉장고 재료 요리 추천, 자취 요리, 간단 레시피, 재료 조합 요리, 계란 요리, 김치 요리, 두부 요리, 라면 응용, 편의점 1+1, 편의점 2+1, 꿀딜, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/fridge/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="냉털 레시피 — 냉장고 파먹기·남은 재료 요리 추천">
-<meta property="og:description" content="냉장고 재료를 누르면 지금 만들 수 있는 음식, 하나만 더 있으면 되는 음식, 부족한 재료의 오늘 편의점 1+1·2+1 행사까지 한 번에.">
+<meta property="og:description" content="냉장고 재료를 누르면 지금 만들 수 있는 음식, 1~2개만 더 있으면 되는 음식, 고른 재료가 들어가는 요리, 부족한 재료의 오늘 편의점 1+1·2+1 행사까지 한 번에.">
 <meta property="og:url" content="https://gguldeal.kr/plus/fridge/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -149,6 +149,7 @@
   .dish-extra .miss { flex: 1 1 100%; }
   .dish-extra .buy, .dish-extra .buy-alt { margin-top: 0; }
   .dish .miss { margin-top: 0; font-size: 12.5px; font-weight: 900; color: #C1390F; }
+  .dish .miss-rel { color: #7E5B44; font-weight: 800; font-size: 12px; line-height: 1.5; }
 
   /* 레시피 펼침 */
   .dish-b { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s ease; }
@@ -321,6 +322,7 @@
     .dish[data-open="1"] .dh-cta { background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff; }
     .dthumb, .dp-photo { background: linear-gradient(135deg, #3A2419, #4A2E1E); }
     .dish .miss { color: #FFB68E; }
+    .dish .miss-rel { color: #C7A392; }
     .dp-meta span { background: #3A2419; border-color: #5A4032; color: #FFC29B; }
     .dp-h { color: #FFB68E; }
     .dp-ing li, .dp-steps li { color: #FFE3D2; }
@@ -358,13 +360,13 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a href="/" style="color:#C1390F; font-weight:900; text-decoration:none;">홈</a> › 냉털 레시피</p>
   <h1 class="ptitle">🧊 냉털 레시피<br>냉장고 털어 한 끼</h1>
-  <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나만 더 사면 되는 음식</b>을 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요. <b>요리를 누르면 사진과 함께 조리시간·계량 재료·단계별 만드는 법</b>이 펼쳐집니다.</p>
-  <p class="pmeta">재료 300가지 · 레시피 <span id="rcCount">278</span>개 · 음식 사진 278장 · 최종 확인 2026년 12월 17일</p>
+  <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나·둘만 더 사면 되는 음식</b>, <b>고른 재료가 들어가는 요리</b>까지 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요. <b>요리를 누르면 사진과 함께 조리시간·계량 재료·단계별 만드는 법</b>이 펼쳐집니다.</p>
+  <p class="pmeta">재료 300가지 · 레시피 <span id="rcCount">285</span>개 · 음식 사진 285장 · 최종 확인 2026년 12월 17일</p>
 
   <div class="stat-row">
     <div class="st"><b id="stIng">0</b><small>고른 재료</small></div>
     <div class="st"><b id="stCan">0</b><small>바로 만들기</small></div>
-    <div class="st"><b id="stAlmost">0</b><small>하나만 더</small></div>
+    <div class="st"><b id="stAlmost">0</b><small>조금만 더</small></div>
   </div>
 
   <!-- ── 재료 고르기 ─────────────────────────── -->
@@ -400,8 +402,9 @@
       <li><span class="no" aria-hidden="true">1</span><span><b>눈에 보이는 것부터 누르세요.</b> 냉장고 문을 열고 재료를 훑으면서 고르면 30초면 끝나요. 냉동실·찬장에 있는 것도 같이 고르면 후보가 확 늘어납니다.</span></li>
       <li><span class="no" aria-hidden="true">2</span><span><b>‘지금 바로 만들 수 있어요’부터 보세요.</b> 재료가 다 있는 음식입니다. 위에 있을수록 재료가 적게 드는 간단한 요리예요.</span></li>
       <li><span class="no" aria-hidden="true">!</span><span><b>음식을 누르면 레시피가 펼쳐져요.</b> 실제 음식 사진과 <b>조리시간·인분·계량 재료·단계별 만드는 법</b>이 한 번에 나옵니다. 제일 위 요리는 열린 채로 보여 드려요.</span></li>
-      <li><span class="no" aria-hidden="true">3</span><span><b>‘하나만 더 있으면’에서 한 가지만 사 오세요.</b> 버튼을 누르면 오늘 그 재료가 들어간 편의점 행사 상품이 나옵니다. 1+1이면 두 개를 받으니 다음 냉털에도 쓸 수 있어요.</span></li>
-      <li><span class="no" aria-hidden="true">4</span><span><b>결과 복사하기</b>로 장보기 메모를 만들어 두면 마트에서 헤매지 않아요. 친구에게 붙여넣어 공유해도 됩니다.</span></li>
+      <li><span class="no" aria-hidden="true">3</span><span><b>‘조금만 더 있으면’에서 1~2가지만 사 오세요.</b> 부족한 재료 이름이 카드에 다 적혀 있고, 버튼을 누르면 오늘 그 재료가 들어간 편의점 행사 상품이 나옵니다. 1+1이면 두 개를 받으니 다음 냉털에도 쓸 수 있어요.</span></li>
+      <li><span class="no" aria-hidden="true">4</span><span><b>맨 아래 ‘고른 재료가 들어가는 요리’도 보세요.</b> 재료가 두세 개 모자라도 고른 재료가 들어가면 여기에 나옵니다. 몇 개가 겹치는지 함께 적혀 있어요.</span></li>
+      <li><span class="no" aria-hidden="true">5</span><span><b>결과 복사하기</b>로 장보기 메모를 만들어 두면 마트에서 헤매지 않아요. 친구에게 붙여넣어 공유해도 됩니다.</span></li>
     </ul>
   </section>
 
@@ -410,7 +413,7 @@
     <h2 id="faq-h">자주 묻는 질문</h2>
     <details class="faq">
       <summary>재료를 골랐는데 음식이 하나도 안 나와요.</summary>
-      <p class="ans">레시피는 <b>재료가 모두 있을 때</b> 또는 <b>하나만 부족할 때</b> 보여 줍니다. 양념(간장·소금)은 기본으로 있다고 보고 레시피에 넣지 않았어요. 두세 개만 더 골라 보시고, 그래도 없으면 ‘하나만 더 있으면’ 목록에 가까운 요리가 나옵니다.</p>
+      <p class="ans">레시피는 세 묶음으로 보여 줍니다. ①재료가 <b>다 있을 때</b>(지금 바로), ②<b>1~2개만 부족할 때</b>(조금만 더), ③그래도 <b>고른 재료가 들어가는 요리</b>(맨 아래). 간장·소금·설탕·식용유·참기름 같은 기본 양념은 냉장고에 있다고 보고 레시피 조건에서 뺐어요. 그래도 안 나오면 재료를 두세 개만 더 골라 보세요.</p>
     </details>
     <details class="faq">
       <summary>없는 재료는 무엇으로 대체하면 되나요?</summary>
@@ -468,7 +471,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/plus/fridge/recipes.js?v=4"></script>
+<script src="/plus/fridge/recipes.js?v=5"></script>
 <script>
 // ── 재료 카테고리 ───────────────────────────────
 const CATS = {"기본":["계란","밥","김치","라면","식빵","우유","치즈","떡","국수","파스타면","또띠아","시리얼","오트밀","모닝빵","크루아상","베이글","현미","잡곡","누룽지","수제비","떡국떡","우동면","쌀국수면","라이스페이퍼","쌀","찹쌀","쫄면","소면","칼국수면","라자냐면","감자전분","옥수수전분","튀김가루","핫케이크가루","타피오카펄","크래커"],"고기·가공":["햄","소시지","베이컨","닭가슴살","참치캔","스팸","돼지고기","소고기","닭고기","어묵","맛살","골뱅이캔","순대","족발","곱창","닭발","오리고기","양고기","사골","갈비","차돌박이","삼겹살","대패삼겹살","다짐육","닭다리살","훈제오리","쭈꾸미","명란젓","진미채","불고기감","닭날개","돼지껍데기","비엔나소시지","런천미트","미트볼","동그랑땡"],"해산물":["새우","오징어","멸치","김","미역","굴","조개","고등어","연어","낙지","문어","게","전복","홍합","바지락","꽁치","삼치","갈치","명태","어란","꼬막","꽃게","가리비","키조개","대합","도미","대구","아귀","가자미","우럭","냉동새우","새우살","날치알","해파리","미더덕"],"채소":["파","양파","감자","고구마","콩나물","숙주","버섯","당근","애호박","오이","토마토","상추","깻잎","마늘","고추","피망","브로콜리","양배추","무","배추","시금치","가지","옥수수","완두콩","청경채","미나리","부추","쪽파","생강","연근","우엉","도라지","더덕","취나물","고사리","콩","두릅","아스파라거스","셀러리","비트","알배추","파프리카","청양고추","표고버섯","팽이버섯","새송이버섯","단호박","양상추","로메인","케일","방울토마토","방울양배추","꽈리고추","열무","시래기"],"과일":["사과","바나나","딸기","포도","레몬","아보카도","배","귤","수박","복숭아","망고","파인애플","키위","체리","블루베리","자몽","오렌지","라임","석류","무화과","감","참외","멜론","자두","살구"],"냉동·기타":["만두","두부","고추장","된장","간장","마요네즈","케첩","카레가루","짜장가루","밀가루","부침가루","설탕","식초","참기름","버터","잼","꿀","요거트","아이스크림","냉동피자","떡갈비","돈까스","치킨너겟","핫도그","김말이","굴소스","당면","유부","크래미","청국장","쌈장","초고추장","머스타드","올리브유","들기름","고춧가루","후추","카레","짜장","미숫가루","선식","프로틴","콜라","사이다","주스","커피","녹차","홍차","맥주","소주","막걸리","와인","식혜","수정과","두유","아몬드우유","코코넛밀크","연유","생크림","크림치즈","모짜렐라","체다치즈","파마산","햄버거빵","핫도그빵","바게트","사워도우","베이컨칩","육포","쥐포","오징어채","멸치볶음","김자반","단무지","피클","할라피뇨","올리브","케이퍼","트러플오일","바질","로즈마리","파슬리","오레가노","시나몬","바닐라","떡볶이떡","순두부","연두부","도토리묵","감자튀김","가라아게","토마토소스","땅콩버터","크림스프","깍두기","열무김치","파김치","오이지","양념치킨","참깨","아몬드","호두","땅콩","대추","크랜베리","스위트콘","타르타르소스","스리라차","바비큐소스","치즈소스","건포도","카스텔라","마시멜로"]};
@@ -610,7 +613,8 @@ const NOHIT = new Set([
 
 const KEY = "fridge-sel";
 const SITE = "https://gguldeal.kr/plus/fridge/";
-const ALMOST_PAGE = 8;
+const ALMOST_PAGE = 8;      // '조금만 더' 목록 한 번에 보여 줄 개수
+const RELATED_MAX = 12;     // '고른 재료가 들어가는 요리' 최대 개수
 
 let sel = new Set();
 try {
@@ -751,12 +755,38 @@ function buyLink(ing) {
     '<a class="buy-alt" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 보기 →</a>';
 }
 
+// ── 매칭 ─────────────────────────────────────⟂
+// can   = need 를 다 갖고 있음 → 바로 만들기
+// almost= need 중 1~2개만 부족 (고른 재료가 최소 1개는 들어감)
+// related= 3개 이상 부족하지만 고른 재료가 들어감 → 참고 추천
+function matchAll() {
+  const can = [], almost = [], related = [];
+  RECIPES.forEach(r => {
+    const have = r.need.filter(n => sel.has(n));
+    const miss = r.need.filter(n => !sel.has(n));
+    if (!miss.length) can.push(r);
+    else if (have.length && miss.length <= 2) almost.push({ r: r, have: have, miss: miss });
+    else if (have.length) related.push({ r: r, have: have, miss: miss });
+  });
+  can.sort((a, b) => a.need.length - b.need.length || a.name.localeCompare(b.name, "ko"));
+  almost.sort((a, b) =>
+    a.miss.length - b.miss.length ||
+    b.have.length - a.have.length ||
+    a.r.need.length - b.r.need.length ||
+    a.r.name.localeCompare(b.r.name, "ko"));
+  related.sort((a, b) =>
+    b.have.length - a.have.length ||
+    (b.have.length / b.r.need.length) - (a.have.length / a.r.need.length) ||
+    a.r.need.length - b.r.need.length ||
+    a.r.name.localeCompare(b.r.name, "ko"));
+  return { can: can, almost: almost, related: related };
+}
+
 function render() {
   const picked = [...sel];
-  const can = RECIPES.filter(r => r.need.every(n => sel.has(n)))
-    .sort((a, b) => a.need.length - b.need.length || a.name.localeCompare(b.name, "ko"));
-  const almost = (sel.size ? RECIPES.filter(r => !can.includes(r) && r.need.some(n => sel.has(n)) && r.need.filter(n => sel.has(n)).length === r.need.length - 1)
-    .sort((a, b) => a.need.length - b.need.length || a.name.localeCompare(b.name, "ko")) : []);
+  const m = picked.length ? matchAll() : { can: [], almost: [], related: [] };
+  const can = m.can, almost = m.almost;
+  const related = m.related.slice(0, RELATED_MAX);
 
   document.getElementById("stIng").textContent = picked.length;
   document.getElementById("stCan").textContent = can.length;
@@ -779,7 +809,7 @@ function render() {
   // 하단 바
   fbar.hidden = picked.length === 0;
   document.body.classList.toggle("has-fbar", picked.length > 0);
-  fbInfo.innerHTML = "고른 재료 <b>" + picked.length + "</b>개 · 바로 만들기 <b>" + can.length + "</b>개";
+  fbInfo.innerHTML = "고른 재료 <b>" + picked.length + "</b>개 · 바로 <b>" + can.length + "</b> · 조금만 더 <b>" + almost.length + "</b>";
 
   // 결과
   if (!picked.length) {
@@ -798,13 +828,21 @@ function render() {
   if (almost.length) {
     const shown = almost.slice(0, almostLimit);
     const rest = almost.length - shown.length;
-    h += '<div class="res-group"><p class="res-h"><span class="n">🛒 ' + almost.length + '개</span> 하나만 더 있으면 <span class="cap">한 가지만 사 오면 완성</span></p>' +
-      shown.map(r => dishCard(r, r.need.filter(n => !sel.has(n))[0])).join("") +
+    h += '<div class="res-group"><p class="res-h"><span class="n">🛒 ' + almost.length + '개</span> 조금만 더 있으면 <span class="cap">재료 1~2개만 사 오면 완성</span></p>' +
+      shown.map(x => dishCard(x.r, x.miss, "almost")).join("") +
       (rest > 0 ? '<button type="button" class="more-btn" id="moreAlmost">' + rest + '개 더 보기 ▾</button>' : '') +
       '</div>';
   }
-  if (!can.length && !almost.length) {
-    h = '<p class="empty">재료를 두세 개만 더 골라 보세요. 지금 고른 재료로는 만들 수 있는 요리가 아직 없어요.<br>양념(간장·소금·식용유)은 기본으로 있다고 보고 레시피를 짰습니다.</p>';
+  if (!can.length && !almost.length && related.length) {
+    h += '<p class="empty">지금은 재료가 다 있는 요리가 없어요. 아래는 <b>고른 재료가 들어가는 요리</b>입니다 — 두세 개만 더 사면 만들 수 있어요.</p>';
+  }
+  if (related.length) {
+    h += '<div class="res-group"><p class="res-h"><span class="n">✨ ' + related.length + '개</span> 고른 재료가 들어가는 요리 <span class="cap">' +
+      (m.related.length > related.length ? '고른 재료와 많이 겹치는 순 · ' + m.related.length + '개 중 ' + related.length + '개' : '고른 재료가 일부 들어가요') + '</span></p>' +
+      related.map(x => dishCard(x.r, x.miss, "related", x.have.length)).join("") + '</div>';
+  }
+  if (!can.length && !almost.length && !related.length) {
+    h = '<p class="empty">고른 재료가 들어가는 요리를 아직 찾지 못했어요. 재료를 두세 개만 더 골라 보세요.<br>양념(간장·소금·식용유·설탕·참기름)은 기본으로 있다고 보고 레시피를 짰습니다.</p>';
   }
   resWrap.innerHTML = h;
   resWrap.querySelectorAll('.dish[data-open="1"]').forEach(openPanel);
@@ -835,7 +873,7 @@ function dishEmoji(n) {
   return "🍳";
 }
 
-function dishCard(r, miss) {
+function dishCard(r, miss, kind, haveN) {
   const isOpen = openSet.has(r.name);
   const em = dishEmoji(r.name);
   const pid = "dp-" + r.name;
@@ -844,8 +882,10 @@ function dishCard(r, miss) {
     '<span class="demoji" aria-hidden="true">' + em + '</span></span>';
 
   let extra = "";
-  if (miss) {
-    extra = '<div class="dish-extra"><div class="miss">' + esc(miss) + '만 있으면 돼요</div>' + buyLink(miss) + '</div>';
+  if (miss && miss.length && kind === "related") {
+    extra = '<div class="dish-extra"><div class="miss miss-rel">고른 재료 ' + (haveN || 0) + '개 포함 · 더 필요한 재료: ' + esc(miss.join(", ")) + '</div></div>';
+  } else if (miss && miss.length) {
+    extra = '<div class="dish-extra"><div class="miss">' + esc(miss.join(" · ")) + '만 있으면 돼요</div>' + buyLink(miss[0]) + '</div>';
   }
 
   const meta = '<div class="dp-meta"><span>⏱ ' + esc(r.time) + '</span><span>🍚 ' + esc(r.serv) +
@@ -915,19 +955,22 @@ resWrap.addEventListener("click", e => {
 
 // ── 복사 / 초기화 ────────────────────────────
 function buildText() {
-  const can = RECIPES.filter(r => r.need.every(n => sel.has(n))).map(r => r.name);
-  const almost = (sel.size ? RECIPES.filter(r => !can.includes(r) && r.need.some(n => sel.has(n)) && r.need.filter(n => sel.has(n)).length === r.need.length - 1) : [])
-    .map(r => r.name + " (" + r.need.filter(n => !sel.has(n))[0] + "만 사면 됨)");
+  const m = sel.size ? matchAll() : { can: [], almost: [], related: [] };
   const picked = [...sel];
   let t = "🧊 냉털 레시피 — 내 냉장고 재료\n";
   t += "내 재료: " + (picked.join(", ") || "없음") + "\n";
-  if (can.length) t += "\n🍳 지금 바로 만들 수 있어요 (" + can.length + ")\n· " + can.join("\n· ") + "\n";
-  if (almost.length) {
-    const a = almost.slice(0, 12);
-    t += "\n🛒 하나만 더 있으면 (" + almost.length + ")\n· " + a.join("\n· ") + "\n";
-    if (almost.length > a.length) t += "…외 " + (almost.length - a.length) + "개\n";
+  if (m.can.length) t += "\n🍳 지금 바로 만들 수 있어요 (" + m.can.length + ")\n· " + m.can.map(r => r.name).join("\n· ") + "\n";
+  if (m.almost.length) {
+    const a = m.almost.slice(0, 12).map(x => x.r.name + " (" + x.miss.join("·") + "만 사면 됨)");
+    t += "\n🛒 조금만 더 있으면 (" + m.almost.length + ")\n· " + a.join("\n· ") + "\n";
+    if (m.almost.length > a.length) t += "…외 " + (m.almost.length - a.length) + "개\n";
   }
-  if (!can.length && !almost.length) t += "\n재료를 조금 더 골라 보세요.\n";
+  if (m.related.length) {
+    const rel = m.related.slice(0, 12).map(x => x.r.name + " (고른 재료 " + x.have.length + "개 포함 · 더 필요한: " + x.miss.join(", ") + ")");
+    t += "\n✨ 고른 재료가 들어가는 요리 (" + m.related.length + ")\n· " + rel.join("\n· ") + "\n";
+    if (m.related.length > rel.length) t += "…외 " + (m.related.length - rel.length) + "개\n";
+  }
+  if (!m.can.length && !m.almost.length && !m.related.length) t += "\n재료를 조금 더 골라 보세요.\n";
   t += "\n냉장고 털이 해보기 👉 " + SITE;
   return t;
 }
