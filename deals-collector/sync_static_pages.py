@@ -10,13 +10,11 @@
   2. top/index.html    — 가성비 TOP 20(1+1 절약액 큰 순)과 '기준' 날짜를 deals.json 기준으로 다시 그린다.
   3. compare/index.html— 브랜드 교차 비교 표(같은 상품이 2사 이상에서 행사 중)를 다시 그린다.
   4. compare/<상품>/   — 교차 비교 상세 페이지를 현재 상품군에 맞춰 만들고, 없어진 상품 페이지는 치운다.
-  5. sitemap.xml       — compare 상세 URL 과 /, /top/, /compare/ 의 lastmod 를 맞춘다.
-
-  4. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1·2+1 전체 목록(카드)을 다시 그린다.
-  5. new/index.html    — 이번 달 이용 행사 캘린더: 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
-  6. night/index.html  — 5천 원 이하 야식 조합 15가지.
-  7. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·상위 60개 표·기준 날짜).
-  8. sitemap.xml — 위 일일 페이지들의 <lastmod> 도 deals.json 날짜로 맞춘다.
+  5. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1·2+1 전체 카드 목록을 다시 그린다.
+  6. new/index.html    — 이번 달 행사 캘린더: 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
+  7. night/index.html  — 5천 원 이하 야식 조합 15가지.
+  8. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·절약 큰 순 60개 표·기준 날짜).
+  9. sitemap.xml       — compare 상세 URL 과 위 일일 페이지들의 lastmod 를 deals.json 날짜로 맞춘다.
 
 표준 라이브러리만 쓴다.  사용법:
   python3 deals-collector/sync_static_pages.py            # 실제로 고침
