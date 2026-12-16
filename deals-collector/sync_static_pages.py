@@ -786,8 +786,12 @@ def sync_item_pages(deals: dict, dry: bool) -> list[str]:
         s = _sub1(s, r'<div class="meta">[^<]*</div>',
                   f'<div class="meta">{date} 기준 · {n:,}개 상품 · 2+1 {n21:,}개 / 1+1 {n11:,}개</div>',
                   f"item/{slug} 기준 줄")
-        more = (f"이번 달은 2+1이 {n21:,}개로 1+1({n11:,}개)보다 많습니다." if n21 >= n11
-                else f"이번 달은 1+1이 {n11:,}개로 2+1({n21:,}개)보다 많습니다.")
+        if n21 > n11:
+            more = f"이번 달은 2+1이 {n21:,}개로 1+1({n11:,}개)보다 많습니다."
+        elif n11 > n21:
+            more = f"이번 달은 1+1이 {n11:,}개로 2+1({n21:,}개)보다 많습니다."
+        else:
+            more = f"이번 달은 2+1과 1+1이 각각 {n21:,}개입니다."
         s = _sub1(s, r'<p class="lead">.*?</p>',
                   f'<p class="lead">{phrase}를 브랜드 구분 없이 한 장에 모았습니다. '
                   f'정가와 개당 가격을 같이 적었으니, 1+1은 반값, 2+1은 3분의 2 가격으로 계산해 비교하시면 됩니다. {more}</p>',
