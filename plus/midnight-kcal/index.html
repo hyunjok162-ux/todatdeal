@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
-<title>야식 칼로리 &amp; 0칼로리 편의점 대체템 — 운동 몇 분인지 바로 계산 (2026년 12월) | 꿀딜</title>
-<meta name="description" content="후라이드치킨·양념치킨·떡볶이·마라탕·라면·족발·피자·맥주까지 인기 야식 18종의 칼로리와, 먹은 만큼 걷기·달리기·스쿼트로 몇 분을 움직여야 하는지 체중에 맞춰 바로 계산합니다. 오늘 편의점 1+1·2+1 행사 중 제로음료·곤약·그릭요거트·단백질·닭가슴살 대체템도 자동으로 골라 드립니다.">
-<meta name="keywords" content="야식 칼로리, 치킨 칼로리, 양념치킨 칼로리, 떡볶이 칼로리, 마라탕 칼로리, 라면 칼로리, 족발 칼로리, 피자 칼로리, 맥주 칼로리, 소주 칼로리, 야식 운동량, 걷기 칼로리 계산, 스쿼트 칼로리, 제로음료, 0칼로리 음료, 곤약젤리, 그릭요거트, 닭가슴살, 단백질바, 편의점 1+1, 저칼로리 간식, 다이어트 야식, 꿀딜">
+<title>야식 칼로리 70종 &amp; 0칼로리 편의점 대체템 — 운동 몇 분인지 바로 계산 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="후라이드·양념·간장치킨, 떡볶이·로제떡볶이·마라탕, 라면·불닭볶음면·짜장면, 삼겹살·족발·곱창·피자, 편의점 도시락·붕어빵, 맥주·소주까지 인기 야식 70종의 칼로리와, 먹은 만큼 걷기·달리기·스쿼트로 몇 분을 움직여야 하는지 체중에 맞춰 바로 계산합니다. 이름으로 검색하고 여러 개를 골라 합계를 낼 수 있으며, 오늘 편의점 1+1·2+1 행사 중 제로음료·곤약·그릭요거트·단백질·닭가슴살 대체템도 자동으로 골라 드립니다.">
+<meta name="keywords" content="야식 칼로리, 야식 종류, 치킨 칼로리, 양념치킨 칼로리, 간장치킨 칼로리, 떡볶이 칼로리, 로제떡볶이 칼로리, 마라탕 칼로리, 라면 칼로리, 불닭볶음면 칼로리, 짜장면 칼로리, 족발 칼로리, 보쌈 칼로리, 닭발 칼로리, 곱창 칼로리, 피자 칼로리, 편의점 도시락 칼로리, 팝콘 칼로리, 맥주 칼로리, 소주 칼로리, 야식 운동량, 걷기 칼로리 계산, 스쿼트 칼로리, 제로음료, 0칼로리 음료, 곤약젤리, 그릭요거트, 닭가슴살, 단백질바, 편의점 1+1, 저칼로리 간식, 다이어트 야식, 꿀딜">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/midnight-kcal/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="야식 칼로리 &amp; 0칼로리 편의점 대체템">
-<meta property="og:description" content="야식 18종 칼로리와 걷기·달리기·스쿼트 환산 시간을 바로 계산. 오늘 1+1·2+1 행사에서 제로·곤약·단백질 대체템도 자동 추천.">
+<meta property="og:title" content="야식 칼로리 70종 &amp; 0칼로리 편의점 대체템">
+<meta property="og:description" content="야식 70종 칼로리와 걷기·달리기·스쿼트 환산 시간을 바로 계산. 이름으로 검색해 여러 개 골라 합계까지. 오늘 1+1·2+1 행사에서 제로·곤약·단백질 대체템도 자동 추천.">
 <meta property="og:url" content="https://gguldeal.kr/plus/midnight-kcal/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -55,21 +55,86 @@
   .flt button.on small { color: #B8400F; }
   .flt button:active { transform: scale(0.98); }
 
+  /* ── 검색 ────────────────────────────────── */
+  .fsearch { position: relative; margin-bottom: 9px; }
+  .fsearch input {
+    width: 100%; box-sizing: border-box; padding: 11px 40px 11px 38px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit;
+    font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px;
+  }
+  .fsearch input::placeholder { color: #B09483; font-weight: 800; }
+  .fsearch input::-webkit-search-cancel-button,
+  .fsearch input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+  .fsearch input:focus { outline: none; border-color: #F6C6A8; box-shadow: 0 0 0 3px #FFEADD; }
+  .fsearch .sico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .85; pointer-events: none; }
+  .fsearch .sclr {
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 27px; height: 27px;
+    border-radius: 50%; border: 0; background: #F3E4D8; color: #7A4520; font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+  .fcount { margin: 9px 2px 6px; font-size: 11.5px; font-weight: 900; color: var(--sub); letter-spacing: -0.2px; }
+  .fcount b { color: #B8400F; }
+
   /* ── 야식 그리드 ─────────────────────────── */
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 9px; } }
   .food {
-    border: 1px solid var(--line); border-radius: 14px; background: #FFFDF9; padding: 10px 10px 11px;
-    display: flex; flex-direction: column; gap: 3px; cursor: pointer; font-family: inherit; text-align: left;
-    color: inherit;
+    border: 1px solid var(--line); border-radius: 15px; background: #FFFDF9; padding: 0;
+    display: flex; flex-direction: column; gap: 0; cursor: pointer; font-family: inherit; text-align: left;
+    color: inherit; overflow: hidden; position: relative; transition: transform .12s ease, box-shadow .12s ease;
   }
-  .food .nm { font-size: 12.3px; font-weight: 900; letter-spacing: -0.35px; line-height: 1.35; word-break: keep-all; }
-  .food .sub { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .food .ph { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10.5; background: #F7EBE0; overflow: hidden; }
+  .food .ph .pe { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; opacity: .35; }
+  .food .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .food .ph::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(90, 45, 15, .16) 0%, rgba(90, 45, 15, 0) 40%, rgba(90, 45, 15, .10) 100%);
+  }
+  .food .hb {
+    position: absolute; left: 5px; top: 5px; z-index: 2; font-size: 9.3px; font-weight: 900; line-height: 1;
+    padding: 4px 6px; border-radius: 999px; letter-spacing: -0.3px; border: 1px solid; box-shadow: 0 1px 4px rgba(80, 40, 10, .16);
+  }
+  .hb.h0 { background: rgba(235, 249, 240, .95); color: #166534; border-color: #CDEBD6; }
+  .hb.h1 { background: rgba(255, 248, 232, .95); color: #8A5A06; border-color: #F3E0B4; }
+  .hb.h2 { background: rgba(255, 238, 226, .95); color: #B8400F; border-color: #F6C6A8; }
+  .hb.h3 { background: rgba(255, 232, 229, .96); color: #8C2A20; border-color: #F8CFC9; }
+  .food .ck {
+    position: absolute; right: 5px; top: 5px; z-index: 2; width: 20px; height: 20px; border-radius: 50%;
+    display: none; align-items: center; justify-content: center; background: #B8400F; color: #fff;
+    font-size: 11.5px; font-weight: 900; box-shadow: 0 2px 6px rgba(90, 35, 10, .35);
+  }
+  .food.on .ck { display: flex; }
+  .food .bd { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px 10px; }
+  .food .nm { font-size: 12.2px; font-weight: 900; letter-spacing: -0.35px; line-height: 1.35; word-break: keep-all; }
+  .food .sub { font-size: 10.3px; font-weight: 800; color: var(--sub); }
   .food .kc { font-size: 15px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; margin-top: 1px; }
   .food .kc small { font-size: 10.5px; font-weight: 900; color: var(--sub); margin-left: 2px; }
   .food .rg { font-size: 10px; font-weight: 800; color: var(--sub); }
-  .food.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; }
+  .food:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(150, 80, 30, .12); }
+  .food.on { background: linear-gradient(135deg, #FFF6EC, #FFFDF9); border-color: #F6C6A8; box-shadow: 0 0 0 2px #F6C6A8, 0 6px 16px rgba(184, 64, 15, .14); }
   .food.on .nm { color: #B8400F; }
   .food:active { transform: scale(0.98); }
+  .gh {
+    grid-column: 1 / -1; display: flex; align-items: baseline; gap: 5px; margin: 8px 2px 1px;
+    font-size: 12px; font-weight: 900; color: #B8400F; letter-spacing: -0.3px;
+  }
+  .gh:first-child { margin-top: 1px; }
+  .gh small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .fempty { grid-column: 1 / -1; text-align: center; padding: 20px 6px; font-size: 12.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
+
+  /* ── 화면 아래 선택 합계 바 ───────────────── */
+  .fbar {
+    position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+    max-width: 740px; margin: 0 auto; z-index: 60; display: none; align-items: center; gap: 8px;
+    padding: 10px 11px 10px 14px; border-radius: 14px; background: #B8400F; color: #FFF6EE;
+    box-shadow: 0 8px 24px rgba(120, 50, 15, .28); font-size: 12.3px; font-weight: 900; letter-spacing: -0.3px;
+  }
+  .fbar.on { display: flex; }
+  .fbar .t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fbar .t b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .fbar button {
+    flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; border: 0; background: #FFF3E4; color: #B8400F;
+    font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+  }
 
   /* ── 결과 패널 ───────────────────────────── */
   .res { border: 1px solid #F6D8C2; background: #FFF8F1; border-radius: 16px; padding: 12px 13px; margin-top: 11px; }
@@ -135,12 +200,20 @@
 
   @media (prefers-color-scheme: dark) {
     .wrow input { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
+    .fsearch input { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
+    .fsearch input::placeholder { color: #A28069; }
+    .fsearch input:focus { border-color: #7A4B33; box-shadow: 0 0 0 3px #3A2419; }
+    .fsearch .sclr { background: #4A3427; color: #FFD9C2; }
+    .gh { color: #FFB68E; }
+    .fbar { background: #8C2A20; color: #FFEFE8; }
+    .fbar button { background: #FFE0CC; color: #8C2A20; }
     .flt button, .dtabs button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
     .flt button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
     .dtabs button.on { background: #13293D; border-color: #24425F; color: #8FC2FF; }
     .food { background: #2A1D16; border-color: #4A3427; }
+    .food .ph { background: #33231A; }
     .food .nm { color: #FFF2E9; }
-    .food.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
+    .food.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; box-shadow: 0 0 0 2px #7A4B33; }
     .food.on .nm { color: #FFB68E; }
     .res { background: #33231A; border-color: #5A3D2B; }
     .res .bowl { color: #E2BFA8; }
@@ -182,9 +255,9 @@
 
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#야식칼로리</a></p>
-  <h1 class="ptitle">야식 칼로리 &amp;<br>0칼로리 대체템</h1>
-  <p class="plead">먹을 것을 고르면 <b>칼로리</b>와 <b>걷기·달리기·스쿼트로 몇 분</b>인지 바로 나옵니다. 체중을 넣으면 내 몸 기준으로 계산돼요. 아래에서는 <b>오늘 편의점 1+1·2+1</b> 행사 중 제로·곤약·단백질 대체템을 자동으로 골라 드립니다.</p>
-  <p class="pmeta">2026-12-18 기준 · 식약처 식품영양성분 DB 기반 1인분 대표값 · 행사 목록은 매일 새벽 갱신</p>
+  <h1 class="ptitle">야식 칼로리 70종 &amp;<br>0칼로리 대체템</h1>
+  <p class="plead">먹을 것을 고르면 <b>칼로리</b>와 <b>걷기·달리기·스쿼트로 몇 분</b>인지 바로 나옵니다. 체중을 넣으면 내 몸 기준으로 계산돼요. <b>야식 70종</b>을 이름으로 검색하거나 종류별로 골라 담고, 여러 개를 고르면 합계로 계산합니다. 아래에서는 <b>오늘 편의점 1+1·2+1</b> 행사 중 제로·곤약·단백질 대체템을 자동으로 골라 드립니다.</p>
+  <p class="pmeta">2026-12-18 기준 · 식약처 식품영양성분 DB 기반 1인분 대표값 70종 · 행사 목록은 매일 새벽 갱신</p>
 
   <!-- ── 계산기 ─────────────────────────────── -->
   <section class="card">
@@ -195,14 +268,14 @@
       <span class="unit">kg</span>
       <span class="hint">바꾸면 운동 시간이 다시 계산됩니다</span>
     </div>
-    <div class="flt" id="fFlt">
-      <button type="button" data-cat="all" class="on">전체 <small>18</small></button>
-      <button type="button" data-cat="chicken">🍗 치킨</button>
-      <button type="button" data-cat="bunsik">🍜 분식·면</button>
-      <button type="button" data-cat="meat">🍕 고기·피자</button>
-      <button type="button" data-cat="drink">🍺 술</button>
+    <div class="fsearch">
+      <span class="sico" aria-hidden="true">🔍</span>
+      <input type="search" id="fQ" placeholder="야식 이름 검색 — 닭발, 불닭, 치킨" aria-label="야식 이름 검색" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="sclr" id="fQc" aria-label="검색어 지우기" hidden>✕</button>
     </div>
-    <div class="grid" id="fGrid" style="margin-top:10px;"></div>
+    <div class="flt" id="fFlt"></div>
+    <p class="fcount" id="fCount"></p>
+    <div class="grid" id="fGrid" style="margin-top:2px;"></div>
     <div class="res" id="fRes"></div>
   </section>
 
@@ -236,6 +309,7 @@
       칼로리는 식품의약품안전처 <b>식품영양성분 데이터베이스</b>와 <b>국가표준식품성분표</b>를 바탕으로 공개된 1인분 기준 값을 썼습니다. 같은 음식도 조리법·브랜드·제공량에 따라 <b>20~30% 이상</b> 차이가 나서, 카드마다 대표값과 범위를 같이 적었습니다.
       운동 시간은 표준 MET 공식(<b>분당 kcal = MET × 3.5 × 체중 ÷ 200</b>)으로 계산했고, 걷기 3.5(시속 4km)·달리기 8.3(시속 8km)·스쿼트 5.0(분당 20회)을 적용했습니다. 실제 소모량은 체력·자세·속도에 따라 다릅니다.
       편의점 행사 정보는 꿀딜이 매일 새벽 4시 15분에 수집하는 <b>4사 공개 행사 목록</b> 기준이고, 이 페이지는 각 편의점의 공식 서비스가 아닙니다. 가격·행사는 매장과 시기에 따라 달라질 수 있습니다.
+      카드의 음식 사진은 <b>Wikimedia Commons</b>의 자유이용(CC) 사진을 썸네일로 씁니다 — 같은 음식이라도 브랜드·조리법에 따라 다른 사진일 수 있습니다.
     </p>
     <p class="link-row">
       <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
@@ -250,6 +324,11 @@
     </div>
   </section>
 </main>
+
+<div class="fbar" id="fBar" role="status" aria-live="polite">
+  <span class="t" id="fBarTxt"></span>
+  <button type="button">합계 보기</button>
+</div>
 
 <footer class="site-foot">
   <nav class="fnav">
@@ -269,28 +348,172 @@
 
 <script>
 (function () {
-  /* ── 야식 데이터 ─────────────────────────
-     kcal: 대표값 / lo·hi: 공개 자료 범위 / sub: 1인분 기준 */
+  /* ── 야식 데이터 ───────────────────────
+     kcal: 대표값 / lo·hi: 공개 자료 범위 / sub: 1인분 기준
+     모두 식약처 식품영양성분 DB·국가표준식품성분표 기반 공개값의 1인분 환산 */
+  const CATS = [
+    { id:'chicken', nm:'치킨·버거',      ic:'🍗' },
+    { id:'bunsik',  nm:'분식·면·중식',   ic:'🍜' },
+    { id:'meat',    nm:'고기·피자·안주', ic:'🍕' },
+    { id:'cvs',     nm:'편의점·디저트',  ic:'🏪' },
+    { id:'drink',   nm:'술·음료',        ic:'🍺' }
+  ];
+
   const FOODS = [
+    /* 🍗 치킨·버거 */
     { id:'chicken_half', nm:'후라이드 치킨 반 마리', sub:'약 450g', cat:'chicken', kcal:950,  lo:890,  hi:1200 },
     { id:'chicken_one',  nm:'후라이드 치킨 한 마리', sub:'약 900g', cat:'chicken', kcal:1900, lo:1700, hi:2400 },
+    { id:'yangnyeom_half', nm:'양념 치킨 반 마리', sub:'약 480g', cat:'chicken', kcal:1150, lo:1000, hi:1350 },
     { id:'yangnyeom',    nm:'양념 치킨 한 마리', sub:'약 950g', cat:'chicken', kcal:2300, lo:2000, hi:2700 },
+    { id:'ganjang',      nm:'간장 치킨 반 마리', sub:'약 450g', cat:'chicken', kcal:1050, lo:900,  hi:1200 },
+    { id:'cheese_chick', nm:'치즈 시즈닝 치킨 반 마리', sub:'약 450g', cat:'chicken', kcal:1180, lo:1050, hi:1350 },
     { id:'chicken_beer', nm:'치킨 반 마리 + 생맥주 500ml', sub:'세트', cat:'chicken', kcal:1150, lo:1060, hi:1430 },
+    { id:'tender5',      nm:'치킨 텐더 5조각', sub:'약 250g', cat:'chicken', kcal:560, lo:480, hi:650 },
+    { id:'cheeseball',   nm:'치즈볼 5개', sub:'약 150g', cat:'chicken', kcal:480, lo:420, hi:560 },
+    { id:'fries_l',      nm:'감자튀김 L', sub:'약 200g', cat:'chicken', kcal:640, lo:560, hi:720 },
+    { id:'burger',       nm:'햄버거 1개', sub:'약 220g', cat:'chicken', kcal:565, lo:480, hi:650 },
+    { id:'burger_set',   nm:'햄버거 세트 (감자튀김+콜라)', sub:'세트', cat:'chicken', kcal:1150, lo:1000, hi:1300 },
+    { id:'hotdog',       nm:'핫도그 1개', sub:'약 130g', cat:'chicken', kcal:390, lo:330, hi:450 },
+
+    /* 🍜 분식·면·중식 */
     { id:'tteok',        nm:'떡볶이 1인분', sub:'약 300g', cat:'bunsik', kcal:450, lo:250, hi:670 },
+    { id:'rose_tteok',   nm:'로제떡볶이 1인분', sub:'약 350g', cat:'bunsik', kcal:640, lo:540, hi:740 },
     { id:'rabokki',      nm:'라볶이 1인분', sub:'1인분', cat:'bunsik', kcal:620, lo:560, hi:700 },
+    { id:'sundae',       nm:'순대 1인분', sub:'약 200g', cat:'bunsik', kcal:360, lo:300, hi:430 },
+    { id:'twigim',       nm:'모둠튀김 1인분', sub:'약 250g', cat:'bunsik', kcal:700, lo:600, hi:820 },
+    { id:'eomuk',        nm:'어묵탕 1인분', sub:'약 400g', cat:'bunsik', kcal:250, lo:180, hi:320 },
     { id:'ramen',        nm:'라면 1봉지', sub:'120g', cat:'bunsik', kcal:500, lo:450, hi:540 },
     { id:'cupramen',     nm:'큰 컵라면', sub:'110g', cat:'bunsik', kcal:470, lo:430, hi:510 },
-    { id:'gimbap',       nm:'김밥 한 줄', sub:'230g', cat:'bunsik', kcal:330, lo:300, hi:380 },
+    { id:'buldak',       nm:'불닭볶음면 1봉지', sub:'140g', cat:'bunsik', kcal:530, lo:500, hi:560 },
+    { id:'jjapagetti',   nm:'짜파게티 1봉지', sub:'140g', cat:'bunsik', kcal:610, lo:580, hi:640 },
+    { id:'bibimmyeon',   nm:'비빔면 1봉지', sub:'130g', cat:'bunsik', kcal:530, lo:510, hi:560 },
     { id:'maratang',     nm:'마라탕 1인분 (국물 포함)', sub:'약 650g', cat:'bunsik', kcal:890, lo:330, hi:890 },
-    { id:'jokbal',       nm:'족발 1인분', sub:'약 250g', cat:'meat', kcal:568, lo:458, hi:583 },
+    { id:'maraxiangguo', nm:'마라샹궈 1인분 (건더기)', sub:'약 300g', cat:'bunsik', kcal:700, lo:600, hi:800 },
+    { id:'jjolmyeon',    nm:'쫄면 1인분', sub:'약 400g', cat:'bunsik', kcal:540, lo:480, hi:620 },
+    { id:'udon',         nm:'우동 1그릇', sub:'약 600g', cat:'bunsik', kcal:450, lo:380, hi:520 },
+    { id:'gimbap',       nm:'김밥 한 줄', sub:'230g', cat:'bunsik', kcal:330, lo:300, hi:380 },
+    { id:'tuna_gimbap',  nm:'참치김밥 한 줄', sub:'약 250g', cat:'bunsik', kcal:470, lo:420, hi:520 },
+    { id:'jjajang',      nm:'짜장면 1그릇', sub:'약 700g', cat:'bunsik', kcal:800, lo:720, hi:900 },
+    { id:'jjambbong',    nm:'짬뽕 1그릇', sub:'약 800g', cat:'bunsik', kcal:690, lo:600, hi:800 },
+    { id:'fried_rice',   nm:'볶음밥 1인분', sub:'약 300g', cat:'bunsik', kcal:620, lo:560, hi:700 },
+
+    /* 🍕 고기·피자·안주 */
     { id:'samgyeop',     nm:'삼겹살 구이 1인분', sub:'200g', cat:'meat', kcal:934, lo:830, hi:1010 },
+    { id:'jokbal_s',     nm:'족발 소 (앞발)', sub:'약 350g', cat:'meat', kcal:790, lo:700, hi:880 },
+    { id:'jokbal_m',     nm:'족발 중', sub:'약 500g', cat:'meat', kcal:1120, lo:1000, hi:1250 },
+    { id:'bossam',       nm:'보쌈 1인분', sub:'200g', cat:'meat', kcal:520, lo:450, hi:600 },
+    { id:'dakbal',       nm:'무뼈닭발 1인분', sub:'200g', cat:'meat', kcal:400, lo:350, hi:480 },
+    { id:'gopchang',     nm:'소곱창 1인분', sub:'200g', cat:'meat', kcal:660, lo:580, hi:760 },
+    { id:'makchang',     nm:'막창 1인분', sub:'200g', cat:'meat', kcal:700, lo:620, hi:800 },
+    { id:'duck',         nm:'훈제오리 1인분', sub:'200g', cat:'meat', kcal:660, lo:600, hi:720 },
+    { id:'yukhoe',       nm:'육회 1인분', sub:'200g', cat:'meat', kcal:340, lo:280, hi:400 },
+    { id:'golbaengi',    nm:'골뱅이소면 1인분', sub:'약 400g', cat:'meat', kcal:620, lo:540, hi:700 },
+    { id:'dubu_kimchi',  nm:'두부김치 1인분', sub:'약 400g', cat:'meat', kcal:480, lo:400, hi:560 },
+    { id:'gamjajeon',    nm:'감자전 1장', sub:'약 200g', cat:'meat', kcal:520, lo:450, hi:600 },
+    { id:'kimchijeon',   nm:'김치전 1장', sub:'약 200g', cat:'meat', kcal:460, lo:400, hi:520 },
+    { id:'meoktae',      nm:'먹태·노가리 1접시', sub:'약 100g', cat:'meat', kcal:280, lo:200, hi:350 },
     { id:'pizza1',       nm:'피자 1조각', sub:'1/8조각·30cm', cat:'meat', kcal:237, lo:210, hi:290 },
+    { id:'pizza2',       nm:'피자 2조각', sub:'2/8조각·30cm', cat:'meat', kcal:474, lo:420, hi:580 },
     { id:'pizza_sm',     nm:'피자 스몰 1판', sub:'지름 20cm', cat:'meat', kcal:847, lo:780, hi:930 },
-    { id:'burger',       nm:'햄버거 1개', sub:'약 220g', cat:'meat', kcal:565, lo:480, hi:650 },
+    { id:'tangsuyuk',    nm:'탕수육 소', sub:'약 250g', cat:'meat', kcal:750, lo:650, hi:850 },
+    { id:'yangkkochi',   nm:'양꼬치 10개', sub:'약 300g', cat:'meat', kcal:690, lo:600, hi:800 },
+
+    /* 🏪 편의점·디저트 */
+    { id:'dosirak',      nm:'편의점 도시락 1개', sub:'약 400g', cat:'cvs', kcal:700, lo:600, hi:820 },
+    { id:'samgak2',      nm:'삼각김밥 2개', sub:'약 220g', cat:'cvs', kcal:400, lo:360, hi:450 },
+    { id:'buldak_set',   nm:'불닭볶음면 + 삼각김밥', sub:'세트', cat:'cvs', kcal:730, lo:680, hi:800 },
+    { id:'hotbar',       nm:'핫바 1개', sub:'약 100g', cat:'cvs', kcal:260, lo:220, hi:300 },
+    { id:'sausage',      nm:'소시지 1봉', sub:'약 150g', cat:'cvs', kcal:400, lo:340, hi:460 },
+    { id:'bungeoppang',  nm:'붕어빵 3개', sub:'약 180g', cat:'cvs', kcal:400, lo:350, hi:480 },
+    { id:'hotteok',      nm:'호떡 2개', sub:'약 160g', cat:'cvs', kcal:380, lo:330, hi:430 },
+    { id:'takoyaki',     nm:'타코야키 8알', sub:'약 200g', cat:'cvs', kcal:400, lo:350, hi:460 },
+    { id:'popcorn',      nm:'영화관 팝콘 L', sub:'약 200g', cat:'cvs', kcal:1000, lo:850, hi:1150 },
+    { id:'yogurt_ice',   nm:'요거트아이스크림 1컵', sub:'약 200g', cat:'cvs', kcal:350, lo:300, hi:420 },
+    { id:'croffle',      nm:'와플·크로플 1개', sub:'약 150g', cat:'cvs', kcal:450, lo:400, hi:520 },
+
+    /* 🍺 술·음료 */
     { id:'beer',         nm:'생맥주 500ml', sub:'1잔', cat:'drink', kcal:200, lo:170, hi:230 },
+    { id:'can_beer',     nm:'캔맥주 500ml', sub:'1캔', cat:'drink', kcal:215, lo:200, hi:230 },
     { id:'soju',         nm:'소주 1병', sub:'360ml', cat:'drink', kcal:400, lo:380, hi:430 },
-    { id:'makgeolli',    nm:'막걸리 1병', sub:'750ml', cat:'drink', kcal:350, lo:300, hi:420 }
+    { id:'somaek',       nm:'소맥 (소주 반병+맥주 1캔)', sub:'세트', cat:'drink', kcal:415, lo:380, hi:450 },
+    { id:'makgeolli',    nm:'막걸리 1병', sub:'750ml', cat:'drink', kcal:350, lo:300, hi:420 },
+    { id:'highball',     nm:'하이볼 1잔', sub:'약 350ml', cat:'drink', kcal:180, lo:150, hi:220 },
+    { id:'wine2',        nm:'와인 2잔', sub:'약 300ml', cat:'drink', kcal:250, lo:220, hi:280 }
   ];
+
+  /* 사진 — Wikimedia Commons 자유이용(CC) 썸네일. 70장 모두 HTTP 200·디코딩 확인 */
+  const IMG = {
+    chicken_half: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Iksan_City_48_Korean_Style_Fried_chicken.jpg/500px-Iksan_City_48_Korean_Style_Fried_chicken.jpg',
+    chicken_one: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/500px-Fried-Chicken-Set.jpg',
+    yangnyeom_half: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Yangnyeom-chikin_bhcChicken_1.jpg/500px-Yangnyeom-chikin_bhcChicken_1.jpg',
+    yangnyeom: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Korean.cuisine-Yangnyeom_chicken-01.jpg/500px-Korean.cuisine-Yangnyeom_chicken-01.jpg',
+    ganjang: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/%EA%B0%84%EC%9E%A5%EC%B9%98%ED%82%A8_%EC%82%AC%EC%A7%84.jpg',
+    cheese_chick: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dak-gangjeong_3.jpg/500px-Dak-gangjeong_3.jpg',
+    chicken_beer: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/20250826_182848_fried_chicken_and_beer_%28Chimaek%29_in_Taichung.jpg/500px-20250826_182848_fried_chicken_and_beer_%28Chimaek%29_in_Taichung.jpg',
+    tender5: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Crispy_Chicken_Strips_-_FotoosVanRobin.jpg/500px-Crispy_Chicken_Strips_-_FotoosVanRobin.jpg',
+    cheeseball: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Mozzarella_sticks.jpg/500px-Mozzarella_sticks.jpg',
+    fries_l: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/500px-French_Fries.JPG',
+    burger: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg',
+    burger_set: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/In-N-Out_Burger_hamburger%2C_fries_and_soda.jpg/500px-In-N-Out_Burger_hamburger%2C_fries_and_soda.jpg',
+    hotdog: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/500px-Hot_dog_with_mustard.png',
+    tteok: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Tteokbokki.JPG/500px-Tteokbokki.JPG',
+    rose_tteok: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Shrimp_ros%C3%A9_tteokbokki.jpg/500px-Shrimp_ros%C3%A9_tteokbokki.jpg',
+    rabokki: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ra-bokki.jpg/500px-Ra-bokki.jpg',
+    sundae: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Korean.food-Sundae-01.jpg/500px-Korean.food-Sundae-01.jpg',
+    twigim: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/20150724%EC%B5%9C%EA%B4%91%EB%AA%A8DSC00804.JPG/500px-20150724%EC%B5%9C%EA%B4%91%EB%AA%A8DSC00804.JPG',
+    eomuk: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Eomuk-tang_2.jpg/500px-Eomuk-tang_2.jpg',
+    ramen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Nongshim_Shin_Ramyun_20210529_001.jpg/500px-Nongshim_Shin_Ramyun_20210529_001.jpg',
+    cupramen: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Nongshimcupnoodle.jpg/500px-Nongshimcupnoodle.jpg',
+    buldak: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Hot_Chicken_Flavor_Ramen_after_boiling.jpg/500px-Hot_Chicken_Flavor_Ramen_after_boiling.jpg',
+    jjapagetti: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Nongshim_Chapagetti_20201120_003.jpg/500px-Nongshim_Chapagetti_20201120_003.jpg',
+    bibimmyeon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Korean_noodles-Bibimmyeon-01.jpg/500px-Korean_noodles-Bibimmyeon-01.jpg',
+    maratang: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/MaLaTang.JPG/500px-MaLaTang.JPG',
+    maraxiangguo: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Ma_La_Xiang_Guo.jpg/500px-Ma_La_Xiang_Guo.jpg',
+    jjolmyeon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Boiled_jjolmyeon.jpg/500px-Boiled_jjolmyeon.jpg',
+    udon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E9%B6%8F%E5%A4%A9%E3%81%AE%E3%81%86%E3%81%A9%E3%82%93.jpg/500px-%E9%B6%8F%E5%A4%A9%E3%81%AE%E3%81%86%E3%81%A9%E3%82%93.jpg',
+    gimbap: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gimbap_%28pixabay%29.jpg/500px-Gimbap_%28pixabay%29.jpg',
+    tuna_gimbap: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Gimbap_and_danmuji.jpg/500px-Gimbap_and_danmuji.jpg',
+    jjajang: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Jajangmyeon.jpg/500px-Jajangmyeon.jpg',
+    jjambbong: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jjampong.JPG/500px-Jjampong.JPG',
+    fried_rice: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bokkeum-bap.jpg/500px-Bokkeum-bap.jpg',
+    samgyeop: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Samgyeopsal-gui.jpg/500px-Samgyeopsal-gui.jpg',
+    jokbal_s: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Korean.food-Jokbal-01.jpg/500px-Korean.food-Jokbal-01.jpg',
+    jokbal_m: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jokbal_2.jpg/500px-Jokbal_2.jpg',
+    bossam: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/KOCIS_BOSSAM%2C_napa_wraps_with_pork_%284618280268%29.jpg/500px-KOCIS_BOSSAM%2C_napa_wraps_with_pork_%284618280268%29.jpg',
+    dakbal: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Chicken_feet.jpg/500px-Chicken_feet.jpg',
+    gopchang: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Gopchang_2.jpg/500px-Gopchang_2.jpg',
+    makchang: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Makchang.jpg/500px-Makchang.jpg',
+    duck: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Honey_Roasted_Duck_Breast_%28sizzling%29_-_Siam_Siam_2024-07-31.jpg/500px-Honey_Roasted_Duck_Breast_%28sizzling%29_-_Siam_Siam_2024-07-31.jpg',
+    yukhoe: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1001_yukhoe.jpg/500px-1001_yukhoe.jpg',
+    golbaengi: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Golbaengi-muchim_2.jpg/500px-Golbaengi-muchim_2.jpg',
+    dubu_kimchi: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Dubu-kimchi.jpg/500px-Dubu-kimchi.jpg',
+    gamjajeon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Korean_potato_pancake-Gamjajeon-02.jpg/500px-Korean_potato_pancake-Gamjajeon-02.jpg',
+    kimchijeon: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Kimchibuchimgae_%28kimchi_pancake%29.jpg/500px-Kimchibuchimgae_%28kimchi_pancake%29.jpg',
+    meoktae: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Squid_jerky.jpg/500px-Squid_jerky.jpg',
+    pizza1: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/500px-Pizza-3007395.jpg',
+    pizza2: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Two_pizza_slices.jpg/500px-Two_pizza_slices.jpg',
+    pizza_sm: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg/500px-Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg',
+    tangsuyuk: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tangsuyuk.jpg/500px-Tangsuyuk.jpg',
+    yangkkochi: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Barbecued_lamb_sticks.jpg/500px-Barbecued_lamb_sticks.jpg',
+    dosirak: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Convenience_Store_LunchBox_01.jpg/500px-Convenience_Store_LunchBox_01.jpg',
+    samgak2: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Samgak_kimbap.jpg/500px-Samgak_kimbap.jpg',
+    buldak_set: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Buldak_Ramen_20210114_004.jpg/500px-Buldak_Ramen_20210114_004.jpg',
+    hotbar: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Hot_bars.jpg/500px-Hot_bars.jpg',
+    sausage: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Chicken_cocktail_sausage_02.jpg/500px-Chicken_cocktail_sausage_02.jpg',
+    bungeoppang: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Boong_o_bbang.jpg/500px-Boong_o_bbang.jpg',
+    hotteok: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Hotteok.jpg/500px-Hotteok.jpg',
+    takoyaki: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg/500px-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg',
+    popcorn: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Popcorn_-_Studio_-_2011.jpg/500px-Popcorn_-_Studio_-_2011.jpg',
+    yogurt_ice: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Yogurtland_Yogurt_High_Res_blue_gradient_bg_2.webp/500px-Yogurtland_Yogurt_High_Res_blue_gradient_bg_2.webp',
+    croffle: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Croffles_5.jpg/500px-Croffles_5.jpg',
+    beer: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Weizenbier.jpg/500px-Weizenbier.jpg',
+    can_beer: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Gambrinus_12_-_canned_beer%2C_Czech_beer_%282024%29.jpg/500px-Gambrinus_12_-_canned_beer%2C_Czech_beer_%282024%29.jpg',
+    soju: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Soju.jpg/500px-Soju.jpg',
+    somaek: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Somaek.jpg/500px-Somaek.jpg',
+    makgeolli: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Makgeolli_2.jpg/500px-Makgeolli_2.jpg',
+    highball: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/HiBall-1.jpg/500px-HiBall-1.jpg',
+    wine2: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Red_Wine_Glass.jpg'
+  };
 
   const MET = { walk: 3.5, run: 8.3, squat: 5.0 };
   const RICE = 300;   /* 밥 한 공기(210g) 약 300kcal */
@@ -298,7 +521,15 @@
   const gridEl = document.getElementById('fGrid');
   const resEl = document.getElementById('fRes');
   const wtEl = document.getElementById('wt');
+  const qEl = document.getElementById('fQ');
+  const qClearEl = document.getElementById('fQc');
+  const fltEl = document.getElementById('fFlt');
+  const countEl = document.getElementById('fCount');
+  const barEl = document.getElementById('fBar');
+  const barTxtEl = document.getElementById('fBarTxt');
+  const TOTAL = FOODS.length;
   let cat = 'all';
+  let q = '';
   const picked = {};
 
   function weight() {
@@ -320,22 +551,78 @@
   }
   function num(n) { return n.toLocaleString('ko-KR'); }
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+  function catOf(id) {
+    const c = CATS.find((x) => x.id === id);
+    return c ? c.ic + ' ' + c.nm : '';
+  }
+  function countOf(id) {
+    return id === 'all' ? TOTAL : FOODS.filter((f) => f.cat === id).length;
+  }
+  function renderChips() {
+    const one = (id, nm, ic) => '<button type="button" data-cat="' + id + '"' + (id === cat ? ' class="on"' : '')
+      + '>' + (ic ? ic + ' ' : '') + nm + ' <small>' + countOf(id) + '</small></button>';
+    fltEl.innerHTML = one('all', '전체', '🍽️') + CATS.map((c) => one(c.id, c.nm, c.ic)).join('');
+  }
+  function heat(kcal) {
+    if (kcal < 350) return ['h0', '🌿 가벼움'];
+    if (kcal < 700) return ['h1', '🍚 보통'];
+    if (kcal < 1200) return ['h2', '🔥 높음'];
+    return ['h3', '💣 폭탄'];
+  }
+  function card(f) {
+    const on = !!picked[f.id];
+    const h = heat(f.kcal);
+    const src = IMG[f.id] || '';
+    return '<button type="button" class="food' + (on ? ' on' : '') + '" data-id="' + f.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+      + '<span class="ph"><span class="pe" aria-hidden="true">🍽️</span>'
+      + (src ? '<img src="' + src + '" alt="' + esc(f.nm) + '" width="500" height="329" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '')
+      + '<span class="hb ' + h[0] + '">' + h[1] + '</span>'
+      + '<span class="ck" aria-hidden="true">✓</span></span>'
+      + '<span class="bd">'
+      + '<span class="nm">' + f.nm + '</span>'
+      + '<span class="sub">' + f.sub + '</span>'
+      + '<span class="kc">' + num(f.kcal) + '<small>kcal</small></span>'
+      + '<span class="rg">' + num(f.lo) + '~' + num(f.hi) + 'kcal</span>'
+      + '</span></button>';
+  }
+
   function renderGrid() {
-    const rows = FOODS.filter((f) => cat === 'all' || f.cat === cat);
-    gridEl.innerHTML = rows.map((f) => {
-      const on = !!picked[f.id];
-      return '<button type="button" class="food' + (on ? ' on' : '') + '" data-id="' + f.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
-        + '<span class="nm">' + f.nm + '</span>'
-        + '<span class="sub">' + f.sub + '</span>'
-        + '<span class="kc">' + num(f.kcal) + '<small>kcal</small></span>'
-        + '<span class="rg">' + num(f.lo) + '~' + num(f.hi) + 'kcal</span>'
-        + '</button>';
-    }).join('');
+    const n = norm(q);
+    const rows = FOODS.filter((f) => {
+      if (cat !== 'all' && f.cat !== cat) return false;
+      if (!n) return true;
+      return norm(f.nm).indexOf(n) !== -1 || norm(f.sub).indexOf(n) !== -1;
+    });
+
+    if (!rows.length) {
+      gridEl.innerHTML = '<p class="fempty">‘' + esc(q) + '’에 맞는 야식을 못 찾았어요.<br>다른 이름으로 찾아보세요 — 닭발, 불닭, 치킨, 라면, 피자</p>';
+    } else {
+      const grp = {};
+      rows.forEach((f) => { grp[f.cat] = (grp[f.cat] || 0) + 1; });
+      let html = '';
+      let last = null;
+      rows.forEach((f) => {
+        if (cat === 'all' && f.cat !== last) {
+          last = f.cat;
+          html += '<div class="gh">' + catOf(f.cat) + ' <small>' + grp[f.cat] + '종</small></div>';
+        }
+        html += card(f);
+      });
+      gridEl.innerHTML = html;
+    }
+
+    countEl.innerHTML = q
+      ? '‘<b>' + esc(q) + '</b>’ 검색 결과 <b>' + rows.length + '</b>종 · 여러 개를 고르면 합산됩니다'
+      : (cat === 'all' ? '전체' : catOf(cat)) + ' <b>' + rows.length + '</b>종 · 이름으로 검색하거나 종류로 골라 보세요';
+    qClearEl.hidden = !q;
   }
 
   function renderRes() {
     const sel = FOODS.filter((f) => picked[f.id]);
     if (!sel.length) {
+      barEl.classList.remove('on');
       resEl.innerHTML = '<div class="tot"><b>0</b><span>kcal</span></div>'
         + '<div class="bowl">위에서 먹을 것을 눌러 보세요. 여러 개를 고르면 합계로 계산합니다.</div>'
         + '<div class="ex">'
@@ -364,6 +651,8 @@
       + '</div>'
       + '<div class="warn ' + cls + '">' + msg + '</div>'
       + '<button class="clear" type="button" id="fClear">선택 지우기</button>';
+    barEl.classList.add('on');
+    barTxtEl.innerHTML = sel.length + '가지 · <b>' + num(total) + 'kcal</b> · 🚶 ' + hm(mw);
   }
 
   gridEl.addEventListener('click', (ev) => {
@@ -380,16 +669,21 @@
     renderGrid();
     renderRes();
   });
-  document.getElementById('fFlt').addEventListener('click', (ev) => {
+  fltEl.addEventListener('click', (ev) => {
     const b = ev.target.closest('button[data-cat]');
     if (!b) return;
     cat = b.dataset.cat;
-    document.querySelectorAll('#fFlt button').forEach((x) => x.classList.toggle('on', x === b));
+    fltEl.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
     renderGrid();
   });
+  qEl.addEventListener('input', () => { q = qEl.value.trim(); renderGrid(); });
+  qEl.addEventListener('search', () => { q = qEl.value.trim(); renderGrid(); });
+  qClearEl.addEventListener('click', () => { q = ''; qEl.value = ''; renderGrid(); qEl.focus(); });
+  barEl.addEventListener('click', () => { resEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   wtEl.addEventListener('input', renderRes);
   wtEl.addEventListener('change', renderRes);
 
+  renderChips();
   renderGrid();
   renderRes();
 
@@ -526,7 +820,7 @@
   const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
   const URL = 'https://gguldeal.kr/plus/midnight-kcal/';
   const TITLE = '야식 칼로리 & 0칼로리 대체템 — 꿀딜';
-  const DESC = '치킨·떡볶이·마라탕·라면·족발·피자 먹으면 걷기 몇 분? 야식 18종 칼로리와 운동 환산 + 오늘 1+1 제로·곤약·단백질 대체템.';
+  const DESC = '치킨·떡볶이·마라탕·라면·족발·피자 먹으면 걷기 몇 분? 야식 70종 칼로리와 운동 환산 + 오늘 1+1 제로·곤약·단백질 대체템.';
   function kakaoReady() {
     try {
       if (!window.Kakao) return false;
