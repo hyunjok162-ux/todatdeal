@@ -33,6 +33,8 @@ BAD_NAME = re.compile(
 BUDGET = {"0": (4500 * 0.75, 7900 * 1.35), "1": (9000 * 0.75, 16500 * 1.35), "2": (3600 * 0.75, 7400 * 1.35)}
 
 BRAND_CODES = {"CU", "GS25", "7E", "E24"}
+BRAND_LABEL = {"CU": "CU", "GS25": "GS25", "7E": "세븐일레븐", "E24": "이마트24"}
+EATS_STORES = set(BRAND_LABEL.values())
 
 # 주문하러 가기 — 제휴(파트너스) 링크는 쓰지 않는다. 일반 URL 만 허용.
 EATS_URL = "https://www.coupangeats.com/"
@@ -51,7 +53,12 @@ def load_engine():
     function El(id) { this.id = id; this.innerHTML = ''; this.textContent = ''; this.style = {};
       this.dataset = {}; this.classList = { add(){}, remove(){} }; }
     El.prototype.addEventListener = function () {};
-    El.prototype.appendChild = function () {};
+    El.prototype.appendChild = function (c) { this._kids = this._kids || []; this._kids.push(c); return c; };
+    El.prototype.select = function () { globalThis.document._selected = this.value; };
+    El.prototype.remove = function () {
+      const k = globalThis.document.body._kids;
+      if (k) { const i = k.indexOf(this); if (i >= 0) k.splice(i, 1); }
+    };
     El.prototype.querySelectorAll = function () { return []; };
     El.prototype.querySelector = function () { return null; };
     El.prototype.scrollIntoView = function () {};
@@ -62,8 +69,13 @@ def load_engine():
       querySelector() { return null; },
       createElement() { return new El('x'); },
       body: new El('body'),
-      execCommand() { return true; }
+      _clickHandlers: [],
+      addEventListener(type, fn) { if (type === 'click') this._clickHandlers.push(fn); },
+      _selected: null,
+      execCommand() { this._copied = this._selected; return true; }
     };
+    globalThis.setTimeout = function () { return 0; };
+    globalThis.clearTimeout = function () {};
     globalThis.navigator = {};
     globalThis.window.isSecureContext = true;
     globalThis.encodeURIComponent = encodeURIComponent;
@@ -138,6 +150,10 @@ def main() -> int:
             o = s["ord"]
             if o["eats"] != EATS_URL:
                 problems.append(f'{r["d"]}/mood{r["m"]}: 쿠팡이츠 링크 오류 {o["eats"]}')
+            main_b = next(x["b"] for x in s["items"] if x["main"])
+            if o.get("store") != BRAND_LABEL[main_b]:
+                problems.append(f'{r["d"]}/mood{r["m"]}: 쿠팡이츠 자동 복사 편의점 오류 {o.get("store")!r} '
+                                f'(메인 상품 편의점은 {BRAND_LABEL[main_b]})')
             if not o["cp"].startswith(CP_SEARCH):
                 problems.append(f'{r["d"]}/mood{r["m"]}: 쿠팡 링크 형식 오류 {o["cp"]}')
             else:
@@ -170,6 +186,71 @@ def main() -> int:
             problems.append(f"페이지에 주문 링크가 없음: {needed}")
     for m in PARTNER_RX.finditer(html):
         problems.append(f"제휴 링크로 보이는 URL 흔적: {html[max(0, m.start() - 30):m.end() + 10]!r}")
+
+    # 🛵 쿠팡이츠 버튼 — data-store 에 그 세트 대표 편의점 이름이 붙어 있고,
+    # 클릭하면 preventDefault 없이 그 이름을 클립보드에 복사하는지 (script 안의 JS 문자열은 빼고 본다)
+    markup = re.sub(r'<script\b.*?</script>', '', html, flags=re.S)
+    cpe_tags = re.findall(r'<a\b[^>]*\bclass="cpe"[^>]*>', markup)
+    if not cpe_tags:
+        problems.append("쿠팡이츠 배달 버튼(a.cpe)이 페이지에 없음")
+    for tag in cpe_tags:
+        m = re.search(r'data-store="([^"]*)"', tag)
+        if not m or m.group(1) not in EATS_STORES:
+            problems.append(f"쿠팡이츠 버튼에 data-store 편의점 이름이 없음/오류: {tag[:140]}")
+    picks_m = re.search(r"<!--ANJU_PICKS-->(.*?)<!--/ANJU_PICKS-->", markup, re.S)
+    pick_chunks = picks_m.group(1).split('<div class="pick">')[1:] if picks_m else []
+    if not pick_chunks:
+        problems.append("정적 추천 조합(ANJU_PICKS)이 비어 있음")
+    for ch in pick_chunks:
+        mb = re.search(r'<span class="bch mini [a-z0-9]+">([^<]+)</span>', ch)
+        ds = re.search(r'<a\b[^>]*\bclass="cpe"[^>]*\bdata-store="([^"]*)"', ch)
+        if not mb or not ds or ds.group(1) != mb.group(1):
+            problems.append("정적 추천 조합의 data-store가 첫 상품 편의점 배지와 다름: "
+                            f"badge={mb.group(1) if mb else None} data-store={ds.group(1) if ds else None}")
+
+    m_eng = re.search(r"<script>\n\(function \(\) \{\n  const D = window\.ANJU_DATA;(.*?)</script>", html, re.S)
+    eng = m_eng.group(0) if m_eng else ""
+    if re.search(r'\.preventDefault\s*\(', eng):
+        problems.append("조합 스크립트에 preventDefault 호출이 있음 — <a href=intent://> 기본 이동을 막지 않아야 함")
+    if "closest('a.cpe')" not in eng or "navigator.clipboard.writeText" not in eng:
+        problems.append("쿠팡이츠 버튼 클릭 시 편의점 이름을 복사하는 코드가 없음")
+
+    # 클릭 시뮬레이션 — a.cpe 클릭 핸들러가 data-store 값을 동기로 복사하고 기본 이동을 막지 않는지
+    probe_copy = r"""
+    JSON.stringify((function () {
+      const doc = globalThis.document;
+      if (!doc._clickHandlers.length) return { error: 'document click 핸들러 없음' };
+      const out = [];
+      ['CU', 'GS25', '세븐일레븐', '이마트24'].forEach(function (st) {
+        doc._selected = null; doc._copied = null;
+        let prevented = false;
+        const anchor = {
+          getAttribute: function (n) { return n === 'data-store' ? st : null; },
+          closest: function (sel) { return sel === 'a.cpe' ? anchor : null; },
+          setAttribute: function () {}, removeAttribute: function () {}
+        };
+        const ev = { target: anchor, preventDefault: function () { prevented = true; } };
+        doc._clickHandlers.forEach(function (fn) { fn(ev); });
+        const kids = doc.body._kids || [];
+        const box = kids[kids.length - 1];
+        out.push({ store: st, copied: doc._copied, prevented: prevented,
+                   toast: box ? box.textContent : '' });
+      });
+      return out;
+    })())
+    """
+    copied = json.loads(ctx.eval(probe_copy))
+    if isinstance(copied, dict) and copied.get("error"):
+        problems.append(f"쿠팡이츠 클릭 복사 검사 불가: {copied['error']}")
+    else:
+        for c in copied:
+            if c["copied"] != c["store"]:
+                problems.append(f"쿠팡이츠 클릭 시 '{c['store']}' 가 복사되지 않음 (복사된 값 {c['copied']!r})")
+            if c["prevented"]:
+                problems.append(f"쿠팡이츠 클릭 핸들러가 preventDefault 를 호출함 ('{c['store']}')")
+            want_toast = f'{c["store"]} 복사됨 · 쿠팡이츠에서 붙여넣기'
+            if c.get("toast") != want_toast:
+                problems.append(f"쿠팡이츠 클릭 토스트가 다름: {c.get('toast')!r} (기대 {want_toast!r})")
 
     print(f'15가지 조합 · 세트 수 {total_sets}개 검사 '
           f'(편의점 섞인 세트 {multi}개 · 나온 편의점 {len(brand_seen)}곳)')

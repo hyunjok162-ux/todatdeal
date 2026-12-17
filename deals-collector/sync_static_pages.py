@@ -1143,6 +1143,7 @@ def anju_set_html(s: dict, key: str, tag: str) -> str:
     got = sum(2 if it.get("promo") == "1+1" else (3 if it.get("promo") == "2+1" else 1) for it in s["items"])
     save = sum(it["price"] - unit_price(it["price"], it.get("promo") or "") for it in s["items"])
     main = s["items"][0]
+    store = BRAND_LABEL[main["brand_code"]]
     tip = f'{anju_cat(main["name"])}라서 {d["name"]} 한 잔에 잘 어울려요.'
     cp = "https://www.coupang.com/np/search?q=" + quote(main["name"])
     return (f'<div class="pick"><div class="h"><b>{d["emoji"]} {d["name"]} · {tag}</b>'
@@ -1150,7 +1151,7 @@ def anju_set_html(s: dict, key: str, tag: str) -> str:
             f'<ul>{"".join(lis)}</ul>'
             f'<p class="e">합계 {won(s["cost"])} → {got}개 · 정가로 살 때보다 {won(save)} 아껴요. 💡 {tip}</p>'
             f'<div class="set-acts">'
-            f'<a class="cpe" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a>'
+            f'<a class="cpe" href="https://www.coupangeats.com/" data-store="{esc(store)}" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a>'
             f'<a class="cp" href="{esc(cp)}" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a>'
             f'</div></div>')
 
