@@ -88,6 +88,13 @@
   .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
   .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
   .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+  .buy { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .buy a { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; border: 1px solid #F6D8C2 !important; background: #FFF1E6; color: #B8400F; font-size: 11px; font-weight: 900; text-decoration: none !important; letter-spacing: -0.2px; }
+  .orow .nm .oy { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid #CFE6FF !important; background: #EEF6FF; color: #0B5BAF; font-size: 10.5px; font-weight: 900; text-decoration: none !important; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid; vertical-align: 1px; }
+  .ago.fresh { background: #EFF9F1; border-color: #CDEBD6; color: #17672F; }
+  .ago.mid { background: #FFF7EC; border-color: #FAE3C2; color: #8A4A10; }
+  .ago.old { background: #FFEDEB; border-color: #F8CFC9; color: #B42318; }
   @media (prefers-color-scheme: dark) {
     .pick, .basket label, .xlink a, .orow { background: #2E1F17; border-color: #4A3427; }
     .orow.win { background: #3A2419; border-color: #7A4B33; }
@@ -105,6 +112,11 @@
     .xlink a b { color: #FFD9C2; }
     .xlink a small { color: #C9A48F; }
     .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .buy a { background: #33231A; border-color: #4A3128 !important; color: #FFB68E; }
+    .orow .nm .oy { background: #16283D; border-color: #24425F !important; color: #9CC6FF; }
+    .ago.fresh { background: #14291C; border-color: #275137; color: #9BE6B2; }
+    .ago.mid { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .ago.old { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
   }
 </style>
 </head>
@@ -123,11 +135,11 @@
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#다이소·올영품절템</a></p>
   <h1 class="ptitle">요즘 난리 난<br>다이소 · 올리브영 품절템</h1>
   <p class="plead">SNS에서 ‘오픈런’ 이야기가 나오는 것들, 실제 판매 순위와 가격으로 확인했습니다. 뭘 사고 뭘 안 사야 하는지까지.</p>
-  <p class="pmeta">최종 정리 2026년 12월 13일 · 다이소몰·올리브영 공개 랭킹 기준 · 읽는 시간 약 7분</p>
+  <p class="pmeta">최종 정리 2026년 12월 13일 <span class="ago" data-ago="2026-12-13"></span> · 다이소몰·올리브영 공개 랭킹 기준 · 실제 재고는 공식몰에서 확인</p>
 
   <section class="card">
     <h2><span class="num">!</span>먼저 알아둘 것</h2>
-    <p>이 페이지의 순위는 <b>다이소몰·올리브영이 공개한 판매·조회 순위</b>와 <b>다이소 연말결산</b>을 근거로 정리했습니다. 품절템은 재고가 하루 단위로 바뀌니, 아래 가격은 ‘이 페이지를 정리한 날의 화면 가격’으로 보고 <b>구매 직전 앱에서 다시 확인</b>하세요.</p>
+    <p>이 페이지의 순위는 <b>다이소몰·올리브영이 공개한 판매·조회 순위</b>와 <b>다이소 연말결산</b>을 근거로 정했습니다. 품절템은 재고가 하루 단위로 바뀌니, 아래 가격은 ‘이 페이지를 정리한 날의 화면 가격’으로 보고 <b>구매 직전 앱에서 다시 확인</b>하세요. 카드마다 <b>다이소몰·올리브영에서 바로 찾는 링크</b>를 붙였습니다.</p>
     <div class="note"><b>품절템에 대한 솔직한 기준.</b> 5,000원짜리라도 내 피부·생활에 필요 없으면 손해입니다. 이 페이지는 ‘일단 사야 한다’가 아니라 <b>왜 인기인지·어디에 쓰는지</b>를 먼저 적었습니다.</div>
     <p class="muted">상품 사진은 다이소몰·브랜드가 공개한 상품 이미지를 썸네일로 쓴 것입니다. 기획 구성·패키지가 바뀌면 사진과 실제 상품이 조금 다를 수 있습니다.</p>
   </section>
@@ -147,6 +159,7 @@
         </div>
         <p>2026년 다이소몰 <b>뷰티 판매량 1위 + 전체 조회수 1위</b>. 9월 말 기준 누적 <b>160만 개</b>가 팔렸고, 전국 품절 사태로 다이소몰이 1인당 2개로 제한했는데도 구하기 어려웠습니다.</p>
         <p class="why">쓰는 법 — 샤워 후 머리 말리는 동안, 또는 화장 전 3~5분. 얇은 겔 시트라 밀착이 좋고 열감을 낮춰 ‘화장이 잘 먹는’ 용도로 입소문이 났습니다. 80매라 하루 하나 써도 두 달 넘게 갑니다.</p>
+        <div class="buy"><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1075034" target="_blank" rel="noopener noreferrer">다이소몰에서 보기 ↗</a></div>
       </div>
 
       <div class="pick">
@@ -159,6 +172,7 @@
         </div>
         <p>겨울 건조 시즌에 재입고 대란이 난 스틱형 멀티밤. 시카 카밍 콤플렉스·세라마이드 5종·하이드롤라이즈드콜라겐을 내세우고, 민감성 피부 임상과 시술 후 사용 시험 결과를 함께 안내합니다.</p>
         <p class="why">고가 스틱 멀티밤의 대체로 보는 사람이 많습니다. 다만 ‘시술 후 케어’는 개인차가 크니, 시술 직후에는 피부과 안내를 우선하세요.</p>
+        <div class="buy"><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1088454" target="_blank" rel="noopener noreferrer">다이소몰에서 보기 ↗</a></div>
       </div>
 
       <div class="pick">
@@ -171,6 +185,7 @@
         </div>
         <p>올리브영 어워즈 시즌과 맞물려 ‘다이소 대안’으로 비교되는 라인입니다. PDRN 젤리 팩은 아침 3~5분 퀵팩, 본셉 레티놀은 <b>레티놀 입문용 소용량</b>, 더마펌 판테놀 크림은 수분 위주 데일리로 소개됩니다.</p>
         <p class="why">레티놀은 처음 쓸 때 홍조·각질이 날 수 있어, 고함량 본품보다 <b>소용량으로 2주 적응</b>하는 편이 손실이 적습니다.</p>
+        <div class="buy"><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1083991" target="_blank" rel="noopener noreferrer">VT 젤리 스킨팩 ↗</a><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1055167" target="_blank" rel="noopener noreferrer">본셉 레티놀 세럼 ↗</a><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1087768" target="_blank" rel="noopener noreferrer">더마펌 NAD+ 크림 ↗</a></div>
       </div>
 
       <div class="pick">
@@ -190,6 +205,7 @@
         </div>
         <p>사람용 패딩 조끼 9종 중 6종이 택배 일시품절을 오갔고, 고단백 저당쉐이크 ‘베러핏’은 낱개 5맛이 막혔다가 <b>10개 묶음부터</b> 풀리는 식으로 재고가 오갑니다. 12월 초에는 어드벤트 캘린더 14종 중 13종이 품절이었습니다.</p>
         <p class="why">이런 시즌템은 <b>다이소몰 오전 9시 오픈런</b> 시간에 맞춰야 잡힙니다. 매장 픽업이 열려 있으면 택배보다 빠른 경우가 많아요.</p>
+        <div class="buy"><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=O202608278010" target="_blank" rel="noopener noreferrer">패딩 조끼 ↗</a><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=031386195" target="_blank" rel="noopener noreferrer">베러핏 쉐이크 ↗</a><a href="https://www.daisomall.co.kr/pd/pdl/SCR_PDL_0001?pdNo=1081347" target="_blank" rel="noopener noreferrer">어드벤트 캘린더 ↗</a></div>
       </div>
     </div>
   </section>
@@ -202,61 +218,61 @@
       <div class="orow win">
         <span class="rk">1</span>
         <div class="thumb"><img src="/img/hot-items/h_mediheal.webp" alt="메디힐 에센셜 마스크팩 10+2매" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🎭</span></div>
-        <div class="nm">메디힐 에센셜 마스크팩 10+2매 (7종 택)<small>15년 연속 1위 · 장당 800원대</small></div>
+        <div class="nm">메디힐 에센셜 마스크팩 10+2매 (7종 택)<small>15년 연속 1위 · 장당 800원대</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%A9%94%EB%94%94%ED%9E%90%20%EC%97%90%EC%84%BC%EC%85%9C%20%EB%A7%88%EC%8A%A4%ED%81%AC%ED%8C%A9%2010%2B2%EB%A7%A4" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">10,000원</span>
       </div>
       <div class="orow">
         <span class="rk">2</span>
         <div class="thumb"><img src="/img/hot-items/h_aestura.webp" alt="에스트라 아토베리어365 크림 80ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
-        <div class="nm">에스트라 아토베리어365 크림 80ml 기획 (+립밤)<small>건조·장벽용 스테디셀러</small></div>
+        <div class="nm">에스트라 아토베리어365 크림 80ml 기획 (+립밤)<small>건조·장벽용 스테디셀러</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%97%90%EC%8A%A4%ED%8A%B8%EB%9D%BC%20%EC%95%84%ED%86%A0%EB%B2%A0%EB%A6%AC%EC%96%B4365%20%ED%81%AC%EB%A6%BC%2080ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">25,400원</span>
       </div>
       <div class="orow">
         <span class="rk">3</span>
         <div class="thumb"><img src="/img/hot-items/h_laroche.webp" alt="라로슈포제 시카플라스트 밤 B5+ 100ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
-        <div class="nm">라로슈포제 시카플라스트 밤 B5+ 100ml (+토너·세럼)<small>자극 받은 날 두꺼운 보습</small></div>
+        <div class="nm">라로슈포제 시카플라스트 밤 B5+ 100ml (+토너·세럼)<small>자극 받은 날 두꺼운 보습</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%9D%BC%EB%A1%9C%EC%8A%88%ED%8F%AC%EC%A0%9C%20%EC%8B%9C%EC%B9%B4%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8A%B8%20%EB%B0%A4%20B5%2B%20100ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">29,400원</span>
       </div>
       <div class="orow">
         <span class="rk">4</span>
         <div class="thumb"><img src="/img/hot-items/h_ohora.webp" alt="오호라 시럽 네일강화제 15ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💅</span></div>
-        <div class="nm">오호라 시럽 네일강화제 15ml (23컬러)<small>SNS '손끝 광' 아이템</small></div>
+        <div class="nm">오호라 시럽 네일강화제 15ml (23컬러)<small>SNS '손끝 광' 아이템</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%98%A4%ED%98%B8%EB%9D%BC%20%EC%8B%9C%EB%9F%BD%20%EB%84%A4%EC%9D%BC%EA%B0%95%ED%99%94%EC%A0%9C%2015ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">14,200원</span>
       </div>
       <div class="orow">
         <span class="rk">5</span>
         <div class="thumb"><img src="/img/hot-items/h_snature.webp" alt="에스네이처 아쿠아 스쿠알란 수분크림 60ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧴</span></div>
-        <div class="nm">에스네이처 아쿠아 스쿠알란 수분크림 60ml 더블<small>수분 위주 데일리 크림</small></div>
+        <div class="nm">에스네이처 아쿠아 스쿠알란 수분크림 60ml 더블<small>수분 위주 데일리 크림</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%97%90%EC%8A%A4%EB%84%A4%EC%9D%B4%EC%B2%98%20%EC%95%84%EC%BF%A0%EC%95%84%20%EC%8A%A4%EC%BF%A0%EC%95%8C%EB%9E%80%20%EC%88%98%EB%B6%84%ED%81%AC%EB%A6%BC%2060ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">21,900원</span>
       </div>
       <div class="orow">
         <span class="rk">6</span>
         <div class="thumb"><img src="/img/hot-items/h_anua.webp" alt="아누아 PDRN 히알루론산 캡슐100 세럼" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💧</span></div>
-        <div class="nm">아누아 PDRN 히알루론산 캡슐100 세럼 30ml 더블<small>PDRN 라인 대표</small></div>
+        <div class="nm">아누아 PDRN 히알루론산 캡슐100 세럼 30ml 더블<small>PDRN 라인 대표</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%95%84%EB%88%84%EC%95%84%20PDRN%20%ED%9E%88%EC%95%8C%EB%A3%A8%EB%A1%A0%EC%82%B0%20%EC%BA%A1%EC%8A%90100%20%EC%84%B8%EB%9F%BC" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">27,400원</span>
       </div>
       <div class="orow">
         <span class="rk">7</span>
         <div class="thumb"><img src="/img/hot-items/h_pokka.webp" alt="포카삿포로 키레토 레몬 155ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🍋</span></div>
-        <div class="nm">포카삿포로 키레토 레몬 155ml (6입)<small>정식 수입, 6캔 묶음</small></div>
+        <div class="nm">포카삿포로 키레토 레몬 155ml (6입)<small>정식 수입, 6캔 묶음</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%ED%8F%AC%EC%B9%B4%EC%82%BF%ED%8F%AC%EB%A1%9C%20%ED%82%A4%EB%A0%88%ED%86%A0%20%EB%A0%88%EB%AA%AC%20155ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">9,990원</span>
       </div>
       <div class="orow">
         <span class="rk">8</span>
         <div class="thumb"><img src="/img/hot-items/h_torriden.webp" alt="토리든 다이브인 저분자 히알루론산 세럼 50ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💧</span></div>
-        <div class="nm">토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 기획<small>리필 50ml×2 포함</small></div>
+        <div class="nm">토리든 다이브인 저분자 히알루론산 세럼 50ml 어워즈 기획<small>리필 50ml×2 포함</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%ED%86%A0%EB%A6%AC%EB%93%A0%20%EB%8B%A4%EC%9D%B4%EB%B8%8C%EC%9D%B8%20%EC%A0%80%EB%B6%84%EC%9E%90%20%ED%9E%88%EC%95%8C%EB%A3%A8%EB%A1%A0%EC%82%B0%20%EC%84%B8%EB%9F%BC%2050ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">34,900원</span>
       </div>
       <div class="orow">
         <span class="rk">9</span>
         <div class="thumb"><img src="/img/hot-items/h_jungsaemmul.webp" alt="정샘물 에센셜 스킨 누더 쿠션" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🪞</span></div>
-        <div class="nm">정샘물 에센셜 스킨 누더 쿠션 (미니블러+퍼프2p)<small>쿠션 1위, 기획 구성</small></div>
+        <div class="nm">정샘물 에센셜 스킨 누더 쿠션 (미니블러+퍼프2p)<small>쿠션 1위, 기획 구성</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%A0%95%EC%83%98%EB%AC%BC%20%EC%97%90%EC%84%BC%EC%85%9C%20%EC%8A%A4%ED%82%A8%20%EB%88%84%EB%8D%94%20%EC%BF%A0%EC%85%98" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">38,400원</span>
       </div>
       <div class="orow">
         <span class="rk">10</span>
         <div class="thumb"><img src="/img/hot-items/h_toenerpad.webp" alt="메디힐 더마 토너패드 100+100매" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🧻</span></div>
-        <div class="nm">메디힐 더마 토너패드 100+100매 (7종 택)<small>3년 연속 1위, 200매</small></div>
+        <div class="nm">메디힐 더마 토너패드 100+100매 (7종 택)<small>3년 연속 1위, 200매</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%A9%94%EB%94%94%ED%9E%90%20%EB%8D%94%EB%A7%88%20%ED%86%A0%EB%84%88%ED%8C%A8%EB%93%9C%20100%2B100%EB%A7%A4" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">28,600원</span>
       </div>
     </div>
@@ -264,22 +280,22 @@
     <div class="olist">
       <div class="orow bump">
         <div class="thumb"><img src="/img/hot-items/h_bringgreen.webp" alt="브링그린 대나무히알루 립에센스 3입" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">💋</span></div>
-        <div class="nm"><em>22위 → 1위</em><br>브링그린 대나무히알루 립에센스 3입<small>3입이라 나눠 쓰기 좋은 립 케어</small></div>
+        <div class="nm"><em>22위 → 1위</em><br>브링그린 대나무히알루 립에센스 3입<small>3입이라 나눠 쓰기 좋은 립 케어</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%B8%8C%EB%A7%81%EA%B7%B8%EB%A6%B0%20%EB%8C%80%EB%82%98%EB%AC%B4%ED%9E%88%EC%95%8C%EB%A3%A8%20%EB%A6%BD%EC%97%90%EC%84%BC%EC%8A%A4%203%EC%9E%85" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">9,500원</span>
       </div>
       <div class="orow bump">
         <div class="thumb"><img src="/img/hot-items/h_dalba.webp" alt="달바 퍼플 톤업 선크림 50ml+50ml" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">☂️</span></div>
-        <div class="nm"><em>81위 → 13위</em><br>달바 퍼플 톤업 선크림 50ml+50ml<small>2년 연속 어워즈 수상 기획</small></div>
+        <div class="nm"><em>81위 → 13위</em><br>달바 퍼플 톤업 선크림 50ml+50ml<small>2년 연속 어워즈 수상 기획</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EB%8B%AC%EB%B0%94%20%ED%8D%BC%ED%94%8C%20%ED%86%A4%EC%97%85%20%EC%84%A0%ED%81%AC%EB%A6%BC%2050ml%2B50ml" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">33,900원</span>
       </div>
       <div class="orow bump">
         <div class="thumb"><img src="/img/hot-items/h_hetrace.webp" alt="헤트라스 고체탈취제 300g 2개입" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">🌿</span></div>
-        <div class="nm"><em>품절대란</em><br>헤트라스 고체탈취제 300g 2개입<small>생활용품 쪽 강자</small></div>
+        <div class="nm"><em>품절대란</em><br>헤트라스 고체탈취제 300g 2개입<small>생활용품 쪽 강자</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%ED%97%A4%ED%8A%B8%EB%9D%BC%EC%8A%A4%20%EA%B3%A0%EC%B2%B4%ED%83%88%EC%B7%A8%EC%A0%9C%20300g%202%EA%B0%9C%EC%9E%85" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">18,300원</span>
       </div>
       <div class="orow bump">
         <div class="thumb"><img src="/img/hot-items/h_celimax.webp" alt="셀리맥스 더 비타 A 레티날 샷" width="320" height="320" loading="lazy" decoding="async" onerror="hotImgFail(this)"><span class="ph" aria-hidden="true">✨</span></div>
-        <div class="nm"><em>어워즈 한정</em><br>셀리맥스 더 비타 A 레티날 샷<small>3ml×2 + 크림 7ml 구성</small></div>
+        <div class="nm"><em>어워즈 한정</em><br>셀리맥스 더 비타 A 레티날 샷<small>3ml×2 + 크림 7ml 구성</small><a class="oy" href="https://www.oliveyoung.co.kr/store/search/getSearchMain.do?query=%EC%85%80%EB%A6%AC%EB%A7%A5%EC%8A%A4%20%EB%8D%94%20%EB%B9%84%ED%83%80%20A%20%EB%A0%88%ED%8B%B0%EB%82%A0%20%EC%83%B7" target="_blank" rel="noopener noreferrer">올리브영에서 찾기 ↗</a></div>
         <span class="pr">21,800원</span>
       </div>
     </div>
@@ -450,6 +466,24 @@ function hotImgFail(el) {
     if (navigator.share) navigator.share({ title: TITLE, url }).catch(() => {});
     else copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
   }));
+})();
+</script>
+<script>
+/* 기준일 — 오늘(한국 시간) 기준 며칠 지난 자료인지 + 실제 재고 안내 */
+(() => {
+  function kstDayNum(d) {
+    const k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function daysAgo(iso) {
+    const p = iso.split('-').map(Number);
+    return Math.round((kstDayNum(new Date()) - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000);
+  }
+  document.querySelectorAll('[data-ago]').forEach((el) => {
+    const n = daysAgo(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+    el.classList.add(n <= 2 ? 'fresh' : n <= 6 ? 'mid' : 'old');
+  });
 })();
 </script>
 <script src="/pwa.js?v=4" defer></script>

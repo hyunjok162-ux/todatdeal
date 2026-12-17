@@ -73,6 +73,15 @@
   .flag.arch { background: linear-gradient(135deg, #223B6B, #47679F); }
   .flag.ebsd { background: linear-gradient(135deg, #145C46, #27926F); }
   .flag.son { background: linear-gradient(139deg, #03C75A, #1FAA5C); }
+  .flag.jtbc { background: linear-gradient(135deg, #16256E, #2F4BB5); }
+  .flag.mbn  { background: linear-gradient(135deg, #8E1030, #CE3350); }
+  .flag.cha  { background: linear-gradient(135deg, #0E4B8F, #2E7BC4); }
+  .flag.tvch { background: linear-gradient(135deg, #6E1220, #B3323F); }
+  .sched { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #FAE3C2 !important; background: #FFF7EC; color: #8A4A10; font-size: 11.5px; font-weight: 900; text-decoration: none !important; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid; vertical-align: 1px; }
+  .ago.fresh { background: #EFF9F1; border-color: #CDEBD6; color: #17672F; }
+  .ago.mid { background: #FFF7EC; border-color: #FAE3C2; color: #8A4A10; }
+  .ago.old { background: #FFEDEB; border-color: #F8CFC9; color: #B42318; }
   .bname { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .bname b { font-size: 14.5px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.3; }
   .bname small { font-size: 11px; font-weight: 800; color: var(--sub); line-height: 1.4; letter-spacing: -0.2px; }
@@ -174,6 +183,10 @@
     .more a { background: #2E1F17; border-color: #4A3427 !important; }
     .more a b { color: #FFD9C2; }
     .more a small { color: #C9A48F; }
+    .sched { background: #352512; border-color: #4E3A18 !important; color: #F5C271; }
+    .ago.fresh { background: #14291C; border-color: #275137; color: #9BE6B2; }
+    .ago.mid { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .ago.old { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
   }
 </style>
 </head>
@@ -192,7 +205,7 @@
   <p class="plead" style="margin:0 2px 2px;"><a href="/" style="color:#C1390F; font-weight:900; text-decoration:none;">홈</a> › 실시간 무료 TV · 다시보기</p>
   <h1 class="ptitle">돈 안 내고 보는<br>실시간 TV · 무료 다시보기</h1>
   <p class="plead">지상파 4사와 24시간 뉴스 채널을 <b>방송사 공식 온에어 페이지</b>로 바로 열고, 한국영상자료원·방송사 공식 채널의 <b>무료 영화·다큐·옛날 프로그램</b>까지 모았습니다. 회원가입 없이 바로 되는 것부터 표시했어요.</p>
-  <p class="pmeta">최종 확인 2026년 12월 14일 · 방송사 공식 페이지만 수록 · 읽는 시간 약 4분</p>
+  <p class="pmeta">최종 확인 2026년 12월 14일 <span class="ago" data-ago="2026-12-14"></span> · 방송사 공식 페이지만 수록 · 지상파는 편성표까지 연결</p>
 
   <nav class="card" aria-label="페이지 목차">
     <div class="card-head" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
@@ -224,6 +237,7 @@
       </div>
       <p class="bnote">KBS 홈페이지에서 KBS 1TV·2TV를 바로 틀 수 있어요. 뉴스·드라마·교양 모두 실시간으로 나옵니다. 라디오 채널도 같은 화면에 있어요.</p>
       <a class="play" href="https://myk.kbs.co.kr/" target="_blank" rel="noopener noreferrer">▶ KBS 온에어 바로 보기</a>
+      <a class="sched" href="https://schedule.kbs.co.kr/" target="_blank" rel="noopener noreferrer">🗓 KBS 편성표 보기</a>
     </div>
 
     <div class="bcard">
@@ -237,6 +251,7 @@
       </div>
       <p class="bnote">SBS는 모바일 웹 보안 정책상 <b>SBS 무료 로그인</b>(또는 SBS play 앱)을 해야 실시간 방송이 재생됩니다. (로그인 안 하면 화면에 '재생오류'가 떠요!)</p>
       <a class="play" href="https://www.sbs.co.kr/ko/live?div=gnb_m" target="_blank" rel="noopener noreferrer">▶ SBS 온에어 바로 보기</a>
+      <a class="sched" href="https://www.sbs.co.kr/schedule/index.html" target="_blank" rel="noopener noreferrer">🗓 SBS 편성표 보기</a>
     </div>
 
     <div class="bcard">
@@ -250,6 +265,7 @@
       </div>
       <p class="bnote">MBC 공식 모바일 온에어예요. 링크 누른 뒤 화면 가운데 <b>▶ 재생 버튼</b>을 누르면 광고 후 실시간 방송이 바로 나옵니다.</p>
       <a class="play" href="https://m.imbc.com/onair/tv" target="_blank" rel="noopener noreferrer">▶ MBC 온에어 바로 보기</a>
+      <a class="sched" href="https://schedule.imbc.com/" target="_blank" rel="noopener noreferrer">🗓 MBC 편성표 보기</a>
     </div>
 
     <div class="bcard">
@@ -267,10 +283,11 @@
         <a class="ch" href="https://www.ebs.co.kr/onair?channelCodeString=tv2" target="_blank" rel="noopener noreferrer">EBS 2TV</a>
         <a class="ch" href="https://www.ebs.co.kr/onair?channelCodeString=ebsu" target="_blank" rel="noopener noreferrer">EBS KIDS</a>
       </div>
+      <a class="sched" href="https://www.ebs.co.kr/schedule" target="_blank" rel="noopener noreferrer">🗓 EBS 편성표 보기</a>
     </div>
 
     <h3 style="margin-top:16px;">🔴 24시간 실시간 뉴스 (유튜브 공식 생방송)</h3>
-    <p class="card-sub">뉴스 채널은 유튜브 공식 계정이 하루 종일 라이브를 켜 둡니다. 앱이 있으면 유튜브 앱에서도 바로 열려요.</p>
+    <p class="card-sub">뉴스 채널은 유튜브 공식 계정이 하루 종일 라이브를 켜 둡니다. 지상파 3사 뉴스 채널에 <b>종편 4사(JTBC·MBN·채널A·TV조선)</b>를 더했습니다. 앱이 있으면 유튜브 앱에서도 바로 열려요.</p>
 
     <div class="bcard">
       <div class="bhead">
@@ -320,7 +337,55 @@
       <a class="play ghost" href="https://www.youtube.com/@sbsnews/live" target="_blank" rel="noopener noreferrer">▶ SBS 뉴스 라이브 열기</a>
     </div>
 
-    <p class="note tip">💡 생방송이 안 나오면 잠시 뒤 새로고침해 보세요. 방송사가 송출을 잠깐 끊는 시간(주로 새벽)에는 화면이 비어 있을 수 있어요.</p>
+    <div class="bcard">
+      <div class="bhead">
+        <span class="flag jtbc" aria-hidden="true">JTBC</span>
+        <span class="bname"><b>JTBC 뉴스 24시간 라이브</b><small>@jtbc_news 공식 채널</small></span>
+      </div>
+      <div class="tags">
+        <span class="tg live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        <span class="tg free">로그인 없이</span>
+      </div>
+      <a class="play ghost" href="https://www.youtube.com/@jtbc_news/live" target="_blank" rel="noopener noreferrer">▶ JTBC 뉴스 라이브 열기</a>
+    </div>
+
+    <div class="bcard">
+      <div class="bhead">
+        <span class="flag mbn" aria-hidden="true">MBN</span>
+        <span class="bname"><b>MBN 뉴스 24시간 라이브</b><small>@mbnnews 공식 채널</small></span>
+      </div>
+      <div class="tags">
+        <span class="tg live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        <span class="tg free">로그인 없이</span>
+      </div>
+      <a class="play ghost" href="https://www.youtube.com/@mbnnews/live" target="_blank" rel="noopener noreferrer">▶ MBN 뉴스 라이브 열기</a>
+    </div>
+
+    <div class="bcard">
+      <div class="bhead">
+        <span class="flag cha" aria-hidden="true">A</span>
+        <span class="bname"><b>채널A 뉴스 라이브</b><small>@channelanews 공식 채널</small></span>
+      </div>
+      <div class="tags">
+        <span class="tg live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        <span class="tg free">로그인 없이</span>
+      </div>
+      <a class="play ghost" href="https://www.youtube.com/@channelanews/live" target="_blank" rel="noopener noreferrer">▶ 채널A 뉴스 라이브 열기</a>
+    </div>
+
+    <div class="bcard">
+      <div class="bhead">
+        <span class="flag tvch" aria-hidden="true">TV조선</span>
+        <span class="bname"><b>TV조선 뉴스 라이브</b><small>@tvchosunnews 공식 채널</small></span>
+      </div>
+      <div class="tags">
+        <span class="tg live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+        <span class="tg free">로그인 없이</span>
+      </div>
+      <a class="play ghost" href="https://www.youtube.com/@tvchosunnews/live" target="_blank" rel="noopener noreferrer">▶ TV조선 뉴스 라이브 열기</a>
+    </div>
+
+    <p class="note tip">💡 생방송이 안 나오면 잠시 뒤 새로고침해 보세요. 방송사가 송출을 잠깐 끊는 시간(주로 새벽)에는 화면이 비어 있을 수 있어요. 종편 유튜브 채널은 시간대에 따라 뉴스 대신 다른 프로그램을 틀기도 합니다 — 그때는 채널의 라이브 목록에서 뉴스를 골라 보세요.</p>
   </section>
 
   <!-- ── 섹션 2 · 무료 영화·다시보기 ────────────── -->
@@ -449,6 +514,24 @@
   <span class="fdisc">꿀딜은 KBS·SBS·MBC·EBS·YTN·한국영상자료원의 공식 서비스가 아니며, 각 기관이 공개한 페이지로 이동하는 링크만 제공합니다.</span>
 </footer>
 
+<script>
+/* 기준일 — 오늘(한국 시간) 기준 며칠 지난 자료인지 자동 표기 */
+(() => {
+  function kstDayNum(d) {
+    const k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function daysAgo(iso) {
+    const p = iso.split('-').map(Number);
+    return Math.round((kstDayNum(new Date()) - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000);
+  }
+  document.querySelectorAll('[data-ago]').forEach((el) => {
+    const n = daysAgo(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+    el.classList.add(n <= 2 ? 'fresh' : n <= 6 ? 'mid' : 'old');
+  });
+})();
+</script>
 <script src="/pwa.js?v=4" defer></script>
 </body>
 </html>

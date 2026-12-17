@@ -127,6 +127,48 @@
     .hs-card .hs-d { color: #E2BFA8; }
     .hs-card .hs-d b { color: #FFC29B; }
   }
+
+  /* ── 오늘 0원 혜택 요약 / D-day ────────────────── */
+  .zero-card { gap: 8px; }
+  .zero-card > h2 { margin-bottom: 0; }
+  .zero-card > h2 small { font-size: 11.5px; font-weight: 900; color: #B8400F; margin-left: 4px; }
+  .zero-sub { margin: 0; font-size: 12.5px; color: var(--sub); font-weight: 700; line-height: 1.55; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips .chip { padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 11.5px; font-weight: 900; color: #6B4426; cursor: pointer; }
+  .chips .chip.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .chips .chip:active { transform: scale(0.98); }
+  .zlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .zlist li { margin: 0; }
+  .zlist a { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line) !important; background: #FFFDF9; text-decoration: none !important; }
+  .zlist .zn { font-size: 13px; font-weight: 900; color: #6B4426; letter-spacing: -0.2px; }
+  .zlist small { width: 100%; font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .zempty, .zmuted { margin: 0; font-size: 12px; font-weight: 800; color: var(--sub); }
+  .dday { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 900; border: 1px solid; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dday.d1 { background: #FFEDEB; border-color: #F8CFC9; color: #B42318; }
+  .dday.d3 { background: #FFF7EC; border-color: #FAE3C2; color: #8A4A10; }
+  .dday.ok { background: #EFF9F1; border-color: #CDEBD6; color: #17672F; }
+  .dday.over { background: #F1EDEA; border-color: #E2D8D1; color: #8A7A6E; }
+  tr.expired td { opacity: 0.55; }
+  tr.expired td:first-child { text-decoration: line-through; text-decoration-thickness: 1px; }
+  tr[data-end] td:first-child .dday { display: block; margin-top: 4px; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid; vertical-align: 1px; }
+  .ago.fresh { background: #EFF9F1; border-color: #CDEBD6; color: #17672F; }
+  .ago.mid { background: #FFF7EC; border-color: #FAE3C2; color: #8A4A10; }
+  .ago.old { background: #FFEDEB; border-color: #F8CFC9; color: #B42318; }
+  @media (prefers-color-scheme: dark) {
+    .chips .chip { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .chips .chip.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .zlist a { background: #2E1F17; border-color: #4A3427 !important; }
+    .zlist .zn { color: #FFD9C2; }
+    .zlist small { color: #C9A48F; }
+    .dday.d1 { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
+    .dday.d3 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .dday.ok { background: #14291C; border-color: #275137; color: #9BE6B2; }
+    .dday.over { background: #2A211B; border-color: #463529; color: #B8A292; }
+    .ago.fresh { background: #14291C; border-color: #275137; color: #9BE6B2; }
+    .ago.mid { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .ago.old { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
+  }
 </style>
 </head>
 <body>
@@ -144,7 +186,25 @@
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#무료쿠폰·앱테크</a></p>
   <h1 class="ptitle">오늘 바로 챙기는<br>무료 포인트 · 앱테크</h1>
   <p class="plead">돈 안 들이고 하루 5분. 출석·걷기·퀴즈로 쌓이는 포인트에 <b>걷기·친환경·금융 앱테크 9가지</b>와 이번 달 통신사·카드 혜택, 무료 이모티콘, 배달·카페·마트·첫 구매 앱 쿠폰 4종을 더해 한 장에 모았습니다.</p>
-  <p class="pmeta">최종 정리 2026년 12월 14일 · 확인한 공식 안내 기준 · 읽는 시간 약 13분</p>
+  <p class="pmeta">최종 정리 2026년 12월 14일 <span class="ago" data-ago="2026-12-14"></span> · 확인한 공식 안내 기준 · 읽는 시간 약 13분</p>
+
+  <!-- ── 오늘 0원 혜택 요약 (마감 임박 순) ──────── -->
+  <section class="card zero-card" id="today-zero" aria-label="오늘 0원 혜택 마감 임박 순">
+    <h2><span class="num">🎁</span>오늘 0원 혜택<small>마감 임박 순</small></h2>
+    <p class="zero-sub">앱만 열면 받을 수 있고 <b>결제·카드 발급이 필요 없는 것</b>만 골랐습니다. 마감이 지난 것은 자동으로 빠집니다. <span class="ago" data-ago="2026-12-14"></span></p>
+    <div class="chips" id="zeroChips" role="group" aria-label="내 앱·조건으로 걸러 보기">
+      <button type="button" class="chip on" data-f="all">전체</button>
+      <button type="button" class="chip" data-f="uplus">U+</button>
+      <button type="button" class="chip" data-f="kt">KT</button>
+      <button type="button" class="chip" data-f="skt">SKT</button>
+      <button type="button" class="chip" data-f="pay">카드·페이</button>
+      <button type="button" class="chip" data-f="etc">체험·앱테크</button>
+    </div>
+    <ul class="zlist" id="zeroList"></ul>
+    <p class="zempty" id="zeroEmpty" hidden>고른 조건에 맞는 0원 혜택이 없어요. 다른 칩을 눌러 보세요.</p>
+    <p class="zmuted" id="zeroGone" hidden></p>
+    <p class="zmuted">각 항목을 누르면 아래 <a href="#now">6번 표</a>의 조건과 기한으로 내려갑니다.</p>
+  </section>
 
   <!-- ── 홈 화면 저장 안내 ─────────────────────────── -->
   <section class="card hs-card" aria-label="홈 화면에 추가하는 방법">
@@ -327,9 +387,9 @@
           <tr><th>카드</th><th>이벤트</th><th>기간</th><th>메모</th></tr>
         </thead>
         <tbody>
-          <tr><td>신한카드</td><td>이벤트 참여 후 랜덤 포인트(100~2,000P)</td><td>12월 7~31일</td><td>회차별 1회 한정</td></tr>
-          <tr><td>삼성카드 모니모</td><td>산타 선물상자 열기 → 랜덤 젤리(최대 100개)</td><td>12월 1~31일</td><td>앱 미션 클릭 후 복귀</td></tr>
-          <tr><td>BC카드 페이북</td><td>크리스마스 이벤트(매일 참여)</td><td>12월 1~24일</td><td>하루 1회</td></tr>
+          <tr data-end="2026-12-31"><td>신한카드</td><td>이벤트 참여 후 랜덤 포인트(100~2,000P)</td><td>12월 7~31일</td><td>회차별 1회 한정</td></tr>
+          <tr data-end="2026-12-31"><td>삼성카드 모니모</td><td>산타 선물상자 열기 → 랜덤 젤리(최대 100개)</td><td>12월 1~31일</td><td>앱 미션 클릭 후 복귀</td></tr>
+          <tr data-end="2026-12-24"><td>BC카드 페이북</td><td>크리스마스 이벤트(매일 참여)</td><td>12월 1~24일</td><td>하루 1회</td></tr>
           <tr><td>KB Pay</td><td>오늘의 퀴즈(매일 1문제)</td><td>상시</td><td>정답은 카드 앱에서</td></tr>
         </tbody>
       </table>
@@ -355,17 +415,17 @@
   <!-- ── 6. 지금 바로 받는 무료 쿠폰 ───────────────── -->
   <section class="card" id="now">
     <h2><span class="num">6</span>12월 지금 바로 받는 무료 쿠폰</h2>
-    <p>위 통신사·카드 혜택 중에서 <b>오늘 앱만 열면 받을 수 있고, 결제나 카드 발급이 필요 없는 것</b>만 기한 순으로 추렸습니다. 12월 14일 확인 기준입니다.</p>
+    <p>위 통신사·카드 혜택 중에서 <b>오늘 앱만 열면 받을 수 있고, 결제나 카드 발급이 필요 없는 것</b>만 기한 순으로 추렸습니다. 12월 14일 확인 기준 <span class="ago" data-ago="2026-12-14"></span>입니다. 마감이 지난 항목은 흐리게 표시됩니다.</p>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th>혜택</th><th>어디서 · 조건과 기한</th></tr></thead>
         <tbody>
-          <tr><td>LG유플러스<br>PLUS WEEK</td><td><b>U+one 앱</b> — 12월 14~18일. 다이소 최대 4,000원 금액권, 스타벅스 아메리카노 1+1, 백미당 5종 1+1. 제휴사별 <b>1인 1회</b>, 수량 소진 시 기간 중에도 조기 마감. <a class="go" href="https://www.lguplus.com/benefit-event/ongoing" target="_blank" rel="noopener noreferrer">U+one ↗</a></td></tr>
-          <tr><td>말하면척척<br>커피 5,000원</td><td><b>구글 플레이</b> — 12월 20일 23:59까지. 서울AI재단이 운영하는 앱으로, <b>안드로이드</b>에서 신규 가입하면 선착순 1,000명에게 커피 기프티콘 5,000원. 가입 과정에서 이벤트 참여와 이름·휴대전화 입력까지 해야 하고, 발표는 12월 24일 개별 발송. <a class="go" href="https://play.google.com/store/apps/details?id=com.fluiz.fluizgpt" target="_blank" rel="noopener noreferrer">말하면척척 ↗</a></td></tr>
-          <tr><td>KT<br>달.달.혜택</td><td><b>KT멤버십 앱</b> — 12월 31일까지. 스타벅스 아메리카노 1+1(10만 장), 도미노피자 <b>방문 포장</b> 50% 할인(20만 장). 수량이 있어 먼저 받는 쪽이 이깁니다. <a class="go" href="https://membership.kt.com/" target="_blank" rel="noopener noreferrer">KT멤버십 ↗</a></td></tr>
-          <tr><td>SKT<br>VIP PICK</td><td><b>T멤버십 앱</b> — 12월 31일까지. CGV 영화 관람권 <b>1장 무료(연 3회)</b>. VIP 등급만 쓸 수 있고, PICK 혜택은 <b>한 달에 1개</b>만 고를 수 있습니다(다른 제휴사 혜택을 이미 썼다면 이번 달은 영화 불가). <a class="go" href="https://sktmembership.tworld.co.kr/" target="_blank" rel="noopener noreferrer">T멤버십 ↗</a></td></tr>
-          <tr><td>KB Pay<br>첫 만남</td><td><b>KB Pay 앱</b> — 12월 1~31일. KB Pay <b>최초 신규가입 후 응모</b>하면 메가MGC커피 아메리카노 1잔. 결제 조건은 없고, 쿠폰은 2027년 1월 말까지 쿠폰함으로 들어옵니다. 가입한 달에 응모해야 하고, PUSH 동의를 끄면 대상에서 빠집니다. <a class="go" href="https://card.kbcard.com/" target="_blank" rel="noopener noreferrer">KB Pay ↗</a></td></tr>
-          <tr><td>카카오페이<br>굿딜</td><td><b>카카오페이 앱</b> — 상시. 커피 <b>100원</b> 선착순 쿠폰이 걸리는 코너입니다. 매일 같은 상품은 아니고, 남은 수량이 없으면 목록에서 사라집니다. <a class="go" href="https://www.kakaopay.com/" target="_blank" rel="noopener noreferrer">카카오페이 ↗</a></td></tr>
+          <tr data-end="2026-12-18" data-app="uplus" data-zero="LG유플러스 PLUS WEEK"><td>LG유플러스<br>PLUS WEEK</td><td><b>U+one 앱</b> — 12월 14~18일. 다이소 최대 4,000원 금액권, 스타벅스 아메리카노 1+1, 백미당 5종 1+1. 제휴사별 <b>1인 1회</b>, 수량 소진 시 기간 중에도 조기 마감. <a class="go" href="https://www.lguplus.com/benefit-event/ongoing" target="_blank" rel="noopener noreferrer">U+one ↗</a></td></tr>
+          <tr data-end="2026-12-20" data-app="etc" data-zero="말하면척척 커피 5,000원"><td>말하면척척<br>커피 5,000원</td><td><b>구글 플레이</b> — 12월 20일 23:59까지. 서울AI재단이 운영하는 앱으로, <b>안드로이드</b>에서 신규 가입하면 선착순 1,000명에게 커피 기프티콘 5,000원. 가입 과정에서 이벤트 참여와 이름·휴대전화 입력까지 해야 하고, 발표는 12월 24일 개별 발송. <a class="go" href="https://play.google.com/store/apps/details?id=com.fluiz.fluizgpt" target="_blank" rel="noopener noreferrer">말하면척척 ↗</a></td></tr>
+          <tr data-end="2026-12-31" data-app="kt" data-zero="KT 달.달.혜택"><td>KT<br>달.달.혜택</td><td><b>KT멤버십 앱</b> — 12월 31일까지. 스타벅스 아메리카노 1+1(10만 장), 도미노피자 <b>방문 포장</b> 50% 할인(20만 장). 수량이 있어 먼저 받는 쪽이 이깁니다. <a class="go" href="https://membership.kt.com/" target="_blank" rel="noopener noreferrer">KT멤버십 ↗</a></td></tr>
+          <tr data-end="2026-12-31" data-app="skt" data-zero="SKT VIP PICK"><td>SKT<br>VIP PICK</td><td><b>T멤버십 앱</b> — 12월 31일까지. CGV 영화 관람권 <b>1장 무료(연 3회)</b>. VIP 등급만 쓸 수 있고, PICK 혜택은 <b>한 달에 1개</b>만 고를 수 있습니다(다른 제휴사 혜택을 이미 썼다면 이번 달은 영화 불가). <a class="go" href="https://sktmembership.tworld.co.kr/" target="_blank" rel="noopener noreferrer">T멤버십 ↗</a></td></tr>
+          <tr data-end="2026-12-31" data-app="pay" data-zero="KB Pay 첫 만남"><td>KB Pay<br>첫 만남</td><td><b>KB Pay 앱</b> — 12월 1~31일. KB Pay <b>최초 신규가입 후 응모</b>하면 메가MGC커피 아메리카노 1잔. 결제 조건은 없고, 쿠폰은 2027년 1월 말까지 쿠폰함으로 들어옵니다. 가입한 달에 응모해야 하고, PUSH 동의를 끄면 대상에서 빠집니다. <a class="go" href="https://card.kbcard.com/" target="_blank" rel="noopener noreferrer">KB Pay ↗</a></td></tr>
+          <tr data-app="pay"><td>카카오페이<br>굿딜</td><td><b>카카오페이 앱</b> — 상시. 커피 <b>100원</b> 선착순 쿠폰이 걸리는 코너입니다. 매일 같은 상품은 아니고, 남은 수량이 없으면 목록에서 사라집니다. <a class="go" href="https://www.kakaopay.com/" target="_blank" rel="noopener noreferrer">카카오페이 ↗</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -375,7 +435,7 @@
       <li><b>매달 확인하는 순서</b> — ① 통신사 앱(위 5번 섹션) ② 카드사·페이 앱 이벤트 ③ 지자체 소식(서울시 '내 손안에 서울'·경기도 소식지). 대부분 <b>매월 1일과 중순</b>에 새로 열리고, 월말에 끝납니다.</li>
       <li><b>등급을 봐야 합니다.</b> SKT VIP PICK은 VIP 등급 전용이고, 일반 등급은 영화 관람권 최대 4,000원 할인까지만 됩니다. KT·U+도 요금제·등급에 따라 보이는 혜택이 다릅니다.</li>
     </ul>
-    <div class="note"><b>오늘 안에 볼 것.</b> U+ PLUS WEEK(14~18일) → 말하면척척(20일) 순입니다. 이 페이지는 12월 14일 기준으로 확인한 내용이라, 나중에 열었다면 이미 끝난 쿠폰이 있을 수 있습니다. 앱에 <b>'쿠폰 다운로드' 버튼이 없으면 종료된 것</b>으로 보세요.</div>
+    <div class="note"><b>오늘 안에 볼 것.</b> U+ PLUS WEEK(14~18일) → 말하면척척(20일) 순입니다. 이 페이지는 12월 14일 기준으로 확인한 내용입니다. 기간이 지난 항목은 위 표에서 <b>흐리게 ‘마감’</b>으로 바뀝니다. 앱에 <b>'쿠폰 다운로드' 버튼이 없으면 종료된 것</b>으로 보세요.</div>
   </section>
 
   <!-- ── 7. 무료 이모티콘 ─────────────────────────── -->
@@ -519,7 +579,7 @@
         </tbody>
       </table>
     </div>
-    <p class="muted">전단은 보통 목요일부터 다음 주 수요일까지 한 주 단위로 바뀝니다(지금은 12월 10~16일 전단). 앱 쿠폰은 계산 전에 <b>쿠폰함에서 ‘받기’를 눌러야</b> 적용되고, 매장마다 취급 상품이 달라 같은 전단이라도 가격이 다를 수 있습니다.</p>
+    <p class="muted">전단은 보통 목요일부터 다음 주 수요일까지 한 주 단위로 바뀝니다(오늘 12월 17일부터 12월 23일 수요일까지가 이번 주 전단). 앱 쿠폰은 계산 전에 <b>쿠폰함에서 ‘받기’를 눌러야</b> 적용되고, 매장마다 취급 상품이 달라 같은 전단이라도 가격이 다를 수 있습니다.</p>
 
     <h3>오늘 체크</h3>
     <ul class="chk-list">
@@ -736,7 +796,11 @@
 <script>
 /* ✓ 오늘의 체크 — 이 기기에만 저장, 날짜가 바뀌면 새로 시작 */
 (() => {
-  const KEY = 'ggul_chk_' + new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD (기기 시간대)
+  const KEY = (function () {
+    // 한국 시간 기준 날짜 — 기기 시간대와 하루 어긋나지 않게
+    const k = new Date(Date.now() + 9 * 3600 * 1000);
+    return 'ggul_chk_' + k.getUTCFullYear() + '-' + String(k.getUTCMonth() + 1).padStart(2, '0') + '-' + String(k.getUTCDate()).padStart(2, '0');
+  })();
   const boxes = Array.from(document.querySelectorAll('.chk-item input[type="checkbox"]'));
   if (!boxes.length) return;
   const bar = document.getElementById('chkBar');
@@ -801,6 +865,106 @@
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
   if (!isIOS) return;
   document.querySelectorAll('a.appopen[data-ios]').forEach(a => { a.href = a.getAttribute('data-ios'); });
+})();
+</script>
+<script>
+/* 🎁 오늘 0원 혜택 요약 + D-day 자동 처리 */
+(() => {
+  const KST_OFF = 9 * 3600 * 1000;
+  function kstDayNum(d) {
+    const k = new Date(d.getTime() + KST_OFF);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  }
+  function daysLeft(iso) {
+    const p = iso.split('-').map(Number);
+    return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - kstDayNum(new Date())) / 86400000);
+  }
+  const fmtEnd = (iso) => {
+    const p = iso.split('-').map(Number);
+    return p[1] + '월 ' + p[2] + '일';
+  };
+
+  /* 기준일 배지 — 며칠 지난 자료인지 */
+  document.querySelectorAll('[data-ago]').forEach((el) => {
+    const n = -daysLeft(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+    el.classList.add(n <= 2 ? 'fresh' : n <= 6 ? 'mid' : 'old');
+  });
+
+  /* 기간성 혜택 행 — D-day 배지 + 만료 처리 */
+  const rows = Array.from(document.querySelectorAll('tr[data-end]'));
+  rows.forEach((tr) => {
+    const n = daysLeft(tr.dataset.end);
+    tr.dataset.days = String(n);
+    const cell = tr.querySelector('td');
+    if (!cell) return;
+    const b = document.createElement('span');
+    b.className = 'dday ' + (n < 0 ? 'over' : n <= 1 ? 'd1' : n <= 3 ? 'd3' : 'ok');
+    b.textContent = n < 0 ? '마감' : n === 0 ? '오늘 마감' : 'D-' + n;
+    cell.appendChild(b);
+    if (n < 0) tr.classList.add('expired');
+  });
+
+  /* 오늘 0원 혜택 요약 박스 */
+  const list = document.getElementById('zeroList');
+  const emptyEl = document.getElementById('zeroEmpty');
+  const goneEl = document.getElementById('zeroGone');
+  if (!list) return;
+
+  const zeroRows = rows.filter((tr) => tr.dataset.zero);
+  const nowRows = Array.from(document.querySelectorAll('#now tbody tr'));
+  let filter = 'all';
+
+  function render() {
+    list.innerHTML = '';
+    const mine = zeroRows.filter((tr) => filter === 'all' || tr.dataset.app === filter);
+    const live = mine
+      .filter((tr) => Number(tr.dataset.days) >= 0)
+      .sort((a, b) => Number(a.dataset.days) - Number(b.dataset.days));
+    live.forEach((tr) => {
+      const n = Number(tr.dataset.days);
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#now';
+      const nm = document.createElement('span');
+      nm.className = 'zn';
+      nm.textContent = tr.dataset.zero;
+      const bd = document.createElement('span');
+      bd.className = 'dday ' + (n <= 1 ? 'd1' : n <= 3 ? 'd3' : 'ok');
+      bd.textContent = n === 0 ? '오늘 마감' : 'D-' + n;
+      const sm = document.createElement('small');
+      sm.textContent = fmtEnd(tr.dataset.end) + '까지 · 앱만 열면 받기';
+      a.appendChild(nm);
+      a.appendChild(bd);
+      a.appendChild(sm);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (emptyEl) emptyEl.hidden = live.length > 0;
+    const gone = mine.filter((tr) => Number(tr.dataset.days) < 0).length;
+    if (goneEl) {
+      goneEl.hidden = gone === 0;
+      goneEl.textContent = gone ? '기간이 지난 혜택 ' + gone + '건은 아래 6번 표에 흐리게 남겨 두었습니다.' : '';
+    }
+    nowRows.forEach((tr) => {
+      const app = tr.dataset.app;
+      tr.style.display = (filter === 'all' || !app || app === filter) ? '' : 'none';
+    });
+  }
+
+  document.querySelectorAll('#zeroChips .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      filter = chip.dataset.f;
+      document.querySelectorAll('#zeroChips .chip').forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  render();
 })();
 </script>
 <script src="/pwa.js?v=4" defer></script>

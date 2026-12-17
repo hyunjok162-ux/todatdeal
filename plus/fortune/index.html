@@ -185,7 +185,7 @@
     {
       "@type": "Question",
       "name": "내 띠가 저장되나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "띠를 한 번 누르면 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 서버로 전송되지 않고 다른 기기와 동기화되지 않으며, 저장을 지우고 싶으면 결과 카드의 '저장 해제'를 누르면 됩니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "띠를 처음 한 번 누를 때 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 다른 띠를 눌러도 내 띠는 바뀌지 않고, 결과 카드의 '이 띠를 내 띠로 저장'으로 바꿀 수 있습니다. 서버로 전송되지 않고 다른 기기와 동기화되지 않으며, 저장을 지우고 싶으면 결과 카드의 '저장 해제'를 누르면 됩니다." }
     },
     {
       "@type": "Question",
@@ -215,7 +215,7 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/" style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:#FFF1E6;border:1px solid #F6D8C2;color:#B8400F;font-size:11.5px;font-weight:900;text-decoration:none;">#오늘의운세</a></p>
   <h1 class="ptitle"><span class="emoji">🔮</span> 오늘의 운세<br>내 띠만 누르면 바로</h1>
-  <p class="plead">쥐띠부터 돼지띠까지 12띠. 내 띠를 한 번 누르면 <b>총운·금전운·애정운</b>과 <b>행운 색상·행운 편의점 간식</b>까지 한 화면에 나옵니다. 누른 띠는 이 기기에 저장돼요.</p>
+  <p class="plead">쥐띠부터 돼지띠까지 12띠. 내 띠를 한 번 누르면 <b>총운·금전운·애정운</b>과 <b>행운 색상·행운 편의점 간식</b>까지 한 화면에 나옵니다. 누른 띠는 이 기기에 저장되고, 다른 띠를 눌러도 내 띠는 바뀌지 않아요.</p>
   <p class="pmeta" id="ftMeta">오늘의 운세 · 매일 자정에 새로 바뀝니다</p>
 
   <!-- ── 내 띠 고르기 ─────────────────────────── -->
@@ -225,7 +225,7 @@
       <span class="ft-day" id="ftDay">오늘</span>
     </div>
     <div class="zz-grid" id="zzGrid" role="group" aria-label="12띠 선택"></div>
-    <p class="muted" style="margin:0;">띠를 누르면 <b>내 띠로 저장</b>되고, 아래에 오늘의 운세가 펼쳐집니다. 다른 띠도 얼마든지 눌러 볼 수 있어요.</p>
+    <p class="muted" style="margin:0;">띠를 <b>처음 한 번</b> 누르면 내 띠로 저장되고, 아래에 오늘의 운세가 펼쳐집니다. 그 뒤에는 다른 띠를 얼마든지 눌러 볼 수 있고, 내 띠는 그대로 남아요. 내 띠를 바꾸려면 결과 카드의 <b>⭐ 이 띠를 내 띠로 저장</b>을 누르세요.</p>
   </section>
 
   <!-- ── 결과 ─────────────────────────────────── -->
@@ -347,7 +347,7 @@
     </details>
     <details class="faq">
       <summary>내 띠가 저장되나요? 다른 기기에서도 보이나요?</summary>
-      <div class="ans">띠를 누르면 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 서버로 전송되지 않고 다른 기기와 자동으로 동기화되지 않아요. 브라우저 기록을 지우거나 시크릿 모드로 열면 사라지고, 결과 카드의 <b>‘저장 해제’</b>로 직접 지울 수도 있습니다. 계정도, 개인정보 입력도 필요 없습니다.</div>
+      <div class="ans">띠를 <b>처음 한 번</b> 누를 때 이 브라우저(로컬 저장소)에 저장되어, 다음 날 다시 와도 내 띠의 오늘 운세가 바로 보입니다. 그 뒤 다른 띠를 눌러 구경해도 내 띠는 바뀌지 않고, 바꾸려면 결과 카드의 <b>‘⭐ 이 띠를 내 띠로 저장’</b>을 누르면 됩니다. 서버로 전송되지 않고 다른 기기와 자동으로 동기화되지 않아요. 브라우저 기록을 지우거나 시크릿 모드로 열면 사라지고, 결과 카드의 <b>‘저장 해제’</b>로 직접 지울 수도 있습니다. 계정도, 개인정보 입력도 필요 없습니다.</div>
     </details>
     <details class="faq">
       <summary>로또 번호나 길일도 알려 주나요?</summary>
@@ -607,9 +607,11 @@
       const pick = (arr) => arr[Math.floor(r() * arr.length)];
       // 12띠가 같은 날 같은 색·간식만 받지 않도록 띠 순서만큼 돌려 고른다
       const pickTurn = (arr) => arr[(Math.floor(r() * arr.length) + i) % arr.length];
-      const score = 55 + Math.floor(r() * 43);
       const money = 55 + Math.floor(r() * 43);
       const love = 55 + Math.floor(r() * 43);
+      // 총운은 금전운·애정운의 평균에서 ±5점만 흘러가게 — 세부 점수와 따로 놀지 않게
+      const drift = Math.floor(r() * 11) - 5;
+      const score = Math.max(55, Math.min(98, Math.round((money + love) / 2) + drift));
       return {
         z: z,
         score: score, money: money, love: love,
@@ -786,16 +788,17 @@
   }
 
   function select(i, byUser) {
-    const changedMine = byUser && mine !== i;
+    // 저장된 내 띠가 없을 때만 자동 저장 — 다른 띠를 구경해도 내 띠는 그대로
+    const firstPick = byUser && mine === null;
     cur = i;
-    if (byUser) {
+    if (firstPick) {
       mine = i;
       writeMine(i);
     }
     renderResult(i);
     paintGrid();
     if (byUser) {
-      if (changedMine) toast('⭐ ' + DATA[i].z.name + '를 내 띠로 저장했어요');
+      if (firstPick) toast('⭐ ' + DATA[i].z.name + '를 내 띠로 저장했어요');
       const card = $('resCard');
       const y = card.getBoundingClientRect().top + window.pageYOffset - 8;
       try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
