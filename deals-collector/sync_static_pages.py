@@ -986,7 +986,8 @@ ANJU_SIDE = {
     "beer": re.compile(r"탄산수|스파클링|사이다|(?<![쇼리초])콜라|탄산|숙취|(?<!라)이온|컨디션|모닝케어|여명"),
     "highball": re.compile(r"토닉|탄산수|스파클링|레몬|자몽|에이드"),
     "soju": re.compile(r"숙취|(?<!라)이온|게토|포카리|컨디션|여명|모닝케어|비타500"),
-    "makgeolli": re.compile(r"사이다"),
+    # 막걸리에는 사이다·탄산음료 같은 곁들임 음료를 두지 않는다 — 안주(두부·김치·전·어묵·오징어 등)로만 짠다
+    "makgeolli": re.compile(r"(?!)"),
     "wine": re.compile(r"탄산수|스파클링"),
 }
 ANJU_SIDE_BAD = re.compile(r"아이스|파인트|케이크|젤라또|소르베|빙수|젤리|캔디|사탕|껌|츄|초코|쿠키|과자|스낵|칩|"
@@ -1004,8 +1005,9 @@ ANJU_CATS = [
     ("치즈|스트링|크래커|살라미|하몽|올리브", "고소한 치즈·크래커"),
     ("곱창|막창|닭발|족발|편육|순대|포차|무뼈", "매콤한 안주"),
     ("국물|찌개|국밥|탕|해장|라면", "뜨끈한 국물"),
-    ("참치|김", "밥에 얹어도 좋은 안주"),
+    # 김치를 '김'으로 잘못 잡지 않게 김치·두부를 먼저 보고, 김은 뒤에서 '김치'가 아닐 때만 잡는다
     ("김치|두부|묵", "담백한 김치·두부"),
+    ("참치|김(?!치)", "밥에 얹어도 좋은 안주"),
     ("전|부침", "노릇하게 부친 안주"),
     ("초콜릿|초코", "달콤한 초콜릿"),
     ("닭가슴살", "담백한 단백질 안주"),
@@ -1072,7 +1074,11 @@ def anju_pools(deals: dict) -> tuple[dict, list[dict]]:
 
 
 def anju_masks(pools: dict, clean: list[dict]) -> list[dict]:
-    """조합에 쓰는 상품마다 '어느 주종의 메인/곁들임인지' 비트를 붙인다."""
+    """조합에 쓰는 상품마다 '어느 주종의 메인/곁들임인지' 비트를 붙인다.
+
+    막걸리처럼 곁들임 음료를 두지 않는 주종은 곁들임(sm) 비트가 붙지 않고 메인 비트만 붙는다 —
+    화면의 조합 엔진(plus/anju/index.html drawSets)이 그 주종은 안주를 2~3가지로 채운다.
+    """
     rows: dict[tuple, dict] = {}
     for idx, d in enumerate(ANJU_DRINKS):
         for role, bit in (("mains", 1 << idx), ("sides", 1 << idx)):
@@ -1105,13 +1111,17 @@ def _anju_pick_set(pools: dict, key: str, rnd,
     """정적 '오늘의 추천 조합'용 — 씨앗을 고정해 하루 동안 같은 조합이 나오게 한다.
 
     편의점을 가리지 않고 한 풀에서 고른다(세트에 여러 편의점 상품이 섞일 수 있음).
+    곁들임 음료 풀이 없는 주종(막걸리)은 음료 대신 안주를 2가지 이상으로 채운다.
     """
     mains = [it for it in pools[key]["mains"] if main_lo <= it["price"] <= main_hi]
     sides = pools[key]["sides"]
-    if not mains or len(sides) < want_side:
+    if not sides:
+        want_side = 0
+        want_main = max(want_main, 2)
+    if not mains or len(mains) < want_main or len(sides) < want_side:
         return None
     for _ in range(400):
-        chosen = rnd.sample(mains, want_main) + rnd.sample(sides, want_side)
+        chosen = rnd.sample(mains, want_main) + (rnd.sample(sides, want_side) if want_side else [])
         names = {it["name"][:10] for it in chosen}
         if len(names) != len(chosen):
             continue
