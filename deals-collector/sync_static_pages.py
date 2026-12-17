@@ -1298,7 +1298,7 @@ def sync_mart_flyers(deals: dict, dry: bool) -> list[str]:
         before = page.read_text(encoding="utf-8")
         tail = "" if fresh else (
             f' <b>· {fmt(nxt)} 새 전단이 나왔습니다 — 아래 목록은 지난 주 기준이니 위 공식 전단에서 확인하세요</b>')
-        week = (f'<span class="ago" data-ago="{anchor.isoformat()}"></span> 확인 · '
+        week = (f'<span class="ago" data-ago="{anchor.isoformat()}"></span> · '
                 f"이번 주 전단 {fmt(start)} ~ {fmt(end)}{tail}")
         meta = (f"전단은 보통 목요일에 바뀝니다 — 이번 주 전단은 {fmt(start)}에 나왔고, "
                 f"다음 전단은 {fmt(nxt)}입니다." if fresh else

@@ -64,7 +64,7 @@
   .drow .pcol { margin-left: auto; flex: none; text-align: right; display: flex; flex-direction: column; gap: 1px; }
   .drow .pcol em { font-style: normal; font-size: 13px; font-weight: 900; color: #C1390F; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .drow .pcol s { font-size: 10.5px; color: #A8907E; font-weight: 800; }
-  .drow .pcol .tag { font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid; }
+  .drow .pcol .tag { font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid #FAE3C2; background: #FFF7EC; color: #8A4A10; margin-top: 2px; align-self: flex-end; }
   .drow .pcol .tag.today { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
   .empty { padding: 18px 6px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--sub); }
 
@@ -103,6 +103,8 @@
     .drow .b b { color: #FFE6D5; }
     .drow .b b i, .drow .b small { color: #C9A48F; }
     .drow .pcol em { color: #FF9E6B; }
+    .drow .pcol .tag { background: #352512; border-color: #4E3A18; color: #F3CC85; }
+    .drow .pcol .tag.today { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
     .mcard p { color: #E8C7AE; }
     .faq summary { color: #FFD9C2; }
     .faq .ans { color: #D8BCA8; }
@@ -135,7 +137,7 @@
 <main class="pwrap">
   <h1 class="ptitle">이번 주 <span class="emoji">🛒</span><br>대형마트 전단 특가</h1>
   <p class="plead">이마트 · 홈플러스 · 롯데마트가 <b>이번 주 전단</b>에 올린 특가를 한 화면에 모았습니다. 마트를 눌러 하나씩 보거나, 카테고리로 좁혀 고르세요. 값이 <b>포인트 적립·행사카드 조건</b>일 때는 그 조건도 같이 적었습니다 — 계산대에서 안 맞는 일이 없게요.</p>
-  <p class="pmeta"><!--MART_WEEK--><span class="ago" data-ago="2026-12-17"></span> 확인 · 이번 주 전단 12월 17일(목) ~ 12월 23일(수)<!--/MART_WEEK--> · 3사 70여 품목 · 읽는 시간 약 5분</p>
+  <p class="pmeta"><!--MART_WEEK--><span class="ago" data-ago="2026-12-17"></span> · 이번 주 전단 12월 17일(목) ~ 12월 23일(수)<!--/MART_WEEK--> · 3사 70여 품목 · 읽는 시간 약 5분</p>
 
   <!-- ── 이번 주 전단 요약 ─────────────────────── -->
   <section class="card">
