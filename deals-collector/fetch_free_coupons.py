@@ -10,8 +10,13 @@
   1) 키워드별 RSS 수집 → 제목 정리 → 광고·산업기사·오래된 기사 제거 → 중복 제거
   2) 카페·음료 / 배달·외식 / 편의점·마트 / 영화·문화 / 쇼핑·뷰티 / 앱·포인트 / 생활·기타 분류
   3) Google 뉴스 링크를 원문 언론사 주소로 풀어 둔다(googlenewsdecoder, 실패하면 그대로 둠)
-  4) plus/free-deals/free-coupons-data.js 로 저장
-  5) plus/free-deals/index.html 의 <!-- FREE-COUPONS:START --> ~ END 블록을 다시 그린다
+  4) **쿠폰을 실제로 받을 수 있는 공식 링크를 붙인다** (coupon_hubs.py)
+     · 기사 본문에 걸린 pf.kakao.com(톡채널)·구글폼·브랜드 공식 도메인 링크를 먼저 찾고
+     · 없으면 제목의 브랜드로 브랜드 공식 쿠폰·이벤트 페이지를 붙인다
+     · 둘 다 없는 기사는 **버린다** — 뉴스 기사만 있는 항목은 이제 싣지 않는다
+  5) 맨 위에 '클릭 한 번에 받는 쿠폰'(공식 앱·이벤트 큐레이션) 블록을 함께 그린다
+  6) plus/free-deals/free-coupons-data.js 로 저장
+  7) plus/free-deals/index.html 의 <!-- FREE-COUPONS:START --> ~ END 블록을 다시 그린다
 
 실행
   python3 deals-collector/fetch_free_coupons.py            # 수집 + 페이지 반영
@@ -31,10 +36,14 @@ import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import coupon_hubs  # noqa: E402  (같은 폴더 — 브랜드별 공식 쿠폰 링크 표)
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "plus" / "free-deals" / "index.html"
@@ -84,6 +93,13 @@ QUERIES = [
     ("뷰티 쿠폰", "beauty"),
     ("앱 쿠폰 할인", "point"),
     ("무료 체험 이벤트", None),
+    # 2026-12-18 추가 — 뉴스 대신 실제로 쿠폰을 받는 기사가 더 걸리게
+    ("앱 쿠폰 증정", None),
+    ("쿠폰 다운로드 이벤트", None),
+    ("선착순 쿠폰", None),
+    ("무료 쿠폰 배포", None),
+    ("1+1 쿠폰 이벤트", None),
+    ("브랜드 쿠폰 이벤트", None),
 ]
 
 CATS = [
@@ -106,6 +122,8 @@ SCORE = [
     (r"배포|지급", 1), (r"적립|포인트|리워드|기프티콘", 1), (r"할인|세일", 1),
 ]
 MIN_SCORE = 3
+# 제목에 이 말이 하나도 없으면 쿠폰·증정 기사로 보지 않는다(단순 행사·세일 기사 줄이기)
+STRONG = re.compile(r"쿠폰|증정|무료|(?<!\d)0원|선착순|1\+1|2\+1|기프티콘|이모티콘|무료배포", re.I)
 # 혜택이 아니라 산업·정치·사건 기사
 BLOCK = ("주가", "증시", "코스피", "코스닥", "환율", "금리", "부동산", "아파트",
          "선거", "국회", "검찰", "경찰", "구속", "기소", "재판", "사고", "사망",
@@ -126,7 +144,12 @@ BLOCK = ("주가", "증시", "코스피", "코스닥", "환율", "금리", "부�
          # 게임 아이템·PC 부품 딜은 '무료쿠폰'과 결이 달라 뺀다
          "게임", "RTX", "그래픽카드", "데스크탑", "노트북", "스팀", "콘솔",
          # 마케팅 칼럼·업계 분석
-         "이탈 고객", "본전", "효과 있나요", "써보니")
+         "이탈 고객", "본전", "효과 있나요", "써보니",
+         # 2026-12-18 추가: 쿠폰과 무관한 기사·칼럼(사용자 지적)
+         "비법", "꿀팁", "현금화", "ai비서", "버드", "고향사랑", "기부제", "기부하면",
+         "체험기", "구독하면", "공모", "당첨자", "낱말", "가로세로", "특전", "굿즈",
+         "무대인사", "n차", "포토카드", "웨딩", "레시피", "맛집", "후기", "실적",
+         "기부", "수다 한 스푼", "칼럼", "토크")
 # 광고·낚시성 매체
 BAD_SOURCE = ("네이버 프리미엄콘텐츠", "naver blog", "blog naver", "simply wall st",
               "미주중앙일보", "다나와", "jablíčkář", "patron times", "패트론타임스",
@@ -183,6 +206,8 @@ def strip_source(title: str, source: str) -> str:
             t = t[: -len(tail)].rstrip(" -")
             break
     # '… [ 신아일보 강동완 기자 ]' 같은 꼬리 제거
+    # ID·보도자료·기자 꼬리 제거
+    t = re.sub(r"^\s*\[(보도자료|자료|포토|영상)\]\s*", "", t)
     t = re.sub(r"\[\s*[^\[\]]{0,20}기자\s*\]\s*$", "", t)
     t = re.sub(r"\s*:\s*(naver|blog naver|네이버 블로그)\s*$", "", t, flags=re.I)
     return re.sub(r"\s+", " ", t).strip(" -–—|")
@@ -304,6 +329,10 @@ def keep(title: str, source: str) -> bool:
         return False
     if len(title) < 12:
         return False
+    if re.match(r"\s*\[[^\]]{0,12}(시|군|구)\]", title):   # 지자체 기부·홍보 기사
+        return False
+    if not STRONG.search(title):      # 쿠폰·증정·무료 같은 말이 아예 없는 기사
+        return False
     return benefit_score(title) >= MIN_SCORE
 
 
@@ -327,7 +356,7 @@ def stem(w: str) -> str:
 
 def tokens(title: str) -> set[str]:
     out = set()
-    for w in re.split(r"[\s\[\]()'\"·,~…\-–—|]+|(?<=\d)(?=[가-힣])", title.lower()):
+    for w in re.split(r"[\s\[\]()'\"‘’“”「」·,~…\-–—|/]+", title.lower()):
         w = re.sub(r"[^0-9a-z가-힣%]", "", w)
         if len(w) >= 2 and not w.isdigit():
             w = stem(w)
@@ -428,6 +457,68 @@ def decode_links(items: list[dict], enabled: bool = True) -> None:
 
 
 # ── 렌더 ────────────────────────────────────────────────────────────
+def attach_coupon_links(items: list[dict], workers: int = 8) -> list[dict]:
+    """각 항목에 '쿠폰 받으러 가기' 링크를 붙이고, 붙일 링크가 없는 항목은 버린다.
+
+    ① 기사 본문에 걸린 공식 링크(pf.kakao.com 툭채널·구글폼·브랜드 도메인)
+    ② 없으면 제목의 브랜드 → 브랜드 공식 쿠폰·이벤트 페이지(coupon_hubs.LINK_MAP)
+    둘 다 없으면 그 기사는 쿠폰을 받을 수 있는 곳으로 이어지지 않으므로 실지 않는다.
+    """
+
+    def one(it: dict) -> dict | None:
+        url = it.get("url") or ""
+        it["coupon_url"], it["coupon_label"] = "", ""
+        if url.startswith("http") and not coupon_hubs.is_press_host(coupon_hubs._host_of(url)):
+            ent = coupon_hubs.OFFICIAL.get(coupon_hubs._host_of(url))
+            if ent:
+                it["coupon_url"], it["coupon_label"] = url, ent["name"] + " 공식"
+        if not it["coupon_url"] and url.startswith("http"):
+            try:
+                raw = http_get(url, timeout=12, tries=1)
+                hit = coupon_hubs.body_link(raw.decode("utf-8", "replace"), url, it["title"])
+                if hit:
+                    it["coupon_url"], it["coupon_label"] = hit[0], hit[1] + " 공식"
+            except Exception:  # noqa: BLE001
+                pass
+        if not it["coupon_url"]:
+            ent = coupon_hubs.pick_link(it["title"])
+            if ent:
+                it["coupon_url"], it["coupon_label"] = ent["url"], ent["name"]
+                if ent["cat"] and not it.get("cat_locked"):
+                    it["cat"] = ent["cat"]
+        if not it["coupon_url"]:
+            return None
+        it["article_url"] = "" if it["coupon_url"] == url else url
+        return it
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        return [r for r in ex.map(one, items) if r]
+
+
+def render_hub() -> str:
+    """맨 위 '클릭 한 번에 받는 쿠폰' — 공식 앱·이벤트 페이지 큐레이션."""
+    emoji = {"통신사": "📶", "편의점": "🏪", "배달·외식": "🍔",
+             "카페·영화": "☕", "쇼핑·페이": "🛒"}
+    out = ['<div class="hub" id="couponHub">',
+           '<p class="hub-lead">🎟️ <b>클릭 한 번에 받는 쿠폰</b> — 전부 각 사 공식 앱·이벤트 페이지입니다</p>']
+    for g in coupon_hubs.GROUP_ORDER:
+        rows = [e for e in coupon_hubs.LINK_MAP if e["hub"] and e["group"] == g]
+        if not rows:
+            continue
+        out.append(f'<p class="hub-g">{emoji.get(g, "•")} {escape(g)}</p>')
+        out.append('<div class="hub-grid">')
+        for e in rows:
+            ios = f' data-ios="{escape(e["ios"], quote=True)}"' if e.get("ios") else ""
+            out.append(
+                f'<a class="hub-a" href="{escape(e["url"], quote=True)}"{ios} '
+                f'target="_blank" rel="noopener noreferrer">'
+                f'<span class="hub-n"><b>{escape(e["name"])}</b><i>받기 ↗</i></span>'
+                f'<small>{escape(e["what"])}</small></a>')
+        out.append('</div>')
+    out.append('</div>')
+    return "".join(out)
+
+
 def render(items: list[dict], meta: dict) -> str:
     counts = {"all": len(items)}
     for it in items:
@@ -443,19 +534,30 @@ def render(items: list[dict], meta: dict) -> str:
     lis = []
     for it in items:
         dt = it["published"]
+        news = ""
+        if it.get("article_url"):
+            news = (f'<a class="lv-news" href="{escape(it["article_url"], quote=True)}" '
+                    f'target="_blank" rel="noopener noreferrer">소식 보기</a>')
         lis.append(
             f'<li class="lv" data-c="{it["cat"]}">'
-            f'<a href="{escape(it["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
+            f'<div class="lv-card">'
+            f'<a class="lv-main" href="{escape(it["coupon_url"], quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer">'
             f'<span class="lv-t">{escape(it["title"])}</span>'
+            f'<span class="lv-go">쿠폰 받으러 가기 ↗</span></a>'
             f'<span class="lv-m"><span class="lv-b">{CAT_LABEL[it["cat"]]}</span>'
-            f'<span class="lv-src">{escape(it["source"] or "원문")}</span>'
+            f'<span class="lv-src">{escape(it["coupon_label"] or it["source"] or "공식")}</span>'
             f'<time datetime="{dt.isoformat(timespec="minutes")}" title="{fmt_when(dt)}">'
-            f'{ago_text(dt, meta["now"])}</time></span>'
-            f'</a></li>')
+            f'{ago_text(dt, meta["now"])}</time>'
+            f'{news}</span>'
+            f'</div></li>')
 
     stamp = fmt_when(meta["now"])
     return "\n".join([
         START,
+        render_hub(),
+        f'<p class="hub-note">👇 아래는 오늘 새로 올라온 쿠폰 소식입니다. 제목을 누르면 <b>쿠폰 받는 곳</b>으로,'
+        f' 오른쪽 <b>소식 보기</b>를 누르면 기사로 갑니다.</p>',
         f'<div class="lv-chips chips" id="liveChips" role="group" aria-label="분야별로 걸러 보기">'
         + "".join(chips) + "</div>",
         f'<ul class="lv-list" id="liveList">{"".join(lis)}</ul>',
@@ -463,7 +565,7 @@ def render(items: list[dict], meta: dict) -> str:
         f'<button type="button" class="lv-more" id="liveMore" data-fold="{FOLD}">'
         f'나머지 {max(len(items) - FOLD, 0)}건 더 보기</button>',
         f'<p class="lv-meta" id="liveMeta">📡 {stamp} 자동 수집 · {len(items)}건 · '
-        f'Google 뉴스 검색 {meta["queries"]}개 키워드 · 제목을 누르면 원문으로 갑니다</p>',
+        f'Google 뉴스 검색 {meta["queries"]}개 키워드 · 제목을 누르면 공식 쿠폰 페이지로 갑니다</p>',
         END,
     ])
 
@@ -475,7 +577,9 @@ def write_data(items: list[dict], meta: dict) -> None:
         "queries": meta["queries"],
         "items": [{
             "title": it["title"],
-            "url": it["url"],
+            "url": it["coupon_url"],
+            "article_url": it.get("article_url", ""),
+            "coupon": it.get("coupon_label", ""),
             "source": it["source"],
             "category": it["cat"],
             "published": it["published"].isoformat(timespec="minutes"),
@@ -508,7 +612,8 @@ def inject(block: str, dry: bool) -> bool:
 
 # ── 본체 ────────────────────────────────────────────────────────────
 def collect(days: int = 7, limit: int = 45, decode: bool = True,
-            per_cat: int = 8, per_brand: int = 2, max_decode: int = 70) -> tuple[list[dict], dict]:
+            per_cat: int = 8, per_brand: int = 2, per_link: int = 2,
+            max_decode: int = 70) -> tuple[list[dict], dict]:
     now = datetime.now(KST)
     raw: list[dict] = []
     ok_queries = 0
@@ -539,18 +644,26 @@ def collect(days: int = 7, limit: int = 45, decode: bool = True,
     items = dedupe(raw)
     items.sort(key=lambda x: x["published"], reverse=True)
 
-    def draw(pool: list[dict], cat_cap: int, brand_cap: int, max_n: int) -> list[dict]:
+    def draw(pool: list[dict], cat_cap: int, brand_cap: int, max_n: int,
+             link_cap: int = 1) -> list[dict]:
         out: list[dict] = []
         cat_n: dict[str, int] = {}
         brand_n: dict[str, int] = {}
+        link_n: dict[str, int] = {}
         for it in pool:
             b = brand_of(it["title"])
             if cat_n.get(it["cat"], 0) >= cat_cap:
                 continue
             if b and brand_n.get(b, 0) >= brand_cap:
                 continue
+            # 같은 쿠폰 페이지로 가는 항목이 목록을 다 채우지 않게(예: 배민·무신사 소식 5건)
+            cu = it.get("coupon_url") or ""
+            if cu and link_n.get(cu, 0) >= link_cap:
+                continue
             out.append(it)
             cat_n[it["cat"]] = cat_n.get(it["cat"], 0) + 1
+            if cu:
+                link_n[cu] = link_n.get(cu, 0) + 1
             if b:
                 brand_n[b] = brand_n.get(b, 0) + 1
             if len(out) >= max_n:
@@ -558,13 +671,16 @@ def collect(days: int = 7, limit: int = 45, decode: bool = True,
         return out
 
     # 1차로 넉넉히 고른 뒤 원문 주소를 풀고, 쓸 수 없는 매체를 걷어내고, 다시 고른다
-    cand = draw(items, per_cat + 2, per_brand + 1, max_decode)
+    cand = draw(items, per_cat + 2, per_brand + 1, max_decode, link_cap=per_link)
     decode_links(cand, enabled=decode)
     cand = [it for it in cand
             if not any(h in (it.get("url") or "").lower() for h in BAD_HOST)]
-    picked = draw(cand, per_cat, per_brand, limit)
+    # 쿠폰을 실제로 받을 수 있는 공식 링크가 붙는 기사만 남긴다(뉴스 기사만 있는 항목은 뺀다)
+    linked = attach_coupon_links(cand)
+    picked = draw(linked, per_cat, per_brand, limit, link_cap=per_link)
 
-    meta = {"now": now, "queries": ok_queries, "raw": len(raw), "deduped": len(items)}
+    meta = {"now": now, "queries": ok_queries, "raw": len(raw), "deduped": len(items),
+            "linked": len(linked)}
     return picked, meta
 
 
@@ -586,13 +702,16 @@ def main() -> int:
                           decode=not args.no_decode,
                           per_cat=args.per_cat, per_brand=args.per_brand,
                           max_decode=args.max_decode)
-    print(f"  · 원본 {meta['raw']}건 → 중복 제거 {meta['deduped']}건 → 담기 {len(items)}건"
+    print(f"  · 원본 {meta['raw']}건 → 중복 제거 {meta['deduped']}건 → "
+          f"공식 쿠폰 링크 {meta['linked']}건 → 담기 {len(items)}건"
           f" (성공 키워드 {meta['queries']}/{len(QUERIES)})")
 
     if args.show:
         for it in items[: args.show]:
-            print(f"   [{it['cat']}] {it['published']:%m/%d %H:%M} {it['title'][:70]}")
-            print(f"        {it['url'][:110]}")
+            print(f"   [{it['cat']}] {it['published']:%m/%d %H:%M} {it['title'][:66]}")
+            print(f"        쿠폰 {it['coupon_url'][:100]}")
+            if it.get("article_url"):
+                print(f"        소식 {it['article_url'][:100]}")
 
     if len(items) < 8:
         print("  ! 담을 게 8건 미만입니다. 화면을 그대로 두고 끝냅니다(어제 화면 유지).")
