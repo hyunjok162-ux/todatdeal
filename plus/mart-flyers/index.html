@@ -95,10 +95,10 @@
   .dname { font-size: 12px; font-weight: 900; line-height: 1.32; letter-spacing: -0.3px; color: #2A1B12; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .dsub { font-size: 10px; font-weight: 800; color: #9A7B67; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dprice { margin-top: auto; padding-top: 3px; display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap; }
-  .dprice s { font-size: 10px; color: #B39C8B; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dprice s { font-size: 10.5px; color: #A8907E; font-weight: 800; font-variant-numeric: tabular-nums; }
   .dprice em { font-style: normal; font-size: 15.5px; font-weight: 900; color: var(--hot); letter-spacing: -0.5px; font-variant-numeric: tabular-nums; line-height: 1.15; }
   .dprice em.txt { font-size: 12.5px; letter-spacing: -0.4px; }
-  .dcond { font-size: 9.5px; font-weight: 800; color: #7A5A45; background: #FFF6EA; border: 1px solid #F7E5CC; border-radius: 5px; padding: 2px 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .dcond { font-size: 9.5px; font-weight: 800; color: #7A5A45; background: #FFF6EA; border: 1px solid #F7E5CC; border-radius: 5px; padding: 2px 4px; line-height: 1.42; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .dcond .dtime { color: #8B3AC4; font-weight: 900; }
   .empty { padding: 18px 6px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--sub); }
 
@@ -196,6 +196,8 @@
     .dgrid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .dname { font-size: 11.5px; }
     .dprice em { font-size: 15px; }
+    .dcond { font-size: 10px; }
+    .dsub { font-size: 9.5px; }
   }
 </style>
 </head>
@@ -564,7 +566,9 @@ window.martImgFail = function (img) {
     const b = badge(x);
     const url = IMGS[x.im] || '';
     const mt = MART[x.m];
-    const timeTag = x.t ? '<b class="dtime">⏰ ' + esc(x.t === '4일' ? '4일간' : x.t) + '</b> ' : '';
+    const tWord = x.t === '4일' ? '4일' : '하루';
+    const timeTag = (x.t && !(x.d && x.d.indexOf(tWord) >= 0))
+      ? '<b class="dtime">⏰ ' + esc(x.t === '4일' ? '4일간' : '단 하루') + '</b> ' : '';
     return '<article class="dcard">'
       + '<div class="dph">'
       + (url ? '<img src="' + url + '" alt="' + esc(x.n) + ' 사진" loading="lazy" decoding="async" onerror="martImgFail(this)">' : '')
