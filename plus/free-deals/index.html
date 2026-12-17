@@ -1190,8 +1190,8 @@
     });
     if (emptyEl) {
       emptyEl.hidden = live.length > 0;
-      emptyEl.textContent = (mineMode && !live.length)
-        ? '내 루틴에 담은 마감 혜택이 없어요. 아래 표에서 ☆를 눌러 담아 보세요.'
+      emptyEl.innerHTML = (mineMode && !live.length)
+        ? '내 루틴에 담은 마감 혜택은 아직 없어요. <b>전체 보기</b>에서 ☆로 담아 두면 여기에 모입니다.'
         : '고른 조건에 맞는 0원 혜택이 없어요. 다른 칩을 눌러 보세요.';
     }
     const gone = mine.filter((tr) => Number(tr.dataset.days) < 0).length;
