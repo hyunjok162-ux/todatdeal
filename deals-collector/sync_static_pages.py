@@ -1404,6 +1404,8 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
     s = _replace_marker(before, "WX_META", meta, "plus/weather-outfit 기준 줄")
     s = _replace_marker(s, "WX_DEALS", "".join(blocks), "plus/weather-outfit 날씨별 1+1 목록")
     s = re.sub(r'("dateModified":")[^"]*(")', rf"\g<1>{date}\g<2>", s)
+    # 제목의 '(2026년 12월)' 이 달이 바뀌어도 낡지 않게 함께 고친다
+    s = re.sub(r"\(\d{4}년\s*\d{1,2}월\)", f"({deals['kor_ym']})", s, count=1)
 
     # sitemap.xml 에 없으면 /plus/anju/ 뒤에 한 번 넣는다(lastmod 는 sync_sitemap_daily 가 맞춘다)
     sm_path = ROOT / "sitemap.xml"
