@@ -1395,7 +1395,8 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
         total += len(rows)
         blocks.append(wx_block(cond, rows))
     if total < 4:
-        sys.exit(f"plus/weather-outfit: 날씨 관련 행사 상품이 {total}개뿐입니다 — 분류 낱말을 확인하세요.")
+        # 이 페이지만의 문제로 매일 도는 동기화 전체를 멈추지 않는다 — 어제 화면을 그대로 두고 기록만 남긴다
+        return [f"plus/weather-outfit/: 날씨 관련 행사 상품이 {total}개뿐이라 이번에는 그대로 둡니다(분류 낱말 확인)"]
 
     meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b>{len(deals["priced"]):,}개</b> 중 날씨 관련 '
             f'<b>{total}개</b> · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
