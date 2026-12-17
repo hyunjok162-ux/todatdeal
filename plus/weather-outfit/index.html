@@ -750,7 +750,6 @@
   /* ── 오늘의 OOTD 그리기 ─────────────────────── */
   var look = 'office';
   var ootdKey = '';
-  var preloading = false;
 
   function paintOotd(t) {
     if (!el.ootdImg) return;
@@ -786,18 +785,18 @@
     }
     if (el.ootdTip) el.ootdTip.innerHTML = '💡 ' + L.tip;
 
-    // 같은 기온의 다른 상황 사진은 화면이 안정된 뒤에 미리 받아 둔다(탭 전환이 바로 되도록)
-    if (!preloading) {
-      preloading = true;
-      var warm = function () {
-        ['office', 'casual', 'date'].forEach(function (k) {
-          if (k !== sit && set[k]) { var im = new Image(); im.src = OOTD_PATH + b.k + '-' + k + '.jpg'; }
-        });
-        preloading = false;
-      };
-      if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
-      else setTimeout(warm, 3000);
-    }
+  }
+
+  // 상황 탭을 누르기 직전(터치 시작)에 같은 기온의 다른 사진을 미리 받아 둔다 — 안 누르면 받지 않는다
+  var warmedBand = '';
+  function warmLooks() {
+    var b = bandOf(Number(el.slider.value));
+    var set = LOOKS[b.k];
+    if (!set || warmedBand === b.k) return;
+    warmedBand = b.k;
+    ['office', 'casual', 'date'].forEach(function (k) {
+      if (set[k]) { var im = new Image(); im.src = OOTD_PATH + b.k + '-' + k + '.jpg'; }
+    });
   }
 
   /* ── 날씨 받아오기 ───────────────────────────── */
@@ -930,6 +929,8 @@
 
   /* ── OOTD 상황 탭 ───────────────────────────────── */
   if (el.ootdTabs) {
+    el.ootdTabs.addEventListener('pointerdown', warmLooks);
+    el.ootdTabs.addEventListener('touchstart', warmLooks, { passive: true });
     el.ootdTabs.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('button[data-look]') : null;
       if (!b) return;
