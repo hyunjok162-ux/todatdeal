@@ -759,6 +759,7 @@
     if (!set) return;
     var sit = set[look] ? look : 'casual';
     var L = set[sit];
+    if (el.ootdBadge) el.ootdBadge.textContent = round1(t) + '°C · ' + b.label + ' · ' + LOOK_LABEL[sit];
     var key = b.k + '|' + sit;
     if (key === ootdKey) return;
     ootdKey = key;
@@ -774,7 +775,6 @@
         el.ootdPhoto.style.aspectRatio = String(Math.round(r * 1000) / 1000);
       }
     };
-    if (el.ootdBadge) el.ootdBadge.textContent = round1(t) + '°C · ' + b.label + ' · ' + LOOK_LABEL[sit];
     if (el.ootdCap) el.ootdCap.innerHTML = '<b>' + L.cap + '</b>';
     if (el.ootdDl) {
       el.ootdDl.innerHTML =
