@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>390px 검증 — 날씨 옷차림 OOTD</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe3e8;}
+  #wrap{width:390px;margin:0 auto;background:#fff;}
+  iframe{width:390px;height:3000px;border:0;display:block;}
+  #bar{position:fixed;left:0;bottom:0;right:0;background:#111;color:#7CFC00;font:11px/1.35 monospace;padding:3px 6px;z-index:99;}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr" src="/plus/weather-outfit/"></iframe></div>
+<div id="bar">check…</div>
+<script>
+  window.__errs = [];
+  var hooked = 0, f = document.getElementById('fr');
+  f.addEventListener('load', function () {
+    if (!hooked) {
+      hooked = 1;
+      try {
+        f.contentWindow.addEventListener('error', function (e) { window.__errs.push('ERR ' + (e.message || e.type)); });
+        f.contentWindow.addEventListener('unhandledrejection', function (e) { window.__errs.push('REJ ' + e.reason); });
+      } catch (e) { window.__errs.push('hook-fail ' + e.message); }
+      // 오류 수집기를 붙인 뒤 한 번 더 불러 실제 로딩 중 오류까지 잡는다
+      f.contentWindow.location.replace('/plus/weather-outfit/?chk=1');
+      return;
+    }
+    document.getElementById('bar').textContent = 'errors ' + window.__errs.length;
+  });
+</script>
+</body></html>
