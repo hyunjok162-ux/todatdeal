@@ -1,16 +1,9 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 00:49 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 00:51 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-18T00:49+09:00",
+ "updated_at": "2026-12-18T00:51+09:00",
  "count": 42,
  "queries": 34,
  "items": [
-  {
-   "title": "한국마사회, 6일간 렛츠런파크 무료입장… 지역사회 나눔도",
-   "url": "https://www.s-journal.co.kr/news/articleView.html?idxno=46494",
-   "source": "S저널",
-   "category": "life",
-   "published": "2026-12-17T18:24+09:00"
-  },
   {
    "title": "12월 31일 자정이면 0원 된다…잠자는 카드·통신 포인트 3분 현금화 비법",
    "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=27976",
@@ -234,6 +227,13 @@ window.GGUL_FREE_COUPONS = {
    "source": "뉴스탭",
    "category": "life",
    "published": "2026-12-14T15:53+09:00"
+  },
+  {
+   "title": "공차, 연말 맞아 할인 행사…공차데이부터 제휴 쿠폰까지",
+   "url": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
+   "source": "중앙이코노미뉴스",
+   "category": "life",
+   "published": "2026-12-14T11:45+09:00"
   },
   {
    "title": "MK Pick | 메링 쇼핑, 연말 첫 구매 페스타로 ‘최대 5만원 할인쿠폰’ 제공",
