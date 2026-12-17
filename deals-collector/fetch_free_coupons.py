@@ -1,0 +1,608 @@
+#!/usr/bin/env python3
+"""전 분야 무료쿠폰·0원 딜 실시간 수집기 — plus/free-deals/
+
+매일 새벽 자동 수집(sync_static_pages.py → sync_free_coupons)에서 불린다.
+공개적으로 HTTP 200으로 안정적으로 읽히는 소스만 쓴다(2026-12-18 확인):
+  · Google 뉴스 검색 RSS (hl=ko&gl=KR) — 키워드 20개
+  · 뽐뿌·알구몬·클리앙·올리브영·CGV·세븐일레븐 등은 403/타임아웃이라 쓰지 않는다.
+
+하는 일
+  1) 키워드별 RSS 수집 → 제목 정리 → 광고·산업기사·오래된 기사 제거 → 중복 제거
+  2) 카페·음료 / 배달·외식 / 편의점·마트 / 영화·문화 / 쇼핑·뷰티 / 앱·포인트 / 생활·기타 분류
+  3) Google 뉴스 링크를 원문 언론사 주소로 풀어 둔다(googlenewsdecoder, 실패하면 그대로 둠)
+  4) plus/free-deals/free-coupons-data.js 로 저장
+  5) plus/free-deals/index.html 의 <!-- FREE-COUPONS:START --> ~ END 블록을 다시 그린다
+
+실행
+  python3 deals-collector/fetch_free_coupons.py            # 수집 + 페이지 반영
+  python3 deals-collector/fetch_free_coupons.py --dry-run  # 수집만, 파일은 안 건드림
+  python3 deals-collector/fetch_free_coupons.py --days 3 --limit 36 --no-decode
+"""
+
+from __future__ import annotations
+
+import argparse
+import difflib
+import json
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "plus" / "free-deals" / "index.html"
+DATA_JS = ROOT / "plus" / "free-deals" / "free-coupons-data.js"
+URL_CACHE = Path(__file__).resolve().parent / "free_coupon_url_cache.json"
+
+KST = timezone(timedelta(hours=9))
+UA = ("Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36")
+START = "<!-- FREE-COUPONS:START -->"
+END = "<!-- FREE-COUPONS:END -->"
+FOLD = 6          # 처음에 보여 줄 카드 수 (나머지는 '더 보기')
+
+# ── 수집 키워드 (query, 카테고리 힌트) ────────────────────────────────
+QUERIES = [
+    ("무료 쿠폰", None),
+    ("쿠폰 증정", None),
+    ("선착순 무료 증정", None),
+    ("0원 특가", None),
+    ("무료 이벤트 응모", None),
+    ("무료 증정 이벤트", None),
+    ("카페 쿠폰 증정", "cafe"),
+    ("커피 쿠폰 이벤트", "cafe"),
+    ("배달 쿠폰 할인", "delivery"),
+    ("패스트푸드 쿠폰", "delivery"),
+    ("편의점 1+1 행사", "cvs"),
+    ("마트 할인 행사", "cvs"),
+    ("올리브영 세일 쿠폰", "beauty"),
+    ("무신사 쿠폰", "beauty"),
+    ("영화 무료 관람 이벤트", "culture"),
+    ("전시 무료 관람", "culture"),
+    ("행운퀴즈 정답", "point"),
+    ("앱테크 포인트 적립", "point"),
+    ("통신사 멤버십 혜택", "point"),
+    ("무료 이모티콘", "point"),
+    ("쿠폰 받아가세요", None),
+    ("오늘의 쿠폰", None),
+    ("쿠폰 할인 이벤트", None),
+    ("무료 배달 이벤트", "delivery"),
+    ("편의점 할인 행사", "cvs"),
+    ("이마트 행사", "cvs"),
+    ("GS25 행사", "cvs"),
+    ("스타벅스 이벤트", "cafe"),
+    ("CGV 이벤트", "culture"),
+    ("무료 관람", "culture"),
+    ("기프티콘 증정", "point"),
+    ("뷰티 쿠폰", "beauty"),
+    ("앱 쿠폰 할인", "point"),
+    ("무료 체험 이벤트", None),
+]
+
+CATS = [
+    ("cafe", "☕ 카페·음료"),
+    ("delivery", "🍔 배달·외식"),
+    ("cvs", "🏪 편의점·마트"),
+    ("culture", "🎬 영화·문화"),
+    ("beauty", "🛍 쇼핑·뷰티"),
+    ("point", "📱 앱·포인트"),
+    ("life", "🎁 생활·기타"),
+]
+CAT_LABEL = dict(CATS)
+
+# ── 거르기 규칙 ──────────────────────────────────────────────────────
+# 제목에 혜택 말이 얼마나 또렷한지로 점수를 매긴다. '이벤트'만 있는 기사
+# (화보·칼럼·행사 스케치)는 혜택이 아니라서 뺀다.
+SCORE = [
+    (r"쿠폰", 3), (r"증정", 3), (r"무료", 2), (r"(?<!\d)0원", 3),
+    (r"1\+1|2\+1|반값|무상|사은품", 2), (r"선착순", 1), (r"응모|나눔", 1),
+    (r"배포|지급", 1), (r"적립|포인트|리워드|기프티콘", 1), (r"할인|세일", 1),
+]
+MIN_SCORE = 3
+# 혜택이 아니라 산업·정치·사건 기사
+BLOCK = ("주가", "증시", "코스피", "코스닥", "환율", "금리", "부동산", "아파트",
+         "선거", "국회", "검찰", "경찰", "구속", "기소", "재판", "사고", "사망",
+         "부고", "화재", "폭행", "음주", "마약", "영업이익", "실적", "매출",
+         "전망", "분석", "칼럼", "논평", "인사", "임명", "로또", "복권",
+         "당첨번호", "전쟁", "격화", "공방", "판도", "면담", "공정위", "논란",
+         "고발", "소송", "파업", "태풍", "지진", "한파주의보",
+         # 혜택이 아닌 가격·부동산·기획 기사
+         "인하", "인상", "분양", "청약", "도시개발", "입주", "화보", "트렌드워치",
+         "팩트체크", "사설", "기고", "기자회견", "판매량", "돌파", "출시",
+         # 의료·테크·기획 기사
+         "비급여", "수술", "골종양", "치료", "임상", "봇", "비상", "쓸어담",
+         "굴러들어와", "설 자리", "인수", "투자 유치",
+         # 도박·성인 스팸
+         "슬롯", "고스톱", "카지노", "바카라", "토토", "파친코", "야동", "성인",
+         # 게임 아이템·PC 부품 딜은 '무료쿠폰'과 결이 달라 뺀다
+         "게임", "RTX", "그래픽카드", "데스크탑", "노트북", "스팀", "콘솔")
+# 광고·낚시성 매체
+BAD_SOURCE = ("네이버 프리미엄콘텐츠", "naver blog", "blog naver", "simply wall st",
+              "미주중앙일보", "다나와", "jablíčkář", "patron times", "패트론타임스",
+              "vietnam.vn", "sortiraparis", "brunch.co.kr", "jumpball", "게임스.gg")
+
+BRANDS = [
+    # 카페·음료
+    ("스타벅스", "cafe"), ("메가커피", "cafe"), ("메가mgc", "cafe"), ("컴포즈", "cafe"),
+    ("이디야", "cafe"), ("투썸", "cafe"), ("파리바게뜨", "cafe"), ("뚜레쥬르", "cafe"),
+    ("던킨", "cafe"), ("배스킨", "cafe"), ("크리스피", "cafe"), ("빽다방", "cafe"),
+    ("커피", "cafe"), ("카페", "cafe"), ("디저트", "cafe"), ("베이커리", "cafe"),
+    # 배달·외식
+    ("배달의민족", "delivery"), ("배민", "delivery"), ("쿠팡이츠", "delivery"),
+    ("요기요", "delivery"), ("땡겨요", "delivery"), ("배달", "delivery"),
+    ("치킨", "delivery"), ("피자", "delivery"), ("버거킹", "delivery"),
+    ("맥도날드", "delivery"), ("롯데리아", "delivery"), ("kfc", "delivery"),
+    ("노브랜드버거", "delivery"), ("교촌", "delivery"), ("bhc", "delivery"), ("bbq", "delivery"),
+    ("외식", "delivery"), ("프랜차이즈", "delivery"), ("식당", "delivery"),
+    ("레스토랑", "delivery"), ("뷔페", "delivery"), ("초밥", "delivery"),
+    # 편의점·마트
+    ("gs25", "cvs"), ("cu", "cvs"), ("세븐일레븐", "cvs"), ("이마트24", "cvs"),
+    ("이마트", "cvs"), ("롯데마트", "cvs"), ("홈플러스", "cvs"), ("코스트코", "cvs"),
+    ("하나로마트", "cvs"), ("농협", "cvs"), ("마트", "cvs"), ("전단", "cvs"),
+    # 영화·문화
+    ("cgv", "culture"), ("메가박스", "culture"), ("롯데시네마", "culture"),
+    ("영화", "culture"), ("극장", "culture"), ("공연", "culture"), ("전시", "culture"),
+    ("뮤지컬", "culture"), ("콘서트", "culture"), ("미술관", "culture"),
+    ("박물관", "culture"), ("도서", "culture"), ("독서", "culture"),
+    ("놀이공원", "culture"), ("테마파크", "culture"), ("에버랜드", "culture"), ("롯데월드", "culture"),
+    # 쇼핑·뷰티
+    ("올리브영", "beauty"), ("무신사", "beauty"), ("다이소", "beauty"),
+    ("화장품", "beauty"), ("뷰티", "beauty"), ("백화점", "beauty"), ("아울렛", "beauty"),
+    ("무신사", "beauty"), ("유니클로", "beauty"), ("이커머스", "beauty"),
+    ("쇼핑", "beauty"), ("패션", "beauty"), ("세일", "beauty"), ("의류", "beauty"),
+    # 앱·포인트
+    ("토스", "point"), ("네이버페이", "point"), ("카카오페이", "point"), ("페이코", "point"),
+    ("행운퀴즈", "point"), ("퀴즈", "point"), ("앱테크", "point"), ("포인트", "point"),
+    ("적립", "point"), ("리워드", "point"), ("캐시백", "point"), ("멤버십", "point"),
+    ("통신사", "point"), ("sk텔레콤", "point"), ("kt", "point"), ("유플러스", "point"),
+    ("이모티콘", "point"), ("카카오톡", "point"), ("앱", "point"),
+]
+
+
+# ── 유틸 ────────────────────────────────────────────────────────────
+def norm(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    return re.sub(r"[^0-9a-z가-힣]", "", s)
+
+
+def strip_source(title: str, source: str) -> str:
+    t = (title or "").strip()
+    for tail in (f" - {source}", f" - {source} ", " - "):
+        if tail and t.endswith(tail.rstrip()):
+            t = t[: -len(tail)].rstrip(" -")
+            break
+    # '… [ 신아일보 강동완 기자 ]' 같은 꼬리 제거
+    t = re.sub(r"\[\s*[^\[\]]{0,20}기자\s*\]\s*$", "", t)
+    t = re.sub(r"\s*:\s*(naver|blog naver|네이버 블로그)\s*$", "", t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" -–—|")
+
+
+def kst(dt: datetime) -> datetime:
+    return dt.astimezone(KST)
+
+
+def fmt_when(dt: datetime) -> str:
+    return f"{dt.month}월 {dt.day}일 {dt.hour:02d}:{dt.minute:02d}"
+
+
+def ago_text(dt: datetime, now: datetime) -> str:
+    gap = now - dt
+    mins = int(gap.total_seconds() // 60)
+    if mins < 60:
+        return f"{max(mins, 1)}분 전"
+    if mins < 60 * 24:
+        return f"{mins // 60}시간 전"
+    return f"{mins // (60 * 24)}일 전"
+
+
+def http_get(url: str, timeout: int = 20, tries: int = 2) -> bytes:
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA,
+                "Accept": "application/rss+xml,application/xml,text/xml,*/*",
+                "Accept-Language": "ko-KR,ko;q=0.9",
+            })
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                if r.status != 200:
+                    raise RuntimeError(f"HTTP {r.status}")
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            if i + 1 < tries:
+                time.sleep(1.2)
+    raise RuntimeError(f"{url} → {last}")
+
+
+def rss_items(query: str, days: int) -> list[dict]:
+    q = query if re.search(r"when:\d+d", query) else f"{query} when:{days}d"
+    url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(q)
+           + "&hl=ko&gl=KR&ceid=KR:ko")
+    raw = http_get(url)
+    root = ET.fromstring(raw)
+    out = []
+    for it in root.findall("./channel/item"):
+        title = it.findtext("title") or ""
+        link = it.findtext("link") or ""
+        pub = it.findtext("pubDate") or ""
+        src_el = it.find("source")
+        source = (src_el.text if src_el is not None else "") or ""
+        try:
+            dt = kst(parsedate_to_datetime(pub))
+        except Exception:  # noqa: BLE001
+            continue
+        if not title or not link:
+            continue
+        out.append({"title": title, "link": link, "published": dt, "source": source})
+    return out
+
+
+def has_word(low: str, word: str) -> bool:
+    """짧은 영문 브랜드(cu·kt·cgv)는 단어 경계로만 잡는다('custom' 오검출 방지)."""
+    if re.fullmatch(r"[a-z0-9]{1,4}", word):
+        return re.search(rf"(?<![a-z0-9]){re.escape(word)}(?![a-z0-9])", low) is not None
+    return word in low
+
+
+def classify(title: str, hint: str | None) -> str:
+    low = title.lower()
+    hits: dict[str, int] = {}
+    for word, cat in BRANDS:
+        if has_word(low, word):
+            hits[cat] = hits.get(cat, 0) + 1
+    if not hits:
+        return hint or "life"
+    best = max(hits.values())
+    tied = [c for c, n in hits.items() if n == best]
+    if hint and hint in tied:
+        return hint
+    for key, _ in CATS:  # 카테고리 순서대로 첫 번째
+        if key in tied:
+            return key
+    return tied[0]
+
+
+def brand_of(title: str) -> str:
+    low = title.lower()
+    for word, _ in BRANDS:
+        if len(word) >= 3 and has_word(low, word):
+            return word
+    return ""
+
+
+BAD_HOST = ("sortiraparis", "vietnam.vn", "unite.ai", "brunch.co.kr",
+            "jumpball", "games.gg", "theleader.co.kr", "wowtoday.co.kr",
+            ".com.br", ".vn/", ".ru/", "casino", "slot")
+
+
+def benefit_score(title: str) -> int:
+    low = title.lower()
+    return sum(w for pat, w in SCORE if re.search(pat, low, re.I))
+
+
+def keep(title: str, source: str) -> bool:
+    low = title.lower()
+    src = (source or "").lower()
+    if any(b in low for b in BLOCK):
+        return False
+    if " vs " in f" {low} ":
+        return False
+    if any(b in src for b in BAD_SOURCE):
+        return False
+    if len(title) < 12:
+        return False
+    return benefit_score(title) >= MIN_SCORE
+
+
+STOP = {"오늘", "관련", "진행", "개최", "위한", "대한", "통해", "까지", "부터",
+        "단독", "종합", "속보", "영상", "포토", "뉴스", "기자", "우리", "이번",
+        "내년", "올해", "연말", "모두", "이벤트", "혜택", "신규", "최대"}
+
+
+JOSA = ("에서는", "에서도", "에게는", "으로는", "이라고", "라는", "이라는", "에서",
+        "에게", "으로", "부터", "까지", "보다", "처럼", "라고", "들이", "들은",
+        "을", "를", "이", "가", "은", "는", "의", "에", "도", "만", "와", "과",
+        "로", "며", "고", "면", "야", "요")
+
+
+def stem(w: str) -> str:
+    for j in JOSA:
+        if w.endswith(j) and len(w) - len(j) >= 2:
+            return w[: -len(j)]
+    return w
+
+
+def tokens(title: str) -> set[str]:
+    out = set()
+    for w in re.split(r"[\s\[\]()'\"·,~…\-–—|]+|(?<=\d)(?=[가-힣])", title.lower()):
+        w = re.sub(r"[^0-9a-z가-힣%]", "", w)
+        if len(w) >= 2 and not w.isdigit():
+            w = stem(w)
+            if w not in STOP and len(w) >= 2:
+                out.add(w)
+    return out
+
+
+def is_dup(a: set[str], b: set[str]) -> bool:
+    """같은 사건을 여러 매체가 쓴 기사(제목만 다른 경우)를 같은 것으로 본다."""
+    if not a or not b:
+        return False
+    inter = len(a & b)
+    short = min(len(a), len(b))
+    if inter >= 3 and inter / short >= 0.55:
+        return True
+    # '위키트리, 리워드 오픈'처럼 짧은 제목은 두 단어만 겹쳐도 같은 기사로 본다
+    return inter >= 2 and short <= 4
+
+
+def dedupe(items: list[dict]) -> list[dict]:
+    kept: list[dict] = []
+    seen_links: set[str] = set()
+    for it in items:
+        key = it["link"].split("?")[0]
+        if key in seen_links:
+            continue
+        n = norm(it["title"])[:70]
+        tk = tokens(it["title"])
+        dup = False
+        for k in kept:
+            if is_dup(tk, k["_tk"]) or difflib.SequenceMatcher(None, n, k["_n"]).ratio() > 0.86:
+                dup = True
+                break
+        if dup:
+            continue
+        it["_n"] = n
+        it["_tk"] = tk
+        seen_links.add(key)
+        kept.append(it)
+    return kept
+
+
+def load_cache() -> dict:
+    try:
+        return json.loads(URL_CACHE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def save_cache(cache: dict) -> None:
+    try:
+        URL_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0),
+                             encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def decode_links(items: list[dict], enabled: bool = True) -> None:
+    """Google 뉴스 링크를 원문 언론사 주소로 바꾼다. 실패하면 그대로 둔다."""
+    cache = load_cache()
+    if not enabled:
+        for it in items:
+            it["url"] = cache.get(it["link"], {}).get("url") or it["link"]
+        return
+    try:
+        from googlenewsdecoder import gnewsdecoder  # type: ignore
+    except Exception:  # noqa: BLE001
+        print("  · googlenewsdecoder 없음 → Google 뉴스 링크로 둡니다")
+        for it in items:
+            it["url"] = cache.get(it["link"], {}).get("url") or it["link"]
+        return
+
+    fails = 0
+    for it in items:
+        hit = cache.get(it["link"])
+        if hit and hit.get("url"):
+            it["url"] = hit["url"]
+            continue
+        if fails >= 8:
+            it["url"] = it["link"]
+            continue
+        try:
+            res = gnewsdecoder(it["link"])
+            url = (res or {}).get("decoded_url") if isinstance(res, dict) else None
+            if url and url.startswith("http"):
+                it["url"] = url
+                cache[it["link"]] = {"url": url, "at": datetime.now(KST).isoformat(timespec="minutes")}
+                fails = 0
+            else:
+                it["url"] = it["link"]
+                fails += 1
+        except Exception:  # noqa: BLE001
+            it["url"] = it["link"]
+            fails += 1
+        time.sleep(0.15)
+    save_cache(cache)
+
+
+# ── 렌더 ────────────────────────────────────────────────────────────
+def render(items: list[dict], meta: dict) -> str:
+    counts = {"all": len(items)}
+    for it in items:
+        counts[it["cat"]] = counts.get(it["cat"], 0) + 1
+    chips = [f'<button type="button" class="chip on" data-c="all" aria-pressed="true">전체 <b>{len(items)}</b></button>']
+    for key, label in CATS:
+        n = counts.get(key, 0)
+        if not n:
+            continue
+        chips.append(f'<button type="button" class="chip" data-c="{key}" aria-pressed="false">'
+                     f'{label} <b>{n}</b></button>')
+
+    lis = []
+    for it in items:
+        dt = it["published"]
+        lis.append(
+            f'<li class="lv" data-c="{it["cat"]}">'
+            f'<a href="{escape(it["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="lv-t">{escape(it["title"])}</span>'
+            f'<span class="lv-m"><span class="lv-b">{CAT_LABEL[it["cat"]]}</span>'
+            f'<span class="lv-src">{escape(it["source"] or "원문")}</span>'
+            f'<time datetime="{dt.isoformat(timespec="minutes")}" title="{fmt_when(dt)}">'
+            f'{ago_text(dt, meta["now"])}</time></span>'
+            f'</a></li>')
+
+    stamp = fmt_when(meta["now"])
+    return "\n".join([
+        START,
+        f'<div class="lv-chips chips" id="liveChips" role="group" aria-label="분야별로 걸러 보기">'
+        + "".join(chips) + "</div>",
+        f'<ul class="lv-list" id="liveList">{"".join(lis)}</ul>',
+        f'<p class="lv-empty" id="liveEmpty" hidden>이 분야에 새로 올라온 소식이 없습니다. 다른 칸을 눌러 보세요.</p>',
+        f'<button type="button" class="lv-more" id="liveMore" data-fold="{FOLD}">'
+        f'나머지 {max(len(items) - FOLD, 0)}건 더 보기</button>',
+        f'<p class="lv-meta" id="liveMeta">📡 {stamp} 자동 수집 · {len(items)}건 · '
+        f'키워드 {meta["queries"]}개 · 원문 링크는 기사·이벤트 페이지로 바로 갑니다</p>',
+        END,
+    ])
+
+
+def write_data(items: list[dict], meta: dict) -> None:
+    payload = {
+        "updated_at": meta["now"].isoformat(timespec="minutes"),
+        "count": len(items),
+        "queries": meta["queries"],
+        "items": [{
+            "title": it["title"],
+            "url": it["url"],
+            "source": it["source"],
+            "category": it["cat"],
+            "published": it["published"].isoformat(timespec="minutes"),
+        } for it in items],
+    }
+    body = ("/* 자동 생성 — deals-collector/fetch_free_coupons.py "
+            f"({meta['now'].strftime('%Y-%m-%d %H:%M')} KST) */\n"
+            "window.GGUL_FREE_COUPONS = "
+            + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n")
+    DATA_JS.parent.mkdir(parents=True, exist_ok=True)
+    DATA_JS.write_text(body, encoding="utf-8")
+
+
+def inject(block: str, dry: bool) -> bool:
+    if not PAGE.exists():
+        print(f"  ! 페이지 없음: {PAGE}")
+        return False
+    page = PAGE.read_text(encoding="utf-8")
+    i, j = page.find(START), page.find(END)
+    if i < 0 or j < i:
+        print("  ! FREE-COUPONS 마커를 찾지 못했습니다 (페이지에 마커가 있어야 합니다)")
+        return False
+    new = page[:i] + block + page[j + len(END):]
+    if new == page:
+        return False
+    if not dry:
+        PAGE.write_text(new, encoding="utf-8")
+    return True
+
+
+# ── 본체 ────────────────────────────────────────────────────────────
+def collect(days: int = 7, limit: int = 45, decode: bool = True,
+            per_cat: int = 8, per_brand: int = 2, max_decode: int = 70) -> tuple[list[dict], dict]:
+    now = datetime.now(KST)
+    raw: list[dict] = []
+    ok_queries = 0
+    for q, hint in QUERIES:
+        try:
+            got = rss_items(q, days)
+        except Exception as e:  # noqa: BLE001
+            print(f"  · '{q}' 실패: {str(e)[:90]}")
+            continue
+        ok_queries += 1
+        for it in got:
+            if it["published"] > now + timedelta(hours=6):
+                continue
+            if now - it["published"] > timedelta(days=days):
+                continue
+            title = strip_source(it["title"], it["source"])
+            if not keep(title, it["source"]):
+                continue
+            raw.append({
+                "title": title,
+                "link": it["link"],
+                "source": it["source"],
+                "published": it["published"],
+                "cat": classify(title, hint),
+            })
+        time.sleep(0.6)
+
+    items = dedupe(raw)
+    items.sort(key=lambda x: x["published"], reverse=True)
+
+    def draw(pool: list[dict], cat_cap: int, brand_cap: int, max_n: int) -> list[dict]:
+        out: list[dict] = []
+        cat_n: dict[str, int] = {}
+        brand_n: dict[str, int] = {}
+        for it in pool:
+            b = brand_of(it["title"])
+            if cat_n.get(it["cat"], 0) >= cat_cap:
+                continue
+            if b and brand_n.get(b, 0) >= brand_cap:
+                continue
+            out.append(it)
+            cat_n[it["cat"]] = cat_n.get(it["cat"], 0) + 1
+            if b:
+                brand_n[b] = brand_n.get(b, 0) + 1
+            if len(out) >= max_n:
+                break
+        return out
+
+    # 1차로 넉넉히 고른 뒤 원문 주소를 풀고, 쓸 수 없는 매체를 걷어내고, 다시 고른다
+    cand = draw(items, per_cat + 2, per_brand + 1, max_decode)
+    decode_links(cand, enabled=decode)
+    cand = [it for it in cand
+            if not any(h in (it.get("url") or "").lower() for h in BAD_HOST)]
+    picked = draw(cand, per_cat, per_brand, limit)
+
+    meta = {"now": now, "queries": ok_queries, "raw": len(raw), "deduped": len(items)}
+    return picked, meta
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--days", type=int, default=7)
+    ap.add_argument("--limit", type=int, default=45)
+    ap.add_argument("--per-cat", type=int, default=8)
+    ap.add_argument("--per-brand", type=int, default=2)
+    ap.add_argument("--max-decode", type=int, default=70)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-decode", action="store_true")
+    ap.add_argument("--show", type=int, default=0, help="수집 결과를 N건까지 출력")
+    args = ap.parse_args()
+
+    print(f"무료쿠폰 수집 시작 · {datetime.now(KST):%Y-%m-%d %H:%M} KST · 키워드 {len(QUERIES)}개"
+          + (" (미리보기)" if args.dry_run else ""))
+    items, meta = collect(days=args.days, limit=args.limit,
+                          decode=not args.no_decode,
+                          per_cat=args.per_cat, per_brand=args.per_brand,
+                          max_decode=args.max_decode)
+    print(f"  · 원본 {meta['raw']}건 → 중복 제거 {meta['deduped']}건 → 담기 {len(items)}건"
+          f" (성공 키워드 {meta['queries']}/{len(QUERIES)})")
+
+    if args.show:
+        for it in items[: args.show]:
+            print(f"   [{it['cat']}] {it['published']:%m/%d %H:%M} {it['title'][:70]}")
+            print(f"        {it['url'][:110]}")
+
+    if len(items) < 8:
+        print("  ! 담을 게 8건 미만입니다. 화면을 그대로 두고 끝냅니다(어제 화면 유지).")
+        return 2
+
+    block = render(items, meta)
+    changed = inject(block, args.dry_run)
+    if not args.dry_run:
+        write_data(items, meta)
+        print(f"  · {DATA_JS.relative_to(ROOT)} 저장")
+        print(f"  · {PAGE.relative_to(ROOT)} {'갱신' if changed else '변경 없음'}")
+    else:
+        print("  · 미리보기 — 파일은 건드리지 않았습니다")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

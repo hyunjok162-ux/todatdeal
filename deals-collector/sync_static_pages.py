@@ -890,7 +890,7 @@ def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
     path = ROOT / "sitemap.xml"
     before = path.read_text(encoding="utf-8")
     urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/", "https://gguldeal.kr/plus/anju/",
-            "https://gguldeal.kr/plus/weather-outfit/"}
+            "https://gguldeal.kr/plus/weather-outfit/", "https://gguldeal.kr/plus/free-deals/"}
     urls |= {f"https://gguldeal.kr/{BRAND_PATH[c]}/{promo_path(p)}/" for c in BRAND_ORDER for p in PROMOS}
     urls |= {f"https://gguldeal.kr/item/{c[0]}/" for c in ITEM_CATS}
     changed = 0
@@ -1530,6 +1530,31 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
     return logs
 
 
+def sync_free_coupons(dry: bool) -> list[str]:
+    """plus/free-deals/ 실시간 무료쿠폰 블록을 새로 긁어 다시 그린다.
+
+    네트워크가 막히거나 새 소식이 너무 적으면 어제 화면을 그대로 둔다.
+    (수집기 본체는 deals-collector/fetch_free_coupons.py)
+    """
+    if dry:
+        return ["plus/free-deals/: 미리보기라 무료쿠폰 수집은 건너뜀"]
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import fetch_free_coupons as ffc  # noqa: PLC0415
+    except Exception as e:  # noqa: BLE001
+        return [f"plus/free-deals/: 수집기 불러오기 실패({type(e).__name__}) — 어제 화면 유지"]
+    try:
+        items, meta = ffc.collect(days=7, limit=45, decode=True)
+        if len(items) < 8:
+            return [f"plus/free-deals/: 새 소식 {len(items)}건뿐 — 어제 화면 유지"]
+        changed = ffc.inject(ffc.render(items, meta), dry=False)
+        ffc.write_data(items, meta)
+        return [f"plus/free-deals/: 실시간 무료쿠폰 {len(items)}건 · "
+                f"{meta['now']:%m/%d %H:%M} 기준" + (" — 갱신" if changed else " — 변경 없음")]
+    except Exception as e:  # noqa: BLE001
+        return [f"plus/free-deals/: 무료쿠폰 수집 실패({type(e).__name__}) — 어제 화면 유지"]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deals", default=str(ROOT / "deals.json"))
@@ -1545,6 +1570,7 @@ def main() -> int:
     logs += sync_new(deals, args.dry_run)
     logs += sync_night(deals, args.dry_run)
     logs += sync_item_pages(deals, args.dry_run)
+    logs += sync_free_coupons(args.dry_run)
     logs += sync_anju(deals, args.dry_run)
     logs += sync_weather_outfit(deals, args.dry_run)
     logs += sync_sitemap_daily(deals, args.dry_run)
