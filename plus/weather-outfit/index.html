@@ -221,7 +221,7 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"기온별 옷차림은 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"기온을 4°C 이하부터 28°C 이상까지 여덟 구간으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 하루 평균이 아니라 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었습니다. 같은 기온이라도 바람·습도·실내 난방에 따라 다르게 느껴지니 체감온도를 참고하세요."}},
+{"@type":"Question","name":"기온별 옷차림은 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"기온을 -5°C 이하부터 31°C 이상까지 열두 구간으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 하루 평균이 아니라 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었습니다. 같은 기온이라도 바람·습도·실내 난방에 따라 다르게 느껴지니 체감온도를 참고하세요."}},
 {"@type":"Question","name":"날씨 정보는 어디서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"키 없이 쓸 수 있는 공개 날씨 API인 Open-Meteo에서 기온·체감온도·습도·강수확률·최저·최고 기온을 바로 받아 옵니다. 미세먼지는 같은 곳의 대기질 자료(CAMS)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요."}},
 {"@type":"Question","name":"도시 목록에 우리 동네가 없어요.","acceptedAnswer":{"@type":"Answer","text":"서울·성남·분당·부산·인천·대구·대전·광주·제주 여덟 곳은 버튼으로 바로 볼 수 있고, 목록에 없는 곳은 '현재 위치로 보기'를 눌러 지금 있는 곳의 날씨를 받아 오면 됩니다. 브라우저 위치 권한을 허용해야 하며, 권한을 거부했거나 위치를 못 받으면 가까운 도시 버튼을 눌러 주세요."}},
 {"@type":"Question","name":"날씨를 불러오지 못하면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"전파가 약하거나 광고 차단 앱이 요청을 막으면 날씨가 비어 있을 수 있습니다. 그때는 아래 '기온으로 직접 보기' 슬라이더를 움직여 지금 기온을 맞추면 같은 옷차림 안내가 바로 나옵니다. 12단계 표와 편의점 1+1 목록은 날씨와 상관없이 그대로 볼 수 있습니다."}},
@@ -317,7 +317,7 @@
   <!-- ── 기온별 옷차림 12단계 ─────────────────────── -->
   <section class="card">
     <h2><span class="num">🧥</span>기온별 옷차림 12단계</h2>
-    <p class="p-sub">기온만 보고 고를 수 있게 여덟 구간으로 나눴습니다. 준비물까지 같이 챙기세요.</p>
+    <p class="p-sub">기온만 보고 고를 수 있게 열두 구간으로 나눴습니다. 줄을 누르면 그 기온의 착장 사진으로 바로 넘어갑니다.</p>
     <ul class="bands" id="wxTable">
           <li data-band="31" data-t="33"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t31.jpg" alt="31°C 이상 옷차림 예시 — 크림 반팔 니트 폴로에 라이트 그레이 와이드 슬랙스" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>31°C 이상</b><small>폭염</small></span><span class="bn">민소매·린넨 반팔·린넨 반바지</span><span class="nd"><em>준비물</em> 선크림·모자·생수·쿨링타월</span></span></li>
           <li data-band="28" data-t="29"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t28.jpg" alt="28~30°C 옷차림 예시 — 화이트 민소매 블라우스에 차콜 와이드 슬랙스" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>28~30°C</b><small>한여름</small></span><span class="bn">민소매·반팔·린넨 팬츠</span><span class="nd"><em>준비물</em> 선크림·모자·휴대선풍기·생수</span></span></li>
@@ -369,7 +369,7 @@
     <h2><span class="num">❓</span>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>기온별 옷차림은 어떤 기준인가요?</summary>
-      <div class="ans">기온을 <b>4°C 이하부터 28°C 이상까지 여덟 구간</b>으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었어요. 같은 기온이라도 <b>바람·습도·실내 난방</b>에 따라 다르게 느껴지니 체감온도를 참고하세요.</div>
+      <div class="ans">기온을 <b>-5°C 이하부터 31°C 이상까지 열두 구간</b>으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었어요. 같은 기온이라도 <b>바람·습도·실내 난방</b>에 따라 다르게 느껴지니 체감온도를 참고하세요.</div>
     </details>
     <details class="faq">
       <summary>날씨 정보는 어디서 가져오나요?</summary>
@@ -678,9 +678,9 @@
         tip: '셔츠 원피스는 허리끈을 묶어야 부해 보이지 않아요.' }
     },
     '28': {
-      office: { cap: '화이트 민소매 블라우스 + 차콜 슬랙스',
-        alt: '한여름 오피스룩 — 화이트 민소매 블라우스에 차콜 그레이 와이드 슬랙스, 블랙 슬링백 플랫, 블랙 토트백',
-        outer: '없음', top: '화이트 민소매 블라우스', bottom: '차콜 그레이 와이드 슬랙스',
+      office: { cap: '화이트 민소매 블라우스 + 그레이 슬랙스',
+        alt: '한여름 오피스룩 — 화이트 민소매 블라우스에 그레이 와이드 슬랙스, 블랙 슬링백 플랫, 블랙 토트백',
+        outer: '없음', top: '화이트 민소매 블라우스', bottom: '그레이 와이드 슬랙스',
         shoes: '블랙 슬링백 플랫', acc: '블랙 레더 토트백',
         tip: '민소매는 어깨가 덮이는 넓은 끈으로. 실내 냉방엔 얇은 가디건을 두르세요.' },
       casual: { cap: '크림 린넨 민소매 + 베이지 린넨 팬츠 + 브라운 샌들',
