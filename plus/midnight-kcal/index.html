@@ -129,6 +129,7 @@
     box-shadow: 0 8px 24px rgba(120, 50, 15, .28); font-size: 12.3px; font-weight: 900; letter-spacing: -0.3px;
   }
   .fbar.on { display: flex; }
+  body.fbar-on { padding-bottom: 78px; }
   .fbar .t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .fbar .t b { font-size: 15px; font-variant-numeric: tabular-nums; }
   .fbar button {
@@ -623,6 +624,7 @@
     const sel = FOODS.filter((f) => picked[f.id]);
     if (!sel.length) {
       barEl.classList.remove('on');
+      document.body.classList.remove('fbar-on');
       resEl.innerHTML = '<div class="tot"><b>0</b><span>kcal</span></div>'
         + '<div class="bowl">위에서 먹을 것을 눌러 보세요. 여러 개를 고르면 합계로 계산합니다.</div>'
         + '<div class="ex">'
@@ -652,6 +654,7 @@
       + '<div class="warn ' + cls + '">' + msg + '</div>'
       + '<button class="clear" type="button" id="fClear">선택 지우기</button>';
     barEl.classList.add('on');
+    document.body.classList.add('fbar-on');
     barTxtEl.innerHTML = sel.length + '가지 · <b>' + num(total) + 'kcal</b> · 🚶 ' + hm(mw);
   }
 
