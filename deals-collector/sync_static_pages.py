@@ -384,7 +384,7 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
         out.append(b)
         if loc == "https://gguldeal.kr/compare/":
             out.extend(new_detail)
-    new_sm = sm_before[:sm_before.find("  <url>")] + "".join(out)
+    new_sm = _close_sitemap(sm_before[:sm_before.find("  <url>")] + "".join(out))
     old_detail = sum(1 for b in blocks if re.match(r"https://gguldeal\.kr/compare/.+/$",
                                                    re.search(r"<loc>([^<]+)</loc>", b).group(1)))
     if new_sm.count("  <url>") != len(blocks) - old_detail + len(new_detail):
@@ -416,6 +416,16 @@ def _apply(path: Path, before: str, s: str, dry: bool, logs: list[str], label: s
         if not dry:
             path.write_text(s, encoding="utf-8")
         logs.append(label)
+
+
+def _close_sitemap(s: str) -> str:
+    """사이트맵 끝에 </urlset> 닫는 태그가 없으면 붙인다.
+
+    url 블록만 다시 이어붙이면 파일 끝(닫는 태그)이 잘려 XML 구문 오류가 난다.
+    """
+    if s.rstrip().endswith("</urlset>"):
+        return s
+    return s.rstrip("\n") + "\n</urlset>\n"
 
 
 def _sub1(s: str, pattern: str, repl: str, what: str) -> str:
@@ -890,7 +900,7 @@ def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
             block = new
         out.append(block)
     head = before[:before.find("  <url>")]
-    s = head + "".join(out)
+    s = _close_sitemap(head + "".join(out))
     if s.count("  <url>") != before.count("  <url>"):
         sys.exit("sitemap.xml 일일 페이지 lastmod 갱신에 실패했습니다 — 항목 수가 맞지 않습니다.")
     logs = []
