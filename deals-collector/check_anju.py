@@ -98,7 +98,12 @@ def main() -> int:
     for r in results:
         if not (3 <= len(r["sets"]) <= 5):
             problems.append(f'{r["d"]}/{r["b"]}/mood{r["m"]}: 세트 {len(r["sets"])}개 (3~5개여야 함)')
+        seen_draw = set()
         for s in r["sets"]:
+            draw_sig = "|".join(sorted(x["n"] for x in s["items"]))
+            if draw_sig in seen_draw:
+                problems.append(f'{r["d"]}/{r["b"]}/mood{r["m"]}: 같은 세트가 두 번 나옴')
+            seen_draw.add(draw_sig)
             if r["b"] != "all" and s["brand"] != r["b"]:
                 problems.append(f'{r["d"]}/{r["b"]}/mood{r["m"]}: 다른 편의점 상품({s["brand"]})')
             if len({x["b"] for x in s["items"]}) != 1:
