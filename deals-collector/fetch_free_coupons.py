@@ -542,14 +542,13 @@ def render(items: list[dict], meta: dict) -> str:
             f'<li class="lv" data-c="{it["cat"]}">'
             f'<div class="lv-card">'
             f'<a class="lv-main" href="{escape(it["coupon_url"], quote=True)}" '
-            f'target="_blank" rel="noopener noreferrer">'
-            f'<span class="lv-t">{escape(it["title"])}</span>'
-            f'<span class="lv-go">쿠폰 받으러 가기 ↗</span></a>'
-            f'<span class="lv-m"><span class="lv-b">{CAT_LABEL[it["cat"]]}</span>'
+            f'target="_blank" rel="noopener noreferrer"><span class="lv-t">{escape(it["title"])}</span></a>'
+            f'<div class="lv-m"><a class="lv-go" href="{escape(it["coupon_url"], quote=True)}" '
+            f'target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a>'
             f'<span class="lv-src">{escape(it["coupon_label"] or it["source"] or "공식")}</span>'
             f'<time datetime="{dt.isoformat(timespec="minutes")}" title="{fmt_when(dt)}">'
             f'{ago_text(dt, meta["now"])}</time>'
-            f'{news}</span>'
+            f'{news}</div>'
             f'</div></li>')
 
     stamp = fmt_when(meta["now"])
