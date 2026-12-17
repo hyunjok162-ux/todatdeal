@@ -148,7 +148,7 @@
 {"@type":"Question","name":"한 세트에 편의점이 섞여 있는데 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"상품마다 그 상품이 행사 중인 편의점 배지(CU·GS25·세븐일레븐·이마트24)를 붙였습니다. 편의점을 가리지 않고 오늘 값이 좋은 상품부터 골랐기 때문에 한 세트에 두세 곳 상품이 섞일 수 있습니다. 한 곳에서만 사고 싶다면 같은 배지 상품끼리 모아 사거나 쿠팡이츠 배달·쿠팡 주문을 쓰면 됩니다."}},
 {"@type":"Question","name":"매장에 그 상품이 없으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"행사 목록은 본사 공개 자료 기준이라 매장 재고와 다를 수 있습니다. 상품명을 복사해 우리동네GS·포켓CU·세븐일레븐·이마트24 공식 앱에서 검색하면 가까운 매장 재고를 확인할 수 있습니다."}},
 {"@type":"Question","name":"술 종류별로 어떤 안주가 잘 맞나요?","acceptedAnswer":{"@type":"Answer","text":"맥주에는 육포·오징어·먹태·나초·감자칩·후랑크 같은 짭짤한 안주, 하이볼에는 치즈·크래커·살라미·견과와 토닉·탄산수, 소주에는 곱창·막창·닭발·어묵·국물·라면과 숙취해소, 막걸리에는 두부·김치·전·어묵과 사이다, 와인에는 치즈·크래커·살라미·초콜릿·견과와 탄산수가 잘 맞습니다."}},
-{"@type":"Question","name":"편의점에 가지 않고 배달로 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"각 세트 아래 '쿠팡이츠 배달' 버튼은 쿠팡이츠 편의점 배달을, '쿠팡에서 주문' 버튼은 그 세트 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다."}}
+{"@type":"Question","name":"편의점에 가지 않고 배달로 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"각 세트 아래 '쿠팡이츠 배달' 버튼은 쿠팡이츠 편의점 배달을, '쿠팡에서 주문' 버튼은 그 세트 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. 안드로이드 폰에서는 설치된 쿠팡이츠 앱이 바로 열리고, PC에서는 쿠팡이츠 웹사이트가 새 탭으로 열립니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다."}}
 ]}
 </script>
 </head>
@@ -245,7 +245,7 @@
     </details>
     <details class="faq">
       <summary>편의점에 가지 않고 배달로 받을 수 있나요?</summary>
-      <div class="ans">네. 각 세트 아래 <b>🛵 쿠팡이츠 배달</b>은 쿠팡이츠 편의점 배달을, <b>🛒 쿠팡에서 주문</b>은 그 세트의 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다.</div>
+      <div class="ans">네. 각 세트 아래 <b>🛵 쿠팡이츠 배달</b>은 쿠팡이츠 편의점 배달을, <b>🛒 쿠팡에서 주문</b>은 그 세트의 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. <b>안드로이드 폰에서는 설치된 쿠팡이츠 앱이 바로 열리고</b>, PC에서는 쿠팡이츠 웹사이트가 새 탭으로 열립니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다.</div>
     </details>
     <details class="faq">
       <summary>매장에 그 상품이 없으면 어떻게 하나요?</summary>
@@ -316,6 +316,48 @@
   const SITE = 'https://gguldeal.kr/plus/anju/';
   const CE = 'https://www.coupangeats.com/';
   const CP = 'https://www.coupang.com/np/search?q=';
+
+  /* 🛵 쿠팡이츠 — Android 는 설치된 앱(com.coupang.mobile.eats)을 바로 열고, PC·아이폰은 웹을 새 탭으로 */
+  const IS_ANDROID = /Android/i.test(navigator.userAgent || '');
+  const EATS_APP = 'intent://#Intent;package=com.coupang.mobile.eats;S.browser_fallback_url=https%3A%2F%2Fwww.coupangeats.com%2F;end';
+
+  function eatsHref(a) {
+    if (!a || !a.setAttribute) return;
+    if (IS_ANDROID) {
+      a.setAttribute('href', EATS_APP);
+      a.removeAttribute('target');            // intent 로 넘어가므로 새 탭에 빈 창을 남기지 않는다
+      a.removeAttribute('rel');
+    } else if (a.getAttribute('href') !== CE) {
+      a.setAttribute('href', CE);
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer');
+    }
+  }
+  // 화면에 이미 그려진 카드(정적 '오늘의 추천 조합')와 새로 뽑은 카드의 쿠팡이츠 링크를 한 번에 맞춘다
+  function eatsLinks(root) {
+    if (!root || !root.querySelectorAll) return;
+    const list = root.querySelectorAll('a.cpe');
+    for (let i = 0; i < list.length; i++) eatsHref(list[i]);
+  }
+  let eatsTimer = null;
+  function openEatsApp() {
+    clearTimeout(eatsTimer);
+    eatsTimer = setTimeout(function () {
+      // intent 를 처리하지 못하는 브라우저(일부 인앱 웹뷰)는 웹 페이지로 넘긴다.
+      // 앱이 열려 화면이 가려졌으면 넘어가지 않는다.
+      if (document.visibilityState === 'hidden') return;
+      window.location.href = CE;
+    }, 1200);
+    try { window.location.href = EATS_APP; } catch (e) { window.location.href = CE; }
+  }
+  function eatsClick(ev) {
+    if (!IS_ANDROID) return;                  // PC·아이폰은 링크 그대로 새 탭에서 웹 열기
+    const t = ev.target;
+    const a = t && t.closest ? t.closest('a.cpe') : null;
+    if (!a) return;
+    ev.preventDefault();
+    openEatsApp();
+  }
 
   const MOODS = [
     { tag: '혼술', side: 1, main: 1, mainLo: 1400, mainHi: 5200, lo: 4500, hi: 7900 },
@@ -486,6 +528,7 @@
     sumEl.innerHTML = DR[state.drink].e + ' <b>' + DR[state.drink].n + '</b> · ' + mood.tag +
       ' 조합 <b>' + state.sets.length + '</b>세트 — 편의점 4사 행사 상품 전체에서 골랐어요. 상품마다 어느 편의점 행사인지 배지로 표시했어요.';
     setsEl.innerHTML = state.sets.map(cardHTML).join('');
+    eatsLinks(setsEl);
   }
 
   /* 토스트 */
@@ -517,6 +560,8 @@
       return ok;
     } catch (e) { return false; }
   }
+
+  setsEl.addEventListener('click', eatsClick);
 
   setsEl.addEventListener('click', (ev) => {
     const c = ev.target.closest('[data-copy]');
@@ -558,7 +603,15 @@
   });
 
   // 화면에는 영향이 없는 점검용 손잡이 — 배포 전 조합 검사(deals-collector/check_anju.py)가 쓴다
-  window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS, ord: ordOf };
+  window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS, ord: ordOf,
+    eatsLinks: eatsLinks, eatsApp: EATS_APP, isAndroid: IS_ANDROID };
+
+  // 정적 HTML 로 미리 그려 둔 '오늘의 추천 조합' 카드의 쿠팡이츠 버튼도 같은 규칙으로
+  const picksEl = document.getElementById('anjuPicks');
+  if (picksEl) {
+    eatsLinks(picksEl);
+    picksEl.addEventListener('click', eatsClick);
+  }
 
   render();
 })();
