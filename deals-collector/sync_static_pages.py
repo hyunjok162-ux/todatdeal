@@ -1261,6 +1261,80 @@ def sync_anju(deals: dict, dry: bool) -> list[str]:
     return logs
 
 
+# ── 11. 대형마트 주간 전단 (/plus/mart-flyers/) · 오늘 밤 TV (/plus/tonight-tv/)
+#
+#   전단은 매주 목요일에 바뀐다. 페이지 안의 '이번 주 전단 기간'(MART_WEEK)과
+#   '다음 전단 안내'(MART_META)를 그 주 목~수 기준으로 다시 써서, 손대지 않아도
+#   날짜가 실제 주간과 어긋나지 않게 한다. 오늘 밤 TV 편성은 주말 단위 고정 자료라
+#   건드리지 않고, 두 페이지의 sitemap lastmod 만 오늘로 맞춘다.
+
+def _kst_today():
+    from datetime import datetime, timedelta, timezone
+    return (datetime.now(timezone.utc) + timedelta(hours=9)).date()
+
+
+# 이 페이지 전단 목록의 기준일(마지막 전단 발급일). 전단을 새로 받아 목록을 고칠 때 같이 바꿔 준다.
+MART_FLYER_ANCHOR = "2026-12-17"
+
+
+def sync_mart_flyers(deals: dict, dry: bool) -> list[str]:
+    from datetime import date, timedelta
+
+    logs: list[str] = []
+    page = ROOT / "plus" / "mart-flyers" / "index.html"
+    today = _kst_today()
+    # 전단은 목요일(weekday 3)에 갱신 — 기준일이 속한 목~수 주간을 페이지에 적는다
+    anchor = date.fromisoformat(MART_FLYER_ANCHOR)
+    start = anchor - timedelta(days=(anchor.weekday() - 3) % 7)
+    end = start + timedelta(days=6)
+    nxt = start + timedelta(days=7)
+    fresh = today <= end
+    wd = "월화수목금토일"
+
+    def fmt(d) -> str:
+        return f"{d.month}월 {d.day}일({wd[d.weekday()]})"
+
+    if page.exists():
+        before = page.read_text(encoding="utf-8")
+        tail = "" if fresh else (
+            f' <b>· {fmt(nxt)} 새 전단이 나왔습니다 — 아래 목록은 지난 주 기준이니 위 공식 전단에서 확인하세요</b>')
+        week = (f'<span class="ago" data-ago="{anchor.isoformat()}"></span> 확인 · '
+                f"이번 주 전단 {fmt(start)} ~ {fmt(end)}{tail}")
+        meta = (f"전단은 보통 목요일에 바뀝니다 — 이번 주 전단은 {fmt(start)}에 나왔고, "
+                f"다음 전단은 {fmt(nxt)}입니다." if fresh else
+                f"이 목록은 {fmt(start)} 전단 기준입니다. 새 전단({fmt(nxt)})이 나왔으니 "
+                f"이번 주 값은 위 공식 전단 링크에서 확인해 주세요.")
+        s = _replace_marker(before, "MART_WEEK", week, "plus/mart-flyers 주간 표기")
+        s = _replace_marker(s, "MART_META", meta, "plus/mart-flyers 다음 전단 안내")
+        _apply(page, before, s, dry, logs,
+               f"plus/mart-flyers/: 이번 주 전단 {fmt(start)}~{fmt(end)} 표기 갱신"
+               + ("" if fresh else " (+ 새 전단 안내)"))
+
+    sm_path = ROOT / "sitemap.xml"
+    sm = sm_path.read_text(encoding="utf-8")
+    changed = False
+    for path, freq in (("mart-flyers", "weekly"), ("tonight-tv", "daily")):
+        url = f"https://gguldeal.kr/plus/{path}/"
+        block = (f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today.isoformat()}</lastmod>\n"
+                 f"    <changefreq>{freq}</changefreq>\n    <priority>0.8</priority>\n  </url>\n")
+        if url not in sm:
+            sm = sm.replace("</urlset>", block + "</urlset>")
+            changed = True
+            continue
+        i = sm.find(url)
+        j = sm.find("  </url>", i)
+        seg = sm[i:j]
+        new_seg = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today.isoformat()}</lastmod>", seg, count=1)
+        if new_seg != seg:
+            sm = sm[:i] + new_seg + sm[j:]
+            changed = True
+    if changed:
+        if not dry:
+            sm_path.write_text(sm, encoding="utf-8")
+        logs.append(f"sitemap.xml: 마트 전단·오늘 밤 TV lastmod → {today.isoformat()}")
+    return logs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deals", default=str(ROOT / "deals.json"))
@@ -1277,6 +1351,7 @@ def main() -> int:
     logs += sync_night(deals, args.dry_run)
     logs += sync_item_pages(deals, args.dry_run)
     logs += sync_anju(deals, args.dry_run)
+    logs += sync_mart_flyers(deals, args.dry_run)
     logs += sync_sitemap_daily(deals, args.dry_run)
     tag = "[미리보기] " if args.dry_run else ""
     print(f'{tag}deals.json {deals["date"]} 기준 · 편의점 {len(deals["items"]):,}개')
