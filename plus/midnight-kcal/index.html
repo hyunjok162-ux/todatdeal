@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<title>야식 칼로리 &amp; 0칼로리 편의점 대체템 — 운동 몇 분인지 바로 계산 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="후라이드치킨·양념치킨·떡볶이·마라탕·라면·족발·피자·맥주까지 인기 야식 18종의 칼로리와, 먹은 만큼 걷기·달리기·스쿼트로 몇 분을 움직여야 하는지 체중에 맞춰 바로 계산합니다. 오늘 편의점 1+1·2+1 행사 중 제로음료·곤약·그릭요거트·단백질·닭가슴살 대체템도 자동으로 골라 드립니다.">
+<meta name="keywords" content="야식 칼로리, 치킨 칼로리, 양념치킨 칼로리, 떡볶이 칼로리, 마라탕 칼로리, 라면 칼로리, 족발 칼로리, 피자 칼로리, 맥주 칼로리, 소주 칼로리, 야식 운동량, 걷기 칼로리 계산, 스쿼트 칼로리, 제로음료, 0칼로리 음료, 곤약젤리, 그릭요거트, 닭가슴살, 단백질바, 편의점 1+1, 저칼로리 간식, 다이어트 야식, 꿀딜">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/midnight-kcal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="야식 칼로리 &amp; 0칼로리 편의점 대체템">
+<meta property="og:description" content="야식 18종 칼로리와 걷기·달리기·스쿼트 환산 시간을 바로 계산. 오늘 1+1·2+1 행사에서 제로·곤약·단백질 대체템도 자동 추천.">
+<meta property="og:url" content="https://gguldeal.kr/plus/midnight-kcal/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%98%B4%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  /* ── 체중 입력 ───────────────────────────── */
+  .wrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .wrow label { font-size: 12px; font-weight: 900; color: var(--sub); }
+  .wrow input {
+    width: 92px; padding: 9px 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: #FFFDF9; font-family: inherit; font-size: 14px; font-weight: 900; color: var(--ink); text-align: right;
+  }
+  .wrow .unit { font-size: 12px; font-weight: 900; color: var(--sub); }
+  .wrow .hint { font-size: 11.5px; font-weight: 800; color: var(--sub); }
+
+  /* ── 필터 ────────────────────────────────── */
+  .flt { display: flex; flex-wrap: wrap; gap: 6px; }
+  .flt button {
+    padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDF9;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; color: #7A4520; cursor: pointer; letter-spacing: -0.3px;
+  }
+  .flt button small { font-size: 10.5px; font-weight: 800; color: var(--sub); margin-left: 3px; }
+  .flt button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .flt button.on small { color: #B8400F; }
+  .flt button:active { transform: scale(0.98); }
+
+  /* ── 야식 그리드 ─────────────────────────── */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .food {
+    border: 1px solid var(--line); border-radius: 14px; background: #FFFDF9; padding: 10px 10px 11px;
+    display: flex; flex-direction: column; gap: 3px; cursor: pointer; font-family: inherit; text-align: left;
+    color: inherit;
+  }
+  .food .nm { font-size: 12.3px; font-weight: 900; letter-spacing: -0.35px; line-height: 1.35; word-break: keep-all; }
+  .food .sub { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .food .kc { font-size: 15px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; margin-top: 1px; }
+  .food .kc small { font-size: 10.5px; font-weight: 900; color: var(--sub); margin-left: 2px; }
+  .food .rg { font-size: 10px; font-weight: 800; color: var(--sub); }
+  .food.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; }
+  .food.on .nm { color: #B8400F; }
+  .food:active { transform: scale(0.98); }
+
+  /* ── 결과 패널 ───────────────────────────── */
+  .res { border: 1px solid #F6D8C2; background: #FFF8F1; border-radius: 16px; padding: 12px 13px; margin-top: 11px; }
+  .res .tot { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .res .tot b { font-size: 27px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; letter-spacing: -0.8px; line-height: 1.15; }
+  .res .tot span { font-size: 12px; font-weight: 900; color: var(--sub); }
+  .res .bowl { font-size: 12.3px; font-weight: 800; color: #7A4520; margin-top: 2px; }
+  .res .bowl b { color: #B8400F; }
+  .ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+  .ex div {
+    border: 1px solid var(--line); border-radius: 12px; background: #FFFDF9; padding: 8px 6px; text-align: center;
+  }
+  .ex .ic { font-size: 16px; line-height: 1.2; }
+  .ex .lb { font-size: 10.5px; font-weight: 900; color: var(--sub); margin-top: 1px; }
+  .ex .vv { font-size: 13.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; letter-spacing: -0.3px; }
+  .res .warn { margin: 9px 0 0; padding: 8px 10px; border-radius: 11px; font-size: 11.8px; font-weight: 800; line-height: 1.6; }
+  .res .warn.s1 { background: #EFF9F1; border: 1px solid #CDEBD6; color: #17672F; }
+  .res .warn.s2 { background: #FFF6EC; border: 1px solid #F6E0C4; color: #7A4520; }
+  .res .warn.s3 { background: #FFEDEB; border: 1px solid #F8CFC9; color: #8C2A20; }
+  .res .clear {
+    margin-top: 9px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; font-family: inherit; font-size: 11.5px; font-weight: 900; color: var(--sub); cursor: pointer;
+  }
+
+  /* ── 대체템 ──────────────────────────────── */
+  .dtabs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .dtabs button {
+    padding: 7px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDF9;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; color: #7A4520; cursor: pointer; letter-spacing: -0.3px;
+  }
+  .dtabs button.on { background: #EAF4FF; border-color: #CFE6FF; color: #0B5BAF; }
+  .dlist { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  .ditem { display: flex; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 13px; background: #FFFDF9; padding: 9px 10px; }
+  .ditem .ph { position: relative; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 10px; background: #FFF4EA; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 16px; overflow: hidden; }
+  .ditem .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .ditem .bd { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+  .ditem .n { font-size: 12.4px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.35; word-break: keep-all; }
+  .ditem .m { font-size: 11px; font-weight: 800; color: var(--sub); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .ditem .m b { color: #B8400F; }
+  .bch { font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1px solid; letter-spacing: -0.2px; }
+  .bch.cu { color: #6E2C91; background: #F4ECFA; border-color: #E3D2F1; }
+  .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .bch.se { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
+  .bch.e24 { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .pg { font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1px solid; }
+  .pg.p11 { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .pg.p21 { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .ditem .eff { flex: 0 0 auto; text-align: right; font-size: 12px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .ditem .eff small { display: block; font-size: 9.5px; font-weight: 800; color: var(--sub); }
+  .dloading { text-align: center; padding: 16px 6px; font-size: 12.5px; font-weight: 800; color: var(--sub); }
+
+  .swap { display: flex; flex-direction: column; gap: 7px; }
+  .swap .row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 13px; background: #FFFDF9; padding: 9px 11px; font-size: 12.2px; font-weight: 800; color: #4A3629; line-height: 1.5; }
+  .swap .row .was { color: #8C6F60; }
+  .swap .row .arrow { flex: 0 0 auto; font-size: 12px; color: #B8400F; }
+  .swap .row .now { font-weight: 900; }
+  .swap .row .cut { margin-left: auto; flex: 0 0 auto; font-size: 12px; font-weight: 900; color: #17672F; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .src { font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+
+  @media (prefers-color-scheme: dark) {
+    .wrow input { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
+    .flt button, .dtabs button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .flt button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .dtabs button.on { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .food { background: #2A1D16; border-color: #4A3427; }
+    .food .nm { color: #FFF2E9; }
+    .food.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
+    .food.on .nm { color: #FFB68E; }
+    .res { background: #33231A; border-color: #5A3D2B; }
+    .res .bowl { color: #E2BFA8; }
+    .ex div { background: #2A1D16; border-color: #4A3427; }
+    .res .warn.s1 { background: #14291C; border-color: #275137; color: #9BE6B2; }
+    .res .warn.s2 { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .res .warn.s3 { background: #3C1B18; border-color: #5E2A24; color: #FF9C8F; }
+    .res .clear { background: #2E1F17; border-color: #4A3427; color: #C9A48F; }
+    .ditem { background: #2A1D16; border-color: #4A3427; }
+    .ditem .n { color: #FFF2E9; }
+    .ditem .ph { background: #33231A; border-color: #4A3427; }
+    .swap .row { background: #2A1D16; border-color: #4A3427; color: #EBD2C2; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"야식 칼로리 & 0칼로리 편의점 대체템","url":"https://gguldeal.kr/plus/midnight-kcal/","inLanguage":"ko","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"운동 시간은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"운동 강도를 나타내는 MET 값에 체중과 시간을 곱하는 표준 공식을 씁니다. 분당 소모 칼로리 = MET × 3.5 × 체중(kg) ÷ 200 입니다. 걷기(시속 4km)는 3.5, 달리기(시속 8km)는 8.3, 스쿼트(분당 20회)는 약 5.0을 적용했습니다. 체중을 바꾸면 같은 음식이라도 시간이 달라집니다."}},
+{"@type":"Question","name":"야식 칼로리는 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"식품의약품안전처 식품영양성분 데이터베이스와 국가표준식품성분표를 바탕으로 공개된 1인분 기준 값을 썼습니다. 같은 음식도 조리법과 양에 따라 20~30% 이상 차이가 나서, 카드마다 대표값과 범위를 함께 표시했습니다. 정확한 값은 제품 영양성분표를 보세요."}},
+{"@type":"Question","name":"제로음료는 정말 0칼로리인가요?","acceptedAnswer":{"@type":"Answer","text":"열량 표시가 0에 가깝게 나오는 것은 맞지만 완전히 0은 아닙니다. 식품 표시 기준상 100mL당 5kcal 미만이면 0으로 표시할 수 있어서, 500mL 한 병이면 10~20kcal 정도 들어 있을 수 있습니다. 당 대신 단맛료를 쓴 제품이라 물 대신 마시는 정도가 무난합니다."}},
+{"@type":"Question","name":"밤에 먹으면 살이 더 찌나요?","acceptedAnswer":{"@type":"Answer","text":"같은 칼로리라면 먹는 시각 자체가 살을 찌우는 정도는 크지 않습니다. 문제는 밤에 먹는 양이 늘고, 먹고 바로 눕는 습관입니다. 야식을 먹어야 한다면 양을 줄이고, 먹은 뒤 2~3시간은 눕지 않는 쪽이 현실적입니다."}},
+{"@type":"Question","name":"이 페이지의 편의점 대체템은 어떻게 고르나요?","acceptedAnswer":{"@type":"Answer","text":"매일 새벽 갱신되는 꿀딜 행사 목록에서 오늘 1+1·2+1 중인 상품 가운데 제로음료·탄산수·곤약젤리·단백질바·닭가슴살·그릭요거트·두부·견과 같은 대체 간식만 골라 보여 줍니다. 개당 가격이 싼 순서로 정렬하고, 1+1은 2개·2+1은 3개를 한 번에 계산해야 행사가 적용된다는 점을 함께 적었습니다."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#야식칼로리</a></p>
+  <h1 class="ptitle">야식 칼로리 &amp;<br>0칼로리 대체템</h1>
+  <p class="plead">먹을 것을 고르면 <b>칼로리</b>와 <b>걷기·달리기·스쿼트로 몇 분</b>인지 바로 나옵니다. 체중을 넣으면 내 몸 기준으로 계산돼요. 아래에서는 <b>오늘 편의점 1+1·2+1</b> 행사 중 제로·곤약·단백질 대체템을 자동으로 골라 드립니다.</p>
+  <p class="pmeta">2026-12-18 기준 · 식약처 식품영양성분 DB 기반 1인분 대표값 · 행사 목록은 매일 새벽 갱신</p>
+
+  <!-- ── 계산기 ─────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">😴</span>오늘 야식, 얼마나 될까</h2>
+    <div class="wrow" style="margin-bottom:10px;">
+      <label for="wt">내 체중</label>
+      <input type="number" id="wt" min="30" max="150" step="1" value="60" inputmode="numeric">
+      <span class="unit">kg</span>
+      <span class="hint">바꾸면 운동 시간이 다시 계산됩니다</span>
+    </div>
+    <div class="flt" id="fFlt">
+      <button type="button" data-cat="all" class="on">전체 <small>18</small></button>
+      <button type="button" data-cat="chicken">🍗 치킨</button>
+      <button type="button" data-cat="bunsik">🍜 분식·면</button>
+      <button type="button" data-cat="meat">🍕 고기·피자</button>
+      <button type="button" data-cat="drink">🍺 술</button>
+    </div>
+    <div class="grid" id="fGrid" style="margin-top:10px;"></div>
+    <div class="res" id="fRes"></div>
+  </section>
+
+  <!-- ── 바꾸면 이만큼 ───────────────────────── -->
+  <section class="card">
+    <h2><span class="num">🔄</span>같은 야식, 이렇게 바꾸면</h2>
+    <p class="plead" style="margin:0 0 9px;">맛을 완전히 포기하지 않고 <b>양이나 종류만 바꿔도</b> 이만큼 줄어듭니다. (60kg 기준, 대표값으로 계산)</p>
+    <div class="swap">
+      <div class="row"><span class="was">🍗 후라이드 한 마리</span><span class="arrow">→</span><span class="now">반 마리 + 곤약젤리</span><span class="cut">-905kcal</span></div>
+      <div class="row"><span class="was">🍺 치킨 반 마리 + 맥주 500</span><span class="arrow">→</span><span class="now">치킨 반 마리 + 제로 500</span><span class="cut">-190kcal</span></div>
+      <div class="row"><span class="was">🍜 라볶이 1인분</span><span class="arrow">→</span><span class="now">떡볶이 1인분 + 삶은 달걀</span><span class="cut">-105kcal</span></div>
+      <div class="row"><span class="was">🍕 피자 스몰 1판</span><span class="arrow">→</span><span class="now">피자 2조각</span><span class="cut">-373kcal</span></div>
+      <div class="row"><span class="was">🥣 마라탕 국물까지</span><span class="arrow">→</span><span class="now">건더기 위주 (국물·면은 남기기)</span><span class="cut">약 -390kcal</span></div>
+    </div>
+    <p class="note tip" style="margin-top:10px;">가장 큰 차이는 <b>국물·소스·튀김옷</b>에서 납니다. 마라탕 국물을 남기고, 치킨은 반으로 줄이고, 술은 제로 음료로 바꾸는 것만으로도 하루 섭취량이 크게 달라집니다.</p>
+  </section>
+
+  <!-- ── 편의점 대체템 ───────────────────────── -->
+  <section class="card">
+    <h2><span class="num">🏪</span>오늘 편의점 대체템 (1+1·2+1)</h2>
+    <p class="plead" style="margin:0 0 9px;">오늘 CU·GS25·세븐일레븐·이마트24가 <b>1+1·2+1</b>로 파는 상품 중에서 대체 간식만 골랐습니다. <b>개당 가격이 싼 순서</b>예요.</p>
+    <div class="dtabs" id="dTabs"></div>
+    <div class="dlist" id="dList"><p class="dloading">행사 목록을 불러오는 중…</p></div>
+    <p class="note" style="margin-top:10px;">개당 가격은 <b>1+1이면 정가의 절반, 2+1이면 정가의 3분의 2</b>로 계산한 값입니다. 행사는 2개·3개를 <b>한 번에 계산해야</b> 적용되고, 매장 재고는 다를 수 있어요.</p>
+  </section>
+
+  <!-- ── 기준 ───────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">📌</span>계산 기준</h2>
+    <p class="src">
+      칼로리는 식품의약품안전처 <b>식품영양성분 데이터베이스</b>와 <b>국가표준식품성분표</b>를 바탕으로 공개된 1인분 기준 값을 썼습니다. 같은 음식도 조리법·브랜드·제공량에 따라 <b>20~30% 이상</b> 차이가 나서, 카드마다 대표값과 범위를 같이 적었습니다.
+      운동 시간은 표준 MET 공식(<b>분당 kcal = MET × 3.5 × 체중 ÷ 200</b>)으로 계산했고, 걷기 3.5(시속 4km)·달리기 8.3(시속 8km)·스쿼트 5.0(분당 20회)을 적용했습니다. 실제 소모량은 체력·자세·속도에 따라 다릅니다.
+      편의점 행사 정보는 꿀딜이 매일 새벽 4시 15분에 수집하는 <b>4사 공개 행사 목록</b> 기준이고, 이 페이지는 각 편의점의 공식 서비스가 아닙니다. 가격·행사는 매장과 시기에 따라 달라질 수 있습니다.
+    </p>
+    <p class="link-row">
+      <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+      <a href="https://various.foodsafetykorea.go.kr/nutrient/" target="_blank" rel="noopener noreferrer">식약처 식품영양성분 DB ↗</a>
+      <a href="/">오늘의 꿀딜 홈 ↗</a>
+      <a href="/plus/anju/">술안주 조합 ↗</a>
+    </p>
+    <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡으로 공유</button>
+      <button type="button" data-share="native">📤 이 페이지 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/anju/">술안주 조합</a>
+    <a href="/plus/midnight-kcal/" class="on">야식 칼로리</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 칼로리는 1인분 기준 대표값입니다.</span>
+  <span class="fdisc">이 페이지는 편의점 4사가 공개한 행사 목록을 정리한 것이며, 해당 편의점의 공식 서비스가 아닙니다. 칼로리·운동량은 추정값이라 실제와 다를 수 있습니다.</span>
+</footer>
+
+<script>
+(function () {
+  /* ── 야식 데이터 ─────────────────────────
+     kcal: 대표값 / lo·hi: 공개 자료 범위 / sub: 1인분 기준 */
+  const FOODS = [
+    { id:'chicken_half', nm:'후라이드 치킨 반 마리', sub:'약 450g', cat:'chicken', kcal:950,  lo:890,  hi:1200 },
+    { id:'chicken_one',  nm:'후라이드 치킨 한 마리', sub:'약 900g', cat:'chicken', kcal:1900, lo:1700, hi:2400 },
+    { id:'yangnyeom',    nm:'양념 치킨 한 마리', sub:'약 950g', cat:'chicken', kcal:2300, lo:2000, hi:2700 },
+    { id:'chicken_beer', nm:'치킨 반 마리 + 생맥주 500ml', sub:'세트', cat:'chicken', kcal:1150, lo:1060, hi:1430 },
+    { id:'tteok',        nm:'떡볶이 1인분', sub:'약 300g', cat:'bunsik', kcal:450, lo:250, hi:670 },
+    { id:'rabokki',      nm:'라볶이 1인분', sub:'1인분', cat:'bunsik', kcal:620, lo:560, hi:700 },
+    { id:'ramen',        nm:'라면 1봉지', sub:'120g', cat:'bunsik', kcal:500, lo:450, hi:540 },
+    { id:'cupramen',     nm:'큰 컵라면', sub:'110g', cat:'bunsik', kcal:470, lo:430, hi:510 },
+    { id:'gimbap',       nm:'김밥 한 줄', sub:'230g', cat:'bunsik', kcal:330, lo:300, hi:380 },
+    { id:'maratang',     nm:'마라탕 1인분 (국물 포함)', sub:'약 650g', cat:'bunsik', kcal:890, lo:330, hi:890 },
+    { id:'jokbal',       nm:'족발 1인분', sub:'약 250g', cat:'meat', kcal:568, lo:458, hi:583 },
+    { id:'samgyeop',     nm:'삼겹살 구이 1인분', sub:'200g', cat:'meat', kcal:934, lo:830, hi:1010 },
+    { id:'pizza1',       nm:'피자 1조각', sub:'1/8조각·30cm', cat:'meat', kcal:237, lo:210, hi:290 },
+    { id:'pizza_sm',     nm:'피자 스몰 1판', sub:'지름 20cm', cat:'meat', kcal:847, lo:780, hi:930 },
+    { id:'burger',       nm:'햄버거 1개', sub:'약 220g', cat:'meat', kcal:565, lo:480, hi:650 },
+    { id:'beer',         nm:'생맥주 500ml', sub:'1잔', cat:'drink', kcal:200, lo:170, hi:230 },
+    { id:'soju',         nm:'소주 1병', sub:'360ml', cat:'drink', kcal:400, lo:380, hi:430 },
+    { id:'makgeolli',    nm:'막걸리 1병', sub:'750ml', cat:'drink', kcal:350, lo:300, hi:420 }
+  ];
+
+  const MET = { walk: 3.5, run: 8.3, squat: 5.0 };
+  const RICE = 300;   /* 밥 한 공기(210g) 약 300kcal */
+
+  const gridEl = document.getElementById('fGrid');
+  const resEl = document.getElementById('fRes');
+  const wtEl = document.getElementById('wt');
+  let cat = 'all';
+  const picked = {};
+
+  function weight() {
+    let w = parseFloat(wtEl.value);
+    if (!isFinite(w) || w < 30) w = 30;
+    if (w > 150) w = 150;
+    return w;
+  }
+  function kpm(met) { return met * 3.5 * weight() / 200; }   /* kcal per minute */
+  function minutes(kcal, met) {
+    const v = kcal / kpm(met);
+    if (!isFinite(v)) return 0;
+    return Math.round(v);
+  }
+  function hm(mins) {
+    if (mins < 60) return mins + '분';
+    const h = Math.floor(mins / 60), m = mins % 60;
+    return m ? h + '시간 ' + m + '분' : h + '시간';
+  }
+  function num(n) { return n.toLocaleString('ko-KR'); }
+
+  function renderGrid() {
+    const rows = FOODS.filter((f) => cat === 'all' || f.cat === cat);
+    gridEl.innerHTML = rows.map((f) => {
+      const on = !!picked[f.id];
+      return '<button type="button" class="food' + (on ? ' on' : '') + '" data-id="' + f.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span class="nm">' + f.nm + '</span>'
+        + '<span class="sub">' + f.sub + '</span>'
+        + '<span class="kc">' + num(f.kcal) + '<small>kcal</small></span>'
+        + '<span class="rg">' + num(f.lo) + '~' + num(f.hi) + 'kcal</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderRes() {
+    const sel = FOODS.filter((f) => picked[f.id]);
+    if (!sel.length) {
+      resEl.innerHTML = '<div class="tot"><b>0</b><span>kcal</span></div>'
+        + '<div class="bowl">위에서 먹을 것을 눌러 보세요. 여러 개를 고르면 합계로 계산합니다.</div>'
+        + '<div class="ex">'
+        + '<div><div class="ic">🚶</div><div class="lb">걷기</div><div class="vv">0분</div></div>'
+        + '<div><div class="ic">🏃</div><div class="lb">달리기</div><div class="vv">0분</div></div>'
+        + '<div><div class="ic">🏋️</div><div class="lb">스쿼트</div><div class="vv">0분</div></div>'
+        + '</div>';
+      return;
+    }
+    const total = sel.reduce((a, f) => a + f.kcal, 0);
+    const mw = minutes(total, MET.walk), mr = minutes(total, MET.run), ms = minutes(total, MET.squat);
+    const bowls = (total / RICE).toFixed(1);
+    let cls = 's1', msg = '';
+    if (total >= 1500) { cls = 's3'; msg = '하루 필요 열량(약 2,000kcal)의 <b>' + Math.round(total / 2000 * 100) + '%</b>입니다. 야식 한 번으로 하루치를 거의 채웠어요.'; }
+    else if (total >= 800) { cls = 's2'; msg = '한 끼 식사에 가까운 양입니다. 다음 끼니를 가볍게 잡으면 하루 균형이 맞습니다.'; }
+    else { cls = 's1'; msg = '가벼운 편입니다. 다만 짠 국물·단 음료가 붙으면 금방 올라가요.'; }
+
+    const names = sel.map((f) => f.nm).join(' + ');
+    resEl.innerHTML =
+      '<div class="tot"><b>' + num(total) + '</b><span>kcal</span></div>'
+      + '<div class="bowl">' + names + '<br>밥 <b>' + bowls + '공기</b>와 같은 열량이에요 (' + weight() + 'kg 기준)</div>'
+      + '<div class="ex">'
+      + '<div><div class="ic">🚶</div><div class="lb">걷기</div><div class="vv">' + hm(mw) + '</div></div>'
+      + '<div><div class="ic">🏃</div><div class="lb">달리기</div><div class="vv">' + hm(mr) + '</div></div>'
+      + '<div><div class="ic">🏋️</div><div class="lb">스쿼트</div><div class="vv">' + hm(ms) + '</div></div>'
+      + '</div>'
+      + '<div class="warn ' + cls + '">' + msg + '</div>'
+      + '<button class="clear" type="button" id="fClear">선택 지우기</button>';
+  }
+
+  gridEl.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-id]');
+    if (!b) return;
+    const id = b.dataset.id;
+    if (picked[id]) delete picked[id]; else picked[id] = 1;
+    renderGrid();
+    renderRes();
+  });
+  resEl.addEventListener('click', (ev) => {
+    if (!ev.target.closest('#fClear')) return;
+    Object.keys(picked).forEach((k) => delete picked[k]);
+    renderGrid();
+    renderRes();
+  });
+  document.getElementById('fFlt').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-cat]');
+    if (!b) return;
+    cat = b.dataset.cat;
+    document.querySelectorAll('#fFlt button').forEach((x) => x.classList.toggle('on', x === b));
+    renderGrid();
+  });
+  wtEl.addEventListener('input', renderRes);
+  wtEl.addEventListener('change', renderRes);
+
+  renderGrid();
+  renderRes();
+
+  /* ── 편의점 대체템 ─────────────────────── */
+  const DRULES = [
+    { id:'zero',   nm:'제로 음료',      inc:['제로','zero','슈가로로'], exc:['주류','맥주','소주','하이볼','와인','막걸리','젤리','과자','초콜릿','케이크','아이스크림','컵시리얼','시리얼'],
+      only:['콜라','사이다','아이스티','스파클링','탄산','펩시','칠성','스프라이트','링티','에이드','식혜','매실'] },
+    { id:'soda',   nm:'탄산수',         inc:['탄산수','미네마인'], exc:[] },
+    { id:'konjac', nm:'곤약젤리',       inc:['곤약'], exc:[] },
+    { id:'protein',nm:'단백질 바·음료', inc:['단백질','프로틴','고단백','아미노'], exc:['초코우유','아이스크림','과자'] },
+    { id:'chicken',nm:'닭가슴살',       inc:['닭가슴살'], exc:['만두','김치만두'] },
+    { id:'greek',  nm:'그릭·무가당',    inc:['그릭','무가당','요프로'], exc:['아이스크림','소르베'] },
+    { id:'tofu',   nm:'두부',           inc:['두부','연두부'], exc:['찌개','부침'] },
+    { id:'nuts',   nm:'견과',           inc:['견과','아몬드','호두','캐슈'], exc:['초코','빼빼로','케이크','도넛'] },
+    { id:'lowcal', nm:'저당 디저트',    inc:['저당','저칼로리'], exc:['콜라','사이다','아이스티','워터'] },
+    { id:'tea',    nm:'커피·차',        inc:['아메리카노','보리차','녹차','우롱','홍차'], exc:['스위트','라떼','모카','바닐라','카라멜','킷캣','도넛'] }
+  ];
+  const BRCLS = { 'CU':'cu', 'GS25':'gs', '7-Eleven':'se', 'emart24':'e24' };
+  let DEALS = null;
+  let dcat = 'zero';
+
+  function hasAny(s, arr) {
+    if (!arr || !arr.length) return false;
+    const t = String(s).toLowerCase();
+    return arr.some((k) => t.indexOf(k.toLowerCase()) !== -1);
+  }
+  function effPrice(it) {
+    const p = Number(it.price) || 0;
+    if (it.promo === '1+1') return Math.round(p / 2);
+    if (it.promo === '2+1') return Math.round(p * 2 / 3);
+    return p;
+  }
+  function matchCat(rule) {
+    if (!DEALS) return [];
+    const seen = {};
+    const out = [];
+    DEALS.forEach((it) => {
+      const nm = it.name || '';
+      if (!it.price || !it.promo) return;
+      if (!hasAny(nm, rule.inc)) return;
+      if (hasAny(nm, rule.exc)) return;
+      if (rule.only && !hasAny(nm, rule.only)) return;
+      const k = nm.replace(/\s+/g, '');
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(it);
+    });
+    out.sort((a, b) => effPrice(a) - effPrice(b));
+    return out;
+  }
+
+  function renderDeals() {
+    const listEl = document.getElementById('dList');
+    if (DEALS === null) return;
+    const rule = DRULES.find((r) => r.id === dcat) || DRULES[0];
+    const rows = matchCat(rule).slice(0, 8);
+    if (!rows.length) {
+      listEl.innerHTML = '<p class="dloading">이 종류는 오늘 행사 상품이 없어요. 다른 탭을 눌러 보세요.</p>';
+      return;
+    }
+    listEl.innerHTML = rows.map((it) => {
+      const eff = effPrice(it);
+      const pgc = it.promo === '1+1' ? 'p11' : 'p21';
+      const img = it.img ? '🏪<img src="' + it.img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '🏪';
+      return '<article class="ditem">'
+        + '<div class="ph">' + img + '</div>'
+        + '<div class="bd">'
+        + '<div class="n">' + it.name + '</div>'
+        + '<div class="m"><span class="bch ' + (BRCLS[it.brand] || 'cu') + '">' + it.brand + '</span>'
+        + '<span class="pg ' + pgc + '">' + it.promo + '</span>'
+        + '<span>정가 <b>' + num(it.price) + '원</b></span></div>'
+        + '</div>'
+        + '<div class="eff">' + num(eff) + '원<small>개당</small></div>'
+        + '</article>';
+    }).join('');
+  }
+
+  function renderDTabs() {
+    const tabsEl = document.getElementById('dTabs');
+    tabsEl.innerHTML = DRULES.map((r) => '<button type="button" data-d="' + r.id + '"' + (r.id === dcat ? ' class="on"' : '') + '>' + r.nm + '</button>').join('');
+  }
+  document.getElementById('dTabs').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-d]');
+    if (!b) return;
+    dcat = b.dataset.d;
+    document.querySelectorAll('#dTabs button').forEach((x) => x.classList.toggle('on', x === b));
+    renderDeals();
+  });
+
+  renderDTabs();
+
+  /* 행사 목록 불러오기 — ../../deals.json (매일 04:15 갱신) */
+  (function loadDeals() {
+    const listEl = document.getElementById('dList');
+    const url = '../../deals.json?v=' + new Date().toISOString().slice(0, 10);
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      listEl.innerHTML = '<p class="dloading">행사 목록이 늦게 오고 있어요. <a href="/">홈에서 오늘의 꿀딜</a>을 보실 수 있습니다.</p>';
+    }, 12000);
+
+    fetch(url, { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((data) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        const items = (data && data.items) ? data.items : [];
+        DEALS = items;
+        renderDeals();
+        window.__kcal.deals = items;
+      })
+      .catch(() => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        DEALS = [];
+        listEl.innerHTML = '<p class="dloading">행사 목록을 불러오지 못했어요. <a href="/">홈에서 오늘의 꿀딜</a>을 확인해 주세요.</p>';
+      });
+  })();
+
+  /* 점검용 손잡이 */
+  window.__kcal = { foods: FOODS, met: MET, get picked() { return picked; }, weight: weight,
+    minutes: minutes, hm: hm, rules: DRULES, matchCat: matchCat, get deals() { return DEALS; },
+    setDeals: function (d) { DEALS = d; renderDeals(); }, renderDeals: renderDeals };
+})();
+</script>
+
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/midnight-kcal/';
+  const TITLE = '야식 칼로리 & 0칼로리 대체템 — 꿀딜';
+  const DESC = '치킨·떡볶이·마라탕·라면·족발·피자 먹으면 걷기 몇 분? 야식 18종 칼로리와 운동 환산 + 오늘 1+1 제로·곤약·단백질 대체템.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '야식 칼로리 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(URL).then((ok) => { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+  }));
+})();
+</script>
+<script src="/pwa.js?v=4" defer></script>
+</body>
+</html>

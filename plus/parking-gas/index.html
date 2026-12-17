@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<title>백화점·마트 무료 주차 &amp; 주유 할인 꿀팁 — 구매금액별 시간·앱 주차권·오피넷 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="롯데·신세계·현대·더현대·이마트의 구매금액별 무료 주차 시간과 주차요금, 앱 무료주차권이 지금도 되는 곳과 끝난 곳, 홈플러스·롯데마트 확인법, 오피넷 최저가 찾기, 알뜰·착한 주유소 격차, 주유 할인카드 정액형·정률형, 공영주차장 경차·친환경차 감면까지 2026년 12월 기준으로 정리했습니다.">
+<meta name="keywords" content="무료 주차, 백화점 무료주차, 롯데백화점 주차, 신세계백화점 주차, 현대백화점 주차, 더현대 서울 주차, 판교 현대 주차, 이마트 주차, 홈플러스 주차, 롯데마트 주차, 마트 무료주차 시간, 앱 무료주차권, 롯데카드 주차권, 신세계 제휴카드 주차권, 현대백화점 앱 주차권, 주차비 계산, 오피넷, 싼 주유소, 알뜰주유소, 착한 주유소, 유류세 인하, 주유 할인카드, 공영주차장 감면, 경차 주차 할인, 전기차 주차 할인, 모두의주차장, 아이파킹, 카카오T 주차, 꿀딜">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/parking-gas/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="백화점·마트 무료 주차 &amp; 주유 할인 꿀팁">
+<meta property="og:description" content="구매금액별 무료 주차 시간, 앱 주차권이 아직 되는 곳, 오피넷 최저가 찾기, 알뜰·착한 주유소와 주유카드까지 한 화면에.">
+<meta property="og:url" content="https://gguldeal.kr/plus/parking-gas/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  /* ── 탭 ──────────────────────────────────── */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tabs button {
+    padding: 11px 8px; border-radius: 13px; border: 1.5px solid var(--line); background: #FFFDF9;
+    font-family: inherit; font-size: 12.6px; font-weight: 900; color: #6B4426; cursor: pointer;
+    line-height: 1.3; letter-spacing: -0.3px;
+  }
+  .tabs button small { display: block; font-size: 10px; font-weight: 800; color: var(--sub); margin-top: 2px; }
+  .tabs button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .tabs button.on small { color: #B8400F; }
+  .tabs button:active { transform: scale(0.98); }
+  .pane { display: none; flex-direction: column; gap: 14px; }
+  .pane.on { display: flex; }
+
+  /* ── 점포 카드 ───────────────────────────── */
+  .store { border: 1px solid var(--line); border-radius: 15px; background: #FFFDF9; padding: 11px 12px; }
+  .store + .store { margin-top: 8px; }
+  .store .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .store .h b { font-size: 13.5px; font-weight: 900; letter-spacing: -0.3px; }
+  .store .h .tag { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
+  .tag.ok { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
+  .tag.no { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .tag.mid { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .store dl { margin: 0; display: grid; grid-template-columns: 62px 1fr; gap: 3px 8px; font-size: 12.2px; }
+  .store dt { font-weight: 900; color: var(--sub); font-size: 11.5px; }
+  .store dd { margin: 0; font-weight: 700; color: #4A3629; line-height: 1.55; }
+  .store dd b { color: #B8400F; font-weight: 900; }
+  .store .warn { margin: 7px 0 0; padding: 7px 9px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 11.8px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+
+  /* ── 계산기 ──────────────────────────────── */
+  .calc { display: flex; flex-direction: column; gap: 9px; }
+  .calc .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .calc label { font-size: 11.8px; font-weight: 900; color: var(--sub); min-width: 62px; }
+  .calc input, .calc select {
+    flex: 1 1 130px; min-width: 0; padding: 9px 11px; border-radius: 11px; border: 1.5px solid var(--line);
+    background: #FFFDF9; font-family: inherit; font-size: 13px; font-weight: 800; color: var(--ink);
+  }
+  .calc .quick { display: flex; gap: 5px; flex-wrap: wrap; }
+  .calc .quick button {
+    padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-family: inherit; font-size: 11.5px; font-weight: 900; color: #7A4520; cursor: pointer;
+  }
+  .calc .out { border: 1px solid #F6E0C4; background: #FFF6EC; border-radius: 13px; padding: 11px 12px; font-size: 12.5px; font-weight: 800; color: #7A4520; line-height: 1.75; }
+  .calc .out .big { font-size: 20px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+  .calc .out b { color: #B8400F; }
+  .calc .out small { display: block; margin-top: 3px; font-size: 11.3px; color: var(--sub); font-weight: 800; line-height: 1.6; }
+
+  table.biz { min-width: 420px; }
+  table.biz td, table.biz th { font-size: 12.2px; padding: 7px 9px; }
+  .src { font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+
+  @media (prefers-color-scheme: dark) {
+    .tabs button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .tabs button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .store { background: #2A1D16; border-color: #4A3427; }
+    .store .h b { color: #FFF2E9; }
+    .store dd { color: #EBD2C2; }
+    .store dd b { color: #FFB68E; }
+    .store .warn { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .tag.ok { background: #10302A; border-color: #21493D; color: #78DEC0; }
+    .tag.no { background: #3C1B18; border-color: #5E2A24; color: #FF9C8F; }
+    .tag.mid { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .calc input, .calc select { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
+    .calc .quick button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .calc .out { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .calc .out .big, .calc .out b { color: #FFB68E; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"백화점·마트 무료 주차 & 주유 할인 꿀팁","url":"https://gguldeal.kr/plus/parking-gas/","inLanguage":"ko","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"신세계백화점 앱 무료주차권은 아직 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"일반 회원에게 주던 앱 무료주차권(월 2매·3시간)은 신세계 본점에서 2026년 9월 8일로 끝났고, 강남점은 2023년 5월에 없앴습니다. 지금은 제휴카드 무료주차권(2시간)을 신세계백화점 앱에서 내려받아 쓰는 방식이고, 2026년 11월 1일부터 바뀌었습니다. 차량번호 등록이 필수이고 다른 주차권·구매 영수증과 중복되지 않습니다."}},
+{"@type":"Question","name":"백화점 무료주차는 얼마를 사야 몇 시간인가요?","acceptedAnswer":{"@type":"Answer","text":"롯데·신세계·현대의 도심 점포는 대체로 당일 5만 원 1시간, 10만 원 2시간, 15만 원 3시간이고 하루 최대 3시간입니다. 현대 판교점만 20만 원 5시간 칸이 더 있습니다. 영수증끼리 또는 다른 무료 주차권과 합산되지 않는 곳이 많고, 무료 시간이 끝나면 10분당 1,000~2,000원이 붙습니다."}},
+{"@type":"Question","name":"이마트 무료주차는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"이마트는 당일 1만 원 2시간, 3만 원 3시간, 5만 원 4시간, 10만 원 5시간이고 최대 5시간까지입니다. 앱에 차량번호를 등록하면 2시간 주차권을 주고 매월 1장씩 더 주는데, 이 주차권과 구매 금액 무료 시간을 합쳐도 5시간을 넘지 않습니다. 30분 안에 나가면 무료이고, 점포마다 기준이 다른 곳도 있습니다."}},
+{"@type":"Question","name":"주유소 값은 어디서 비교하나요?","acceptedAnswer":{"@type":"Answer","text":"한국석유공사 오피넷에서 회원가입 없이 볼 수 있습니다. '내 주변 주유소'를 반경 3km로 두고 가격순으로 정렬하면 되고, 출퇴근·장거리라면 '경로별 주유소', 고속도로라면 '고속도로 주유소'를 쓰면 됩니다. 가격이 언제 바뀐 값인지와 불법행위 공표 이력도 함께 확인하세요."}},
+{"@type":"Question","name":"알뜰주유소는 정말 싼가요?","acceptedAnswer":{"@type":"Answer","text":"알뜰주유소는 NH알뜰·자영알뜰·EX알뜰 세 종류이고, 같은 알뜰이라도 격차가 다릅니다. 오피넷 상표별 평균으로는 GS칼텍스 대비 약 16원 낮은 수준으로 보이지만, 국회 제출 자료 기준으로는 알뜰 3사 평균이 정유사 평균보다 약 87원 낮았습니다. 측정 시점과 방식에 따라 숫자가 달라서, 실제 값은 오피넷에서 내 동선의 주유소로 확인하는 것이 정확합니다."}},
+{"@type":"Question","name":"경차나 전기차는 주차비가 할인되나요?","acceptedAnswer":{"@type":"Answer","text":"지자체가 운영하는 공영주차장에서 경차(1,000cc 미만)와 환경친화적 자동차는 주차요금의 50% 이상을 감면합니다(주차장법). 서울은 다둥이 행복카드 소지자·한부모가족·임산부도 50%, 장애인·국가유공자는 80%이고, 전기차를 충전하며 주차하면 최초 1시간이 면제됩니다. 민간·백화점 주차장은 이 조항 대상이 아닙니다."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#주차주유꿀팁</a></p>
+  <h1 class="ptitle">백화점·마트 무료 주차<br>&amp; 주유 할인 꿀팁</h1>
+  <p class="plead">장 보고 나서 주차비 1만 원, 기름 넣고 4천 원 — 한 번에 날아가는 돈입니다. <b>구매금액별 무료 시간</b>, <b>아직 되는 앱 주차권과 끝난 앱 주차권</b>, <b>오피넷으로 최저가 찾는 순서</b>, <b>알뜰·착한 주유소와 주유카드의 실제 격차</b>를 2026년 12월 기준으로 정리했습니다.</p>
+  <p class="pmeta">2026-12-18 기준 · 점포 안내·공식 공지 확인 · 요금은 바뀔 수 있습니다</p>
+
+  <!-- ── 탭 ─────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">🅿️</span>어디서 아낄까요</h2>
+    <div class="tabs" id="pTab">
+      <button type="button" data-p="dept" class="on">🏬 백화점 무료주차<small>구매금액·앱 주차권</small></button>
+      <button type="button" data-p="mart">🛒 마트 주차<small>이마트·홈플러스·롯데마트</small></button>
+      <button type="button" data-p="gas">⛽ 주유비 아끼기<small>오피넷·알뜰·카드</small></button>
+      <button type="button" data-p="app">📱 주차 앱 추천<small>공영 감면까지</small></button>
+    </div>
+  </section>
+
+  <!-- ══════ 백화점 ══════ -->
+  <div class="pane on" id="pDept">
+    <section class="card">
+      <h2><span class="num">₩</span>얼마 사면 몇 시간 무료인가</h2>
+      <p>롯데·신세계·현대의 도심 점포는 시작점이 거의 같습니다. <b>당일 5만 원 1시간 · 10만 원 2시간 · 15만 원 3시간</b>, 하루 최대 3시간입니다. 현대 판교점만 20만 원에 5시간 칸이 하나 더 있습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>점포</th><th>주차요금</th><th>구매금액별 무료</th></tr></thead>
+          <tbody>
+            <tr><td>롯데 본점</td><td>최초 30분 3,000원<br>이후 10분당 1,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b><br>(1일 최대 3시간)</td></tr>
+            <tr><td>롯데 잠실점</td><td>최초 30분 1,000원<br>이후 10분당 1,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b></td></tr>
+            <tr><td>신세계 본점</td><td>10분당 2,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b></td></tr>
+            <tr><td>신세계 강남점</td><td>15분당 1,500원</td><td>5·10·15만 원 → <b>1·2·3시간</b></td></tr>
+            <tr><td>현대 무역센터점</td><td>10분당 1,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b></td></tr>
+            <tr><td>더현대 서울</td><td>최초 30분 무료<br>이후 10분당 2,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b></td></tr>
+            <tr><td>현대 판교점</td><td>최초 30분 무료<br>이후 10분당 1,000원</td><td>5·10·15·20만 원 → <b>1·2·3·5시간</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>‘1일 최대 3시간’은 요금 상한이 아닙니다.</b> 하루에 받을 수 있는 무료 시간의 한도라는 뜻이에요. 무료 시간을 넘기면 단가대로 계속 붙습니다. 롯데 본점은 밤 10시가 넘으면 할인이 모두 빠지고 <b>시간당 6,000원</b>이 됩니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">📱</span>앱 무료주차권 — 지금 되는 곳</h2>
+      <p class="plead" style="margin:0 0 8px;">예전 블로그의 “앱 가입하면 3시간 무료”는 <b>이미 끝난 곳이 많습니다.</b> 2026년 12월 현재 상태로 적었습니다.</p>
+
+      <div class="store">
+        <div class="h"><b>신세계백화점</b><span class="tag no">일반 앱권 종료</span><span class="tag mid">제휴카드 2시간</span></div>
+        <dl>
+          <dt>지금</dt><dd>일반 회원 앱 무료주차권(월 2매·3시간)은 <b>본점 2026년 9월 8일 종료</b>, 강남점은 2023년 5월 폐지. 구매금액 기준 무료는 그대로</dd>
+          <dt>카드권</dt><dd><b>2026년 11월 1일</b>부터 제휴카드 2시간권을 <b>신세계 앱 → 내정보 → 주차 → 제휴카드 무료주차권 다운로드</b>에서 받는 방식으로 변경(본점·강남 등 9~11개점)</dd>
+          <dt>필수</dt><dd>차량번호 등록. 출차 전 앱에서 주차권을 차량에 적용. 휴점일·영업시간 외에는 사용 불가</dd>
+        </dl>
+        <p class="warn">제휴카드 무료주차권은 <b>다른 주차권·구매 영수증과 중복 적용되지 않습니다.</b> 카드 종류에 따라 조건이 다르니 보유 카드 혜택을 먼저 확인하세요.</p>
+      </div>
+
+      <div class="store">
+        <div class="h"><b>현대백화점</b><span class="tag mid">카드 실적 조건</span></div>
+        <dl>
+          <dt>신규</dt><dd>앱 신규 가입 시 <b>2시간 무료주차권 2매</b></dd>
+          <dt>매월</dt><dd><b>2024년 9월 1일</b>부터는 <b>현대백화점 카드로 전월 결제 실적이 있어야</b> 매월 2시간권 2매가 나옵니다. 금액 조건은 없어 소액 결제로도 유지됩니다</dd>
+          <dt>정산</dt><dd>마이 → 나의 쿠폰 → 주차권 → 차량 등록 → <b>출차 전 주차정산</b>. 정산 후 10분이 넘으면 추가 요금</dd>
+        </dl>
+        <p class="warn">앱 정산은 <b>현대백화점 주차장에 입차한 차량만</b> 됩니다. 공영주차장·판교 크래프톤 주차장 같은 외부 주차장은 정산 불가이고, 차량은 최대 3대까지 등록됩니다.</p>
+      </div>
+
+      <div class="store">
+        <div class="h"><b>롯데백화점</b><span class="tag ok">앱권 운영</span><span class="tag mid">주말 제한</span></div>
+        <dl>
+          <dt>앱권</dt><dd>모바일 앱 무료주차권 <b>월 2매·1회 2시간</b>. 다만 명동 본점은 도심 혼잡 관리로 <b>주말·공휴일·연말 성수기에 제한</b>될 수 있습니다</dd>
+          <dt>등급</dt><dd>에비뉴엘 <b>BLACK·EMERALD·SAPPHIRE는 영업시간 내 종일</b>, PURPLE 5시간, ORANGE·GREEN 3시간</dd>
+          <dt>영화</dt><dd>롯데시네마 당일 티켓을 제시하면 정가 6,000원짜리 <b>1시간 주차권을 4,500원</b>에 구매. 18시 이전 매점에서 최대 3장, 본관 지하주차장만</dd>
+        </dl>
+        <p class="warn">롯데시네마 티켓만으로는 무료주차가 되지 않습니다. 구매금액 무료 시간과는 합산 정산이 됩니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🧮</span>내 주차비 얼마 나올까</h2>
+      <p class="plead" style="margin:0 0 9px;">점포와 머문 시간, 산 금액을 넣으면 <b>예상 요금</b>이 나옵니다. 계산은 공식 단가 기준이고, 실제 정산과 다를 수 있어요.</p>
+      <div class="calc">
+        <div class="row">
+          <label for="pkStore">점포</label>
+          <select id="pkStore">
+            <option value="lotte">롯데백화점 본점</option>
+            <option value="shinsegae">신세계백화점 본점</option>
+            <option value="hyundai">현대백화점 무역센터점</option>
+            <option value="thehyundai">더현대 서울</option>
+            <option value="pangyo">현대백화점 판교점</option>
+            <option value="emart">이마트</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="pkMin">머문 시간</label>
+          <input type="number" id="pkMin" min="0" max="720" step="10" value="120" inputmode="numeric">
+          <span style="font-size:12px;font-weight:900;color:var(--sub);">분</span>
+        </div>
+        <div class="row quick" id="pkQuick">
+          <button type="button" data-m="60">1시간</button>
+          <button type="button" data-m="120">2시간</button>
+          <button type="button" data-m="180">3시간</button>
+          <button type="button" data-m="240">4시간</button>
+          <button type="button" data-m="300">5시간</button>
+        </div>
+        <div class="row">
+          <label for="pkBuy">산 금액</label>
+          <input type="number" id="pkBuy" min="0" step="10000" value="100000" inputmode="numeric">
+          <span style="font-size:12px;font-weight:900;color:var(--sub);">원</span>
+        </div>
+        <div class="row quick" id="pkBuyQuick">
+          <button type="button" data-b="0">0원</button>
+          <button type="button" data-b="50000">5만</button>
+          <button type="button" data-b="100000">10만</button>
+          <button type="button" data-b="150000">15만</button>
+          <button type="button" data-b="200000">20만</button>
+        </div>
+        <div class="out" id="pkOut">값을 넣으면 계산됩니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════ 마트 ══════ -->
+  <div class="pane" id="pMart">
+    <section class="card">
+      <h2><span class="num">🛒</span>이마트 — 본사가 기준을 공개한 유일한 곳</h2>
+      <p>이마트는 구매 금액별 무료 시간을 <b>전 점포 공통으로 공개</b>합니다. 1만 원만 사도 2시간이 붙어 장보기에는 가장 후합니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>당일 구매금액</th><th>무료주차</th></tr></thead>
+          <tbody>
+            <tr><td>1만 원 이상</td><td><b>2시간</b></td></tr>
+            <tr><td>3만 원 이상</td><td><b>3시간</b></td></tr>
+            <tr><td>5만 원 이상</td><td><b>4시간</b></td></tr>
+            <tr><td>10만 원 이상</td><td><b>5시간</b> (최대)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="store">
+        <div class="h"><b>이마트 앱 주차권</b><span class="tag ok">매월 2시간</span></div>
+        <dl>
+          <dt>받기</dt><dd>이마트 앱에 <b>차량번호를 등록하면 2시간 주차권을 바로</b> 주고, 이후 <b>매월 1장</b>씩 나옵니다</dd>
+          <dt>합산</dt><dd>구매 금액 무료 시간과 주차권을 합쳐 <b>최대 5시간</b>까지. 그 이상은 요금이 붙습니다</dd>
+          <dt>주의</dt><dd>영업시간 내 <b>1일 1매</b>, <b>출차 5분 전</b>에 사용. 차량 등록은 <b>1인 1대</b></dd>
+        </dl>
+        <p class="warn">주차비 자동정산은 <b>무인 정산기가 있는 매장</b>만 됩니다. 결제할 때 신세계포인트를 적립해야 자동 계산되고, 이천점·경기광주점·신월점 등은 기준이 다릅니다. 기본요금은 10분당 1,000원, <b>30분 안에 나가면 무료</b>(강릉점 제외)입니다.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">❓</span>홈플러스·롯데마트는 왜 표가 없나</h2>
+      <p>두 곳은 <b>본사가 구매 금액별 시간표를 공개하지 않습니다.</b> 매장 상세에는 “주차장 유료” 정도만 적혀 있어, 점포마다 기준이 다릅니다. 그래서 확인 순서가 따로 있습니다.</p>
+      <ol style="margin:0 0 10px;padding-left:19px;">
+        <li><b>마이홈플러스 → 매장찾기</b>에서 갈 점포 상세를 열고 주차 안내 문구를 봅니다.</li>
+        <li>롯데마트는 <b>롯데ON → 오프라인스토어 → 매장 안내</b>에서 같은 방식으로 확인합니다.</li>
+        <li>시간표가 없으면 <b>점포 대표번호로 두 가지만</b> 묻습니다 — “몇 만 원부터 몇 시간 무료인지”, “넘기면 10분당 얼마인지”. 요금이 붙는 속도가 실제 결제액을 정합니다.</li>
+      </ol>
+      <div class="store">
+        <div class="h"><b>롯데마트 앱 주차권</b><span class="tag mid">점포별 확인</span></div>
+        <dl>
+          <dt>앱권</dt><dd><b>롯데마트 GO</b> 또는 <b>롯데백화점 앱</b> 회원에게 <b>월 2회·2시간</b> 무료주차권이 나온다고 안내된 사례가 있습니다(제타플렉스 등 복합점포)</dd>
+          <dt>정산</dt><dd>마이홈플러스·롯데ON 앱의 <b>모바일 영수증 바코드</b>를 무인정산기에 대면 바로 감면</dd>
+        </dl>
+        <p class="warn">앱 권종은 점포·가입 시점에 따라 지급 여부가 갈립니다. 방문 전에 앱 쿠폰함에서 <b>내 계정에 실제로 있는지</b> 확인하세요.</p>
+      </div>
+      <p class="note tip" style="margin-top:10px;"><b>스타필드 하남·고양·안성</b>처럼 주차 자체가 전면 무료인 점포도 있습니다. 다만 이벤트·공사로 바뀌므로 출발 전 점포 공지를 보세요.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🧾</span>마트 주차 10분 아끼는 법</h2>
+      <ul>
+        <li><b>영수증을 버리지 마세요.</b> 종이·모바일 영수증 바코드 모두 인정됩니다. 앱에 모바일 영수증만 받기로 해 두면 꼬리표 없이 바코드로 정산됩니다.</li>
+        <li><b>결제는 마지막에.</b> 장을 먼저 다 보고 계산해야 구매 금액이 한 번에 잡힙니다. 중간에 나눠 계산하면 무료 시간이 낮은 금액 기준으로 잡힐 수 있어요.</li>
+        <li><b>무료 시간은 ‘10분 단위’로 끊깁니다.</b> 10분을 넘기면 한 칸이 통째로 붙습니다. 정산기 앞에서 시간을 확인하고 움직이세요.</li>
+        <li><b>식당가·문화센터 영수증은 합산 여부가 점포마다 다릅니다.</b> 애매하면 고객센터에 한 번 물어보는 게 빠릅니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ══════ 주유 ══════ -->
+  <div class="pane" id="pGas">
+    <section class="card">
+      <h2><span class="num">⛽</span>지금 유류세 인하는 얼마나 되나</h2>
+      <p>정부가 유류세 인하를 <b>2026년 12월 1일 ~ 2027년 1월 31일</b>까지 두 달 연장했습니다(2026년 11월 11일 발표). 인하율은 그대로입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>유종</th><th>인하율</th><th>리터당 세금 차이</th><th>40L 기준</th></tr></thead>
+          <tbody>
+            <tr><td>휘발유</td><td>15%</td><td><b>122원</b></td><td>4,880원</td></tr>
+            <tr><td>경유</td><td>25%</td><td><b>145원</b></td><td>5,800원</td></tr>
+            <tr><td>LPG 부탄</td><td>25%</td><td><b>51원</b></td><td>2,040원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>122원이 12월에 새로 깎이는 돈은 아닙니다.</b> 세금을 인하하지 않았을 때와 비교한 차액이고, 주유소 판매가격은 국제유가·공급가·경쟁 상황에 따라 따로 움직입니다. 운전자가 따로 신청할 것은 없습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🔎</span>오피넷으로 최저가 찾는 4단계</h2>
+      <p>한국석유공사 <b>오피넷</b>(opinet.co.kr)은 회원가입 없이 쓸 수 있습니다. 같은 구 안에서도 리터당 500원 넘게 차이 나는 경우가 있어, 10초 조회가 카드 할인만큼 돈을 아낍니다.</p>
+      <ol style="margin:0 0 10px;padding-left:19px;">
+        <li><b>내 주변 주유소</b> → 유종(보통휘발유·경유·LPG) 선택 → 반경 <b>3km</b> → <b>가격순</b> 정렬. 도심에서 10km까지 넓히면 왕복 기름값이 더 듭니다.</li>
+        <li><b>필터</b>로 셀프·세차·편의점·<b>24시간</b>을 좁힙니다. 밤에 갈 거라면 24시간을 먼저 켜세요.</li>
+        <li><b>경로별 주유소</b>에 출발지·도착지를 넣으면 실제 동선 위의 값만 나옵니다. 고속도로는 <b>고속도로 주유소</b>에서 상·하행을 골라 비교하세요.</li>
+        <li>이름을 눌러 <b>가격이 언제 바뀐 값인지</b>와 <b>불법행위 공표 이력</b>을 확인합니다. 시세보다 지나치게 싼 낯선 곳은 공표 목록부터 보세요.</li>
+      </ol>
+      <p class="note tip">오피넷 값은 주유소가 신고한 시점의 가격입니다. <b>현장 가격판이 최종</b>이고, 카드 할인은 목록 가격에 빠져 있어 상세 화면의 행사정보에서 따로 봐야 합니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🏷️</span>알뜰주유소, 같은 알뜰이 아닙니다</h2>
+      <p>알뜰주유소는 운영 주체에 따라 세 가지로 나뉩니다. <b>NH알뜰</b>(농협), <b>자영알뜰</b>(석유공사 지원 개인사업자), <b>EX알뜰</b>(한국도로공사 고속도로)입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>기준</th><th>격차</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>오피넷 상표별 평균<br>(2026년 9월 4주)</td><td>GS칼텍스 대비 알뜰 <b>약 16원</b></td><td>실제 가격표 기준의 보수적 값</td></tr>
+            <tr><td>국회 제출 자료 보도<br>(알뜰 3사 평균)</td><td>정유사 평균 대비 <b>약 87원</b></td><td>측정 시점·방식 확인 안 됨. 상한 참고용</td></tr>
+            <tr><td>상표별 최대 격차</td><td>SK에너지 vs EX알뜰 <b>142원</b></td><td>고속도로에 일부러 들러야 하는 값</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>숫자가 이렇게 벌어지는 이유는 <b>측정 시점과 방식이 다르기 때문</b>입니다. 그래서 “알뜰이면 무조건 몇 원 싸다”로 판단하지 말고, 오피넷에서 <b>내 동선의 실제 값</b>을 보는 게 정확합니다. 참고로 산업통상부가 2주마다 선정하는 <b>착한 주유소</b>는 2026년 5월 자료 기준 전국 평균보다 휘발유·경유가 리터당 약 14~15원 낮았고, 두 번 이상 선정된 곳은 19~21원 낮았습니다.</p>
+      <p class="note tip">지역상품권으로 결제되는 주유소도 있습니다. 가격 비교와 함께 결제 수단 혜택까지 보면 한 번에 두 번 아낄 수 있어요.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">💳</span>주유카드 — 정액형이냐 정률형이냐</h2>
+      <p>주유 할인은 두 갈래입니다. <b>리터당 정액</b>(예: 60원/L)은 넣은 양에 비례해 늘고, <b>결제액 비율</b>(예: 10%)은 기름값이 오를수록 커지지만 월 한도에 자주 걸립니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>방식</th><th>예</th><th>한도·실적</th></tr></thead>
+          <tbody>
+            <tr><td>정률 10%</td><td>신한 Deep Oil<br>삼성 iD STATION 카드</td><td>월 1.5만 원 · 전월 30~40만 원<br>Deep Oil·iD STATION은 15만 원 한 번에 가능</td></tr>
+            <tr><td>정률 10%</td><td>MY S-OIL 삼성카드<br>MULTI Oil 모바일카드</td><td>월 1.5만 원이나 <b>1회 한도</b>가 있어 나눠 넣어야 채워짐(각 10만 원·1만 원)</td></tr>
+            <tr><td>정액</td><td>NH 채움 알뜰주유 체크</td><td>알뜰 60원/L·일반 40원/L · 전월 30만 원</td></tr>
+            <tr><td>정액</td><td>하나 CLUB SK 체크</td><td>SK 100~150원/L · 전월 40만·70만 원</td></tr>
+            <tr><td>알뜰 포함</td><td>MOVING카드 LIFE모드</td><td>알뜰 포함 모든 주유소 10% 적립 · 월 1만 원 · 전월 50만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>고르는 기준은 셋입니다.</b> ① 한 달 주유량, ② 전월 실적을 이미 채우고 있는지, ③ 한 번에 가득 넣는지 나눠 넣는지. 월 10만 원 이하로 넣는다면 한도가 낮아도 금방 차는 카드가 유리하고, 실적을 못 채우면 카드보다 <b>알뜰주유소 기본가</b>가 낫습니다.</p>
+      <p class="note"><b>주의</b> — 카드 조건은 개편이 잦습니다. 또 알뜰주유소 가맹점 코드가 다르게 등록된 곳은 할인이 누락될 수 있으니, 결제 후 청구서에서 적용 여부를 꼭 확인하세요.</p>
+    </section>
+  </div>
+
+  <!-- ══════ 주차 앱 ══════ -->
+  <div class="pane" id="pApp">
+    <section class="card">
+      <h2><span class="num">📱</span>주차 앱, 상황별로 고르기</h2>
+      <div class="store">
+        <div class="h"><b>모두의주차장</b><span class="tag ok">정보량 최다</span></div>
+        <dl>
+          <dt>강점</dt><dd>전국 <b>약 5만 곳</b> 주차장 정보. 사전 결제하면 출차 때 정산 없이 나가는 방식이고, 제휴 주차장은 <b>현장 요금 대비 최대 80%</b> 할인</dd>
+          <dt>주의</dt><dd>공유 주차는 가 보면 자리가 없는 경우가 있고, 선결제 후 환불이 번거롭다는 후기가 있습니다</dd>
+        </dl>
+      </div>
+      <div class="store">
+        <div class="h"><b>아이파킹</b><span class="tag mid">도심 단시간</span></div>
+        <dl>
+          <dt>강점</dt><dd>차량번호 자동인식·무인 결제가 되는 민영 주차장 네트워크가 넓습니다. 2025년 2월 파킹클라우드에서 사명을 바꿨습니다</dd>
+          <dt>주의</dt><dd>앱 전용 제휴 주차장 위주라 수도권에 몰려 있습니다</dd>
+        </dl>
+      </div>
+      <div class="store">
+        <div class="h"><b>카카오T 주차</b><span class="tag mid">내비 연동</span></div>
+        <dl>
+          <dt>강점</dt><dd>카카오내비로 목적지를 찍으면 도착 전 주차장을 안내하고 예약까지 됩니다. 카카오페이 결제, 시간대별 혼잡도 예측</dd>
+          <dt>주의</dt><dd>제휴 주차장 수가 적고 수도권 중심입니다</dd>
+        </dl>
+      </div>
+      <div class="store">
+        <div class="h"><b>서울주차정보</b><span class="tag ok">공영주차</span></div>
+        <dl>
+          <dt>강점</dt><dd>서울시 공영·민영 주차장의 위치·요금·<b>실시간 잔여 면</b>을 무료로 봅니다(parking.seoul.go.kr). 예약은 안 됩니다</dd>
+          <dt>팁</dt><dd>서울 공영주차장은 <b>5분 단위</b>로 정산해, 민영(10~30분 단위)보다 초과 부담이 적습니다</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🚗</span>공영주차장 감면 — 이건 꼭 챙기세요</h2>
+      <p>지자체가 운영하는 공영주차장에서는 <b>법으로 정한 감면</b>이 있습니다. 차량번호로 자격이 조회되면 서류 없이 자동 적용되는 경우가 많습니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl biz">
+          <thead><tr><th>대상</th><th>감면</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>경차(1,000cc 미만)</td><td><b>50% 이상</b></td><td>주차장법(전국 공영)</td></tr>
+            <tr><td>환경친화적 자동차<br>(전기·수소·하이브리드)</td><td><b>50% 이상</b></td><td>주차장법(전국 공영)</td></tr>
+            <tr><td>장애인·국가유공자</td><td>서울 <b>80%</b> · 수원 일일 전액<br>부산 1시간 면제 후 50%</td><td>지자체 조례</td></tr>
+            <tr><td>다자녀(다둥이 카드)·한부모·임산부</td><td>대체로 <b>50%</b></td><td>지자체 조례</td></tr>
+            <tr><td>전기차 충전 중</td><td>서울·부산 <b>최초 1시간 면제</b></td><td>지자체 조례</td></tr>
+            <tr><td>환승주차장 (경차·저공해차)</td><td><b>80%</b> · 1일 1회 최초 3시간 무료</td><td>서울 조례 단서</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>감면 사유가 둘 이상이면 가장 높은 하나만</b> 적용됩니다. 또 자동 인식이 안 되면 출차 전에 정산기 호출이나 관리 요원에게 증빙을 보여 줘야 합니다. 나간 뒤에 소급은 어려워요.</p>
+      <p class="note tip">민간·백화점 주차장은 이 감면 의무 대상이 아닙니다. 다만 제휴카드·앱 할인으로 비슷하게 줄일 수 있으니 위 탭을 함께 보세요.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">🌙</span>그 밖에 줄이는 방법</h2>
+      <ul>
+        <li><b>주차 도장(검증)</b> — 방문한 매장·시설에서 도장을 받으면 무료 또는 할인이 됩니다. 조건은 매장마다 다릅니다.</li>
+        <li><b>정산 단위 넘기지 않기</b> — 10분만 넘겨도 한 칸이 통째로 붙습니다. 출차 시간을 미리 정해 두세요.</li>
+        <li><b>야간 월정기권</b> — 서울 공영주차장 기준 2급지 전일권 18만 원, 야간권 6만 원 수준입니다(조례 별표). 밤에만 차를 세운다면 이쪽이 훨씬 쌉니다.</li>
+        <li><b>인근 공영주차장</b> — 번화가 민영보다 몇백 미터 떨어진 공영이 절반 이하인 경우가 흔합니다.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ── 기준·출처 ───────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">📌</span>자료 기준</h2>
+    <p class="src">
+      2026년 12월 18일에 확인했습니다. 롯데·신세계·현대백화점 점포별 주차 안내와 각 사 앱 주차권 공지, <b>이마트 공식 주차 안내</b>(eapp.emart.com), 한국석유공사 <b>오피넷</b>, 기획재정부 유류세 인하 연장 발표(2026년 11월 11일), 산업통상부·대한민국 정책브리핑의 착한 주유소 자료, 카드사 공시와 2026년 카드 비교 자료, 서울특별시 주차장 설치 및 관리 조례를 기준으로 했습니다.
+      주차요금·무료 기준·카드 혜택은 <b>예고 없이 바뀌고 점포마다 다릅니다.</b> 계산기의 금액은 공식 단가로 계산한 <b>예상값</b>이며 실제 정산액과 다를 수 있습니다. 방문 전에 해당 점포 안내를 한 번 더 확인하세요.
+      이 페이지는 각 유통사·기관의 공식 서비스가 아니며, 링크는 제휴 링크가 아닌 <b>공식 안내로 가는 링크</b>입니다.
+    </p>
+    <p class="link-row">
+      <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener noreferrer">오피넷 ↗</a>
+      <a href="https://eapp.emart.com/parking/parkingCarInfo.do" target="_blank" rel="noopener noreferrer">이마트 주차 안내 ↗</a>
+      <a href="https://parking.seoul.go.kr/" target="_blank" rel="noopener noreferrer">서울주차정보 ↗</a>
+      <a href="https://www.lotteshopping.com/" target="_blank" rel="noopener noreferrer">롯데백화점 ↗</a>
+      <a href="https://www.shinsegae.com/" target="_blank" rel="noopener noreferrer">신세계백화점 ↗</a>
+      <a href="https://www.ehyundai.com/" target="_blank" rel="noopener noreferrer">현대백화점 ↗</a>
+    </p>
+    <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡으로 공유</button>
+      <button type="button" data-share="native">📤 이 페이지 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/anju/">술안주 조합</a>
+    <a href="/plus/parking-gas/" class="on">주차·주유</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 요금·혜택은 각 사업자 공개 정보 기준입니다.</span>
+  <span class="fdisc">이 페이지는 유통사·주유소·카드사가 공개한 안내를 정리한 것이며, 해당 사업자의 공식 서비스가 아닙니다. 요금과 무료 기준은 점포·시기에 따라 달라질 수 있습니다.</span>
+</footer>
+
+<script>
+(function () {
+  /* ── 탭 ───────────────────────────────── */
+  const PANES = { dept: 'pDept', mart: 'pMart', gas: 'pGas', app: 'pApp' };
+  function showPane(k) {
+    Object.keys(PANES).forEach((key) => {
+      const el = document.getElementById(PANES[key]);
+      if (el) el.classList.toggle('on', key === k);
+    });
+    document.querySelectorAll('#pTab button').forEach((b) => b.classList.toggle('on', b.dataset.p === k));
+  }
+  document.getElementById('pTab').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-p]');
+    if (!b) return;
+    showPane(b.dataset.p);
+    try { history.replaceState(null, '', '#' + b.dataset.p); } catch (e) {}
+  });
+  const hash = (location.hash || '').replace('#', '');
+  if (PANES[hash]) showPane(hash);
+
+  /* ── 주차비 계산기 ─────────────────────── */
+  /* rate: {first: 최초구간요금, firstMin: 최초구간(분), unit: 10분당, grace: 무료회차(분), graceType: 'first'|'round'} */
+  const STORES = {
+    lotte:     { nm:'롯데백화점 본점', free:[0,50000,100000,150000], hours:[0,1,2,3], maxH:3, first:3000, firstMin:30, unit:1000, grace:0, graceType:'' },
+    shinsegae: { nm:'신세계백화점 본점', free:[0,50000,100000,150000], hours:[0,1,2,3], maxH:3, first:0, firstMin:0, unit:2000, grace:0, graceType:'' },
+    hyundai:   { nm:'현대백화점 무역센터점', free:[0,50000,100000,150000], hours:[0,1,2,3], maxH:3, first:0, firstMin:0, unit:1000, grace:0, graceType:'' },
+    thehyundai:{ nm:'더현대 서울', free:[0,50000,100000,150000], hours:[0,1,2,3], maxH:3, first:0, firstMin:0, unit:2000, grace:30, graceType:'first' },
+    pangyo:    { nm:'현대백화점 판교점', free:[0,50000,100000,150000,200000], hours:[0,1,2,3,5], maxH:5, first:0, firstMin:0, unit:1000, grace:30, graceType:'first' },
+    emart:     { nm:'이마트', free:[0,10000,30000,50000,100000], hours:[0,2,3,4,5], maxH:5, first:0, firstMin:0, unit:1000, grace:30, graceType:'round' }
+  };
+
+  const selEl = document.getElementById('pkStore');
+  const minEl = document.getElementById('pkMin');
+  const buyEl = document.getElementById('pkBuy');
+  const outEl = document.getElementById('pkOut');
+
+  function freeHours(cfg, buy) {
+    let h = 0;
+    for (let i = 0; i < cfg.free.length; i++) if (buy >= cfg.free[i]) h = cfg.hours[i];
+    return Math.min(h, cfg.maxH);
+  }
+  function won(n) { return n.toLocaleString('ko-KR'); }
+
+  function calc() {
+    const cfg = STORES[selEl.value] || STORES.lotte;
+    let mins = parseInt(minEl.value, 10);
+    let buy = parseInt(buyEl.value, 10);
+    if (!isFinite(mins) || mins < 0) mins = 0;
+    if (!isFinite(buy) || buy < 0) buy = 0;
+    if (mins > 720) mins = 720;
+
+    const fh = freeHours(cfg, buy);
+    const freeMin = fh * 60;
+    /* grace: 'first'는 최초 N분 무료(차감), 'round'는 N분 이내에 나가면 무료(그 이상은 차감 없음) */
+    const roundFree = cfg.graceType === 'round' && mins <= cfg.grace;
+    const graceMin = (cfg.graceType === 'first') ? cfg.grace : 0;
+    const afterFree = roundFree ? 0 : Math.max(0, mins - freeMin - graceMin);
+
+    let fee = 0;
+    if (!roundFree && afterFree > 0) {
+      if (cfg.firstMin > 0) {
+        fee = cfg.first + Math.ceil(Math.max(0, afterFree - cfg.firstMin) / 10) * cfg.unit;
+      } else {
+        fee = Math.ceil(afterFree / 10) * cfg.unit;
+      }
+    }
+    const saved = (function () {
+      let raw = 0;
+      if (cfg.firstMin > 0) raw = cfg.first + Math.ceil(Math.max(0, mins - cfg.firstMin) / 10) * cfg.unit;
+      else raw = Math.ceil(Math.max(0, mins - graceMin) / 10) * cfg.unit;
+      return Math.max(0, raw - fee);
+    })();
+
+    let msg = '<div><b>' + cfg.nm + '</b> · ' + mins + '분 주차 · ' + won(buy) + '원 구매</div>';
+    msg += '<div>무료 <b>' + fh + '시간</b>';
+    if (cfg.graceType === 'first') msg += ' + 최초 ' + cfg.grace + '분';
+    if (cfg.graceType === 'round') msg += ' · ' + cfg.grace + '분 이내 나가면 무료';
+    msg += '</div>';
+    msg += '<div class="big">' + won(fee) + '원</div>';
+    if (fee === 0) msg += '<div>무료 시간 안에 나오면 <b>0원</b>입니다.</div>';
+    else msg += '<div>무료 시간을 넘긴 ' + (afterFree) + '분에 대한 요금입니다.</div>';
+    if (saved > 0) msg += '<div>구매 덕분에 <b>' + won(saved) + '원</b> 아꼈습니다.</div>';
+    msg += '<small>공식 단가로 계산한 예상값입니다. 초과 요금은 10분 단위로 끊기고, 실제 정산은 점포 시스템과 다를 수 있어요.</small>';
+    outEl.innerHTML = msg;
+  }
+
+  document.getElementById('pkQuick').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-m]');
+    if (!b) return;
+    minEl.value = b.dataset.m;
+    calc();
+  });
+  document.getElementById('pkBuyQuick').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-b]');
+    if (!b) return;
+    buyEl.value = b.dataset.b;
+    calc();
+  });
+  [selEl, minEl, buyEl].forEach((el) => {
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+
+  window.__parking = { stores: STORES, calc: calc, freeHours: freeHours, showPane: showPane };
+})();
+</script>
+
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/parking-gas/';
+  const TITLE = '백화점·마트 무료 주차 & 주유 할인 꿀팁 — 꿀딜';
+  const DESC = '구매금액별 무료 주차 시간, 아직 되는 앱 주차권, 오피넷 최저가 찾기, 알뜰·착한 주유소와 주유카드까지 한 화면에.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '주차·주유 꿀팁 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(URL).then((ok) => { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+  }));
+})();
+</script>
+<script src="/pwa.js?v=4" defer></script>
+</body>
+</html>
