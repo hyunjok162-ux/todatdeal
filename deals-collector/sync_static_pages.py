@@ -919,19 +919,19 @@ def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
 ANJU_DRINKS = [
     {"key": "beer", "emoji": "🍺", "name": "맥주",
      "match": "육포·오징어·먹태·나초·감자칩·후랑크·치킨·만두",
-     "note": "짠맛·기름진 안주"},
+     "note": "짠맛·기름진 안주", "examples": ["육포", "치킨", "감자칩"]},
     {"key": "highball", "emoji": "🥃", "name": "하이볼",
      "match": "치즈·크래커·살라미·견과·닭가슴살",
-     "note": "고소한 안주"},
+     "note": "고소한 안주", "examples": ["치즈", "크래커", "닭가슴살"]},
     {"key": "soju", "emoji": "🍶", "name": "소주",
      "match": "곱창·닭발·어묵·국물·라면·참치",
-     "note": "매콤한 안주·국물"},
+     "note": "매콤한 안주·국물", "examples": ["곱창", "어묵", "라면"]},
     {"key": "makgeolli", "emoji": "🥣", "name": "막걸리",
      "match": "두부·김치·전·어묵·오징어",
-     "note": "담백한 안주"},
+     "note": "담백한 안주", "examples": ["두부", "김치", "어묵"]},
     {"key": "wine", "emoji": "🍷", "name": "와인",
      "match": "치즈·크래커·살라미·초콜릿·견과",
-     "note": "치즈·과일 곁들임"},
+     "note": "치즈·과일 곁들임", "examples": ["치즈", "크래커", "초콜릿"]},
 ]
 
 ANJU_PET = re.compile(r"튜나스틱|어단백|뉴트리|쉬바|마즈|펫|강아지|고양이|위카|템테이션|츄르|사료|애완|애견|애묘")
@@ -943,7 +943,7 @@ ANJU_JUNK = re.compile(
     r"캔디|사탕|껌|츄|시럽|분말|소스|육수|액젓|액진|간장|고추장|된장|식초|케첩|마요|스프|잼|시즈닝|양념|"
     r"샌드|와플|호떡|모나카|붕어싸만코|카스테라|마들렌|단백질|프로틴|이온바|그래놀라|시리얼|미숫가루|후레이크|"
     r"나뚜루|라라스윗|벤앤|월드콘|빠삐코|죠스바|구구콘|스크류바|라볶|맛탕")
-ANJU_MEAL = re.compile(r"컵밥|컵반|도시락|김밥|삼각|버거|부리또|덮밥|볶음밥|샌드위치|샐러드|파스타|떡볶이|핫도그|피자|죽")
+ANJU_MEAL = re.compile(r"컵밥|컵반|도시락|김밥|삼각|버거|부리또|덮밥|볶음밥|샌드위치|샐러드|파스타|떡볶이|핫도그|피자|죽|함박")
 ANJU_ML = re.compile(r"\d+\s*(?:ml|mL|ML|밀리리터)")
 # 이름이 우유·커피·음료를 가리키는 것 — 안주 풀에서는 뺀다(곁들임 풀에서는 그대로 쓴다)
 ANJU_DRINKISH = re.compile(
@@ -1007,6 +1007,26 @@ def anju_cat(name: str) -> str:
         if rx.search(name):
             return label
     return "오늘 행사 안주"
+
+
+def anju_fam_sig(name: str) -> str:
+    """같은 상품군을 하나로 보기 위한 서명 — 낱말 순서가 달라도 같은 것으로 묶는다."""
+    return "".join(sorted(re.sub(r"[^0-9a-z가-힣]", "", name.lower())[:12]))
+
+
+ANJU_DISH = re.compile(r"찌개|국밥|곰탕|설렁탕|갈비탕|해장국|탕|라면|만두|교자|김치|어묵|오뎅|육포|오징어|먹태|"
+                       r"닭강정|치킨|감자칩|칩|크래커|치즈|초콜릿|초코|땅콩|아몬드|견과|소시지|후랑크|핫바|꼬치|"
+                       r"닭발|족발|순대|부침|두부|묵|전병")
+
+
+def anju_dish(name: str) -> str:
+    """같은 요리(찌개·김치 등)가 표에 두 번 올라가지 않게 하는 낱말."""
+    m = ANJU_DISH.search(name)
+    return m.group(0) if m else ""
+
+
+def anju_dishes(name: str) -> list[str]:
+    return ANJU_DISH.findall(name)
 
 
 def anju_pools(deals: dict) -> tuple[dict, list[dict]]:
@@ -1155,22 +1175,24 @@ def sync_anju(deals: dict, dry: bool) -> list[str]:
     counts = {b: sum(1 for it in union.values() if it["brand_code"] == b) for b in ANJU_BRANDS}
     brands = " · ".join(f'<b>{BRAND_LABEL[b]}</b> {counts[b]:,}개' for b in ANJU_BRANDS)
 
-    # 3) 주종별 요약 표
+    # 3) 주종별 요약 표 — 주종마다 대표 안주 3가지를 오늘 값이 좋은 순서로 보여 준다
     trs = []
     for d in ANJU_DRINKS:
         mains = pools[d["key"]]["mains"]
-        ex = sorted([it for it in mains if it["price"] <= 6500],
-                    key=lambda it: -(it["price"] - unit_price(it["price"], it.get("promo") or "")))[:2]
-        cheap = sorted([it for it in mains if it["price"] >= 1000],
-                       key=lambda it: unit_price(it["price"], it.get("promo") or ""))[:1]
         names, seen_fam = [], set()
-        for it in ex + cheap:
-            fam = family_key(it["name"])[:10]
-            if fam in seen_fam:
-                continue
-            seen_fam.add(fam)
-            names.append(f'{esc(it["name"])} <small>({BRAND_LABEL[it["brand_code"]]} '
-                         f'{esc(it.get("promo") or "")} {won(unit_price(it["price"], it.get("promo") or ""))})</small>')
+        for token in d.get("examples", []):
+            cands = [it for it in mains if token in it["name"]]
+            # 그 낱말이 주인공인 상품을 앞에 — 여러 요리가 섞인 이름(오징어한돈육포 등)은 뒤로
+            cands.sort(key=lambda it: (len(anju_dishes(it["name"])),
+                                       anju_dish(it["name"]) != token,
+                                       -(it["price"] - unit_price(it["price"], it.get("promo") or ""))))
+            for it in cands:
+                if anju_fam_sig(it["name"]) in seen_fam:
+                    continue
+                seen_fam.add(anju_fam_sig(it["name"]))
+                names.append(f'{esc(it["name"])} <small>({BRAND_LABEL[it["brand_code"]]} '
+                             f'{esc(it.get("promo") or "")} {won(unit_price(it["price"], it.get("promo") or ""))})</small>')
+                break
         trs.append(f'<tr><td class="dr"><b>{d["emoji"]} {d["name"]}</b><br><small>{d["note"]}</small></td>'
                    f'<td>{d["match"]}</td><td class="num">{len(mains):,}개</td>'
                    f'<td class="ex">{"<br>".join(names) or "-"}</td></tr>')
