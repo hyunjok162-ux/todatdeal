@@ -320,9 +320,12 @@
   /* 🛵 쿠팡이츠 — Android 는 설치된 앱(com.coupang.mobile.eats)을 바로 열고, PC·아이폰은 웹을 새 탭으로.
      Android 도 JS 로 클릭을 가로채지 않고 <a href> 기본 클릭으로 intent: 를 실행한다
      (Chrome Custom Tabs 는 preventDefault 뒤 JS 이동을 사용자 제스처 없음으로 보고 막을 수 있다).
-     앱이 없으면 Chrome 이 S.browser_fallback_url 로 웹을 연다. */
+     인텐트는 BROWSABLE 스킴(scheme=coupangeats)으로 보낸다 — 브라우저·웹뷰(카톡 인앱)는
+     action=MAIN/category=LAUNCHER 인텐트를 보안상 실행하지 못해 fallback 으로 떨어진다.
+     앱이 없으면 Chrome 이 S.browser_fallback_url(구글 플레이 스토어)을 연다 —
+     www.coupangeats.com 은 카톡 인앱 브라우저에서 Akamai Access Denied 로 막힌다. */
   const IS_ANDROID = /Android/i.test(navigator.userAgent || '');
-  const EATS_APP = 'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.coupang.mobile.eats;S.browser_fallback_url=https%3A%2F%2Fwww.coupangeats.com%2F;end';
+  const EATS_APP = 'intent://#Intent;scheme=coupangeats;package=com.coupang.mobile.eats;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.coupang.mobile.eats;end';
 
   function eatsHref(a) {
     if (!a || !a.setAttribute) return;
