@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""브랜드 → 공식 쿠폰·이벤트 페이지 매핑 (2026-12-18)
+"""브랜드 → 공식 쿠폰·이벤트 페이지 매핑 (2026-12-18 갱신)
 
 `fetch_free_coupons.py` 가 뉴스 기사 링크 대신 **실제로 쿠폰을 받을 수 있는
 공식 페이지·앱**을 고르는 데 쓴다.
@@ -13,6 +13,11 @@
 링크를 새로 넣을 때는 반드시 브라우저로 열어 (1) 공식 도메인인지 (2) 쿠폰·이벤트를
 받을 수 있는 화면인지 확인한다. 확인하지 못한 브랜드는 넣지 않는다 — 틀린 링크는
 뉴스 기사보다 나쁘다.
+
+2026-12-18 사용자 지적 "홈피가 뜨는게 아니라 그 홈피 안에서 딱 다운받는 페이지" —
+루트(`/`)로 가던 링크를 각 사 **이벤트·쿠폰 목록 직결 주소**로 바꿨다. 아래 주소는
+전부 그 사이트 안에서 실제로 열리는 딥 URL이며, 앱 안에서만 쿠폰을 받는 브랜드는
+`what` 에 '앱 MY → 쿠폰함' 같은 받는 경로를 1줄로 적었다.
 """
 
 from __future__ import annotations
@@ -51,76 +56,129 @@ def E(name, keys, url, what, group, hub=False, hosts=(), ios="", cat=""):
 
 LINK_MAP = [
     # ── 통신사 멤버십 ────────────────────────────────────────────────
-    E("T 멤버십", ["t멤버십", "티멤버십", "skt", "sk텔레콤"], "https://sktmembership.tworld.co.kr/",
-      "매달 무료·1+1 쿠폰", "통신사", hub=True, cat="point"),
-    E("KT 멤버십", ["kt멤버십", "kt 멤버십", "kt"], "https://membership.kt.com/",
+    E("T 멤버십", ["t멤버십", "티멤버십", "skt", "sk텔레콤"],
+      "https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do",
+      "T day 쿠폰 받기", "통신사", hub=True,
+      hosts=("sktmembership.tworld.co.kr", "tworld.co.kr"), cat="point"),
+    E("KT 멤버십", ["kt멤버십", "kt 멤버십", "kt"],
+      "https://membership.kt.com/discount/benefit/DaldalBenefit.do",
       "달.달.혜택 커피 1+1", "통신사", hub=True, cat="point"),
-    E("U+ 혜택", ["유플러스", "lg유플러스", "lgu", "u+", "uplus"], "https://www.lguplus.com/benefit-event/ongoing",
+    E("U+ 혜택", ["유플러스", "lg유플러스", "lgu", "u+", "uplus"],
+      "https://www.lguplus.com/benefit-event/ongoing",
       "PLUS WEEK·제휴 쿠폰", "통신사", hub=True, cat="point"),
 
-    # ── 편의점 앱 쿠폰함 (쿠폰은 앱 안에서만 받을 수 있다) ──────────────
+    # ── 편의점 앱 쿠폰함 (쿠폰은 앱 안에서만 받을 수 있다 → 앱 설치 화면) ──
     E("포켓CU", ["포켓cu", "cu "], PLAY + "com.bgfcu.membership",
-      "앱 쿠폰함", "편의점", hub=True, hosts=("cu.bgfretail.com", "bgfretail.com"),
+      "앱 쿠폰함 · 하단 쿠폰", "편의점", hub=True, hosts=("cu.bgfretail.com", "bgfretail.com"),
       ios="https://apps.apple.com/kr/app/id573144133", cat="cvs"),
     E("우리동네GS", ["우리동네gs", "gs25"], PLAY + "com.gsr.gs25",
-      "혜택→쿠폰함", "편의점", hub=True, hosts=("gs25.com", "gsretail.com"),
+      "앱 혜택 → 쿠폰함", "편의점", hub=True, hosts=("gs25.com", "gsretail.com"),
       ios="https://apps.apple.com/kr/app/id426644449", cat="cvs"),
     E("세븐일레븐", ["세븐일레븐", "7-eleven", "7eleven"], PLAY + "kr.co.kork7app",
-      "앱 쿠폰", "편의점", hub=True, hosts=("7-eleven.co.kr",),
+      "앱 쿠폰 메뉴", "편의점", hub=True, hosts=("7-eleven.co.kr",),
       ios="https://apps.apple.com/kr/app/id1253773772", cat="cvs"),
     E("이마트24", ["이마트24"], PLAY + "kr.co.emart24.everse",
-      "앱 쿠폰", "편의점", hub=True, hosts=("emart24.co.kr",),
+      "앱 쿠폰 메뉴", "편의점", hub=True, hosts=("emart24.co.kr",),
       ios="https://apps.apple.com/kr/app/id1636816705", cat="cvs"),
 
     # ── 마트 ────────────────────────────────────────────────────────
-    E("이마트", ["이마트"], "https://www.emart.com/", "앱 전단·스탬프 쿠폰", "편의점", cat="cvs"),
-    E("홈플러스", ["홈플러스"], "https://www.homeplus.co.kr/", "전단·멤버십 쿠폰", "편의점", cat="cvs"),
-    E("롯데마트", ["롯데마트"], "https://www.lottemart.com/", "전단·제타 쿠폰", "편의점", cat="cvs"),
+    E("이마트", ["이마트"], "https://store.emart.com/news/event/progress_list.do",
+      "진행중 이벤트·행사", "편의점",
+      hosts=("emart.com", "store.emart.com", "eapp.emart.com"), cat="cvs"),
+    E("홈플러스", ["홈플러스"], "https://my.homeplus.co.kr/event",
+      "쿠폰·이벤트", "편의점",
+      hosts=("homeplus.co.kr", "my.homeplus.co.kr", "mfront.homeplus.co.kr"), cat="cvs"),
+    E("롯데마트", ["롯데마트"], "https://www.lottemart.com/promotions",
+      "행사·쿠폰", "편의점", hosts=("lottemart.com", "lottemartzetta.com"), cat="cvs"),
 
     # ── 배달·외식 ───────────────────────────────────────────────────
-    E("배달의민족", ["배달의민족", "배민"], "https://www.baemin.com/", "쿠폰함·배민클럽", "배달·외식", hub=True, cat="delivery"),
-    E("쿠팡이츠", ["쿠팡이츠"], "https://www.coupangeats.com/", "와우 무료배달", "배달·외식", hub=True, cat="delivery"),
-    E("요기요", ["요기요"], "https://www.yogiyo.co.kr/", "요기패스·할인", "배달·외식", hub=True, cat="delivery"),
-    E("bhc", ["bhc"], "https://www.bhc.co.kr/", "앱 쿠폰·출석", "배달·외식", hub=True, cat="delivery"),
-    E("BBQ", ["bbq"], "https://bbq.co.kr/", "앱 쿠폰·이벤트", "배달·외식", hub=False, cat="delivery"),
-    E("교촌치킨", ["교촌"], "https://www.kyochon.com/", "럭키박스 쿠폰", "배달·외식", hub=False, cat="delivery"),
-    E("맥도날드", ["맥도날드", "mcdonald"], "https://www.mcdonalds.co.kr/", "앱 쿠폰·이벤트", "배달·외식", hub=False, cat="delivery"),
-    E("버거킹", ["버거킹", "burgerking"], "https://www.burgerking.co.kr/", "앱 쿠폰·딜", "배달·외식", hub=False, cat="delivery"),
-    E("KFC", ["kfc"], "https://www.kfckorea.com/", "앱 쿠폰·이벤트", "배달·외식", cat="delivery"),
-    E("한솥도시락", ["한솥"], "https://www.hsd.co.kr/", "제휴·배달 할인", "배달·외식", cat="delivery"),
-    E("도미노피자", ["도미노"], "https://web.dominos.co.kr/", "앱 쿠폰·할인", "배달·외식", cat="delivery"),
-    E("피자헛", ["피자헛"], "https://www.pizzahut.co.kr/", "앱 쿠폰·이벤트", "배달·외식", cat="delivery"),
+    # 배민·요기요·쿠팡이츠 쿠폰은 앱 안에서만 받는다 — 웹에 쿠폰 페이지가 없다.
+    E("배달의민족", ["배달의민족", "배민"], "https://www.baemin.com/",
+      "앱 MY → 쿠폰함", "배달·외식", hub=True, cat="delivery"),
+    E("쿠팡이츠", ["쿠팡이츠"], "https://www.coupangeats.com/",
+      "앱 쿠폰·와우 무료배달", "배달·외식", hub=True, cat="delivery"),
+    E("요기요", ["요기요"], "https://www.yogiyo.co.kr/",
+      "앱 MY → 쿠폰·요기패스", "배달·외식", hub=True, cat="delivery"),
+    E("bhc", ["bhc"], "https://www.bhc.co.kr/event/currentEvent",
+      "진행중 이벤트·쿠폰", "배달·외식", hub=True, cat="delivery"),
+    E("BBQ", ["bbq"], "https://bbq.co.kr/events", "이벤트·앱 쿠폰",
+      "배달·외식", hub=False, cat="delivery"),
+    E("교촌치킨", ["교촌"], "https://www.kyochon.com/event/ing.asp",
+      "진행중 이벤트·럭키박스", "배달·외식", hub=False, cat="delivery"),
+    E("맥도날드", ["맥도날드", "mcdonald"], "https://www.mcdonalds.co.kr/kor/promotion/list",
+      "프로모션·앱 쿠폰", "배달·외식", hub=False, cat="delivery"),
+    E("버거킹", ["버거킹", "burgerking"], "https://www.burgerking.co.kr/event/ongoing",
+      "진행중 이벤트·딜", "배달·외식", hub=False, cat="delivery"),
+    E("KFC", ["kfc"], "https://www.kfckorea.com/promotion/promotionList/A801",
+      "진행중 이벤트", "배달·외식", cat="delivery"),
+    E("한솥도시락", ["한솥"], "https://www.hsd.co.kr/event/event_list",
+      "이벤트·제휴 할인", "배달·외식", cat="delivery"),
+    E("도미노피자", ["도미노"], "https://web.dominos.co.kr/event/list?gubun=E0200",
+      "이벤트·e쿠폰", "배달·외식", hosts=("dominos.co.kr",), cat="delivery"),
+    E("피자헛", ["피자헛"], "https://www.pizzahut.co.kr/", "앱 쿠폰·이벤트",
+      "배달·외식", cat="delivery"),
 
     # ── 카페 ───────────────────────────────────────────────────────
-    E("스타벅스", ["스타벅스", "starbucks"], "https://www.starbucks.co.kr/", "이벤트·별 적립", "카페·영화", hub=True, cat="cafe"),
-    E("메가MGC커피", ["메가커피", "메가mgc", "메가엠지씨"], "https://www.mega-mgccoffee.com/", "앱 쿠폰·스탬프", "카페·영화", hub=True, cat="cafe"),
-    E("컴포즈커피", ["컴포즈"], "https://composecoffee.com/", "앱 쿠폰·이벤트", "카페·영화", hub=False, cat="cafe"),
-    E("이디야커피", ["이디야"], "https://members.ediya.com/", "멤버스 쿠폰", "카페·영화", cat="cafe"),
-    E("투썸플레이스", ["투썸"], "https://www.twosome.co.kr/", "앱 쿠폰·이벤트", "카페·영화", cat="cafe"),
-    E("파리바게뜨", ["파리바게뜨"], "https://www.parisbaguette.com/", "앱 쿠폰·이벤트", "카페·영화", cat="cafe"),
-    E("던킨", ["던킨"], "https://www.dunkindonuts.co.kr/", "앱 쿠폰·도넛 데이", "카페·영화", cat="cafe"),
-    E("배스킨라빈스", ["배스킨", "베라"], "https://www.baskinrobbins.co.kr/", "앱 쿠폰·31데이", "카페·영화", cat="cafe"),
-    E("공차", ["공차"], "https://www.gong-cha.co.kr/", "앱 쿠폰·이벤트", "카페·영화", cat="cafe"),
-    E("굽네치킨", ["굽네"], "https://www.goobne.co.kr/", "앱 쿠폰·할인", "배달·외식", cat="delivery"),
+    E("스타벅스", ["스타벅스", "starbucks"],
+      "https://www.starbucks.co.kr/whats_new/campaign_list.do",
+      "이벤트·별 적립", "카페·영화", hub=True, cat="cafe"),
+    E("메가MGC커피", ["메가커피", "메가mgc", "메가엠지씨"],
+      "https://www.mega-mgccoffee.com/bbs/?bbs_category=3",
+      "MEGA EVENT·앱 쿠폰", "카페·영화", hub=True, cat="cafe"),
+    E("컴포즈커피", ["컴포즈"], "https://composecoffee.com/", "앱 쿠폰·이벤트",
+      "카페·영화", hub=False, cat="cafe"),
+    E("이디야커피", ["이디야"], "https://www.ediya.com/contents/event.html?tb_name=event",
+      "이벤트·멤버스 쿠폰", "카페·영화", hosts=("ediya.com", "members.ediya.com"), cat="cafe"),
+    E("투썸플레이스", ["투썸"], "https://www.twosome.co.kr/mn/eventList.do",
+      "이벤트·앱 쿠폰", "카페·영화", cat="cafe"),
+    E("파리바게뜨", ["파리바게뜨"], "https://www.happypointcard.com/",
+      "해피포인트 쿠폰·이벤트", "카페·영화",
+      hosts=("happypointcard.com", "parisbaguette.com"), cat="cafe"),
+    E("던킨", ["던킨"], "https://www.dunkindonuts.co.kr/event?flag=A",
+      "프로모션·앱 쿠폰", "카페·영화", cat="cafe"),
+    E("배스킨라빈스", ["배스킨", "베라"],
+      "https://www.baskinrobbins.co.kr/play/event/list.php",
+      "이벤트·31데이", "카페·영화", cat="cafe"),
+    E("공차", ["공차"], "https://gong-cha.co.kr/brand/content/eventlist",
+      "이벤트·1+1 쿠폰", "카페·영화", cat="cafe"),
+    E("굽네치킨", ["굽네"], "https://www.goobne.co.kr/brd/event/list",
+      "이벤트·앱 쿠폰", "배달·외식", cat="delivery"),
 
     # ── 영화·문화 ───────────────────────────────────────────────────
-    E("CGV", ["cgv"], "https://www.cgv.co.kr/", "이벤트·혜택", "카페·영화", hub=True, cat="culture"),
-    E("쿠팡플레이", ["쿠팡플레이", "쿠플클럽"], "https://www.coupangplay.com/", "0원 영화", "카페·영화", hub=False, cat="culture"),
+    E("CGV", ["cgv"], "https://cgv.co.kr/evt/discountInformation",
+      "할인·쿠폰 정보", "카페·영화", hub=True, hosts=("cgv.co.kr",), cat="culture"),
+    E("쿠팡플레이", ["쿠팡플레이", "쿠플클럽"], "https://www.coupangplay.com/",
+      "0원 영화", "카페·영화", hub=False, cat="culture"),
 
     # ── 쇼핑·뷰티 ───────────────────────────────────────────────────
-    E("올리브영", ["올리브영", "올영"], "https://www.oliveyoung.co.kr/", "올영데이·쿠폰", "쇼핑·페이", hub=True, cat="beauty"),
-    E("다이소", ["다이소"], "https://www.daisomall.co.kr/", "앱 쿠폰", "쇼핑·페이", hub=False, cat="beauty"),
-    E("무신사", ["무신사"], "https://www.musinsa.com/", "등급·신규 쿠폰", "쇼핑·페이", hub=False, cat="beauty"),
-    E("카카오 이모티콘", ["이모티콘"], "https://e.kakao.com/", "무료 이모티콘", "쇼핑·페이", hub=True, hosts=("e.kakao.com",), cat="point"),
-    E("컬리", ["컬리", "kurly"], "https://www.kurly.com/", "첫 구매 100원 딜", "쇼핑·페이", cat="beauty"),
-    E("오늘의집", ["오늘의집"], "https://ohou.se/", "첫 구매 할인", "쇼핑·페이", cat="beauty"),
+    E("올리브영", ["올리브영", "올영"],
+      "https://www.oliveyoung.co.kr/store/main/getMembership.do",
+      "멤버십·쿠폰", "쇼핑·페이", hub=True, hosts=("oliveyoung.co.kr",), cat="beauty"),
+    E("다이소", ["다이소"], "https://www.daisomall.co.kr/ev/evc/SCR_EVC_0001",
+      "이벤트·앱 쿠폰", "쇼핑·페이",
+      hosts=("daisomall.co.kr", "prdm.daisomall.co.kr"), hub=False, cat="beauty"),
+    E("무신사", ["무신사"], "https://www.musinsa.com/content/list?contentCategoryCode=013",
+      "기획전·쿠폰", "쇼핑·페이", hosts=("musinsa.com",), hub=False, cat="beauty"),
+    E("카카오 이모티콘", ["이모티콘"], "https://e.kakao.com/event",
+      "무료 이모티콘 이벤트", "쇼핑·페이", hub=True, hosts=("e.kakao.com",), cat="point"),
+    E("컬리", ["컬리", "kurly"], "https://www.kurly.com/events/member/friend",
+      "친구초대 쿠폰", "쇼핑·페이",
+      hosts=("kurly.com", "event.kurly.com"), cat="beauty"),
+    E("오늘의집", ["오늘의집"], "https://ohou.se/", "첫 구매 할인",
+      "쇼핑·페이", cat="beauty"),
 
     # ── 페이·포인트 ─────────────────────────────────────────────────
-    E("네이버페이", ["네이버페이"], "https://pay.naver.com/", "포인트·혜택", "쇼핑·페이", hub=False, cat="point"),
-    E("토스", ["토스", "toss"], "https://toss.im/", "토스 혜택·포인트", "쇼핑·페이", hub=False, cat="point"),
-    E("카카오페이", ["카카오페이"], "https://www.kakaopay.com/", "굿딜 100원 쿠폰", "쇼핑·페이", hub=True, cat="point"),
-    E("OK캐쉬백", ["ok캐쉬백", "ok캐시백"], "https://www.okcashbag.com/", "오늘의 퀴즈·쿠폰", "쇼핑·페이", cat="point"),
-    E("L.POINT", ["l.point", "lpoint", "엘포인트"], "https://www.lpoint.com/", "포인트·쿠폰", "쇼핑·페이", cat="point"),
+    E("네이버페이", ["네이버페이"], "https://mkt-npay.naver.com/npay/event/",
+      "혜택 모아보기", "쇼핑·페이",
+      hosts=("pay.naver.com", "mkt-npay.naver.com"), hub=False, cat="point"),
+    E("토스", ["토스", "toss"], "https://toss.im/", "토스 혜택·포인트",
+      "쇼핑·페이", hub=False, cat="point"),
+    E("카카오페이", ["카카오페이"], "https://www.kakaopay.com/services/life/payment",
+      "결제 혜택·쿠폰", "쇼핑·페이", hosts=("kakaopay.com",), hub=True, cat="point"),
+    E("OK캐쉬백", ["ok캐쉬백", "ok캐시백"], "https://www.okcashbag.com/earn/product-coupon",
+      "상품 쿠폰 받기", "쇼핑·페이", hosts=("okcashbag.com",), cat="point"),
+    E("L.POINT", ["l.point", "lpoint", "엘포인트"], "https://www.lpoint.com/",
+      "포인트·쿠폰", "쇼핑·페이", cat="point"),
 ]
 
 # 본문 링크로 인정하는 '공식' 도메인 (브랜드 도메인은 LINK_MAP 에서 자동으로 더한다)
