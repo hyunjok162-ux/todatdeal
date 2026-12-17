@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<title>오늘 카페·배달 할인 모음 — 스타벅스·메가·배민클럽·쿠팡이츠·요기패스 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="2026년 12월 18일 기준으로 확인한 카페·배달 할인을 한 화면에. 스타벅스 별·메가MGC커피·컴포즈·이디야·투썸·빽다방 멤버십과 통신사·카드·카카오페이 혜택, 배민클럽 에디션2·쿠팡이츠 와우·요기패스 3종 무료배달 조건, 그리고 오늘 편의점 1+1·2+1 커피·음료 행사까지. 요일별로 오늘 바로 쓸 수 있는 것부터, 구독 본전 계산기까지.">
+<meta name="keywords" content="카페 할인, 커피 할인, 배달 할인, 스타벅스 별, 메가MGC커피 쿠폰, 컴포즈커피 스탬프, 이디야멤버스, 투썸하트, 빽다방, 배민클럽, 배민클럽 에디션2, 쿠팡이츠 와우, 요기패스, 요기패스 Plus, 무료배달, 통신사 멤버십 카페, 카카오페이 굿딜, 편의점 커피 1+1, 꿀딜, 생활 꿀팁">
+<meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="ba24d5077a0e188048deb1e78e009a2c17c455c8">
+<link rel="canonical" href="https://gguldeal.kr/plus/cafe-delivery/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="오늘 카페·배달 할인 모음 — 스타벅스·메가·배민클럽·쿠팡이츠·요기패스">
+<meta property="og:description" content="2026년 12월 18일 확인. 카페 7곳 + 배달 3사 + 통신사·카드 혜택 + 편의점 커피 1+1까지 한 화면에. 요일별 추천과 구독 본전 계산기.">
+<meta property="og:url" content="https://gguldeal.kr/plus/cafe-delivery/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  /* ── 카테고리 탭 ─────────────────────────────── */
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 2px; }
+  @media (max-width: 430px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+  .tabs button {
+    min-width: 0; padding: 10px 6px; border-radius: 12px;
+    border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit;
+    font-size: 12.5px; font-weight: 900; color: #6B4426; cursor: pointer;
+    line-height: 1.2; letter-spacing: -0.4px;
+  }
+  .tabs button small { display: block; font-size: 10px; font-weight: 800; color: var(--sub); margin-top: 2px; }
+  .tabs button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .tabs button.on small { color: #B8400F; }
+  .tabs button:active { transform: scale(0.98); }
+  .wk-day { margin: 0 0 7px !important; font-size: 12px; font-weight: 900; color: var(--sub); letter-spacing: -0.3px; }
+
+  /* ── 오늘의 요일 줄 ──────────────────────────── */
+  .week { display: flex; gap: 4px; margin: 0 0 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+  .week button {
+    flex: 0 0 auto; width: 40px; padding: 7px 0; border-radius: 11px; border: 1.5px solid var(--line);
+    background: #FFFDF9; font-family: inherit; font-size: 12px; font-weight: 900; color: #6B4426; cursor: pointer;
+  }
+  .week button.today { border-color: #F6C6A8; background: #FFF3E4; color: #B8400F; }
+  .week button.on { background: linear-gradient(136deg, #FF5E3A, #FF8A2F); border-color: #FF8A2F; color: #fff; }
+
+  /* ── 혜택 카드 ───────────────────────────────── */
+  .deal { border: 1px solid var(--line); border-radius: 16px; background: #FFFDF9; padding: 12px 13px; margin-bottom: 9px; }
+  .deal:last-child { margin-bottom: 0; }
+  .deal .dh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .deal .dh .nm { font-size: 13.5px; font-weight: 900; letter-spacing: -0.3px; }
+  .deal .dh .cat { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid #F3DCCE; background: #FFF3E6; color: #7A4B33; }
+  .deal .dh .dday { margin-left: auto; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .dday.hot { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .dday.soon { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .dday.keep { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .dday.off { color: #8C6F60; background: #F5EFEA; border-color: #E6D8CE; }
+  .deal .benefit { margin: 0 0 5px !important; font-size: 12.8px; font-weight: 900; color: #B8400F; line-height: 1.5; }
+  .deal ul { margin: 0; padding-left: 16px; }
+  .deal li { font-size: 12.3px; font-weight: 700; color: #4A3629; line-height: 1.6; margin-bottom: 2px; }
+  .deal li b { color: #7A4520; }
+  .deal .cond { margin: 6px 0 0 !important; font-size: 11.8px; font-weight: 800; color: var(--sub); line-height: 1.6; }
+  .deal .src { margin: 7px 0 0 !important; font-size: 11px; font-weight: 800; color: var(--sub); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .deal .src a { font-size: 11px; color: #C1390F; text-decoration: none; border-bottom: 1px solid #F6C6B2; }
+
+  /* ── 오늘의 한 줄 추천 ───────────────────────── */
+  .today-box { display: flex; flex-direction: column; gap: 7px; }
+  .today-row { display: flex; gap: 9px; align-items: flex-start; padding: 10px 11px; border-radius: 13px; border: 1px solid #F6E0C4; background: #FFF8F1; }
+  .today-row .ico { flex: 0 0 auto; font-size: 16px; line-height: 1.3; }
+  .today-row .bd { min-width: 0; }
+  .today-row .bd b { display: block; font-size: 12.8px; font-weight: 900; color: #7A4520; letter-spacing: -0.3px; }
+  .today-row .bd span { font-size: 11.8px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+  .today-row.closing { border-color: #F8CFC9; background: #FFF1EF; }
+  .today-row.closing .bd b { color: #B42318; }
+
+  /* ── 구독 본전 계산기 ───────────────────────── */
+  .calc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+  .calc-opts button { padding: 9px 6px; border-radius: 11px; border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 11.8px; font-weight: 900; color: #6B4426; cursor: pointer; line-height: 1.25; letter-spacing: -0.4px; }
+  .calc-opts button small { display: block; font-size: 10px; font-weight: 800; color: var(--sub); margin-top: 1px; }
+  .calc-opts button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .calc-opts button.on small { color: #B8400F; }
+  .calc-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12.5px; font-weight: 900; color: #6B4426; }
+  .calc-row input[type=range] { flex: 1 1 auto; accent-color: #FF5E3A; }
+  .calc-row .val { flex: 0 0 auto; min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; color: #B8400F; }
+  .calc-out { padding: 11px 12px; border-radius: 13px; border: 1px solid #F6D8C2; background: #FFF8F1; font-size: 12.5px; font-weight: 800; color: #7A4520; line-height: 1.65; }
+  .calc-out b { color: #B8400F; }
+  .calc-out .big { display: block; margin-top: 3px; font-size: 15px; font-weight: 900; color: #B42318; }
+
+  /* ── 편의점 커피 목록 ───────────────────────── */
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; margin: 0 0 9px; }
+  .chips button { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 11.5px; font-weight: 900; color: #7A4B33; cursor: pointer; }
+  .chips button.on { background: #FFF1E6; border-color: #F6C6A8; color: #B8400F; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .citem { border: 1px solid var(--line); border-radius: 13px; background: #FFFDF9; padding: 8px 9px 9px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .citem .ph { position: relative; height: 64px; border-radius: 9px; background: #FFF4EA; border: 1px solid #F7E6D8; display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; }
+  .citem .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .citem .nm { font-size: 11.5px; font-weight: 900; line-height: 1.35; letter-spacing: -0.3px; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .citem .pr { font-size: 11.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  .citem .pr s { font-weight: 800; color: var(--sub); font-size: 10.5px; margin-right: 3px; }
+  .citem .bt { display: flex; align-items: center; gap: 4px; }
+  .citem .bt .bch { font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1px solid; }
+  .bch.cu { color: #6E2C91; background: #F4ECFA; border-color: #E3D2F1; }
+  .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .bch.se { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
+  .bch.e24 { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .citem .bt .pg { font-size: 9.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1px solid; }
+  .pg.p11 { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .pg.p21 { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .citem .cp { margin-top: auto; padding: 6px 4px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 10.5px; font-weight: 900; color: #B8400F; cursor: pointer; }
+  .citem .cp:active { transform: scale(0.98); }
+  .more { width: 100%; margin-top: 9px; padding: 11px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-family: inherit; font-size: 12.5px; font-weight: 900; color: #B8400F; cursor: pointer; }
+  .brandline { margin: 8px 0 0 !important; padding: 8px 11px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 11.8px; font-weight: 800; color: #7A4520; }
+  .brandline b { color: #B8400F; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid #CDEBD6; background: #EFF9F1; color: #17672F; vertical-align: 1px; }
+
+  .xlink { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .xlink a { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line); background: #FFFDF9; text-decoration: none; border-bottom: 1px solid var(--line) !important; }
+  .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
+  .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+
+  @media (prefers-color-scheme: dark) {
+    .tabs button, .week button, .calc-opts button, .chips button, .citem, .deal { background: #2A1D16; border-color: #4A3427; color: #FFD9C2; }
+    .tabs button small, .calc-opts button small { color: #C9A48F; }
+    .tabs button.on, .calc-opts button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .tabs button.on small, .calc-opts button.on small { color: #FFB68E; }
+    .week button.today { background: #3A2419; border-color: #7A4B33; color: #FFB68E; }
+    .week button.on { background: linear-gradient(136deg, #FF5E3A, #FF8A2F); border-color: #FF8A2F; color: #fff; }
+    .deal .dh .cat { background: #33231A; border-color: #4A3128; color: #EBC3A9; }
+    .deal .benefit { color: #FFB68E; }
+    .deal li { color: #EBD2C2; }
+    .deal li b { color: #FFD9C2; }
+    .dday.hot { background: #3C1B18; border-color: #6B2E28; color: #FFA79A; }
+    .dday.soon { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .dday.keep { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .dday.off { background: #2A211C; border-color: #443429; color: #C9A48F; }
+    .today-row { background: #33231A; border-color: #5A3D2B; }
+    .today-row .bd b { color: #FFD9C2; }
+    .today-row.closing { background: #3A1F1B; border-color: #6B2E28; }
+    .today-row.closing .bd b { color: #FFA79A; }
+    .calc-out { background: #33231A; border-color: #5A3D2B; color: #E2BFA8; }
+    .calc-out .big { color: #FFA79A; }
+    .citem .ph { background: #33231A; border-color: #4A3128; }
+    .citem .cp, .more { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .citem .pr { color: #FFB68E; }
+    .brandline { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .xlink a { background: #2E1F17; border-color: #4A3427; }
+    .xlink a b { color: #FFD9C2; }
+    .xlink a small { color: #C9A48F; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .bch.cu { background: #35213F; border-color: #4A2F5C; color: #D9A8FF; }
+    .bch.gs { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .bch.se { background: #10302A; border-color: #21493D; color: #78DEC0; }
+    .bch.e24 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+  }
+</style>
+<script type="application/ld+json" id="cafePageLd">
+{"@context":"https://schema.org","@type":"WebPage","name":"오늘 카페·배달 할인 모음 — 스타벅스·메가·배민클럽·쿠팡이츠·요기패스","url":"https://gguldeal.kr/plus/cafe-delivery/","inLanguage":"ko","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"배민클럽·쿠팡이츠 와우·요기패스 중 뭘 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"한 달에 배달을 몇 번 시키는지, 그리고 자주 시키는 가게가 어느 앱에 있는지로 정합니다. 배달팁 3,000원짜리 가게를 기준으로 회비를 뽑으려면 요기패스는 1번, 배민클럽(월 3,990원)과 요기패스 Plus(월 3,900원)는 2번, 쿠팡 와우(월 7,890원)는 배달만 놓고 보면 3번이면 됩니다. 쿠팡에서 장도 본다면 와우 하나로 배달·로켓배송·쿠팡플레이가 같이 따라옵니다."}},
+{"@type":"Question","name":"무료배달이 모든 가게에 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 각 앱의 배지(배민클럽·와우·요기패스)가 붙은 가게에서, 그 멤버십이 정한 주문 방식에만 적용됩니다. 가게가 정한 최소주문금액은 그대로 있고, 쿠팡이츠는 한집배달에 지역별 890~1,490원이 붙습니다. 주문 화면에서 적용 여부를 확인하세요."}},
+{"@type":"Question","name":"스타벅스 별은 결제 금액과 상관없이 쌓이나요?","acceptedAnswer":{"@type":"Answer","text":"스타벅스 카드나 계좌 간편결제(간편결제에 등록한 스타벅스 제휴카드 포함)로 3,000원 이상 결제했을 때 방문별이 적립됩니다. 모은 별은 별 2개 사이즈업, 별 8개 아메리카노·카페라떼 등 지정 음료 1잔, 골드는 별 12개 제조 음료 1잔, 별 15개 푸드 8,000원 바우처 등으로 직접 교환합니다."}},
+{"@type":"Question","name":"저가 커피는 어떤 혜택이 가장 큰가요?","acceptedAnswer":{"@type":"Answer","text":"자주 마시는 양에 따라 다릅니다. 매일 한 잔이면 월 9,900원짜리 커피 구독(1,000원 할인권 20장)이 가장 크고, 일주일에 서너 잔이면 통신사 멤버십(SKT VIP 메가MGC커피 20%, GOLD·SILVER 10%)이나 카카오페이 굿딜(메가·컴포즈·매머드 5%)이 가입 없이 바로 됩니다."}},
+{"@type":"Question","name":"여기 적힌 기간이 지나면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"짧은 기간 행사는 화면에서 D-day로 표시하고, 기간이 지나면 회색 '기간 종료' 배지로 바뀝니다. 멤버십·적립처럼 상시로 운영되는 혜택만 남습니다. 새 행사는 앱 공지에 먼저 뜨니 결제 전에 앱 쿠폰함을 한 번 열어 보세요."}},
+{"@type":"Question","name":"편의점 커피 1+1은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 화면의 '개당'은 1+1이면 정가의 절반, 2+1이면 3분의 2로 계산한 값입니다. 2+1은 같은 상품 3개를 한 번에 계산해야 적용됩니다."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px; display:flex; gap:5px; flex-wrap:wrap;">
+    <a class="tag-pill" href="#cafe" data-tab="cafe">#카페할인</a>
+    <a class="tag-pill" href="#cafe" data-tab="delivery">#배달할인</a>
+    <a class="tag-pill" href="#cvs" data-tab="cvs">#편의점커피</a>
+  </p>
+  <h1 class="ptitle">오늘 카페·배달<br>할인 한 번에</h1>
+  <p class="plead">커피 한 잔, 배달 한 번에 <b>지금 실제로 되는 혜택</b>만 모았습니다. 브랜드 멤버십·통신사·카드·간편결제 혜택을 <b>기간과 조건까지</b> 같이 적었고, 오늘 요일에 바로 쓸 수 있는 것부터 위에 올렸어요. 맨 아래엔 <b>오늘 편의점 1+1·2+1 커피·음료</b>도 붙였습니다.</p>
+  <p class="pmeta">2026-12-18 확인 · 카페 7곳 · 배달 4곳 · 결제·통신사 6가지 · 편의점 커피·음료 <b id="cvsMetaCount">불러오는 중…</b> · <span class="ago" data-ago="2026-12-18"></span></p>
+
+  <!-- ── 오늘의 요일 추천 ───────────────────────── -->
+  <section class="card" id="todayCard">
+    <h2><span class="num">📅</span>오늘·요일별로 챙길 것</h2>
+    <p class="p-sub" style="font-size:12.8px;font-weight:700;color:var(--sub);margin:0 0 8px;">요일을 누르면 그날 잘 맞는 혜택이 나옵니다. 오늘 요일은 자동으로 골라 뒀어요.</p>
+    <div class="week" id="weekBar"></div>
+    <p class="wk-day" id="weekDay"></p>
+    <div class="today-box" id="todayBox"></div>
+  </section>
+
+  <!-- ── 카테고리 탭 ────────────────────────────── -->
+  <section class="card" id="cafe">
+    <h2><span class="num">☕</span>지금 되는 할인</h2>
+    <div class="tabs" id="tabs">
+      <button type="button" data-cat="all" class="on">전체<small>한눈에</small></button>
+      <button type="button" data-cat="cafe">카페<small>커피·멤버십</small></button>
+      <button type="button" data-cat="delivery" id="delivery">배달<small>무료배달·구독</small></button>
+      <button type="button" data-cat="pay">결제·통신사<small>카드·포인트</small></button>
+      <button type="button" data-cat="cvs">편의점 커피<small>1+1·2+1</small></button>
+    </div>
+    <div id="dealList" style="margin-top:10px;"></div>
+    <div id="cvsTabNote" class="note" style="display:none;margin-top:10px;font-size:12.3px;">편의점 커피·음료 1+1·2+1은 바로 아래 <b>🏪 편의점 커피·음료</b> 칸에서 브랜드·종류별로 볼 수 있어요. 화면을 아래로 내려 드렸습니다.</div>
+    <p class="note" style="margin-top:10px;font-size:12px;">기간이 적힌 혜택은 <b>그 날짜까지</b>입니다. 선착순·수량 한정은 기간이 남아도 일찍 끝날 수 있어요. 결제 전에 앱 쿠폰함과 공식 공지를 한 번 더 보세요.</p>
+  </section>
+
+  <!-- ── 구독 본전 계산기 ──────────────────────── -->
+  <section class="card" id="calc">
+    <h2><span class="num">🧮</span>배달 구독, 본전 뽑을까?</h2>
+    <p class="p-sub" style="font-size:12.8px;font-weight:700;color:var(--sub);margin:0 0 8px;">회비와 배달팁, 한 달 주문 횟수를 넣으면 남는 금액을 계산합니다.</p>
+    <div class="calc-opts" id="calcOpts">
+      <button type="button" data-fee="3990" data-name="배민클럽 에디션2" class="on">배민클럽<small>월 3,990원</small></button>
+      <button type="button" data-fee="2900" data-name="요기패스">요기패스<small>월 2,900원</small></button>
+      <button type="button" data-fee="3900" data-name="요기패스 Plus">요기패스 Plus<small>월 3,900원</small></button>
+      <button type="button" data-fee="7890" data-name="쿠팡 와우">쿠팡 와우<small>월 7,890원</small></button>
+    </div>
+    <div class="calc-row"><span>배달팁</span><input type="range" id="calcTip" min="1000" max="4000" step="500" value="3000"><span class="val" id="calcTipVal">3,000원</span></div>
+    <div class="calc-row"><span>한 달 주문</span><input type="range" id="calcCnt" min="1" max="20" step="1" value="4"><span class="val" id="calcCntVal">4회</span></div>
+    <div class="calc-out" id="calcOut">계산 중…</div>
+    <p class="note" style="margin-top:9px;font-size:11.8px;">배달팁은 가게·거리마다 다르니 <b>자주 시키는 가게 두세 곳</b>의 금액을 넣어 보세요. 적립 포인트는 그 앱 안에서만 쓸 수 있어 계산에서 뺐습니다.</p>
+  </section>
+
+  <!-- ── 편의점 커피 ───────────────────────────── -->
+  <section class="card" id="cvs">
+    <h2><span class="num">🏪</span>편의점 커피·음료 1+1·2+1</h2>
+    <p class="p-sub" style="font-size:12.8px;font-weight:700;color:var(--sub);margin:0 0 8px;">편의점 4사가 공개한 오늘 행사 중 커피·음료만 골라 <b>개당 싼 순</b>으로 보여 줍니다. 매일 새벽 행사 목록으로 갱신합니다.</p>
+    <div class="chips" id="cvsBrand">
+      <button type="button" data-b="all" class="on">전체</button>
+      <button type="button" data-b="CU">CU</button>
+      <button type="button" data-b="GS25">GS25</button>
+      <button type="button" data-b="7E">세븐일레븐</button>
+      <button type="button" data-b="E24">이마트24</button>
+    </div>
+    <div class="chips" id="cvsKind">
+      <button type="button" data-k="coffee" class="on">커피·라떼</button>
+      <button type="button" data-k="tea">티·차</button>
+      <button type="button" data-k="juice">주스</button>
+      <button type="button" data-k="water">탄산·이온</button>
+      <button type="button" data-k="dairy">두유·우유</button>
+      <button type="button" data-k="mix">스틱·믹스</button>
+    </div>
+    <div class="cgrid" id="cvsGrid"></div>
+    <button class="more" type="button" id="cvsMore">더 보기 +20개</button>
+    <p class="brandline" id="cvsBrandLine">불러오는 중…</p>
+    <p class="note" style="margin-top:9px;font-size:11.5px;">가격은 본사 공개 행사 기준이라 <b>매장마다 다를 수 있어요</b>. 이름을 복사해 우리동네GS·포켓CU·세븐일레븐·이마트24 앱에서 검색하면 가까운 매장 재고를 볼 수 있습니다.</p>
+  </section>
+
+  <!-- ── 겹쳐 쓰는 순서 ────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">💡</span>할인은 이 순서로 겹쳐 쓰세요</h2>
+    <ul>
+      <li><b>1. 앱 쿠폰 먼저</b> — 매장에서 바로 깎이는 쿠폰이 가장 세다. 기간이 짧으니 쿠폰함을 먼저 열어 보세요.</li>
+      <li><b>2. 멤버십 적립</b> — 스타벅스 별, 투썸하트, 이디야 스탬프는 <b>결제 금액 기준</b>이라 쿠폰으로 깎으면 적립도 줄어듭니다. 적립이 목적이면 쿠폰을 뒤로 미루세요.</li>
+      <li><b>3. 통신사·카드 할인</b> — 대부분 <b>다른 할인과 중복 불가</b>. 앱 쿠폰을 쓸 때는 카드 할인이 빠지는 경우가 많습니다.</li>
+      <li><b>4. 간편결제 포인트</b> — 카카오페이 굿딜처럼 결제 수단만 바꿔도 3~5%가 붙는 혜택은 마지막에 얹습니다.</li>
+      <li><b>5. 배달은 구독 하나만</b> — 두 개 이상 구독하면 대개 손해입니다. 자주 시키는 가게가 몰린 앱 하나만 남기세요.</li>
+    </ul>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">❓</span>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>배민클럽·쿠팡이츠 와우·요기패스 중 뭘 골라야 하나요?</summary>
+      <div class="ans">한 달에 배달을 몇 번 시키는지, 그리고 <b>자주 시키는 가게가 어느 앱에 있는지</b>로 정합니다. 배달팁 3,000원짜리 가게를 기준으로 회비를 뽑으려면 <b>요기패스는 1번</b>, <b>배민클럽(월 3,990원)과 요기패스 Plus(월 3,900원)는 2번</b>, <b>쿠팡 와우(월 7,890원)는 배달만 놓고 보면 3번</b>이면 됩니다. 쿠팡에서 장도 본다면 와우 하나로 배달·로켓배송·쿠팡플레이가 같이 따라옵니다.</div>
+    </details>
+    <details class="faq">
+      <summary>무료배달이 모든 가게에 적용되나요?</summary>
+      <div class="ans">아니요. 각 앱의 <b>배지</b>(배민클럽·와우·요기패스)가 붙은 가게에서, 그 멤버십이 정한 주문 방식에만 적용됩니다. 가게가 정한 최소주문금액은 그대로 있고, <b>쿠팡이츠는 한집배달에 지역별 890~1,490원</b>이 붙습니다. 주문 화면에서 적용 여부를 확인하세요.</div>
+    </details>
+    <details class="faq">
+      <summary>스타벅스 별은 결제 금액과 상관없이 쌓이나요?</summary>
+      <div class="ans">스타벅스 카드나 계좌 간편결제(간편결제에 등록한 스타벅스 제휴카드 포함)로 <b>3,000원 이상 결제</b>했을 때 방문별이 적립됩니다. 모은 별은 <b>별 2개 사이즈업</b>, <b>별 8개 아메리카노·카페라떼 등 지정 음료 1잔</b>, 골드는 <b>별 12개 제조 음료 1잔</b>, <b>별 15개 푸드 8,000원 바우처</b> 등으로 직접 골라 교환합니다.</div>
+    </details>
+    <details class="faq">
+      <summary>저가 커피는 어떤 혜택이 가장 큰가요?</summary>
+      <div class="ans">자주 마시는 양에 따라 다릅니다. <b>매일 한 잔</b>이면 월 9,900원짜리 커피 구독(1,000원 할인권 20장)이 가장 크고, <b>일주일에 서너 잔</b>이면 통신사 멤버십(SKT VIP 메가MGC커피 20%, GOLD·SILVER 10%)이나 카카오페이 굿딜(메가·컴포즈·매머드 5%)이 가입 없이 바로 됩니다.</div>
+    </details>
+    <details class="faq">
+      <summary>기간이 지나면 어떻게 되나요?</summary>
+      <div class="ans">짧은 기간 행사는 <b>D-day</b>로 표시하고, 기간이 지나면 회색 <b>기간 종료</b> 배지로 바뀝니다. 멤버십·적립처럼 상시로 운영되는 혜택만 남습니다. 새 행사는 앱 공지에 먼저 뜨니 결제 전에 앱 쿠폰함을 한 번 열어 보세요.</div>
+    </details>
+    <details class="faq">
+      <summary>편의점 커피 1+1은 어떻게 계산하나요?</summary>
+      <div class="ans">1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 화면의 <b>개당</b>은 1+1이면 정가의 절반, 2+1이면 3분의 2로 계산한 값입니다. <b>2+1은 같은 상품 3개를 한 번에</b> 계산해야 적용됩니다.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2># 더보기 · 생활 볼거리</h2>
+    <div class="xlink">
+      <a href="/plus/free-deals/"><b>🎁 #무료쿠폰·앱테크</b><small>오늘 챙길 포인트</small></a>
+      <a href="/plus/anju/"><b>🍻 #편의점술안주조합</b><small>오늘 1+1로 안주 짜기</small></a>
+      <a href="/plus/fridge/"><b>🧊 #냉털레시피</b><small>남은 재료로 뭐 만들지?</small></a>
+      <a href="/top/"><b>🏆 #가성비TOP</b><small>이번 달 최저가</small></a>
+    </div>
+    <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡 공유</button>
+      <button type="button" data-share="native">📤 이 페이지 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/">오늘의 행사 보기</a>
+      <a class="btn ghost" href="/plus/anju/">술안주 조합 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/anju/">술안주 조합</a>
+    <a href="/plus/cafe-delivery/" class="on">카페·배달 할인</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 가격·행사는 각 브랜드 공개 정보 기준입니다.</span>
+  <span class="fdisc">이 페이지는 스타벅스·메가MGC커피·컴포즈커피·이디야·투썸플레이스·빽다방·배달의민족·쿠팡이츠·요기요와 통신사·카드사가 공개한 혜택 안내를 정리한 것이며, 어느 브랜드의 공식 서비스도 아닙니다. 혜택·요금·기간은 각 사 사정으로 예고 없이 바뀔 수 있으니 결제 전에 공식 앱에서 확인하세요. 이 페이지의 링크는 제휴·추적 코드가 없는 일반 안내 링크입니다.</span>
+</footer>
+
+<script src="/plus/cafe-delivery/cafe-data.js?v=20261217"></script>
+<script>
+/* ── 할인·멤버십 자료 ─────────────────────────────
+   확인일 2026-12-18. 'until' 은 그 날짜까지 확인된 기간(없으면 상시).
+   출처는 각 카드의 '공식 안내' 링크. 값이 바뀌면 이 배열만 고치면 된다. */
+const DEALS = [
+  /* ── 카페 ───────────────────────────────── */
+  {
+    cat: 'cafe', brand: '스타벅스', emoji: '☕',
+    benefit: '별 8개 = 아메리카노 Tall, 별 12개 = 제조 음료 1잔(골드)',
+    points: [
+      '스타벅스 카드·계좌 간편결제로 <b>3,000원 이상</b> 결제하면 방문별 적립',
+      '별 2개 → 사이즈업, 별 8개 → 아메리카노·카페라떼·브루드 커피, 별 15개 → 푸드 8,000원 바우처, 별 30개 → MD 15,000원',
+      '<b>5만 원 이상 자동충전</b>을 켜 두면 충전할 때마다 제조 음료 1+1 쿠폰',
+      'Green 등급은 생일 쿠폰, 스타벅스 카드로 결제하면 Free Extra 1개'
+    ],
+    cond: '별은 결제 금액이 아니라 결제 방식 기준으로 쌓입니다(카드·계좌 간편결제만). 별 유효기간은 유형별로 달라 앱에서 확인하세요.',
+    links: [{ t: '리워드 별 안내', u: 'https://www.starbucks.co.kr/msr/msreward/star.do' }, { t: '등급별 혜택', u: 'https://www.starbucks.co.kr/msr/msreward/level_benefit.do' }]
+  },
+  {
+    cat: 'cafe', brand: '메가MGC커피', emoji: '🥤',
+    benefit: '아이스 아메리카노 1,000원 할인 (하나페이, ~12/18)',
+    points: [
+      '<b>하나페이</b> 앱에서 매일 오후 1시 선착순 2,000명 쿠폰 — 1인 1매, 사용은 12/18까지',
+      '12/18~31 하나카드로 <b>5,000원 이상 결제 시 1,000원 청구할인</b>(하나Pick 응모 후, 1인 1회)',
+      '앱 쿠폰함에 <b>겨울 신메뉴 세트 800원 할인권 3종</b> 자동 발급(12/10~소진, 발급 후 14일)',
+      '매장에서 신한 SOL페이로 1,000원 이상 결제하면 <b>마이신한포인트 500P</b>(~12/31, 2027-01-13 지급)'
+    ],
+    cond: '선착순·1인 1매 제한이 많습니다. 쿠폰은 발급 당일~기간 안에만 쓰고, 다른 청구할인과 중복되지 않는 경우가 있습니다.',
+    until: '2026-12-18',
+    links: [{ t: '메가MGC커피 공식', u: 'https://www.mega-mgccoffee.com/' }]
+  },
+  {
+    cat: 'cafe', brand: '투썸플레이스', emoji: '🍰',
+    benefit: 'SKT VIP 해피아워 인기 음료 40% (12월 매일 09~11시)',
+    points: [
+      '<b>투썸하트</b>: 3,000원 이상 결제 1건당 하트 1개(1만 원 초과마다 +1) → 5개에 아메리카노 무료, 20개 RED는 <b>12개마다 음료 무료</b>',
+      'SKT VIP 해피아워 — 12월 매일 <b>09:00~11:00</b> 대상 음료 1잔 40% (매장·키오스크, 앱 주문 제외)',
+      'SKT VIP PICK — 15,000원 이상 <b>7,000원 할인</b> 쿠폰(~12/31, 선착순 1회)',
+      '투썸하트 앱에서 카카오페이머니로 30,000원 이상 결제 시 <b>3,000원 즉시할인</b>(~12/18, 매일 9시 선착순 4,500명)'
+    ],
+    cond: '쿠폰·제휴 할인을 쓰면 하트 적립 기준 금액이 최종 결제액의 50%로 줄어듭니다. 할인과 적립 중 하나를 고르세요.',
+    until: '2026-12-18',
+    links: [{ t: '투썸하트 안내', u: 'https://www.twosome.co.kr/mo/twMobileReward.do' }, { t: '등급·혜택', u: 'https://www.twosome.co.kr/mo/twMobileGrade.do' }]
+  },
+  {
+    cat: 'cafe', brand: '이디야커피', emoji: '☕',
+    benefit: '스탬프 12개 = 무료, 3·6·9개는 아메리카노 L 할인',
+    points: [
+      '매장 제조 음료 <b>1잔당 스탬프 1개</b>, 스탬프 5개에 WHITE 쿠폰팩(1회), 20개에 BLUE 쿠폰팩(연 1회)',
+      'BLUE 등급은 스탬프 3·6·9개를 <b>아메리카노 L 800·1,600·2,400원 할인</b>으로, 12개를 무료 쿠폰으로 교환',
+      '2026-12-01부터 새로 발급되는 등급 쿠폰팩은 <b>앱 주문 전용</b>(유효 60일)',
+      '카카오페이 굿딜로 결제하면 <b>4%</b> 할인(페이머니·포인트 결제)'
+    ],
+    cond: '스탬프 쿠폰·일부 프로모션 쿠폰으로 주문하면 스탬프가 적립되지 않습니다. 스탬프 유효기간은 1년.',
+    links: [{ t: '이디야멤버스', u: 'https://members.ediya.com/' }]
+  },
+  {
+    cat: 'cafe', brand: '컴포즈커피', emoji: '🥤',
+    benefit: '앱 스탬프·카카오페이 5%',
+    points: [
+      '앱 스탬프를 모으면 <b>1,800원 할인 쿠폰</b>으로 교환(스탬프 180일·쿠폰 30일)',
+      '카카오페이 굿딜 결제 시 <b>5%</b> 할인',
+      '요기패스 Plus 구독자는 12월 <b>컴포즈커피 일부 메뉴 최대 50% 적립</b> 행사(12/31까지)',
+      '월 9,900원 커피 구독(1,000원 할인권 20장) 대상 브랜드'
+    ],
+    cond: '모바일 상품권(금액권·교환권)으로 결제하면 스탬프가 쌓이지 않습니다.',
+    links: [{ t: '컴포즈커피 공식', u: 'https://composecoffee.com/' }]
+  },
+  {
+    cat: 'cafe', brand: '빽다방', emoji: '🥛',
+    benefit: '카카오페이 4% · 통신사 데이 혜택',
+    points: [
+      '카카오페이 굿딜로 결제하면 <b>4%</b> 할인',
+      'SKT 12월 T day — <b>빽다방 아메리카노 700원</b>(12/2 공개분, 이후 앱 공지 확인)',
+      '월 9,900원 커피 구독(1,000원 할인권 20장) 대상 브랜드'
+    ],
+    cond: '통신사 데이 혜택은 그날 하루·등급 제한이 붙습니다. T 멤버십 앱에서 날짜를 확인하세요.',
+    links: [{ t: '빽다방 공식', u: 'https://paikdabang.com/' }]
+  },
+  {
+    cat: 'cafe', brand: '매머드커피', emoji: '☕',
+    benefit: '카카오페이 5% · 커피 구독 대상',
+    points: [
+      '카카오페이 굿딜 결제 시 <b>5%</b> 할인',
+      '월 9,900원 커피 구독(1,000원 할인권 20장) 사용 가능',
+      '모바일 쿠폰으로 주문한 음료는 스탬프 적립 제외'
+    ],
+    cond: '브랜드 자체 앱 쿠폰은 지점·기간별로 다릅니다. 앱 공지를 확인하세요.',
+    links: []
+  },
+
+  /* ── 배달 ───────────────────────────────── */
+  {
+    cat: 'delivery', brand: '배민클럽 에디션2', emoji: '🛵',
+    benefit: '월 3,990원 — 알뜰배달 배달팁 무료 + 결제 5% 적립',
+    points: [
+      '2026-10-01 출시. 배민클럽 입점 가게의 <b>알뜰배달 배달팁 무료</b>(거리 추가 배달비도 무료)',
+      '<b>배민B마트 10% 할인</b>, 외식 브랜드 쿠폰',
+      '배민페이머니·연결계좌로 결제하면 <b>5% 적립</b>(월 최대 3,000원), 배민페이카드 2%',
+      '기존 배민클럽과 <b>별개 상품</b>이라 새로 가입해야 합니다'
+    ],
+    cond: '한집배달은 배달비가 일부 남습니다. 적립은 앱 안에서만 쓰는 포인트이고 월 한도가 있습니다.',
+    links: [{ t: '배달의민족', u: 'https://www.baemin.com/' }]
+  },
+  {
+    cat: 'delivery', brand: '쿠팡이츠 (쿠팡 와우)', emoji: '🛵',
+    benefit: '월 7,890원 — 묶음배달 무료, 늦으면 최대 5,000원 쿠폰',
+    points: [
+      '와우 배지 가게는 <b>묶음배달 배달비 0원</b>(횟수·금액 제한 없음)',
+      '<b>한집배달은 지역별 890~1,490원</b>(2026-12-04부터 차등, 서울 1,490원·세종 890원)',
+      '도착보장 — 안내 시간보다 1분 늦으면 1,000원, 15분 넘으면 <b>5,000원 쿠폰</b>, 한집배달은 배달비 전액 보상',
+      '로켓배송·로켓프레시·쿠팡플레이가 같이 묶인 멤버십'
+    ],
+    cond: '가게가 정한 최소주문금액은 그대로 적용됩니다. 와우 배지가 없는 가게는 일반 배달비가 나갑니다.',
+    links: [{ t: '쿠팡이츠', u: 'https://www.coupangeats.com/' }]
+  },
+  {
+    cat: 'delivery', brand: '요기패스 3종', emoji: '🍱',
+    benefit: '2,900 / 3,900 / 9,900원 — 12월 Plus 첫 달 무료',
+    points: [
+      '<b>요기패스 2,900원</b> — 무료배달 + 포장 주문 5% 할인',
+      '<b>요기패스 Plus 3,900원</b>(출시 기념 2,900원) — 무료배달·포장 5% + 결제액 <b>5% 적립</b>(월 10만 원까지, 최대 5,000P) + 롯데월드·여기어때 등 제휴 8곳',
+      '<b>요기패스 Classic 9,900원</b> — 배달 5,000원 할인 2회·2,000원 할인 10회, 포장 1,000원 할인 무제한',
+      '12월 한정 — 최근 30일 구독 이력이 없으면 <b>Plus 첫 달 무료</b>, 토스에서 구독 중이면 Plus 전환 시 <b>3개월 무료</b>'
+    ],
+    cond: '요기패스 배지가 붙은 가게만 무료배달입니다. 최소주문금액은 가게마다 다릅니다.',
+    until: '2026-12-31',
+    links: [{ t: '요기요', u: 'https://www.yogiyo.co.kr/' }]
+  },
+  {
+    cat: 'delivery', brand: '땡겨요 (무료)', emoji: '🚕',
+    benefit: '구독료 없이 배달비 지원',
+    points: [
+      '유료 멤버십이 확인되지 않는 <b>공공배달앱</b>',
+      '지역·가게별 배달비 지원 행사를 앱에서 안내',
+      '배달비만 보고 고를 때 비교용으로 함께 보세요'
+    ],
+    cond: '지역에 따라 입점 가게가 적습니다. 지원 금액은 수시로 바뀝니다.',
+    links: [{ t: '땡겨요', u: 'https://www.ddangyo.com/' }]
+  },
+
+  /* ── 결제·통신사 ─────────────────────────── */
+  {
+    cat: 'pay', brand: '카카오페이 굿딜', emoji: '💳',
+    benefit: '결제 수단만 바꿔도 3~5% 할인 (상시)',
+    points: [
+      '<b>5%</b> — 메가·우지·컴포즈·매머드·할리스·폴바셋·엔제리너스·텐퍼센트',
+      '<b>4%</b> — 빽다방·이디야·파스쿠찌',
+      '<b>3%</b> — 더벤티·스타벅스·투썸플레이스',
+      '카카오페이머니·포인트로 결제할 때 적용. 브랜드별 요율은 앱 결제 탭에서 확인'
+    ],
+    cond: '매장 결제 방식이 제한된 브랜드가 있습니다(예: 텐퍼센트는 직원에게 말해야 적용).',
+    links: []
+  },
+  {
+    cat: 'pay', brand: 'SKT T 멤버십', emoji: '📱',
+    benefit: '메가MGC커피 VIP 20% · GOLD·SILVER 10%',
+    points: [
+      '<b>메가MGC커피</b> VIP 20%, GOLD·SILVER 10% (할인형/적립형 선택)',
+      '<b>투썸플레이스</b> 12월 VIP 해피아워 09~11시 40%, VIP PICK 7,000원 할인',
+      '공차·폴바셋·던킨·엔제리너스·파스쿠찌·백미당 등 카페 제휴 다수',
+      '12월 T day — 버거킹 와퍼 40%, 아웃백 25%, 빽다방 아메리카노 700원'
+    ],
+    cond: '등급(VIP·GOLD·SILVER)에 따라 할인율이 다르고, 포인트 사용과 할인은 함께 쓸 수 없습니다.',
+    links: [{ t: 'T 멤버십 혜택', u: 'https://sktmembership.tworld.co.kr/mps/pc-bff/benefitbrand/list-tab1.do?mediumCategoryId=55' }]
+  },
+  {
+    cat: 'pay', brand: 'KT 멤버십 (달.달.혜택)', emoji: '📱',
+    benefit: '12월 베이커리 4,000원 할인 · 비트커피 50%',
+    points: [
+      '12월 <b>달.달.혜택</b> — 파리바게뜨·뚜레쥬르 1만 원 이상 <b>4,000원 할인</b>(12/1~31, 평일·주말 모두)',
+      '<b>비트커피 아메리카노 50%</b>(주 1회), 공차 10%, 메가MGC커피 500원 할인(월 1회)',
+      '파리바게뜨·뚜레쥬르 1,000원당 100원 할인(등급별)'
+    ],
+    cond: '브랜드를 하나만 고르는 선택형 혜택이 있습니다(파리바게뜨 또는 뚜레쥬르).',
+    until: '2026-12-31',
+    links: [{ t: 'KT', u: 'https://www.kt.com/' }]
+  },
+  {
+    cat: 'pay', brand: 'LG U+ 멤버십', emoji: '📱',
+    benefit: 'PLUS WEEK 12/14~18 — 스타벅스 아메리카노 1+1',
+    points: [
+      '12월 <b>PLUS WEEK</b>(12/14~18) — 스타벅스 아메리카노 <b>1+1</b>, 백미당 베스트 5종 1+1, 배스킨라빈스 케이크 9,000원 할인',
+      '쿠폰은 <b>U+one</b> 앱에서 제휴사별 1인 1회, 수량 소진 시 조기 마감',
+      'VVIP·VIP는 VIP콕에서 스타벅스 아메리카노 등 선택형 혜택',
+      '백미당 10% 할인(월 1회), 브레댄코 10%(1일 1회·최대 2만 원)'
+    ],
+    cond: 'PLUS WEEK 쿠폰은 기간이 짧습니다(이번 회차 12/18까지). 받아 두고 유효기간 안에 쓰세요.',
+    until: '2026-12-18',
+    links: [{ t: 'LG U+', u: 'https://www.lguplus.com/' }]
+  },
+  {
+    cat: 'pay', brand: '신한카드 디스카운트 플랜', emoji: '💳',
+    benefit: '오전 7시~오후 3시 카페 결제 10% 할인',
+    points: [
+      '스타벅스·투썸플레이스·폴바셋·커피빈·메가MGC커피·이디야에서 <b>10% 할인</b>',
+      '하루 1회, 건당 1만 원까지. 전월 이용실적 <b>40만 원 이상</b> 조건',
+      '음식점·편의점·배달앱 혜택과 합쳐 월 5,000~15,000원 통합 한도'
+    ],
+    cond: '연회비 1만 5,000원. 시간대(07~15시)를 벗어나면 할인이 적용되지 않습니다.',
+    links: []
+  },
+  {
+    cat: 'pay', brand: '커피 구독 (스마트커피팩·데일리카페)', emoji: '🔁',
+    benefit: '월 9,900원 — 1,000원 할인권 20장',
+    points: [
+      '메가·컴포즈·빽다방·이디야·매머드에서 쓸 수 있는 <b>1,000원 할인 쿠폰 20매</b>',
+      '20장을 다 쓰면 월 2만 원 할인 — 구독료를 빼도 <b>월 1만 100원</b> 이득',
+      '<b>하루 1장</b>만 쓸 수 있고 발급 당일 쓰지 않으면 사라집니다',
+      '하나카드 구독킹은 12월 신청 시 <b>1개월 구독료(9,900원) 청구할인</b>'
+    ],
+    cond: '한 달에 <b>10장 이상</b> 써야 구독료보다 이득입니다. 자동 갱신되니 안 쓰면 해지하세요.',
+    until: '2026-12-31',
+    links: []
+  }
+];
+
+/* ── 요일별 추천 ─────────────────────────────── */
+const WEEK = [
+  { d: '월', rows: [
+    ['🛵', '배민클럽 주중 배달', '알뜰배달 배지 가게면 배달팁 0원 — 월요일 저녁이 가장 붐빕니다.'],
+    ['☕', '이디야 스탬프', '출근길 1잔도 스탬프 1개. 12개를 모으면 무료 쿠폰입니다.']
+  ] },
+  { d: '화', rows: [
+    ['🍞', 'KT 달.달.혜택', '파리바게뜨·뚜레쥬르 1만 원 이상 4,000원 할인(12월 평일·주말 모두).'],
+    ['🥤', '메가 앱 쿠폰', '겨울 신메뉴 세트 800원 할인권 3종이 쿠폰함에 있습니다.']
+  ] },
+  { d: '수', rows: [
+    ['🍱', '요기패스 Plus 적립', '적립 대상 가게에서 결제액 5% — 월 5,000P까지 쌓입니다.'],
+    ['💳', '카카오페이 굿딜', '결제 수단만 카카오페이로 바꿔도 3~5% 할인.']
+  ] },
+  { d: '목', rows: [
+    ['🍰', '투썸하트 하트 적립', '3,000원 이상 1건에 하트 1개. 5개면 아메리카노 무료입니다.'],
+    ['🥤', '컴포즈 스탬프', '모은 스탬프는 1,800원 할인 쿠폰으로 교환됩니다.']
+  ] },
+  { d: '금', rows: [
+    ['⏰', '메가 하나페이 아이스아메리카노 1,000원 할인 — 오늘 마지막 날', '하나페이 앱에서 오후 1시 선착순 2,000명, 1인 1매. 사용은 오늘까지입니다.', 'closing'],
+    ['📱', 'LG U+ PLUS WEEK 마지막 날', 'U+one 앱에서 스타벅스 아메리카노 1+1·백미당 1+1 쿠폰을 받아 두세요.', 'closing'],
+    ['🍰', '투썸 카카오페이머니 3,000원 즉시할인 마지막 날', '투썸하트 앱에서 3만 원 이상 결제 시, 매일 9시 선착순 4,500명.', 'closing']
+  ] },
+  { d: '토', rows: [
+    ['🛵', '쿠팡이츠 와우 묶음배달', '주말은 묶음배달로 배달비 0원. 늦으면 최대 5,000원 쿠폰도 받습니다.'],
+    ['🍞', 'KT 달.달.혜택 주말도', '베이커리 4,000원 할인은 주말에도 됩니다.']
+  ] },
+  { d: '일', rows: [
+    ['🛵', '배민클럽 무료배달', '일요일 저녁 주문 전에 배민클럽 배지 가게를 먼저 확인하세요.'],
+    ['☕', '스타벅스 별 적립', '카드·계좌 간편결제로 3,000원 이상이면 별이 쌓입니다.']
+  ] }
+];
+
+/* ── 화면 ───────────────────────────────────── */
+(function () {
+  const won = (n) => n.toLocaleString('ko-KR') + '원';
+  const $ = (id) => document.getElementById(id);
+  const KST_TODAY = (function () {
+    const k = new Date(Date.now() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+  })();
+  function dday(until) {
+    if (!until) return null;
+    const p = until.split('-').map(Number);
+    return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - KST_TODAY) / 86400000);
+  }
+
+  /* 1) 요일 바 + 오늘 추천 */
+  const weekBar = $('weekBar'), todayBox = $('todayBox');
+  const kstDow = new Date(KST_TODAY).getUTCDay();       // 0=일
+  const todayIdx = (kstDow + 6) % 7;                    // 0=월
+  let picked = todayIdx;
+  function renderWeek() {
+    weekBar.innerHTML = '';
+    WEEK.forEach((w, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = w.d;
+      b.className = (i === picked ? 'on' : '') + (i === todayIdx ? ' today' : '');
+      b.setAttribute('aria-label', w.d + '요일 추천');
+      b.addEventListener('click', () => { picked = i; renderWeek(); });
+      weekBar.appendChild(b);
+    });
+    const w = WEEK[picked];
+    const d = new Date(KST_TODAY);
+    const md = (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
+    $('weekDay').textContent = (picked === todayIdx ? '오늘 ' : '') + w.d + '요일' + (picked === todayIdx ? ' · ' + md : '') + '에 챙길 것';
+    todayBox.innerHTML = '';
+    w.rows.forEach(([ico, title, desc, cls]) => {
+      const div = document.createElement('div');
+      div.className = 'today-row' + (cls ? ' ' + cls : '');
+      div.innerHTML = '<span class="ico">' + ico + '</span><span class="bd"><b></b><span></span></span>';
+      div.querySelector('b').textContent = title;
+      div.querySelector('.bd span').textContent = desc;
+      todayBox.appendChild(div);
+    });
+  }
+
+  /* 2) 혜택 카드 */
+  const dealList = $('dealList');
+  const CAT_LABEL = { cafe: '카페', delivery: '배달', pay: '결제·통신사' };
+  function badge(until) {
+    const d = dday(until);
+    if (d === null) return '<span class="dday keep">상시</span>';
+    if (d < 0) return '<span class="dday off">기간 종료</span>';
+    if (d === 0) return '<span class="dday hot">오늘까지</span>';
+    if (d <= 7) return '<span class="dday soon">D-' + d + '</span>';
+    return '<span class="dday soon">~' + until.slice(5).replace('-', '/') + '까지</span>';
+  }
+  function renderDeals(cat) {
+    dealList.innerHTML = '';
+    DEALS.filter((x) => cat === 'all' || x.cat === cat).forEach((x) => {
+      const el = document.createElement('div');
+      el.className = 'deal';
+      const lis = x.points.map((p) => '<li>' + p + '</li>').join('');
+      const links = (x.links || []).map((l) => '<a href="' + l.u + '" target="_blank" rel="noopener noreferrer">' + l.t + ' ↗</a>').join('');
+      el.innerHTML =
+        '<div class="dh"><span class="nm"></span><span class="cat">' + (CAT_LABEL[x.cat] || '') + '</span>' + badge(x.until) + '</div>' +
+        '<p class="benefit"></p><ul>' + lis + '</ul>' +
+        '<p class="cond">' + x.cond + '</p>' +
+        '<p class="src">출처 ' + (links || '앱 공지·공식 안내') + '</p>';
+      el.querySelector('.nm').textContent = x.emoji + ' ' + x.brand;
+      el.querySelector('.benefit').textContent = x.benefit;
+      dealList.appendChild(el);
+    });
+  }
+  const tabs = $('tabs');
+  tabs.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-cat]');
+    if (!b) return;
+    tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const cvs = b.dataset.cat === 'cvs';
+    dealList.style.display = cvs ? 'none' : '';
+    $('cvsTabNote').style.display = cvs ? '' : 'none';
+    if (cvs) {
+      renderDeals('all');
+      setTimeout(() => { document.getElementById('cvs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    } else {
+      renderDeals(b.dataset.cat);
+    }
+  });
+
+  /* 3) 구독 본전 계산기 */
+  const opts = $('calcOpts'), tip = $('calcTip'), cnt = $('calcCnt');
+  let fee = 3990, name = '배민클럽 에디션2';
+  function calc() {
+    const t = +tip.value, c = +cnt.value;
+    const save = t * c;
+    const net = save - fee;
+    $('calcTipVal').textContent = won(t);
+    $('calcCntVal').textContent = c + '회';
+    const per = Math.max(1, Math.ceil(fee / t));
+    const out = $('calcOut');
+    if (net > 0) {
+      out.innerHTML = '<b>' + name + '</b> 월 ' + won(fee) + ' · 배달 ' + c + '회면 배달팁 ' + won(save) + ' 절약' +
+        '<span class="big">한 달에 ' + won(net) + ' 남습니다</span>배달팁 ' + won(t) + ' 기준 <b>' + per + '회</b>부터 본전입니다.';
+    } else if (net === 0) {
+      out.innerHTML = '<b>' + name + '</b> 딱 본전입니다 — 배달팁 ' + won(t) + ' 기준 <b>' + per + '회</b>.';
+    } else {
+      out.innerHTML = '<b>' + name + '</b> 지금은 ' + won(-net) + ' 손해입니다. 배달팁 ' + won(t) + ' 기준 <b>' + per + '회</b>는 시켜야 본전이에요.';
+    }
+  }
+  opts.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-fee]');
+    if (!b) return;
+    opts.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    fee = +b.dataset.fee; name = b.dataset.name; calc();
+  });
+  tip.addEventListener('input', calc);
+  cnt.addEventListener('input', calc);
+
+  /* 태그 알약 → 해당 탭으로 */
+  document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const target = a.dataset.tab;
+    const btn = tabs.querySelector('button[data-cat="' + target + '"]');
+    if (btn) {
+      btn.click();
+      if (target !== 'cvs') document.getElementById('cafe').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }));
+
+  renderWeek();
+  renderDeals('all');
+  calc();
+
+  /* 4) 편의점 커피 — cafe-data.js */
+  const BR = { CU: 'cu', GS25: 'gs', '7E': 'se', E24: 'e24' };
+  const BRL = { CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24' };
+  let cvsBrand = 'all', cvsKind = 'coffee', cvsLimit = 20;
+  function cvsRender() {
+    const D = window.CAFE_DATA;
+    const grid = $('cvsGrid');
+    if (!D || !D.items || !D.items.length) {
+      grid.innerHTML = '<p class="muted" style="grid-column:1/-1;font-size:12.5px;">오늘 행사 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>';
+      $('cvsBrandLine').textContent = '자료 없음';
+      $('cvsMetaCount').textContent = '0개';
+      return;
+    }
+    $('cvsMetaCount').textContent = D.count.toLocaleString('ko-KR') + '개';
+    $('cvsBrandLine').innerHTML = '<b>CU</b> ' + D.by_brand.CU + '개 · <b>GS25</b> ' + D.by_brand.GS25 +
+      '개 · <b>세븐일레븐</b> ' + D.by_brand['7E'] + '개 · <b>이마트24</b> ' + D.by_brand.E24 +
+      '개 · 기준 ' + (D.updated || '').replace(/-/g, '.');
+    const rows = D.items.filter((r) => (cvsBrand === 'all' || r[0] === cvsBrand) && r[6] === cvsKind);
+    grid.innerHTML = '';
+    if (!rows.length) {
+      grid.innerHTML = '<p class="muted" style="grid-column:1/-1;font-size:12.5px;">이 조건에 맞는 행사 상품이 오늘은 없어요. 브랜드나 종류를 다른 것으로 눌러 보세요.</p>';
+      $('cvsMore').style.display = 'none';
+      return;
+    }
+    rows.slice(0, cvsLimit).forEach((r) => {
+      const [code, nm, price, promo, img, unit] = r;
+      const el = document.createElement('div');
+      el.className = 'citem';
+      const ph = '☕' + (img ? '<img src="' + img + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '');
+      el.innerHTML =
+        '<div class="ph">' + ph + '</div>' +
+        '<div class="nm"></div>' +
+        '<div class="bt"><span class="bch ' + BR[code] + '">' + BRL[code] + '</span>' +
+        '<span class="pg ' + (promo === '2+1' ? 'p21' : 'p11') + '">' + promo + '</span></div>' +
+        '<div class="pr"><s>' + price.toLocaleString('ko-KR') + '원</s>개당 ' + unit.toLocaleString('ko-KR') + '원</div>' +
+        '<button class="cp" type="button">📋 복사</button>';
+      el.querySelector('.nm').textContent = nm;
+      el.querySelector('.cp').addEventListener('click', () => {
+        const done = () => alert('📋 상품명을 복사했어요 — 편의점 앱 검색창에 붙여넣어 재고를 확인하세요');
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(nm).then(done).catch(() => alert('복사가 막혔어요: ' + nm));
+        else alert('상품명: ' + nm);
+      });
+      grid.appendChild(el);
+    });
+    const more = $('cvsMore');
+    if (rows.length > cvsLimit) {
+      more.style.display = '';
+      more.textContent = '더 보기 +20개 (' + cvsLimit + ' / ' + rows.length + ')';
+    } else {
+      more.style.display = 'none';
+    }
+  }
+  $('cvsBrand').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-b]'); if (!b) return;
+    $('cvsBrand').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    cvsBrand = b.dataset.b; cvsLimit = 20; cvsRender();
+  });
+  $('cvsKind').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-k]'); if (!b) return;
+    $('cvsKind').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    cvsKind = b.dataset.k; cvsLimit = 20; cvsRender();
+  });
+  $('cvsMore').addEventListener('click', () => { cvsLimit += 20; cvsRender(); });
+  cvsRender();
+})();
+</script>
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/cafe-delivery/';
+  const TITLE = '오늘 카페·배달 할인 모음 — 꿀딜';
+  const DESC = '스타벅스 별·메가·컴포즈·이디야·투썸 멤버십부터 배민클럽·쿠팡이츠 와우·요기패스 무료배달까지, 기간과 조건 그대로. 편의점 커피 1+1도 함께.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '카페·배달 할인 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(URL).then((ok) => { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+  }));
+})();
+</script>
+<script>
+/* 기준일 — 오늘(한국 시간) 기준 며칠 지난 자료인지 자동 표기 */
+(function () {
+  function kstDayNum(d) { const k = new Date(d.getTime() + 9 * 3600 * 1000); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
+  function daysAgo(iso) { const p = iso.split('-').map(Number); return Math.round((kstDayNum(new Date()) - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000); }
+  document.querySelectorAll('[data-ago]').forEach(function (el) {
+    const n = daysAgo(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+  });
+})();
+</script>
+<script src="/pwa.js?v=4" defer></script>
+</body>
+</html>
