@@ -1,6 +1,6 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 02:00 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 02:02 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-18T02:00+09:00",
+ "updated_at": "2026-12-18T02:02+09:00",
  "count": 19,
  "queries": 40,
  "items": [

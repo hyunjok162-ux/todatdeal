@@ -83,7 +83,7 @@ LINK_MAP = [
     E("요기요", ["요기요"], "https://www.yogiyo.co.kr/", "요기패스·할인", "배달·외식", hub=True, cat="delivery"),
     E("bhc", ["bhc"], "https://www.bhc.co.kr/", "앱 쿠폰·출석", "배달·외식", hub=True, cat="delivery"),
     E("BBQ", ["bbq"], "https://bbq.co.kr/", "앱 쿠폰·이벤트", "배달·외식", hub=False, cat="delivery"),
-    E("교촌치킨", ["교촌"], "https://www.kyochon.com/", "럭키박스 쿠폰", "배달·외식", hub=True, cat="delivery"),
+    E("교촌치킨", ["교촌"], "https://www.kyochon.com/", "럭키박스 쿠폰", "배달·외식", hub=False, cat="delivery"),
     E("맥도날드", ["맥도날드", "mcdonald"], "https://www.mcdonalds.co.kr/", "앱 쿠폰·이벤트", "배달·외식", hub=False, cat="delivery"),
     E("버거킹", ["버거킹", "burgerking"], "https://www.burgerking.co.kr/", "앱 쿠폰·딜", "배달·외식", hub=False, cat="delivery"),
     E("KFC", ["kfc"], "https://www.kfckorea.com/", "앱 쿠폰·이벤트", "배달·외식", cat="delivery"),
@@ -105,12 +105,12 @@ LINK_MAP = [
 
     # ── 영화·문화 ───────────────────────────────────────────────────
     E("CGV", ["cgv"], "https://www.cgv.co.kr/", "이벤트·혜택", "카페·영화", hub=True, cat="culture"),
-    E("쿠팡플레이", ["쿠팡플레이", "쿠플클럽"], "https://www.coupangplay.com/", "0원 영화", "카페·영화", hub=True, cat="culture"),
+    E("쿠팡플레이", ["쿠팡플레이", "쿠플클럽"], "https://www.coupangplay.com/", "0원 영화", "카페·영화", hub=False, cat="culture"),
 
     # ── 쇼핑·뷰티 ───────────────────────────────────────────────────
     E("올리브영", ["올리브영", "올영"], "https://www.oliveyoung.co.kr/", "올영데이·쿠폰", "쇼핑·페이", hub=True, cat="beauty"),
-    E("다이소", ["다이소"], "https://www.daisomall.co.kr/", "앱 쿠폰", "쇼핑·페이", hub=True, cat="beauty"),
-    E("무신사", ["무신사"], "https://www.musinsa.com/", "등급·신규 쿠폰", "쇼핑·페이", hub=True, cat="beauty"),
+    E("다이소", ["다이소"], "https://www.daisomall.co.kr/", "앱 쿠폰", "쇼핑·페이", hub=False, cat="beauty"),
+    E("무신사", ["무신사"], "https://www.musinsa.com/", "등급·신규 쿠폰", "쇼핑·페이", hub=False, cat="beauty"),
     E("카카오 이모티콘", ["이모티콘"], "https://e.kakao.com/", "무료 이모티콘", "쇼핑·페이", hub=True, hosts=("e.kakao.com",), cat="point"),
     E("컬리", ["컬리", "kurly"], "https://www.kurly.com/", "첫 구매 100원 딜", "쇼핑·페이", cat="beauty"),
     E("오늘의집", ["오늘의집"], "https://ohou.se/", "첫 구매 할인", "쇼핑·페이", cat="beauty"),
