@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>편의점 술안주 조합 — 맥주·소주·하이볼·막걸리·와인 안주 추천 (2026년 12월) | 꿀딜</title>
-<meta name="description" content="오늘 편의점 1+1·2+1 행사 상품으로 맥주·하이볼·소주·막걸리·와인 안주 조합을 짜 드립니다. 주종·편의점·분위기만 고르면 한 편의점에서 한 번에 살 수 있는 조합 4세트와 결제 금액·개당 가격·숙취해소까지 한 화면에. 매일 새벽 행사 목록으로 갱신합니다.">
-<meta name="keywords" content="편의점 안주, 편의점 술안주, 맥주 안주, 소주 안주, 하이볼 안주, 막걸리 안주, 와인 안주, 안주 추천, 안주 조합, 혼술, 편의점 1+1, 편의점 2+1, 숙취해소, 꿀딜, 생활 꿀팁">
+<meta name="description" content="오늘 편의점 1+1·2+1 행사 상품으로 맥주·하이볼·소주·막걸리·와인 안주 조합을 짜 드립니다. 주종·분위기만 고르면 편의점 4사 행사 상품 전체에서 골라 만든 조합 4세트와 결제 금액·개당 가격·숙취해소까지 한 화면에. 쿠팡이츠 편의점 배달·쿠팡 주문 버튼도 함께. 매일 새벽 행사 목록으로 갱신합니다.">
+<meta name="keywords" content="편의점 안주, 편의점 술안주, 맥주 안주, 소주 안주, 하이볼 안주, 막걸리 안주, 와인 안주, 안주 추천, 안주 조합, 혼술, 편의점 1+1, 편의점 2+1, 편의점 배달, 쿠팡이츠 편의점, 숙취해소, 꿀딜, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/anju/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="편의점 술안주 조합 — 맥주·소주·하이볼·막걸리·와인 안주 추천">
-<meta property="og:description" content="주종·편의점·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격·숙취해소까지 한 화면에.">
+<meta property="og:description" content="주종·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격·숙취해소까지 한 화면에, 쿠팡이츠 배달·쿠팡 주문 버튼도 함께.">
 <meta property="og:url" content="https://gguldeal.kr/plus/anju/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -59,6 +59,7 @@
   .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
   .bch.se { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
   .bch.e24 { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .bch.mini { font-size: 9.5px; padding: 1px 5px; margin-right: 4px; vertical-align: 1px; letter-spacing: -0.2px; }
 
   .si { display: flex; align-items: center; gap: 9px; }
   .si + .si { border-top: 1px dashed #F1E0D2; padding-top: 7px; }
@@ -75,9 +76,11 @@
   .set-sum { font-size: 12px; font-weight: 800; color: #7A4520; background: #FFF6EC; border: 1px solid #F6E0C4; border-radius: 11px; padding: 7px 10px; line-height: 1.6; }
   .set-sum b { color: #B8400F; }
   .set-tip { margin: 0 !important; font-size: 12px; font-weight: 700; color: var(--sub); line-height: 1.6; }
-  .set-acts { display: flex; gap: 6px; flex-wrap: wrap; }
-  .set-acts button { flex: 1 1 0; min-width: 120px; padding: 8px 10px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 12px; font-weight: 900; color: #B8400F; cursor: pointer; }
-  .set-acts button:active { transform: scale(0.98); }
+  .set-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .set-acts button, .set-acts a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; padding: 9px 8px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 12px; font-weight: 900; color: #B8400F; cursor: pointer; text-decoration: none; line-height: 1.25; letter-spacing: -0.35px; border-bottom: 1.5px solid var(--line) !important; }
+  .set-acts button:active, .set-acts a:active { transform: scale(0.98); }
+  .set-acts a.cpe { background: #EFF6FF; border-color: #CFE6FF !important; color: #0B5BAF; }
+  .set-acts a.cp { background: #FFF1E6; border-color: #F6C6A8 !important; color: #B8400F; }
 
   .redo { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 94, 58, 0.26); letter-spacing: -0.2px; }
   .redo:active { transform: scale(0.99); }
@@ -118,7 +121,9 @@
     .si .ph { background: #33231A; border-color: #4A3427; }
     .si .n { color: #FFF2E9; }
     .set-sum { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
-    .set-acts button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .set-acts button, .set-acts a { background: #2E1F17; border-color: #4A3427 !important; color: #FFB68E; }
+    .set-acts a.cpe { background: #13293D; border-color: #24425F !important; color: #8FC2FF; }
+    .set-acts a.cp { background: #3A2419; border-color: #7A4B33 !important; color: #FFB68E; }
     .pick { background: #2A1D16; border-color: #4A3427; }
     .pick li { color: #EBD2C2; }
     .brandline { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
@@ -138,11 +143,12 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"안주 조합은 어떻게 만드나요?","acceptedAnswer":{"@type":"Answer","text":"편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 1+1·2+1 행사 상품 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 같은 편의점 안에서만 골라 한 곳에서 한 번에 살 수 있게 했습니다."}},
+{"@type":"Question","name":"안주 조합은 어떻게 만드나요?","acceptedAnswer":{"@type":"Answer","text":"편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 1+1·2+1 행사 상품 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 편의점을 가리지 않고 한 풀에 모아 오늘 값이 좋은 것부터 골랐고, 상품마다 어느 편의점 행사인지 배지를 붙였습니다."}},
 {"@type":"Question","name":"1+1·2+1 금액은 어떻게 계산했나요?","acceptedAnswer":{"@type":"Answer","text":"1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 그래서 세트 결제 금액은 각 상품 정가의 합이고, 개당 체감가는 1+1이면 정가의 절반, 2+1이면 정가의 3분의 2로 계산했습니다. 행사는 2개·3개를 한 번에 계산해야 적용됩니다."}},
-{"@type":"Question","name":"왜 한 편의점 상품만 모아서 보여주나요?","acceptedAnswer":{"@type":"Answer","text":"안주·곁들임을 사러 여러 곳을 도는 게 번거로워서입니다. 편의점을 '전체'로 두면 세트마다 한 편의점을 골라 구성하고, 특정 편의점을 고르면 그 편의점 행사 상품으로만 짭니다."}},
+{"@type":"Question","name":"한 세트에 편의점이 섞여 있는데 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"상품마다 그 상품이 행사 중인 편의점 배지(CU·GS25·세븐일레븐·이마트24)를 붙였습니다. 편의점을 가리지 않고 오늘 값이 좋은 상품부터 골랐기 때문에 한 세트에 두세 곳 상품이 섞일 수 있습니다. 한 곳에서만 사고 싶다면 같은 배지 상품끼리 모아 사거나 쿠팡이츠 배달·쿠팡 주문을 쓰면 됩니다."}},
 {"@type":"Question","name":"매장에 그 상품이 없으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"행사 목록은 본사 공개 자료 기준이라 매장 재고와 다를 수 있습니다. 상품명을 복사해 우리동네GS·포켓CU·세븐일레븐·이마트24 공식 앱에서 검색하면 가까운 매장 재고를 확인할 수 있습니다."}},
-{"@type":"Question","name":"술 종류별로 어떤 안주가 잘 맞나요?","acceptedAnswer":{"@type":"Answer","text":"맥주에는 육포·오징어·먹태·나초·감자칩·후랑크 같은 짭짤한 안주, 하이볼에는 치즈·크래커·살라미·견과와 토닉·탄산수, 소주에는 곱창·막창·닭발·어묵·국물·라면과 숙취해소, 막걸리에는 두부·김치·전·어묵과 사이다, 와인에는 치즈·크래커·살라미·초콜릿·견과와 탄산수가 잘 맞습니다."}}
+{"@type":"Question","name":"술 종류별로 어떤 안주가 잘 맞나요?","acceptedAnswer":{"@type":"Answer","text":"맥주에는 육포·오징어·먹태·나초·감자칩·후랑크 같은 짭짤한 안주, 하이볼에는 치즈·크래커·살라미·견과와 토닉·탄산수, 소주에는 곱창·막창·닭발·어묵·국물·라면과 숙취해소, 막걸리에는 두부·김치·전·어묵과 사이다, 와인에는 치즈·크래커·살라미·초콜릿·견과와 탄산수가 잘 맞습니다."}},
+{"@type":"Question","name":"편의점에 가지 않고 배달로 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"각 세트 아래 '쿠팡이츠 배달' 버튼은 쿠팡이츠 편의점 배달을, '쿠팡에서 주문' 버튼은 그 세트 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다."}}
 ]}
 </script>
 </head>
@@ -159,13 +165,13 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#편의점술안주조합</a></p>
   <h1 class="ptitle">오늘 편의점<br>술안주 조합</h1>
-  <p class="plead">마실 술과 편의점, 분위기만 고르면 <b>오늘 1+1·2+1 행사 상품</b>으로 안주 조합을 짜 드립니다. 결제 금액과 개당 가격, 숙취해소까지 같이 챙겼고, 세트마다 <b>한 편의점에서 한 번에</b> 살 수 있게 맞췄어요.</p>
+  <p class="plead">마실 술과 분위기만 고르면 <b>오늘 1+1·2+1 행사 상품</b>으로 안주 조합을 짜 드립니다. 편의점 4사 행사 상품을 <b>구분 없이 한 풀에서</b> 골랐고, 상품마다 어느 편의점 행사인지 배지로 표시했어요. 결제 금액과 개당 가격, 숙취해소까지 같이 챙겼습니다.</p>
   <p class="pmeta" id="anjuMeta"><!--ANJU_META-->2026-12-17 기준 · 안주류 행사 상품 <b>1,339개</b> 중에서 조합 · <span class="ago" data-ago="2026-12-17"></span> · 매일 새벽 갱신<!--/ANJU_META--></p>
 
   <!-- ── 조합 뽑기 ───────────────────────────────── -->
   <section class="card picker">
     <h2><span class="num">🍻</span>3초 만에 조합 뽑기</h2>
-    <p class="p-sub">아래 세 가지만 고르면 바로 조합이 나옵니다. 마음에 안 들면 아래 버튼으로 다시 뽑아 보세요.</p>
+    <p class="p-sub">마실 술과 분위기 두 가지만 고르면 바로 조합이 나옵니다. 마음에 안 들면 아래 버튼으로 다시 뽑아 보세요.</p>
     <div class="step">
       <span class="q">1. 오늘 뭐 마실까요?</span>
       <div class="opts five" data-group="drink">
@@ -177,17 +183,7 @@
       </div>
     </div>
     <div class="step">
-      <span class="q">2. 어느 편의점에서 살까요?</span>
-      <div class="opts five" data-group="brand">
-        <button type="button" data-v="all" class="on">전체</button>
-        <button type="button" data-v="CU">CU</button>
-        <button type="button" data-v="GS25">GS25</button>
-        <button type="button" data-v="7E">세븐일레븐</button>
-        <button type="button" data-v="E24">이마트24</button>
-      </div>
-    </div>
-    <div class="step">
-      <span class="q">3. 오늘 분위기는?</span>
+      <span class="q">2. 오늘 분위기는?</span>
       <div class="opts" data-group="mood">
         <button type="button" data-v="0" class="on">🙋 혼술<small>5천원대~</small></button>
         <button type="button" data-v="1">👥 둘이 한잔<small>1만원 안팎</small></button>
@@ -217,7 +213,7 @@
   <section class="card">
     <h2><span class="num">⭐</span>오늘의 추천 조합</h2>
     <p class="p-sub">오늘 행사 상품으로 미리 짜 본 조합입니다. 위에서 조건을 바꾸면 더 많이 나와요.</p>
-    <div id="anjuPicks"><!--ANJU_PICKS--><div class="pick"><div class="h"><span class="bch cu">CU</span><b>🍺 맥주 · 혼술</b><span class="c">6,500원</span></div><ul><li>목우촌 닭가슴살육포마라 <span class="pg p21">2+1</span> 3,900원 → 개당 2,600원</li><li>코카콜라제로제로500 <span class="pg p11">1+1</span> 2,600원 → 개당 1,300원</li></ul><p class="e">합계 6,500원 → 5개 · 정가로 살 때보다 2,600원 아껴요. 💡 짭짤한 마른안주라서 맥주 한 잔에 잘 어울려요.</p></div><div class="pick"><div class="h"><span class="bch e24">이마트24</span><b>🍶 소주 · 혼술</b><span class="c">6,800원</span></div><ul><li>CJ 맥스봉직화구이꼬치바 70g <span class="pg p11">1+1</span> 2,900원 → 개당 1,450원</li><li>알디콤 숙취해소제 15ml <span class="pg p11">1+1</span> 3,900원 → 개당 1,950원</li></ul><p class="e">합계 6,800원 → 4개 · 정가로 살 때보다 3,400원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 소주 한 잔에 잘 어울려요.</p></div><div class="pick"><div class="h"><span class="bch e24">이마트24</span><b>🥃 하이볼 · 혼술</b><span class="c">7,500원</span></div><ul><li>사조 닭가슴살마일드 100g <span class="pg p11">1+1</span> 5,000원 → 개당 2,500원</li><li>이그니스 클룹제로소다레몬캔 500ml <span class="pg p21">2+1</span> 2,500원 → 개당 1,666원</li></ul><p class="e">합계 7,500원 → 5개 · 정가로 살 때보다 3,334원 아껴요. 💡 담백한 단백질 안주라서 하이볼 한 잔에 잘 어울려요.</p></div><!--/ANJU_PICKS--></div>
+    <div id="anjuPicks"><!--ANJU_PICKS--><div class="pick"><div class="h"><b>🍺 맥주 · 혼술</b><span class="c">4,700원</span></div><ul><li><span class="bch mini cu">CU</span>사조 불닭숯불구이후랑크 <span class="pg p21">2+1</span> 2,200원 → 개당 1,466원</li><li><span class="bch mini e24">이마트24</span>롯데 펩시콜라제로 500ml <span class="pg p11">1+1</span> 2,500원 → 개당 1,250원</li></ul><p class="e">합계 4,700원 → 5개 · 정가로 살 때보다 1,984원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 맥주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EC%82%AC%EC%A1%B0%20%EB%B6%88%EB%8B%AD%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%ED%9B%84%EB%9E%91%ED%81%AC" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><b>🍶 소주 · 혼술</b><span class="c">7,900원</span></div><ul><li><span class="bch mini se">세븐일레븐</span>CJ 맥스봉직화구이꼬치바 90g <span class="pg p21">2+1</span> 2,900원 → 개당 1,933원</li><li><span class="bch mini se">세븐일레븐</span>HK 컨디션스파클링자몽제로 100ml <span class="pg p21">2+1</span> 5,000원 → 개당 3,333원</li></ul><p class="e">합계 7,900원 → 6개 · 정가로 살 때보다 2,634원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 소주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=CJ%20%EB%A7%A5%EC%8A%A4%EB%B4%89%EC%A7%81%ED%99%94%EA%B5%AC%EC%9D%B4%EA%BC%AC%EC%B9%98%EB%B0%94%2090g" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><b>🥃 하이볼 · 혼술</b><span class="c">4,800원</span></div><ul><li><span class="bch mini cu">CU</span>동서 리츠크래커 <span class="pg p21">2+1</span> 2,000원 → 개당 1,333원</li><li><span class="bch mini gs">GS25</span>진격의거인 이온자몽 500ml <span class="pg p11">1+1</span> 2,800원 → 개당 1,400원</li></ul><p class="e">합계 4,800원 → 5개 · 정가로 살 때보다 2,067원 아껴요. 💡 고소한 치즈·크래커라서 하이볼 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EB%8F%99%EC%84%9C%20%EB%A6%AC%EC%B8%A0%ED%81%AC%EB%9E%98%EC%BB%A4" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><!--/ANJU_PICKS--></div>
   </section>
 
   <!-- ── 고르는 팁 ──────────────────────────────── -->
@@ -237,15 +233,19 @@
     <h2><span class="num">❓</span>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>안주 조합은 어떻게 만드나요?</summary>
-      <div class="ans">편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 <b>오늘의 1+1·2+1 행사 상품</b> 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 같은 편의점 안에서만 골라 한 곳에서 한 번에 살 수 있게 했습니다. 화장품·생활용품·반려동물 사료 같은 비식품은 처음부터 빼고 짭니다.</div>
+      <div class="ans">편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 <b>오늘의 1+1·2+1 행사 상품</b> 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 편의점을 가리지 않고 한 풀에 모아 오늘 값이 좋은 것부터 골랐고, 상품마다 어느 편의점 행사인지 배지를 붙였습니다. 화장품·생활용품·반려동물 사료 같은 비식품은 처음부터 빼고 짭니다.</div>
     </details>
     <details class="faq">
       <summary>1+1·2+1 금액은 어떻게 계산했나요?</summary>
       <div class="ans">1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 그래서 세트 <b>결제 금액은 각 상품 정가의 합</b>이고, <b>개당 체감가는 1+1이면 정가의 절반, 2+1이면 정가의 3분의 2</b>로 계산했습니다. 화면의 ‘아끼는 금액’은 정가로 2개(3개)를 살 때보다 얼마나 줄어드는지를 보여 줍니다.</div>
     </details>
     <details class="faq">
-      <summary>왜 한 편의점 상품만 모아서 보여주나요?</summary>
-      <div class="ans">안주와 곁들임을 사러 여러 곳을 도는 게 번거로워서입니다. 편의점을 <b>전체</b>로 두면 세트마다 한 편의점을 골라 구성하고, 특정 편의점을 고르면 그 편의점 행사 상품으로만 짭니다. 편의점마다 행사 상품이 달라서 같은 주종이라도 조합이 바뀝니다.</div>
+      <summary>한 세트에 편의점이 섞여 있는데 괜찮나요?</summary>
+      <div class="ans">세트마다 상품 이름 앞에 <b>그 상품이 행사 중인 편의점 배지</b>(CU·GS25·세븐일레븐·이마트24)를 붙였습니다. 편의점을 가리지 않고 오늘 값이 좋은 상품부터 골랐기 때문에 한 세트에 두세 곳 상품이 섞일 수 있어요. 한 곳에서만 사고 싶다면 배지가 같은 상품끼리 모아 사거나, 각 세트 아래 <b>쿠팡이츠 배달·쿠팡 주문</b>으로 한 번에 받아 보세요.</div>
+    </details>
+    <details class="faq">
+      <summary>편의점에 가지 않고 배달로 받을 수 있나요?</summary>
+      <div class="ans">네. 각 세트 아래 <b>🛵 쿠팡이츠 배달</b>은 쿠팡이츠 편의점 배달을, <b>🛒 쿠팡에서 주문</b>은 그 세트의 메인 안주 이름으로 쿠팡 검색을 열어 줍니다. 근처 편의점이 멀거나 바로 받아 보고 싶을 때 쓰세요. 화면의 행사가는 오프라인 매장 기준이라 배달·온라인 가격은 다를 수 있습니다.</div>
     </details>
     <details class="faq">
       <summary>매장에 그 상품이 없으면 어떻게 하나요?</summary>
@@ -314,6 +314,8 @@
   const BRN = { CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24' };
   const BRC = { CU: 'cu', GS25: 'gs', '7E': 'se', E24: 'e24' };
   const SITE = 'https://gguldeal.kr/plus/anju/';
+  const CE = 'https://www.coupangeats.com/';
+  const CP = 'https://www.coupang.com/np/search?q=';
 
   const MOODS = [
     { tag: '혼술', side: 1, main: 1, mainLo: 1400, mainHi: 5200, lo: 4500, hi: 7900 },
@@ -353,7 +355,7 @@
     up: unitOf(a[2], a[3] || ''), cnt: cntOf(a[3] || ''), fam: fam(a[1])
   }));
 
-  const state = { drink: 0, brand: 'all', mood: 0, sets: [] };
+  const state = { drink: 0, mood: 0, sets: [] };
 
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
@@ -366,45 +368,40 @@
   function drawSets() {
     const bit = 1 << state.drink;
     const mood = MOODS[state.mood];
-    const brands = state.brand === 'all' ? (D.brands || ['CU', 'GS25', '7E', 'E24']).slice() : [state.brand];
-    const pool = {};
-    brands.forEach((b) => {
-      const mains = [], sides = [];
-      for (let i = 0; i < ITEMS.length; i++) {
-        const it = ITEMS[i];
-        if (it.b !== b) continue;
-        if ((it.mm & bit) && it.p >= mood.mainLo && it.p <= mood.mainHi) mains.push(it);
-        if ((it.sm & bit) && it.p <= 5200) sides.push(it);
-      }
-      pool[b] = { mains: shuffle(mains), sides: shuffle(sides) };
-    });
+    // 편의점 구분 없이 — 4사 행사 상품을 한 풀에 모아 고른다
+    const mains = [], sides = [];
+    for (let i = 0; i < ITEMS.length; i++) {
+      const it = ITEMS[i];
+      if ((it.mm & bit) && it.p >= mood.mainLo && it.p <= mood.mainHi) mains.push(it);
+      if ((it.sm & bit) && it.p <= 5200) sides.push(it);
+    }
+    shuffle(mains);
+    shuffle(sides);
 
     // 곁들임이 모자라는 주종(와인 등)은 안주를 하나 더 넣는 쪽으로 바꿔 짠다
     const comps = mood.side === 2 ? [[1, 2], [2, 1], [1, 1]]
       : mood.main === 2 ? [[2, 1], [1, 2], [1, 1]] : [[1, 1], [2, 1]];
     const want = 4, sets = [], used = new Set(), sigs = new Set();
     let guard = 0, lo = mood.lo, hi = mood.hi, relaxed = false;
-    while (sets.length < want && guard++ < want * 120) {
+    while (sets.length < want && guard++ < want * 160) {
       if (guard % 40 === 0) {
         lo = Math.max(Math.round(lo * 0.8), Math.round(mood.lo * 0.7));
         hi = Math.min(Math.round(hi * 1.25), Math.round(mood.hi * 1.3));
       }
       if (guard === want * 60) relaxed = true;   // 그래도 모자라면 같은 상품군 반복을 풀어 준다
       const comp = comps[Math.floor(Math.random() * comps.length)];
-      const b = brands[Math.floor(Math.random() * brands.length)];
-      const P = pool[b];
-      if (!P || P.mains.length < comp[0] || P.sides.length < comp[1]) continue;
+      if (mains.length < comp[0] || sides.length < comp[1]) continue;
       const set = [], taken = new Set();
       let ok = true;
       for (let i = 0; i < comp[0]; i++) {
-        const cand = P.mains.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
+        const cand = mains.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
         if (!cand.length) { ok = false; break; }
         const it = cand[Math.floor(Math.random() * Math.min(cand.length, 25))];
         taken.add(it.n); set.push(it);
       }
       if (!ok) continue;
       for (let i = 0; i < comp[1]; i++) {
-        const cand = P.sides.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
+        const cand = sides.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
         if (!cand.length) { ok = false; break; }
         const it = cand[Math.floor(Math.random() * Math.min(cand.length, 35))];
         taken.add(it.n); set.push(it);
@@ -416,7 +413,7 @@
       if (sigs.has(sig)) continue;   // 같은 세트가 두 번 나오지 않게
       sigs.add(sig);
       set.forEach((x) => used.add(x.fam));
-      sets.push({ brand: b, items: set, cost: cost });
+      sets.push({ items: set, cost: cost });
     }
     return sets;
   }
@@ -436,35 +433,45 @@
     return cat + '라서 ' + DR[state.drink].n + ' ' + pair + '. ' + MOODLINE[state.mood];
   }
   function setText(s) {
-    const head = DR[state.drink].e + ' 편의점 술안주 조합 · ' + DR[state.drink].n + ' / ' + MOODS[state.mood].tag;
-    const lines = [head];
-    lines.push('[' + BRN[s.brand] + '] ' + s.items.length + '종 ' + won(s.cost));
+    const lines = [DR[state.drink].e + ' 편의점 술안주 조합 · ' + DR[state.drink].n + ' / ' + MOODS[state.mood].tag];
+    lines.push(s.items.length + '종 ' + won(s.cost));
     s.items.forEach((it) => {
-      lines.push('· ' + it.n + ' — ' + it.pv + ' ' + won(it.p) + ' (개당 ' + won(it.up) + ')');
+      lines.push('· [' + BRN[it.b] + '] ' + it.n + ' — ' + it.pv + ' ' + won(it.p) + ' (개당 ' + won(it.up) + ')');
     });
     lines.push('👉 ' + SITE);
     return lines.join('\n');
+  }
+
+  // 주문하러 가기 — 세트의 메인 안주 이름으로 쿠팡 검색을 연다(제휴 링크 아님, 일반 URL)
+  function ordOf(s) {
+    const main = s.items.find((x) => x.mm) || s.items[0];
+    return { eats: CE, cp: CP + encodeURIComponent(main.n.replace(/\s+/g, ' ').trim()), main: main.n };
   }
 
   function cardHTML(s, idx) {
     const items = s.items.map((it) => {
       const img = it.img ? '<img loading="lazy" src="' + it.img.replace(/"/g, '%22') + '" alt="" onerror="this.remove()">' : '';
       return '<div class="si"><span class="ph">🛍️' + img + '</span><span class="bd">' +
-        '<span class="n">' + it.n + '</span>' +
+        '<span class="n"><span class="bch mini ' + BRC[it.b] + '">' + BRN[it.b] + '</span>' + it.n + '</span>' +
         '<span class="t"><span class="pg ' + (it.pv === '2+1' ? 'p21' : 'p11') + '">' + it.pv + '</span>' +
         won(it.p) + ' · 개당 <b>' + won(it.up) + '</b></span></span></div>';
     }).join('');
     const got = s.items.reduce((n, it) => n + it.cnt, 0);
     const save = s.items.reduce((n, it) => n + (it.p - it.up), 0);
+    const u = ordOf(s);
     return '<article class="set">' +
-      '<div class="set-top"><span class="bch ' + BRC[s.brand] + '">' + BRN[s.brand] + '</span>' +
+      '<div class="set-top">' +
       '<span class="nm">' + DR[state.drink].e + ' ' + DR[state.drink].n + ' · ' + MOODS[state.mood].tag + '</span>' +
       '<span class="cost">' + won(s.cost) + '</span></div>' +
       '<div>' + items + '</div>' +
       '<div class="set-sum">결제 <b>' + won(s.cost) + '</b> → <b>' + got + '개</b> · 정가로 살 때보다 <b>' + won(save) + '</b> 아껴요</div>' +
       '<p class="set-tip">💡 ' + tipOf(s) + '</p>' +
-      '<div class="set-acts"><button type="button" data-copy="' + idx + '">📋 조합 복사하기</button>' +
-      '<button type="button" data-send="' + idx + '">📤 공유하기</button></div>' +
+      '<div class="set-acts">' +
+      '<a class="cpe" href="' + u.eats + '" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a>' +
+      '<a class="cp" href="' + u.cp + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a>' +
+      '<button type="button" data-copy="' + idx + '">📋 조합 복사하기</button>' +
+      '<button type="button" data-send="' + idx + '">📤 공유하기</button>' +
+      '</div>' +
       '</article>';
   }
 
@@ -472,12 +479,12 @@
     state.sets = drawSets();
     const mood = MOODS[state.mood];
     if (!state.sets.length) {
-      sumEl.innerHTML = '이 조건에서는 조합을 못 찾았어요. 편의점을 <b>전체</b>로 바꾸거나 분위기를 바꿔 보세요.';
+      sumEl.innerHTML = '이 조건에서는 조합을 못 찾았어요. 분위기를 바꿔 다시 뽑아 보세요.';
       setsEl.innerHTML = '';
       return;
     }
     sumEl.innerHTML = DR[state.drink].e + ' <b>' + DR[state.drink].n + '</b> · ' + mood.tag +
-      ' 조합 <b>' + state.sets.length + '</b>세트 — 마음에 드는 세트를 골라 편의점에서 한 번에 사세요.';
+      ' 조합 <b>' + state.sets.length + '</b>세트 — 편의점 4사 행사 상품 전체에서 골랐어요. 상품마다 어느 편의점 행사인지 배지로 표시했어요.';
     setsEl.innerHTML = state.sets.map(cardHTML).join('');
   }
 
@@ -541,7 +548,6 @@
       b.classList.add('on');
       const v = b.dataset.v;
       if (g.dataset.group === 'drink') state.drink = +v;
-      else if (g.dataset.group === 'brand') state.brand = v;
       else state.mood = +v;
       render();
     });
@@ -552,7 +558,7 @@
   });
 
   // 화면에는 영향이 없는 점검용 손잡이 — 배포 전 조합 검사(deals-collector/check_anju.py)가 쓴다
-  window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS };
+  window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS, ord: ordOf };
 
   render();
 })();
@@ -565,7 +571,7 @@
   const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
   const URL = 'https://gguldeal.kr/plus/anju/';
   const TITLE = '오늘 편의점 술안주 조합 — 꿀딜';
-  const DESC = '주종·편의점·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격까지 한 화면에.';
+  const DESC = '주종·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격까지 한 화면에, 쿠팡이츠 배달·쿠팡 주문도.';
   function kakaoReady() {
     try {
       if (!window.Kakao) return false;

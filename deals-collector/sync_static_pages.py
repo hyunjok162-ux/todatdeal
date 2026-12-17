@@ -30,6 +30,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -1098,30 +1099,25 @@ def build_anju_js(deals: dict, rows: list[dict]) -> str:
     return head + f"window.ANJU_DATA = {jdump(payload)};\n"
 
 
-def _anju_pick_set(pools: dict, key: str, rnd, brand: str | None = None,
+def _anju_pick_set(pools: dict, key: str, rnd,
                    main_lo: int = 1400, main_hi: int = 5200, lo: int = 4500, hi: int = 7900,
                    want_main: int = 1, want_side: int = 1) -> dict | None:
-    """정적 '오늘의 추천 조합'용 — 씨앗을 고정해 하루 동안 같은 조합이 나오게 한다."""
+    """정적 '오늘의 추천 조합'용 — 씨앗을 고정해 하루 동안 같은 조합이 나오게 한다.
+
+    편의점을 가리지 않고 한 풀에서 고른다(세트에 여러 편의점 상품이 섞일 수 있음).
+    """
     mains = [it for it in pools[key]["mains"] if main_lo <= it["price"] <= main_hi]
     sides = pools[key]["sides"]
-    if not mains or not sides:
+    if not mains or len(sides) < want_side:
         return None
-    brands = [brand] if brand else ANJU_BRANDS
     for _ in range(400):
-        b = brands[rnd.randrange(len(brands))]
-        pick_m = [it for it in mains if it["brand_code"] == b]
-        pick_s = [it for it in sides if it["brand_code"] == b]
-        if len(pick_m) < want_main or len(pick_s) < want_side:
-            continue
-        ms = rnd.sample(pick_m, want_main)
-        ss = rnd.sample(pick_s, want_side)
-        chosen = ms + ss
+        chosen = rnd.sample(mains, want_main) + rnd.sample(sides, want_side)
         names = {it["name"][:10] for it in chosen}
         if len(names) != len(chosen):
             continue
         cost = sum(it["price"] for it in chosen)
         if lo <= cost <= hi:
-            return {"brand": b, "items": chosen, "cost": cost}
+            return {"items": chosen, "cost": cost}
     return None
 
 
@@ -1130,17 +1126,23 @@ def anju_set_html(s: dict, key: str, tag: str) -> str:
     lis = []
     for it in s["items"]:
         cls = "p21" if it.get("promo") == "2+1" else "p11"
-        lis.append(f'<li>{esc(it["name"])} <span class="pg {cls}">{esc(it.get("promo") or "")}</span> '
+        b = it["brand_code"]
+        lis.append(f'<li><span class="bch mini {BRAND_CLS[b]}">{BRAND_LABEL[b]}</span>'
+                   f'{esc(it["name"])} <span class="pg {cls}">{esc(it.get("promo") or "")}</span> '
                    f'{won(it["price"])} → 개당 {won(unit_price(it["price"], it.get("promo") or ""))}</li>')
     got = sum(2 if it.get("promo") == "1+1" else (3 if it.get("promo") == "2+1" else 1) for it in s["items"])
     save = sum(it["price"] - unit_price(it["price"], it.get("promo") or "") for it in s["items"])
     main = s["items"][0]
     tip = f'{anju_cat(main["name"])}라서 {d["name"]} 한 잔에 잘 어울려요.'
-    return (f'<div class="pick"><div class="h"><span class="bch {BRAND_CLS[s["brand"]]}">'
-            f'{BRAND_LABEL[s["brand"]]}</span><b>{d["emoji"]} {d["name"]} · {tag}</b>'
+    cp = "https://www.coupang.com/np/search?q=" + quote(main["name"])
+    return (f'<div class="pick"><div class="h"><b>{d["emoji"]} {d["name"]} · {tag}</b>'
             f'<span class="c">{won(s["cost"])}</span></div>'
             f'<ul>{"".join(lis)}</ul>'
-            f'<p class="e">합계 {won(s["cost"])} → {got}개 · 정가로 살 때보다 {won(save)} 아껴요. 💡 {tip}</p></div>')
+            f'<p class="e">합계 {won(s["cost"])} → {got}개 · 정가로 살 때보다 {won(save)} 아껴요. 💡 {tip}</p>'
+            f'<div class="set-acts">'
+            f'<a class="cpe" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a>'
+            f'<a class="cp" href="{esc(cp)}" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a>'
+            f'</div></div>')
 
 
 def sync_anju(deals: dict, dry: bool) -> list[str]:
