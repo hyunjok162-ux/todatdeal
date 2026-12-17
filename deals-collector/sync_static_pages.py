@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import random
 import re
 import shutil
 import sys
@@ -36,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BRAND_ORDER = ["GS25", "CU", "7E", "E24"]
 BRAND_LABEL = {"CU": "CU", "GS25": "GS25", "7E": "세븐일레븐", "E24": "이마트24"}
 BRAND_PATH = {"CU": "cu", "GS25": "gs25", "7E": "7eleven", "E24": "emart24"}
+BRAND_CLS = {"CU": "cu", "GS25": "gs", "7E": "se", "E24": "e24"}
 
 
 def jdump(obj) -> str:
@@ -424,6 +426,15 @@ def _sub1(s: str, pattern: str, repl: str, what: str) -> str:
     return new
 
 
+def _replace_marker(s: str, name: str, body: str, what: str) -> str:
+    """<!--NAME--> … <!--/NAME--> 사이만 바꿄다. 마커가 없으면 멈춘다."""
+    pat = re.compile(r"(<!--" + name + r"-->).*?(<!--/" + name + r"-->)", re.S)
+    m = pat.search(s)
+    if not m:
+        sys.exit(f"{what}: 마커 <!--{name}--> 를 찾지 못했습니다.")
+    return s[:m.start()] + m.group(1) + body + m.group(2) + s[m.end():]
+
+
 def _replace_table_after(s: str, anchor: int, new_table: str, what: str) -> str:
     t = s.find("<table>", anchor)
     end = s.find("</tbody></table>", t) if t != -1 else -1
@@ -724,7 +735,7 @@ NONFOOD = re.compile(
     r"마스크|건전지|면도|팬티|숙면|휴지|키친타월|호일|수세미|행주|세정|구강|볼펜|노트|양말|우산|완구|장난감|"
     r"과탄산|베이킹소다|락스|표백|살균|소독|핸드워시|리필(?!드)|모닝케어|"
     # 화장품·스킨케어
-    r"클렌징|로션|크림|에센스|세럼|앰플|토너|선스틱|선크림|선케어|자외선|마스크팩|리들샷|카밍|"
+    r"클렌징|로션|크림|에센스|세럼|앰플|토너|선스틱|선크림|선케어|자외선|마스크팩|리들샷|카밍|니베아|모이스처|"
     r"시카(?:크림|마스크|패드|앰플|세럼|토너|카밍)|패드\s*\d|패드$|"
     r"(?<!삼)립(?:밤|스틱|케어|타투|에센스|글로스|오일|세럼|라이너|테라피|모이스춰|&)|"
     r"틴트|네일|염색|컨디셔너|연고|파스(?!타|퇴르)|밴드|바디워시|스크럽|미스트|"
@@ -862,10 +873,10 @@ def sync_item_pages(deals: dict, dry: bool) -> list[str]:
 
 
 def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
-    """일일 행사 페이지(/new/·/night/·브랜드·품목)의 lastmod 를 deals.json 날짜로 맞춘다."""
+    """일일 행사 페이지(/new/·/night/·브랜드·품목·술안주)의 lastmod 를 deals.json 날짜로 맞춘다."""
     path = ROOT / "sitemap.xml"
     before = path.read_text(encoding="utf-8")
-    urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/"}
+    urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/", "https://gguldeal.kr/plus/anju/"}
     urls |= {f"https://gguldeal.kr/{BRAND_PATH[c]}/{promo_path(p)}/" for c in BRAND_ORDER for p in PROMOS}
     urls |= {f"https://gguldeal.kr/item/{c[0]}/" for c in ITEM_CATS}
     changed = 0
@@ -890,6 +901,321 @@ def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
     return logs
 
 
+# ── 8. 편의점 술안주 조합 (/plus/anju/)
+#
+#   deals.json 의 1+1·2+1 행사 상품 중 '안주로 먹는 것'만 골라 주종별로 묶고,
+#   plus/anju/anju-data.js(조합 뽑기에 쓰는 자료)와 plus/anju/index.html 의
+#   기준 날짜·요약 표·오늘의 추천 조합을 함께 다시 그린다.
+#
+#   거르는 순서
+#     1) NONFOOD        — 화장품·생활용품·위생용품·의약·건강기능식품
+#     2) ANJU_PET       — 반려동물 간식·사료(동원 튜나스틱·하림펫 등)
+#     3) ANJU_ALCOHOL   — 주류(술은 안주가 아니고, 이미 마실 술을 고른 상태다)
+#     4) ANJU_JUNK      — 아이스크림·후식·조리 소스·시리얼 등 안주로 권하기 어려운 것
+#     5) ANJU_MEAL      — 도시락·김밥·컵밥 같은 한 끼 식사
+#     6) ANJU_BAD[주종] — 그 주종에는 어울리지 않는 것(와인에 프링글스 같은 식)
+#     7) <500ml 이상 음료   — 이름에 ml 가 붙은 것은 안주가 아니라 마실 것
+#   사이드(곁들임)는 주종별로 정해 둔 음료·숙취해소 낱말로만 고른다.
+ANJU_DRINKS = [
+    {"key": "beer", "emoji": "🍺", "name": "맥주",
+     "match": "육포·오징어·먹태·나초·감자칩·후랑크·치킨·만두",
+     "note": "짠맛·기름진 안주"},
+    {"key": "highball", "emoji": "🥃", "name": "하이볼",
+     "match": "치즈·크래커·살라미·견과·닭가슴살",
+     "note": "고소한 안주"},
+    {"key": "soju", "emoji": "🍶", "name": "소주",
+     "match": "곱창·닭발·어묵·국물·라면·참치",
+     "note": "매콤한 안주·국물"},
+    {"key": "makgeolli", "emoji": "🥣", "name": "막걸리",
+     "match": "두부·김치·전·어묵·오징어",
+     "note": "담백한 안주"},
+    {"key": "wine", "emoji": "🍷", "name": "와인",
+     "match": "치즈·크래커·살라미·초콜릿·견과",
+     "note": "치즈·과일 곁들임"},
+]
+
+ANJU_PET = re.compile(r"튜나스틱|어단백|뉴트리|쉬바|마즈|펫|강아지|고양이|위카|템테이션|츄르|사료|애완|애견|애묘")
+ANJU_ALCOHOL = re.compile(
+    r"맥주|소주|와인|막걸리|탁주|약주|사케|위스키|하이볼|보드카|복분자|매실주|동동주|청주|참이슬|처음처럼|"
+    r"카스|테라|한맥|필스너|에일|스타우트|생탁|오미자주|산사춘|알콜|19\+|성인용")
+ANJU_JUNK = re.compile(
+    r"아이스크림|아이스바|아이스|파인트|빙과|빙수|젤라또|소르베|파르페|도넛|도나스|케이크|마카롱|푸딩|양갱|"
+    r"캔디|사탕|껌|츄|시럽|분말|소스|육수|액젓|액진|간장|고추장|된장|식초|케첩|마요|스프|잼|시즈닝|양념|"
+    r"샌드|와플|호떡|모나카|붕어싸만코|카스테라|마들렌|단백질|프로틴|이온바|그래놀라|시리얼|미숫가루|후레이크|"
+    r"나뚜루|라라스윗|벤앤|월드콘|빠삐코|죠스바|구구콘|스크류바|라볶|맛탕")
+ANJU_MEAL = re.compile(r"컵밥|컵반|도시락|김밥|삼각|버거|부리또|덮밥|볶음밥|샌드위치|샐러드|파스타|떡볶이|핫도그|피자|죽")
+ANJU_ML = re.compile(r"\d+\s*(?:ml|mL|ML|밀리리터)")
+# 이름이 우유·커피·음료를 가리키는 것 — 안주 풀에서는 뺀다(곁들임 풀에서는 그대로 쓴다)
+ANJU_DRINKISH = re.compile(
+    r"우유|두유|라떼|커피|주스|쥬스|에이드|스무디|요거트|요구르트|쉐이크|드링크|식혜|수정과|탄산수|사이다|"
+    r"토닉|이온|숙취|워터|생수|녹차|홍차|보리차|비타500|게토|포카리|스파클링|아몬드데이|에너지드링크")
+
+ANJU_MAIN = {
+    "beer": re.compile(r"육포|오징어|먹태|노가리|나쵸|나초|프레첼|후랑크|소시지|닭강정|치킨|만두|감자칩|"
+                       r"포테이토칩|안주야|땅콩|믹스넛|아몬드|스낵|과자|칩|핫바|김스낵|곱창김|전장김|조미김|"
+                       r"구운김|꼬치|어묵바|치즈볼|오뎅|쥐포|맥스봉"),
+    "highball": re.compile(r"육포|치즈|스트링|살라미|크래커|프레첼|닭가슴살|견과|아몬드|땅콩|캐슈|피스타치오|"
+                           r"올리브|하몽|맥스봉|쥐포"),
+    "soju": re.compile(r"곱창|막창|닭발|족발|편육|순대|어묵|오뎅|국물|라면|참치|전장김|조미김|구운김|돌김|찌개|"
+                       r"국밥|황태|꼬치|골뱅이|번데기|감자탕|부대찌개|포차|안주야|무뼈|곰탕|설렁탕|갈비탕|삼계탕|"
+                       r"해장국|육개장|탕면|곱창김"),
+    "makgeolli": re.compile(r"부침|김치전|해물전|파전|두부|김치|순대|편육|족발|묵|어묵|오뎅|오징어|감자전|"
+                            r"동그랑땡|계란말이|장조림|전병"),
+    "wine": re.compile(r"치즈|크래커|살라미|하몽|베이컨|초콜릿|초코|견과|아몬드|땅콩|카나페|올리브|과일"),
+}
+ANJU_BAD = {
+    "beer": re.compile(r"초코|초콜릿|젤리|쿠키|파이|빼빼로|빵|베이글"),
+    "highball": re.compile(r"초코|초콜릿|젤리|쿠키|파이|빼빼로|빵|베이글|샌드|케이크|도넛|과자|스낵|칩|쥐포|꼬치|핫바"),
+    "soju": re.compile(r"초코|초콜릿|젤리|쿠키|파이|빼빼로|빵|베이글"),
+    "makgeolli": re.compile(r"초코|초콜릿|젤리|쿠키|파이|빼빼로|빵|베이글|과자|스낵|칩"),
+    "wine": re.compile(r"빵|베이글|과자|스낵|칩|젤리|쿠키|샌드|마카롱|도넛|빼빼로|오레오|비요뜨|초코링|초코블랑|"
+                        r"초코타임|가나|프링글스|깨비스틱|보로|오징어|팝콘"),
+}
+ANJU_SIDE = {
+    "beer": re.compile(r"탄산수|스파클링|사이다|(?<![쇼리초])콜라|탄산|숙취|(?<!라)이온|컨디션|모닝케어|여명"),
+    "highball": re.compile(r"토닉|탄산수|스파클링|레몬|자몽|에이드"),
+    "soju": re.compile(r"숙취|(?<!라)이온|게토|포카리|컨디션|여명|모닝케어|비타500"),
+    "makgeolli": re.compile(r"사이다"),
+    "wine": re.compile(r"탄산수|스파클링"),
+}
+ANJU_SIDE_BAD = re.compile(r"아이스|파인트|케이크|젤라또|소르베|빙수|젤리|캔디|사탕|껌|츄|초코|쿠키|과자|스낵|칩|"
+                           r"주스|우유|라떼|커피|요거트|빙과|시럽|분말|필터|세제|비누|리콜라|빼빼로|레몬즙|팝콘")
+ANJU_SIDE_XBAD = {"wine": re.compile(r"컨디션|숙취|이온|내일|여명|모닝케어|알디콤|상쾌환|비타|PDRN")}
+ANJU_BRANDS = ["CU", "GS25", "7E", "E24"]
+ANJU_MAIN_MAX = 15000   # 이보다 비싼 것(선물세트·대용량)은 조합에서 뺀다
+ANJU_SIDE_MAX = 5200
+
+# 조합 팁에 쓰는 안주 성격
+ANJU_CATS = [
+    ("육포|오징어|먹태|노가리|쥐포", "짭짤한 마른안주"),
+    ("치킨|닭강정|후랑크|소시지|만두|꼬치|핫바|어묵바", "따뜻하게 데워 먹는 안주"),
+    ("과자|스낵|칩|나쵸|나초|프레첼|땅콩|아몬드|믹스넛|견과", "손이 가는 과자·견과"),
+    ("치즈|스트링|크래커|살라미|하몽|올리브", "고소한 치즈·크래커"),
+    ("곱창|막창|닭발|족발|편육|순대|포차|무뼈", "매콤한 안주"),
+    ("국물|찌개|국밥|탕|해장|라면", "뜨끈한 국물"),
+    ("참치|김", "밥에 얹어도 좋은 안주"),
+    ("김치|두부|묵", "담백한 김치·두부"),
+    ("전|부침", "노릇하게 부친 안주"),
+    ("초콜릿|초코", "달콤한 초콜릿"),
+    ("닭가슴살", "담백한 단백질 안주"),
+]
+ANJU_CAT_RX = [(re.compile(p), label) for p, label in ANJU_CATS]
+
+
+def anju_cat(name: str) -> str:
+    for rx, label in ANJU_CAT_RX:
+        if rx.search(name):
+            return label
+    return "오늘 행사 안주"
+
+
+def anju_pools(deals: dict) -> tuple[dict, list[dict]]:
+    """주종별 (메인 안주, 곁들임) 목록과, 조합에 쓰는 전체 상품 목록을 만든다."""
+    seen: set[tuple] = set()
+    clean: list[dict] = []
+    for it in deals["priced"]:
+        name = it["name"]
+        if NONFOOD.search(name) or ANJU_PET.search(name) or ANJU_ALCOHOL.search(name):
+            continue
+        k = (it["brand_code"], name, it["price"], it.get("promo"))
+        if k in seen:
+            continue
+        seen.add(k)
+        clean.append(it)
+
+    pools: dict[str, dict] = {}
+    for d in ANJU_DRINKS:
+        k = d["key"]
+        mains = [it for it in clean
+                 if ANJU_MAIN[k].search(it["name"])
+                 and not (ANJU_JUNK.search(it["name"]) or ANJU_MEAL.search(it["name"])
+                          or ANJU_BAD[k].search(it["name"]) or ANJU_ML.search(it["name"])
+                          or ANJU_DRINKISH.search(it["name"]))
+                 and it["price"] <= ANJU_MAIN_MAX]
+        sides = [it for it in clean
+                 if ANJU_SIDE[k].search(it["name"]) and not ANJU_SIDE_BAD.search(it["name"])
+                 and not ANJU_SIDE_XBAD.get(k, re.compile(r"(?!)")).search(it["name"])
+                 and it["price"] <= ANJU_SIDE_MAX]
+        pools[k] = {"mains": mains, "sides": sides}
+    return pools, clean
+
+
+def anju_masks(pools: dict, clean: list[dict]) -> list[dict]:
+    """조합에 쓰는 상품마다 '어느 주종의 메인/곁들임인지' 비트를 붙인다."""
+    rows: dict[tuple, dict] = {}
+    for idx, d in enumerate(ANJU_DRINKS):
+        for role, bit in (("mains", 1 << idx), ("sides", 1 << idx)):
+            for it in pools[d["key"]][role]:
+                key = (it["brand_code"], it["name"], it["price"], it.get("promo"))
+                row = rows.get(key)
+                if row is None:
+                    row = rows[key] = {"it": it, "mm": 0, "sm": 0}
+                if role == "mains":
+                    row["mm"] |= bit
+                else:
+                    row["sm"] |= bit
+    return list(rows.values())
+
+
+def build_anju_js(deals: dict, rows: list[dict]) -> str:
+    items = [[r["it"]["brand_code"], r["it"]["name"], r["it"]["price"], r["it"].get("promo") or "",
+              photo_src(r["it"]) or "", r["mm"], r["sm"]] for r in rows]
+    items.sort(key=lambda a: (a[0], a[2], a[1]))
+    payload = {"d": deals["date"], "u": deals["raw"]["updated_at"],
+               "brands": ANJU_BRANDS, "items": items}
+    head = ("/* 편의점 술안주 조합 자료 — deals-collector/sync_static_pages.py 가 deals.json 으로 "
+            "매일 다시 씁니다. 직접 고치지 마세요. */\n")
+    return head + f"window.ANJU_DATA = {jdump(payload)};\n"
+
+
+def _anju_pick_set(pools: dict, key: str, rnd, brand: str | None = None,
+                   main_lo: int = 1400, main_hi: int = 5200, lo: int = 4500, hi: int = 7900,
+                   want_main: int = 1, want_side: int = 1) -> dict | None:
+    """정적 '오늘의 추천 조합'용 — 씨앗을 고정해 하루 동안 같은 조합이 나오게 한다."""
+    mains = [it for it in pools[key]["mains"] if main_lo <= it["price"] <= main_hi]
+    sides = pools[key]["sides"]
+    if not mains or not sides:
+        return None
+    brands = [brand] if brand else ANJU_BRANDS
+    for _ in range(400):
+        b = brands[rnd.randrange(len(brands))]
+        pick_m = [it for it in mains if it["brand_code"] == b]
+        pick_s = [it for it in sides if it["brand_code"] == b]
+        if len(pick_m) < want_main or len(pick_s) < want_side:
+            continue
+        ms = rnd.sample(pick_m, want_main)
+        ss = rnd.sample(pick_s, want_side)
+        chosen = ms + ss
+        names = {it["name"][:10] for it in chosen}
+        if len(names) != len(chosen):
+            continue
+        cost = sum(it["price"] for it in chosen)
+        if lo <= cost <= hi:
+            return {"brand": b, "items": chosen, "cost": cost}
+    return None
+
+
+def anju_set_html(s: dict, key: str, tag: str) -> str:
+    d = next(x for x in ANJU_DRINKS if x["key"] == key)
+    lis = []
+    for it in s["items"]:
+        cls = "p21" if it.get("promo") == "2+1" else "p11"
+        lis.append(f'<li>{esc(it["name"])} <span class="pg {cls}">{esc(it.get("promo") or "")}</span> '
+                   f'{won(it["price"])} → 개당 {won(unit_price(it["price"], it.get("promo") or ""))}</li>')
+    got = sum(2 if it.get("promo") == "1+1" else (3 if it.get("promo") == "2+1" else 1) for it in s["items"])
+    save = sum(it["price"] - unit_price(it["price"], it.get("promo") or "") for it in s["items"])
+    main = s["items"][0]
+    tip = f'{anju_cat(main["name"])}라서 {d["name"]} 한 잔에 잘 어울려요.'
+    return (f'<div class="pick"><div class="h"><span class="bch {BRAND_CLS[s["brand"]]}">'
+            f'{BRAND_LABEL[s["brand"]]}</span><b>{d["emoji"]} {d["name"]} · {tag}</b>'
+            f'<span class="c">{won(s["cost"])}</span></div>'
+            f'<ul>{"".join(lis)}</ul>'
+            f'<p class="e">합계 {won(s["cost"])} → {got}개 · 정가로 살 때보다 {won(save)} 아껴요. 💡 {tip}</p></div>')
+
+
+def sync_anju(deals: dict, dry: bool) -> list[str]:
+    logs: list[str] = []
+    page = ROOT / "plus" / "anju" / "index.html"
+    data = ROOT / "plus" / "anju" / "anju-data.js"
+    if not page.is_file():
+        sys.exit("plus/anju/index.html 이 없습니다 — 술안주 조합 페이지를 확인하세요.")
+
+    pools, clean = anju_pools(deals)
+    rows = anju_masks(pools, clean)
+
+    # 비식품·주류·반려동물 간식이 섞이지 않았는지 마지막으로 확인한다(섞이면 배포하지 않고 멈춘다).
+    bad = [r["it"]["name"] for r in rows
+           if NONFOOD.search(r["it"]["name"]) or ANJU_PET.search(r["it"]["name"])
+           or ANJU_ALCOHOL.search(r["it"]["name"])]
+    if bad:
+        sys.exit("안주 조합에 비식품·주류가 섞였습니다: " + ", ".join(bad[:5]))
+
+    js = build_anju_js(deals, rows)
+    old_js = data.read_text(encoding="utf-8") if data.is_file() else ""
+    if not dry:
+        data.write_text(js, encoding="utf-8")
+    if old_js != js:
+        logs.append(f"plus/anju/anju-data.js: 조합 상품 {len(rows):,}개로 다시 씀")
+
+    before = page.read_text(encoding="utf-8")
+    s = before
+    date, ym = deals["date"], deals["kor_ym"]
+
+    # 1) 기준 날짜·개수
+    union = {}
+    for d in ANJU_DRINKS:
+        for role in ("mains", "sides"):
+            for it in pools[d["key"]][role]:
+                union[(it["brand_code"], it["name"], it["price"], it.get("promo"))] = it
+    total = len(union)
+    meta = (f'{date} 기준 · 안주류 행사 상품 <b>{total:,}개</b> 중에서 조합 · '
+            f'<span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
+
+    # 2) 브랜드별 개수
+    counts = {b: sum(1 for it in union.values() if it["brand_code"] == b) for b in ANJU_BRANDS}
+    brands = " · ".join(f'<b>{BRAND_LABEL[b]}</b> {counts[b]:,}개' for b in ANJU_BRANDS)
+
+    # 3) 주종별 요약 표
+    trs = []
+    for d in ANJU_DRINKS:
+        mains = pools[d["key"]]["mains"]
+        ex = sorted([it for it in mains if it["price"] <= 6500],
+                    key=lambda it: -(it["price"] - unit_price(it["price"], it.get("promo") or "")))[:2]
+        cheap = sorted([it for it in mains if it["price"] >= 1000],
+                       key=lambda it: unit_price(it["price"], it.get("promo") or ""))[:1]
+        names, seen_fam = [], set()
+        for it in ex + cheap:
+            fam = family_key(it["name"])[:10]
+            if fam in seen_fam:
+                continue
+            seen_fam.add(fam)
+            names.append(f'{esc(it["name"])} <small>({BRAND_LABEL[it["brand_code"]]} '
+                         f'{esc(it.get("promo") or "")} {won(unit_price(it["price"], it.get("promo") or ""))})</small>')
+        trs.append(f'<tr><td class="dr"><b>{d["emoji"]} {d["name"]}</b><br><small>{d["note"]}</small></td>'
+                   f'<td>{d["match"]}</td><td class="num">{len(mains):,}개</td>'
+                   f'<td class="ex">{"<br>".join(names) or "-"}</td></tr>')
+
+    # 4) 오늘의 추천 조합 3가지 — 날짜를 씨앗으로 고정
+    rnd = random.Random(int(deals["date"].replace("-", "")))
+    picks = []
+    for key, tag in (("beer", "혼술"), ("soju", "혼술"), ("highball", "혼술")):
+        st = _anju_pick_set(pools, key, rnd)
+        if st:
+            picks.append(anju_set_html(st, key, tag))
+    if not picks:
+        sys.exit("plus/anju: 오늘의 추천 조합을 만들지 못했습니다 — 안주 풀을 확인하세요.")
+
+    s = _replace_marker(s, "ANJU_META", meta, "plus/anju 기준 줄")
+    s = _replace_marker(s, "ANJU_BRANDS", brands, "plus/anju 브랜드 줄")
+    s = _replace_marker(s, "ANJU_TABLE", "".join(trs), "plus/anju 주종 표")
+    s = _replace_marker(s, "ANJU_PICKS", "".join(picks), "plus/anju 추천 조합")
+
+    # 5) 자료 스크립트 판(날짜)과 구조화 데이터 dateModified
+    s = re.sub(r"anju-data\.js\?v=\d+", f"anju-data.js?v={date.replace('-', '')}", s)
+    s = re.sub(r'("dateModified":")[^"]*(")', rf"\g<1>{date}\g<2>", s)
+
+    # 6) sitemap.xml 에 없으면 /plus/fridge/ 뒤에 한 번 넣는다(lastmod 는 sync_sitemap_daily 가 맞춘다)
+    sm_path = ROOT / "sitemap.xml"
+    sm = sm_path.read_text(encoding="utf-8")
+    if "https://gguldeal.kr/plus/anju/" not in sm:
+        block = (f"  <url>\n    <loc>https://gguldeal.kr/plus/anju/</loc>\n    <lastmod>{date}</lastmod>\n"
+                 f"    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n")
+        anchor = "https://gguldeal.kr/plus/fridge/"
+        if anchor in sm:
+            i = sm.find(anchor)
+            end = sm.find("  </url>\n", i) + len("  </url>\n")
+            sm = sm[:end] + block + sm[end:]
+        else:
+            sm = sm.replace("</urlset>", block + "</urlset>")
+        if not dry:
+            sm_path.write_text(sm, encoding="utf-8")
+        logs.append("sitemap.xml: /plus/anju/ URL 추가")
+
+    _apply(page, before, s, dry, logs,
+           f"plus/anju/: 안주 {total:,}개 · {date} 기준으로 요약 표·추천 조합 다시 그림")
+    return logs
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--deals", default=str(ROOT / "deals.json"))
@@ -905,6 +1231,7 @@ def main() -> int:
     logs += sync_new(deals, args.dry_run)
     logs += sync_night(deals, args.dry_run)
     logs += sync_item_pages(deals, args.dry_run)
+    logs += sync_anju(deals, args.dry_run)
     logs += sync_sitemap_daily(deals, args.dry_run)
     tag = "[미리보기] " if args.dry_run else ""
     print(f'{tag}deals.json {deals["date"]} 기준 · 편의점 {len(deals["items"]):,}개')

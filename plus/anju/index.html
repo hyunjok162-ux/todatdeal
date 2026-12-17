@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<title>편의점 술안주 조합 — 맥주·소주·하이볼·막걸리·와인 안주 추천 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="오늘 편의점 1+1·2+1 행사 상품으로 맥주·하이볼·소주·막걸리·와인 안주 조합을 짜 드립니다. 주종·편의점·분위기만 고르면 한 편의점에서 한 번에 살 수 있는 조합 4세트와 결제 금액·개당 가격·숙취해소까지 한 화면에. 매일 새벽 행사 목록으로 갱신합니다.">
+<meta name="keywords" content="편의점 안주, 편의점 술안주, 맥주 안주, 소주 안주, 하이볼 안주, 막걸리 안주, 와인 안주, 안주 추천, 안주 조합, 혼술, 편의점 1+1, 편의점 2+1, 숙취해소, 꿀딜, 생활 꿀팁">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/anju/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="편의점 술안주 조합 — 맥주·소주·하이볼·막걸리·와인 안주 추천">
+<meta property="og:description" content="주종·편의점·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격·숙취해소까지 한 화면에.">
+<meta property="og:url" content="https://gguldeal.kr/plus/anju/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%BB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  .picker { gap: 12px; }
+  .p-sub { font-size: 12.8px; font-weight: 700; color: var(--sub); margin: 0 0 4px !important; }
+  .step { display: flex; flex-direction: column; gap: 6px; }
+  .step .q { font-size: 12px; font-weight: 900; color: var(--sub); }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .opts.five { grid-template-columns: repeat(3, 1fr); }
+  .opts button { padding: 10px 5px; border-radius: 11px; border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 12.5px; font-weight: 900; color: #6B4426; cursor: pointer; line-height: 1.25; letter-spacing: -0.3px; }
+  .opts button small { display: block; font-size: 10px; font-weight: 800; color: var(--sub); margin-top: 1px; }
+  .opts button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .opts button.on small { color: #B8400F; }
+  .opts button:active { transform: scale(0.98); }
+
+  .result-line { padding: 10px 12px; border-radius: 13px; border: 1px solid #F6D8C2; background: #FFF8F1; font-size: 12.5px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+  .result-line b { color: #B8400F; }
+
+  .sets { display: flex; flex-direction: column; gap: 10px; }
+  .set { border: 1px solid var(--line); border-radius: 16px; background: #FFFDF9; padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .set-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .set-top .nm { font-size: 12.5px; font-weight: 900; color: var(--ink); }
+  .set-top .cost { margin-left: auto; font-size: 13.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  .bch { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
+  .bch.cu { color: #6E2C91; background: #F4ECFA; border-color: #E3D2F1; }
+  .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .bch.se { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
+  .bch.e24 { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+
+  .si { display: flex; align-items: center; gap: 9px; }
+  .si + .si { border-top: 1px dashed #F1E0D2; padding-top: 7px; }
+  .si .ph { position: relative; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 11px; background: #FFF4EA; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 17px; overflow: hidden; }
+  .si .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .si .bd { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .si .n { font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.35; word-break: keep-all; }
+  .si .t { font-size: 11px; font-weight: 800; color: var(--sub); }
+  .si .t b { color: #B8400F; }
+  .pg { display: inline-block; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid; margin-right: 3px; vertical-align: 1px; }
+  .pg.p11 { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .pg.p21 { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+
+  .set-sum { font-size: 12px; font-weight: 800; color: #7A4520; background: #FFF6EC; border: 1px solid #F6E0C4; border-radius: 11px; padding: 7px 10px; line-height: 1.6; }
+  .set-sum b { color: #B8400F; }
+  .set-tip { margin: 0 !important; font-size: 12px; font-weight: 700; color: var(--sub); line-height: 1.6; }
+  .set-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .set-acts button { flex: 1 1 0; min-width: 120px; padding: 8px 10px; border-radius: 11px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; font-size: 12px; font-weight: 900; color: #B8400F; cursor: pointer; }
+  .set-acts button:active { transform: scale(0.98); }
+
+  .redo { width: 100%; padding: 13px; border: none; border-radius: 14px; background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 94, 58, 0.26); letter-spacing: -0.2px; }
+  .redo:active { transform: scale(0.99); }
+
+  table.anju-tbl td { vertical-align: top; }
+  table.anju-tbl td.dr { white-space: nowrap; }
+  table.anju-tbl td.ex { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .brandline { margin: 0 !important; padding: 8px 11px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 12px; font-weight: 800; color: #7A4520; }
+  .brandline b { color: #B8400F; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid #CDEBD6; background: #EFF9F1; color: #17672F; vertical-align: 1px; }
+
+  .pick { border: 1px solid var(--line); border-radius: 15px; background: #FFFDF9; padding: 11px 12px; margin-bottom: 8px; }
+  .pick:last-child { margin-bottom: 0; }
+  .pick .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .pick .h b { font-size: 12.5px; font-weight: 900; }
+  .pick .h .c { margin-left: auto; font-size: 13px; font-weight: 900; color: #B8400F; }
+  .pick ul { margin: 0; padding-left: 17px; }
+  .pick li { font-size: 12.3px; font-weight: 700; color: #4A3629; margin-bottom: 2px; }
+  .pick .e { font-size: 11.8px; color: var(--sub); font-weight: 700; margin-top: 4px !important; }
+
+  .xlink { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .xlink a { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line); background: #FFFDF9; text-decoration: none; border-bottom: 1px solid var(--line) !important; }
+  .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
+  .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+
+  @media (prefers-color-scheme: dark) {
+    .opts button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .opts button small { color: #C9A48F; }
+    .opts button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .opts button.on small { color: #FFB68E; }
+    .result-line { background: #33231A; border-color: #5A3D2B; color: #E2BFA8; }
+    .set { background: #2A1D16; border-color: #4A3427; }
+    .set-top .nm { color: #FFF2E9; }
+    .si + .si { border-top-color: #4A3427; }
+    .si .ph { background: #33231A; border-color: #4A3427; }
+    .si .n { color: #FFF2E9; }
+    .set-sum { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .set-acts button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .pick { background: #2A1D16; border-color: #4A3427; }
+    .pick li { color: #EBD2C2; }
+    .brandline { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .xlink a { background: #2E1F17; border-color: #4A3427; }
+    .xlink a b { color: #FFD9C2; }
+    .xlink a small { color: #C9A48F; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .bch.cu { background: #35213F; border-color: #4A2F5C; color: #D9A8FF; }
+    .bch.gs { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .bch.se { background: #10302A; border-color: #21493D; color: #78DEC0; }
+    .bch.e24 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+  }
+</style>
+<script type="application/ld+json" id="anjuPageLd">
+{"@context":"https://schema.org","@type":"WebPage","name":"편의점 술안주 조합 — 맥주·소주·하이볼·막걸리·와인 안주 추천","url":"https://gguldeal.kr/plus/anju/","inLanguage":"ko","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"안주 조합은 어떻게 만드나요?","acceptedAnswer":{"@type":"Answer","text":"편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 1+1·2+1 행사 상품 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 같은 편의점 안에서만 골라 한 곳에서 한 번에 살 수 있게 했습니다."}},
+{"@type":"Question","name":"1+1·2+1 금액은 어떻게 계산했나요?","acceptedAnswer":{"@type":"Answer","text":"1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 그래서 세트 결제 금액은 각 상품 정가의 합이고, 개당 체감가는 1+1이면 정가의 절반, 2+1이면 정가의 3분의 2로 계산했습니다. 행사는 2개·3개를 한 번에 계산해야 적용됩니다."}},
+{"@type":"Question","name":"왜 한 편의점 상품만 모아서 보여주나요?","acceptedAnswer":{"@type":"Answer","text":"안주·곁들임을 사러 여러 곳을 도는 게 번거로워서입니다. 편의점을 '전체'로 두면 세트마다 한 편의점을 골라 구성하고, 특정 편의점을 고르면 그 편의점 행사 상품으로만 짭니다."}},
+{"@type":"Question","name":"매장에 그 상품이 없으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"행사 목록은 본사 공개 자료 기준이라 매장 재고와 다를 수 있습니다. 상품명을 복사해 우리동네GS·포켓CU·세븐일레븐·이마트24 공식 앱에서 검색하면 가까운 매장 재고를 확인할 수 있습니다."}},
+{"@type":"Question","name":"술 종류별로 어떤 안주가 잘 맞나요?","acceptedAnswer":{"@type":"Answer","text":"맥주에는 육포·오징어·먹태·나초·감자칩·후랑크 같은 짭짤한 안주, 하이볼에는 치즈·크래커·살라미·견과와 토닉·탄산수, 소주에는 곱창·막창·닭발·어묵·국물·라면과 숙취해소, 막걸리에는 두부·김치·전·어묵과 사이다, 와인에는 치즈·크래커·살라미·초콜릿·견과와 탄산수가 잘 맞습니다."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#편의점술안주조합</a></p>
+  <h1 class="ptitle">오늘 편의점<br>술안주 조합</h1>
+  <p class="plead">마실 술과 편의점, 분위기만 고르면 <b>오늘 1+1·2+1 행사 상품</b>으로 안주 조합을 짜 드립니다. 결제 금액과 개당 가격, 숙취해소까지 같이 챙겼고, 세트마다 <b>한 편의점에서 한 번에</b> 살 수 있게 맞췄어요.</p>
+  <p class="pmeta" id="anjuMeta"><!--ANJU_META-->2026-12-17 기준 · 안주류 행사 상품 <b>1,346개</b> 중에서 조합 · <span class="ago" data-ago="2026-12-17"></span> · 매일 새벽 갱신<!--/ANJU_META--></p>
+
+  <!-- ── 조합 뽑기 ───────────────────────────────── -->
+  <section class="card picker">
+    <h2><span class="num">🍻</span>3초 만에 조합 뽑기</h2>
+    <p class="p-sub">아래 세 가지만 고르면 바로 조합이 나옵니다. 마음에 안 들면 아래 버튼으로 다시 뽑아 보세요.</p>
+    <div class="step">
+      <span class="q">1. 오늘 뭐 마실까요?</span>
+      <div class="opts five" data-group="drink">
+        <button type="button" data-v="0" class="on">🍺 맥주</button>
+        <button type="button" data-v="1">🥃 하이볼</button>
+        <button type="button" data-v="2">🍶 소주</button>
+        <button type="button" data-v="3">🥣 막걸리</button>
+        <button type="button" data-v="4">🍷 와인</button>
+      </div>
+    </div>
+    <div class="step">
+      <span class="q">2. 어느 편의점에서 살까요?</span>
+      <div class="opts five" data-group="brand">
+        <button type="button" data-v="all" class="on">전체</button>
+        <button type="button" data-v="CU">CU</button>
+        <button type="button" data-v="GS25">GS25</button>
+        <button type="button" data-v="7E">세븐일레븐</button>
+        <button type="button" data-v="E24">이마트24</button>
+      </div>
+    </div>
+    <div class="step">
+      <span class="q">3. 오늘 분위기는?</span>
+      <div class="opts" data-group="mood">
+        <button type="button" data-v="0" class="on">🙋 혼술<small>5천원대~</small></button>
+        <button type="button" data-v="1">👥 둘이 한잔<small>1만원 안팎</small></button>
+        <button type="button" data-v="2">💸 가성비 최고<small>아끼는 만큼</small></button>
+      </div>
+    </div>
+    <div class="result-line" id="anjuSummary">불러오는 중…</div>
+    <div class="sets" id="anjuSets"></div>
+    <button class="redo" type="button" id="anjuRedo">🎲 다른 조합 뽑기</button>
+    <p class="note" style="margin-top:2px;">가격은 각 편의점 공개 행사 기준이라 <b>매장마다 다를 수 있어요</b>. 1+1은 2개, 2+1은 3개를 한 번에 계산해야 행사가 적용됩니다.</p>
+  </section>
+
+  <!-- ── 주종별 요약(정적) ───────────────────────── -->
+  <section class="card">
+    <h2><span class="num">📋</span>주종별 인기 안주</h2>
+    <p class="p-sub">오늘 행사 중인 안주류를 주종별로 묶었습니다. 표의 예시는 오늘 값이 가장 좋은 상품부터 골랐어요.</p>
+    <div class="tbl-wrap">
+      <table class="tbl anju-tbl">
+        <thead><tr><th>주종</th><th>잘 맞는 안주</th><th class="num">행사 안주</th><th>오늘 예시</th></tr></thead>
+        <tbody id="anjuTable"><!--ANJU_TABLE--><tr><td class="dr"><b>🍺 맥주</b><br><small>짠맛·기름진 안주</small></td><td>육포·오징어·먹태·나초·감자칩·후랑크·치킨·만두</td><td class="num">555개</td><td class="ex">오뚜기 오늘의만두 300g <small>(CU 1+1 3,200원)</small><br>김희은 들기름곱창김 5g <small>(세븐일레븐 1+1 500원)</small></td></tr><tr><td class="dr"><b>🥃 하이볼</b><br><small>고소한 안주</small></td><td>치즈·크래커·살라미·견과·닭가슴살</td><td class="num">335개</td><td class="ex">CJ 닭가슴살고기만두 168g <small>(CU 1+1 2,950원)</small><br>CJ 닭가슴살김치만두 168g <small>(CU 1+1 2,950원)</small><br>CJ 맥스봉오리지널 25g <small>(CU 1+1 600원)</small></td></tr><tr><td class="dr"><b>🍶 소주</b><br><small>매콤한 안주·국물</small></td><td>곱창·닭발·어묵·국물·라면·참치</td><td class="num">223개</td><td class="ex">CJ 국산콩두부찌개용 380g <small>(CU 1+1 2,950원)</small><br>CJ 국산콩찌개두부380G <small>(GS25 1+1 2,950원)</small><br>김희은 들기름곱창김 5g <small>(세븐일레븐 1+1 500원)</small></td></tr><tr><td class="dr"><b>🥣 막걸리</b><br><small>담백한 안주</small></td><td>두부·김치·전·어묵·오징어</td><td class="num">175개</td><td class="ex">CJ 국산콩두부부침용 380g <small>(CU 1+1 2,950원)</small><br>CJ 국산콩두부찌개용 380g <small>(CU 1+1 2,950원)</small><br>종가집 맛김치 50g <small>(세븐일레븐 2+1 800원)</small></td></tr><tr><td class="dr"><b>🍷 와인</b><br><small>치즈·과일 곁들임</small></td><td>치즈·크래커·살라미·초콜릿·견과</td><td class="num">243개</td><td class="ex">V_4이나피 시그니처초콜릿6P세트 <small>(세븐일레븐 1+1 2,750원)</small><br>CJ 고메치즈함박스테이크152G <small>(GS25 1+1 2,350원)</small><br>크라운 참크래커 <small>(CU 2+1 800원)</small></td></tr><!--/ANJU_TABLE--></tbody>
+      </table>
+    </div>
+    <p class="brandline" id="anjuBrands" style="margin-top:8px;"><!--ANJU_BRANDS--><b>CU</b> 321개 · <b>GS25</b> 401개 · <b>세븐일레븐</b> 308개 · <b>이마트24</b> 316개<!--/ANJU_BRANDS--></p>
+  </section>
+
+  <!-- ── 오늘의 추천 조합(정적) ──────────────────── -->
+  <section class="card">
+    <h2><span class="num">⭐</span>오늘의 추천 조합</h2>
+    <p class="p-sub">오늘 행사 상품으로 미리 짜 본 조합입니다. 위에서 조건을 바꾸면 더 많이 나와요.</p>
+    <div id="anjuPicks"><!--ANJU_PICKS--><div class="pick"><div class="h"><span class="bch cu">CU</span><b>🍺 맥주 · 혼술</b><span class="c">6,500원</span></div><ul><li>목우촌 닭가슴살육포마라 <span class="pg p21">2+1</span> 3,900원 → 개당 2,600원</li><li>코카콜라제로제로500 <span class="pg p11">1+1</span> 2,600원 → 개당 1,300원</li></ul><p class="e">합계 6,500원 → 5개 · 정가로 살 때보다 2,600원 아껴요. 💡 짭짤한 마른안주라서 맥주 한 잔에 잘 어울려요.</p></div><div class="pick"><div class="h"><span class="bch e24">이마트24</span><b>🍶 소주 · 혼술</b><span class="c">6,800원</span></div><ul><li>CJ 맥스봉직화구이꼬치바 70g <span class="pg p11">1+1</span> 2,900원 → 개당 1,450원</li><li>알디콤 숙취해소제 15ml <span class="pg p11">1+1</span> 3,900원 → 개당 1,950원</li></ul><p class="e">합계 6,800원 → 4개 · 정가로 살 때보다 3,400원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 소주 한 잔에 잘 어울려요.</p></div><div class="pick"><div class="h"><span class="bch e24">이마트24</span><b>🥃 하이볼 · 혼술</b><span class="c">7,500원</span></div><ul><li>사조 닭가슴살마일드 100g <span class="pg p11">1+1</span> 5,000원 → 개당 2,500원</li><li>이그니스 클룹제로소다레몬캔 500ml <span class="pg p21">2+1</span> 2,500원 → 개당 1,666원</li></ul><p class="e">합계 7,500원 → 5개 · 정가로 살 때보다 3,334원 아껴요. 💡 담백한 단백질 안주라서 하이볼 한 잔에 잘 어울려요.</p></div><!--/ANJU_PICKS--></div>
+  </section>
+
+  <!-- ── 고르는 팁 ──────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">💡</span>편의점 안주, 이렇게 고르면 더 쌉니다</h2>
+    <ul>
+      <li><b>1+1은 두 개, 2+1은 세 개</b> — 2+1은 같은 상품을 3개 한 번에 계산해야 적용됩니다. 1개만 집으면 정가예요.</li>
+      <li><b>개당 값으로 비교</b> — 1+1은 정가의 절반, 2+1은 3분의 2. 3,000원짜리 2+1(개당 2,000원)보다 3,900원짜리 1+1(개당 1,950원)이 쌉니다.</li>
+      <li><b>안주는 짠맛·기름진 맛 하나, 담백한 것 하나</b> — 육포·오징어 같은 마른안주에 과자나 치즈를 곁들이면 질리지 않습니다.</li>
+      <li><b>다음 날까지 생각하면 숙취해소</b> — 숙취해소제·이온음료도 1+1 행사에 자주 올라옵니다. 2+1이면 3개라 나눠 두기 좋아요.</li>
+      <li><b>유제품·냉동 안주는 보관 온도</b> — 치즈·냉동 안주는 집에 바로 넣을 수 있을 때만 2+1로 사세요.</li>
+    </ul>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">❓</span>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>안주 조합은 어떻게 만드나요?</summary>
+      <div class="ans">편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 <b>오늘의 1+1·2+1 행사 상품</b> 중 먹거리·안주류만 골라, 주종별로 잘 맞는 안주와 곁들임(탄산수·숙취해소 등)을 짝지어 만듭니다. 같은 편의점 안에서만 골라 한 곳에서 한 번에 살 수 있게 했습니다. 화장품·생활용품·반려동물 사료 같은 비식품은 처음부터 빼고 짭니다.</div>
+    </details>
+    <details class="faq">
+      <summary>1+1·2+1 금액은 어떻게 계산했나요?</summary>
+      <div class="ans">1+1은 정가를 내고 2개, 2+1은 정가를 내고 3개를 받습니다. 그래서 세트 <b>결제 금액은 각 상품 정가의 합</b>이고, <b>개당 체감가는 1+1이면 정가의 절반, 2+1이면 정가의 3분의 2</b>로 계산했습니다. 화면의 ‘아끼는 금액’은 정가로 2개(3개)를 살 때보다 얼마나 줄어드는지를 보여 줍니다.</div>
+    </details>
+    <details class="faq">
+      <summary>왜 한 편의점 상품만 모아서 보여주나요?</summary>
+      <div class="ans">안주와 곁들임을 사러 여러 곳을 도는 게 번거로워서입니다. 편의점을 <b>전체</b>로 두면 세트마다 한 편의점을 골라 구성하고, 특정 편의점을 고르면 그 편의점 행사 상품으로만 짭니다. 편의점마다 행사 상품이 달라서 같은 주종이라도 조합이 바뀝니다.</div>
+    </details>
+    <details class="faq">
+      <summary>매장에 그 상품이 없으면 어떻게 하나요?</summary>
+      <div class="ans">행사 목록은 본사 공개 자료 기준이라 매장 재고와 다를 수 있습니다. 상품명을 복사해 <b>우리동네GS·포켓CU·세븐일레븐·이마트24</b> 공식 앱에서 검색하면 가까운 매장 재고를 확인할 수 있습니다. 행사 상품은 매일 바뀌니 이 페이지도 <b>매일 새벽</b>에 새 목록으로 갱신됩니다.</div>
+    </details>
+    <details class="faq">
+      <summary>술 종류별로 어떤 안주가 잘 맞나요?</summary>
+      <div class="ans"><b>맥주</b>에는 육포·오징어·먹태·나초·감자칩·후랑크 같은 짭짤한 안주, <b>하이볼</b>에는 치즈·크래커·살라미·견과와 토닉·탄산수, <b>소주</b>에는 곱창·막창·닭발·어묵·국물·라면과 숙취해소, <b>막걸리</b>에는 두부·김치·전·어묵과 사이다, <b>와인</b>에는 치즈·크래커·살라미·초콜릿·견과와 탄산수가 잘 맞습니다. 위에서 주종을 고르면 그 규칙대로 조합이 나옵니다.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2># 더보기 · 생활 볼거리</h2>
+    <div class="xlink">
+      <a href="/"><b>🛒 오늘의 꿀딜</b><small>편의점 1+1·2+1 전체</small></a>
+      <a href="/night/"><b>🌙 #5천원야식</b><small>야식 조합 15가지</small></a>
+      <a href="/plus/fridge/"><b>🧊 #냉털레시피</b><small>남은 재료로 뭐 만들지?</small></a>
+      <a href="/top/"><b>🏆 #가성비TOP</b><small>이번 달 최저가</small></a>
+    </div>
+    <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡 공유</button>
+      <button type="button" data-share="native">📤 이 페이지 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/">오늘의 행사 보기</a>
+      <a class="btn ghost" href="/night/">5천원 야식 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/ott-top10/">OTT 순위</a>
+    <a href="/plus/anju/" class="on">술안주 조합</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 가격·행사는 각 편의점 공개 정보 기준입니다.</span>
+  <span class="fdisc">이 페이지는 CU·GS25·세븐일레븐·이마트24가 공개한 행사 목록을 정리한 것이며, 해당 편의점의 공식 서비스가 아닙니다. 행사·가격은 매장과 시기에 따라 달라질 수 있고, 주류 판매는 각 매장의 기준과 만 19세 확인을 따릅니다.</span>
+</footer>
+
+<script src="/plus/anju/anju-data.js?v=20261217" id="anjuData"></script>
+<script>
+(function () {
+  const D = window.ANJU_DATA;
+  const setsEl = document.getElementById('anjuSets');
+  const sumEl = document.getElementById('anjuSummary');
+  if (!setsEl) return;
+  if (!D || !D.items || !D.items.length) {
+    sumEl.textContent = '오늘 행사 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
+    return;
+  }
+
+  const DR = [
+    { e: '🍺', n: '맥주' },
+    { e: '🥃', n: '하이볼' },
+    { e: '🍶', n: '소주' },
+    { e: '🥣', n: '막걸리' },
+    { e: '🍷', n: '와인' }
+  ];
+  const BRN = { CU: 'CU', GS25: 'GS25', '7E': '세븐일레븐', E24: '이마트24' };
+  const BRC = { CU: 'cu', GS25: 'gs', '7E': 'se', E24: 'e24' };
+  const SITE = 'https://gguldeal.kr/plus/anju/';
+
+  const MOODS = [
+    { tag: '혼술', side: 1, main: 1, mainLo: 1400, mainHi: 5200, lo: 4500, hi: 7900 },
+    { tag: '둘이 한잔', side: 1, main: 2, mainLo: 1900, mainHi: 9000, lo: 9000, hi: 16500 },
+    { tag: '가성비', side: 2, main: 1, mainLo: 900, mainHi: 3300, lo: 3600, hi: 7400 }
+  ];
+
+  // 주종별 안주 성격 — 한 줄 팁에 쓴다
+  const CATS = [
+    [['육포', '오징어', '먹태', '노가리', '쥐포'], '짭짤한 마른안주'],
+    [['치킨', '닭강정', '후랑크', '소시지', '만두', '꼬치', '핫바', '어묵바'], '따뜻하게 데워 먹는 안주'],
+    [['과자', '스낵', '칩', '나쵸', '나초', '프레첼', '땅콩', '아몬드', '믹스넛', '견과'], '손이 가는 과자·견과'],
+    [['치즈', '스트링', '크래커', '살라미', '하몽', '올리브'], '고소한 치즈·크래커'],
+    [['곱창', '막창', '닭발', '족발', '편육', '순대', '포차', '무뼈'], '매콤한 안주'],
+    [['국물', '찌개', '국밥', '탕', '해장', '라면'], '뜨끈한 국물'],
+    [['참치', '김'], '밥에 얹어도 좋은 안주'],
+    [['김치', '두부', '묵'], '담백한 김치·두부'],
+    [['전', '부침'], '노릇하게 부친 안주'],
+    [['초콜릿', '초코'], '달콤한 초콜릿'],
+    [['닭가슴살'], '담백한 단백질 안주'],
+    [['육포', '견과'], '고소한 마른안주']
+  ];
+  const PAIR = ['맥주 한 모금에 잘 어울려요', '한 잔 하면서 집어 먹기 좋아요', '술맛을 살려 주는 쪽이에요'];
+  const MOODLINE = [
+    '한 사람이 먹기 딱 좋은 양으로 맞췄어요.',
+    '둘이 나눠 먹기 좋게 1+1·2+1 개수를 맞췄어요.',
+    '같은 값이면 개당이 더 싼 쪽으로 골랐어요.'
+  ];
+
+  const won = (n) => n.toLocaleString('ko-KR') + '원';
+  const unitOf = (p, pv) => pv === '2+1' ? Math.floor(p * 2 / 3) : (pv === '1+1' ? Math.floor(p / 2) : p);
+  const cntOf = (pv) => pv === '2+1' ? 3 : (pv === '1+1' ? 2 : 1);
+  const fam = (n) => n.replace(/[^0-9a-z가-힣]/g, '').slice(0, 10);
+
+  const ITEMS = D.items.map((a) => ({
+    b: a[0], n: a[1], p: a[2], pv: a[3] || '', img: a[4] || '', mm: a[5] | 0, sm: a[6] | 0,
+    up: unitOf(a[2], a[3] || ''), cnt: cntOf(a[3] || ''), fam: fam(a[1])
+  }));
+
+  const state = { drink: 0, brand: 'all', mood: 0, sets: [] };
+
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function drawSets() {
+    const bit = 1 << state.drink;
+    const mood = MOODS[state.mood];
+    const brands = state.brand === 'all' ? (D.brands || ['CU', 'GS25', '7E', 'E24']).slice() : [state.brand];
+    const pool = {};
+    brands.forEach((b) => {
+      const mains = [], sides = [];
+      for (let i = 0; i < ITEMS.length; i++) {
+        const it = ITEMS[i];
+        if (it.b !== b) continue;
+        if ((it.mm & bit) && it.p >= mood.mainLo && it.p <= mood.mainHi) mains.push(it);
+        if ((it.sm & bit) && it.p <= 5200) sides.push(it);
+      }
+      pool[b] = { mains: shuffle(mains), sides: shuffle(sides) };
+    });
+
+    // 곁들임이 모자라는 주종(와인 등)은 안주를 하나 더 넣는 쪽으로 바꿔 짠다
+    const comps = mood.side === 2 ? [[1, 2], [2, 1], [1, 1]]
+      : mood.main === 2 ? [[2, 1], [1, 2], [1, 1]] : [[1, 1], [2, 1]];
+    const want = 4, sets = [], used = new Set();
+    let guard = 0, lo = mood.lo, hi = mood.hi, relaxed = false;
+    while (sets.length < want && guard++ < want * 120) {
+      if (guard % 40 === 0) {
+        lo = Math.max(Math.round(lo * 0.8), Math.round(mood.lo * 0.7));
+        hi = Math.min(Math.round(hi * 1.25), Math.round(mood.hi * 1.3));
+      }
+      if (guard === want * 60) relaxed = true;   // 그래도 모자라면 같은 상품군 반복을 풀어 준다
+      const comp = comps[Math.floor(Math.random() * comps.length)];
+      const b = brands[Math.floor(Math.random() * brands.length)];
+      const P = pool[b];
+      if (!P || P.mains.length < comp[0] || P.sides.length < comp[1]) continue;
+      const set = [], taken = new Set();
+      let ok = true;
+      for (let i = 0; i < comp[0]; i++) {
+        const cand = P.mains.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
+        if (!cand.length) { ok = false; break; }
+        const it = cand[Math.floor(Math.random() * Math.min(cand.length, 25))];
+        taken.add(it.n); set.push(it);
+      }
+      if (!ok) continue;
+      for (let i = 0; i < comp[1]; i++) {
+        const cand = P.sides.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
+        if (!cand.length) { ok = false; break; }
+        const it = cand[Math.floor(Math.random() * Math.min(cand.length, 35))];
+        taken.add(it.n); set.push(it);
+      }
+      if (!ok) continue;
+      const cost = set.reduce((s, x) => s + x.p, 0);
+      if (cost < lo || cost > hi) continue;
+      set.forEach((x) => used.add(x.fam));
+      sets.push({ brand: b, items: set, cost: cost });
+    }
+    return sets;
+  }
+
+  function catOf(name) {
+    for (let i = 0; i < CATS.length; i++) {
+      const toks = CATS[i][0];
+      for (let j = 0; j < toks.length; j++) if (name.indexOf(toks[j]) >= 0) return CATS[i][1];
+    }
+    return '오늘 행사 안주';
+  }
+
+  function tipOf(set) {
+    const main = set.items.find((x) => x.mm) || set.items[0];
+    const cat = catOf(main.n);
+    const pair = PAIR[Math.floor(Math.random() * PAIR.length)];
+    return cat + '라서 ' + DR[state.drink].n + ' ' + pair + ' ' + MOODLINE[state.mood];
+  }
+
+  function setText(s) {
+    const head = DR[state.drink].e + ' 편의점 술안주 조합 · ' + DR[state.drink].n + ' / ' + MOODS[state.mood].tag;
+    const lines = [head];
+    lines.push('[' + BRN[s.brand] + '] ' + s.items.length + '종 ' + won(s.cost));
+    s.items.forEach((it) => {
+      lines.push('· ' + it.n + ' — ' + it.pv + ' ' + won(it.p) + ' (개당 ' + won(it.up) + ')');
+    });
+    lines.push('👉 ' + SITE);
+    return lines.join('\n');
+  }
+
+  function cardHTML(s, idx) {
+    const items = s.items.map((it) => {
+      const img = it.img ? '<img loading="lazy" src="' + it.img.replace(/"/g, '%22') + '" alt="" onerror="this.remove()">' : '';
+      return '<div class="si"><span class="ph">🛍️' + img + '</span><span class="bd">' +
+        '<span class="n">' + it.n + '</span>' +
+        '<span class="t"><span class="pg ' + (it.pv === '2+1' ? 'p21' : 'p11') + '">' + it.pv + '</span>' +
+        won(it.p) + ' · 개당 <b>' + won(it.up) + '</b></span></span></div>';
+    }).join('');
+    const got = s.items.reduce((n, it) => n + it.cnt, 0);
+    const save = s.items.reduce((n, it) => n + (it.p - it.up), 0);
+    return '<article class="set">' +
+      '<div class="set-top"><span class="bch ' + BRC[s.brand] + '">' + BRN[s.brand] + '</span>' +
+      '<span class="nm">' + DR[state.drink].e + ' ' + DR[state.drink].n + ' · ' + MOODS[state.mood].tag + '</span>' +
+      '<span class="cost">' + won(s.cost) + '</span></div>' +
+      '<div>' + items + '</div>' +
+      '<div class="set-sum">결제 <b>' + won(s.cost) + '</b> → <b>' + got + '개</b> · 정가로 살 때보다 <b>' + won(save) + '</b> 아껴요</div>' +
+      '<p class="set-tip">💡 ' + tipOf(s) + '</p>' +
+      '<div class="set-acts"><button type="button" data-copy="' + idx + '">📋 조합 복사하기</button>' +
+      '<button type="button" data-send="' + idx + '">📤 공유하기</button></div>' +
+      '</article>';
+  }
+
+  function render() {
+    state.sets = drawSets();
+    const mood = MOODS[state.mood];
+    if (!state.sets.length) {
+      sumEl.innerHTML = '이 조건에서는 조합을 못 찾았어요. 편의점을 <b>전체</b>로 바꾸거나 분위기를 바꿔 보세요.';
+      setsEl.innerHTML = '';
+      return;
+    }
+    sumEl.innerHTML = DR[state.drink].e + ' <b>' + DR[state.drink].n + '</b> · ' + mood.tag +
+      ' 조합 <b>' + state.sets.length + '</b>세트 — 마음에 드는 세트를 골라 편의점에서 한 번에 사세요.';
+    setsEl.innerHTML = state.sets.map(cardHTML).join('');
+  }
+
+  /* 토스트 */
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(40,22,12,.95);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:88vw;text-align:center';
+  document.body.appendChild(box);
+  let tTimer = null;
+  function toast(m) {
+    box.textContent = m;
+    box.style.opacity = '1';
+    clearTimeout(tTimer);
+    tTimer = setTimeout(() => { box.style.opacity = '0'; }, 1900);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  setsEl.addEventListener('click', (ev) => {
+    const c = ev.target.closest('[data-copy]');
+    if (c) {
+      const s = state.sets[+c.dataset.copy];
+      if (!s) return;
+      copyText(setText(s)).then((ok) => toast(ok ? '📋 조합을 복사했어요 — 카톡·메모에 붙여넣기' : '복사가 막혔어요 — 길게 눌러 직접 복사해 주세요'));
+      return;
+    }
+    const sn = ev.target.closest('[data-send]');
+    if (sn) {
+      const s = state.sets[+sn.dataset.send];
+      if (!s) return;
+      const text = setText(s);
+      if (navigator.share) {
+        navigator.share({ title: '오늘 편의점 술안주 조합', text: text, url: SITE }).catch(() => {});
+      } else {
+        copyText(text).then((ok) => toast(ok ? '📋 조합을 복사했어요 — 카톡에 붙여넣기' : '공유를 지원하지 않는 브라우저예요'));
+      }
+    }
+  });
+
+  /* 고르기 */
+  document.querySelectorAll('.opts').forEach((g) => {
+    g.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button');
+      if (!b) return;
+      g.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      const v = b.dataset.v;
+      if (g.dataset.group === 'drink') state.drink = +v;
+      else if (g.dataset.group === 'brand') state.brand = v;
+      else state.mood = +v;
+      render();
+    });
+  });
+  document.getElementById('anjuRedo').addEventListener('click', () => {
+    render();
+    document.querySelector('.sets').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+
+  // 화면에는 영향이 없는 점검용 손잡이 — 배포 전 조합 검사(deals-collector/check_anju.py)가 쓴다
+  window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS };
+
+  render();
+})();
+</script>
+
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/anju/';
+  const TITLE = '오늘 편의점 술안주 조합 — 꿀딜';
+  const DESC = '주종·편의점·분위기만 고르면 오늘 1+1·2+1 행사 상품으로 안주 조합 4세트. 결제 금액·개당 가격까지 한 화면에.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '안주 조합 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(URL).then((ok) => { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+  }));
+})();
+</script>
+<script>
+/* 기준일 — 오늘(한국 시간) 기준 며칠 지난 자료인지 자동 표기 */
+(function () {
+  function kstDayNum(d) { const k = new Date(d.getTime() + 9 * 3600 * 1000); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
+  function daysAgo(iso) { const p = iso.split('-').map(Number); return Math.round((kstDayNum(new Date()) - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000); }
+  document.querySelectorAll('[data-ago]').forEach(function (el) {
+    const n = daysAgo(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+  });
+})();
+</script>
+<script src="/pwa.js?v=4" defer></script>
+</body>
+</html>
