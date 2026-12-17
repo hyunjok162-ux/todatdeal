@@ -1003,7 +1003,7 @@ ANJU_SIDE_MAX = 5200
 # 조합 팁에 쓰는 안주 성격
 ANJU_CATS = [
     ("육포|오징어|먹태|노가리|쥐포", "짭짤한 마른안주"),
-    ("치킨|닭강정|후랑크|소시지|만두|꼬치|핫바|어묵바", "따뜻하게 데워 먹는 안주"),
+    ("치킨|닭강정|후랑크|소시지|만두|꼬치|핫바|어묵바|어묵|오뎅", "따뜻하게 데워 먹는 안주"),
     ("과자|스낵|칩|나쵸|나초|프레첼|땅콩|아몬드|믹스넛|견과", "손이 가는 과자·견과"),
     ("치즈|스트링|크래커|살라미|하몽|올리브", "고소한 치즈·크래커"),
     ("곱창|막창|닭발|족발|편육|순대|포차|무뼈", "매콤한 안주"),
@@ -1011,6 +1011,7 @@ ANJU_CATS = [
     # 김치를 '김'으로 잘못 잡지 않게 김치·두부를 먼저 보고, 김은 뒤에서 '김치'가 아닐 때만 잡는다
     ("김치|두부|묵", "담백한 김치·두부"),
     ("참치|김(?!치)", "밥에 얹어도 좋은 안주"),
+    ("장조림|장아찌|젓갈", "밥반찬으로 좋은 안주"),
     ("전|부침", "노릇하게 부친 안주"),
     ("초콜릿|초코", "달콤한 초콜릿"),
     ("닭가슴살", "담백한 단백질 안주"),
@@ -1028,6 +1029,69 @@ def anju_cat(name: str) -> str:
 def anju_fam_sig(name: str) -> str:
     """같은 상품군을 하나로 보기 위한 서명 — 낱말 순서가 달라도 같은 것으로 묶는다."""
     return "".join(sorted(re.sub(r"[^0-9a-z가-힣]", "", name.lower())[:12]))
+
+
+# 한 화면의 세트들 사이에서 같은 계열이 두 번 나오지 않게 묶는 낱말
+# (plus/anju/index.html 의 FAMILY 와 같은 순서·같은 낱말을 쓴다)
+ANJU_FAMILY = [
+    (re.compile(r"숙취|컨디션|모닝이즈백|모닝케어|여명|상쾌환|알디콤|워크업|웨이크업|깨수깡"), "숙취해소"),
+    (re.compile(r"탄산수|스파클링"), "탄산수"),
+    (re.compile(r"사이다"), "사이다"),
+    (re.compile(r"콜라|펩시|코카"), "콜라"),
+    (re.compile(r"이온|게토|포카리"), "이온음료"),
+    (re.compile(r"토닉"), "토닉"),
+    (re.compile(r"김치"), "김치"),
+    (re.compile(r"두부|연두|묵"), "두부"),
+    (re.compile(r"어묵|오뎅"), "어묵"),
+    (re.compile(r"라면|탕면|우동|국수|칼국수"), "라면"),
+    (re.compile(r"만두|교자"), "만두"),
+    (re.compile(r"육포|쥐포"), "육포"),
+    (re.compile(r"오징어|먹태|노가리"), "오징어"),
+    (re.compile(r"꼬치|핫바|후랑크|프랑크|소시지"), "소시지·꼬치"),
+    (re.compile(r"치즈"), "치즈"),
+    (re.compile(r"크래커"), "크래커"),
+    (re.compile(r"땅콩|아몬드|견과|넛"), "견과"),
+    (re.compile(r"초콜릿|초코"), "초콜릿"),
+    (re.compile(r"감자칩|포테이토칩|스낵|과자|칩"), "과자"),
+    (re.compile(r"닭가슴살"), "닭가슴살"),
+]
+
+
+def anju_fam_label(name: str) -> str:
+    for rx, label in ANJU_FAMILY:
+        if rx.search(name):
+            return label
+    return ""
+
+
+def anju_fam_key(name: str) -> str:
+    """화면의 famKey 와 같은 규칙 — 브랜드·맛·용량만 다른 같은 계열은 한 덩어리로 본다."""
+    return anju_fam_label(name) or anju_fam_sig(name)
+
+
+# 카드 소제목에 쓰는 짧은 성격 낱말 (plus/anju/index.html 의 CAT_SHORT 와 같다)
+ANJU_CAT_SHORT = {
+    "짭짤한 마른안주": "마른안주", "고소한 마른안주": "마른안주",
+    "따뜻하게 데워 먹는 안주": "데워 먹는 안주", "손이 가는 과자·견과": "과자·견과",
+    "고소한 치즈·크래커": "치즈·크래커", "매콤한 안주": "매콤안주", "뜨끈한 국물": "국물",
+    "담백한 김치·두부": "김치·두부", "밥에 얹어도 좋은 안주": "밥반찬", "밥반찬으로 좋은 안주": "밥반찬",
+    "노릇하게 부친 안주": "부침", "달콤한 초콜릿": "초콜릿", "담백한 단백질 안주": "닭가슴살",
+}
+
+
+def anju_set_sub(s: dict, key: str, pools: dict) -> str:
+    """세트 카드 소제목 — 안주 성격을 짧게 줄인다(예: '국물·숙취해소')."""
+    main_names = {it["name"] for it in pools[key]["mains"]}
+    parts: list[str] = []
+    for it in s["items"]:
+        if it["name"] not in main_names:
+            continue
+        lab = ANJU_CAT_SHORT.get(anju_cat(it["name"]), "")
+        if lab and lab not in parts:
+            parts.append(lab)
+    if any(it["name"] not in main_names and anju_fam_label(it["name"]) == "숙취해소" for it in s["items"]):
+        parts.append("숙취해소")
+    return "·".join(parts[:2])
 
 
 ANJU_DISH = re.compile(r"찌개|국밥|곰탕|설렁탕|갈비탕|해장국|탕|라면|만두|교자|김치|어묵|오뎅|육포|오징어|먹태|"
@@ -1110,14 +1174,18 @@ def build_anju_js(deals: dict, rows: list[dict]) -> str:
 
 def _anju_pick_set(pools: dict, key: str, rnd,
                    main_lo: int = 1400, main_hi: int = 5200, lo: int = 4500, hi: int = 7900,
-                   want_main: int = 1, want_side: int = 1) -> dict | None:
+                   want_main: int = 1, want_side: int = 1, used: set | None = None) -> dict | None:
     """정적 '오늘의 추천 조합'용 — 씨앗을 고정해 하루 동안 같은 조합이 나오게 한다.
 
     편의점을 가리지 않고 한 풀에서 고른다(세트에 여러 편의점 상품이 섞일 수 있음).
     곁들임 음료 풀이 없는 주종(막걸리)은 음료 대신 안주를 2가지 이상으로 채운다.
+    used 에는 앞선 추천 세트에서 이미 쓴 계열(anju_fam_key)을 넘겨받아, 추천 카드끼리
+    같은 상품·같은 계열(숙취스틱 등)이 겹치지 않게 한다.
     """
-    mains = [it for it in pools[key]["mains"] if main_lo <= it["price"] <= main_hi]
-    sides = pools[key]["sides"]
+    used = used if used is not None else set()
+    mains = [it for it in pools[key]["mains"] if main_lo <= it["price"] <= main_hi
+             and anju_fam_key(it["name"]) not in used]
+    sides = [it for it in pools[key]["sides"] if anju_fam_key(it["name"]) not in used]
     if not sides:
         want_side = 0
         want_main = max(want_main, 2)
@@ -1125,16 +1193,17 @@ def _anju_pick_set(pools: dict, key: str, rnd,
         return None
     for _ in range(400):
         chosen = rnd.sample(mains, want_main) + (rnd.sample(sides, want_side) if want_side else [])
-        names = {it["name"][:10] for it in chosen}
-        if len(names) != len(chosen):
+        fams = [anju_fam_key(it["name"]) for it in chosen]
+        if len(set(fams)) != len(chosen):
             continue
         cost = sum(it["price"] for it in chosen)
         if lo <= cost <= hi:
+            used.update(fams)
             return {"items": chosen, "cost": cost}
     return None
 
 
-def anju_set_html(s: dict, key: str, tag: str) -> str:
+def anju_set_html(s: dict, key: str, tag: str, no: int = 1, sub: str = "") -> str:
     d = next(x for x in ANJU_DRINKS if x["key"] == key)
     lis = []
     for it in s["items"]:
@@ -1149,8 +1218,11 @@ def anju_set_html(s: dict, key: str, tag: str) -> str:
     store = BRAND_LABEL[main["brand_code"]]
     tip = f'{anju_cat(main["name"])}라서 {d["name"]} 한 잔에 잘 어울려요.'
     cp = "https://www.coupang.com/np/search?q=" + quote(main["name"])
-    return (f'<div class="pick"><div class="h"><b>{d["emoji"]} {d["name"]} · {tag}</b>'
+    sub_html = f'<p class="set-sub">{esc(sub)}</p>' if sub else ""
+    return (f'<div class="pick"><div class="h"><span class="setno">#{no}</span>'
+            f'<b>{d["emoji"]} {d["name"]} · {tag}</b>'
             f'<span class="c">{won(s["cost"])}</span></div>'
+            f'{sub_html}'
             f'<ul>{"".join(lis)}</ul>'
             f'<p class="e">합계 {won(s["cost"])} → {got}개 · 정가로 살 때보다 {won(save)} 아껴요. 💡 {tip}</p>'
             f'<div class="set-acts">'
@@ -1225,18 +1297,40 @@ def sync_anju(deals: dict, dry: bool) -> list[str]:
 
     # 4) 오늘의 추천 조합 3가지 — 날짜를 씨앗으로 고정
     rnd = random.Random(int(deals["date"].replace("-", "")))
-    picks = []
+    picks, used_fam = [], set()
     for key, tag in (("beer", "혼술"), ("soju", "혼술"), ("highball", "혼술")):
-        st = _anju_pick_set(pools, key, rnd)
+        st = _anju_pick_set(pools, key, rnd, used=used_fam)
         if st:
-            picks.append(anju_set_html(st, key, tag))
+            picks.append((st, key, tag))
     if not picks:
         sys.exit("plus/anju: 오늘의 추천 조합을 만들지 못했습니다 — 안주 풀을 확인하세요.")
+
+    # 카드마다 #번호·소제목 — 세트끼리 같은 상품·계열이 겹쳐도 제목만 보고 구분되게 한다
+    costs = [st["cost"] for st, _, _ in picks]
+    sub_used: set[str] = set()
+    pick_html = []
+    for i, (st, key, tag) in enumerate(picks):
+        body = anju_set_sub(st, key, pools)
+        fam = anju_fam_label(st["items"][0]["name"])
+        if len(picks) > 1:
+            base_tier = ("가성비" if st["cost"] == min(costs)
+                         else ("든든" if st["cost"] == max(costs) else "균형"))
+        else:
+            base_tier = "균형"
+        tiers = [base_tier] + [t for t in ("실속", "균형", "든든") if t != base_tier]
+        cands: list[str] = []
+        for t in tiers:
+            cands.append(f"{t} {body}".strip())
+            if fam:
+                cands.append(f"{t} {body}·{fam}".strip())
+        sub = next((c for c in cands if c not in sub_used), f"{base_tier} {body} {i + 1}".strip())
+        sub_used.add(sub)
+        pick_html.append(anju_set_html(st, key, tag, i + 1, sub))
 
     s = _replace_marker(s, "ANJU_META", meta, "plus/anju 기준 줄")
     s = _replace_marker(s, "ANJU_BRANDS", brands, "plus/anju 브랜드 줄")
     s = _replace_marker(s, "ANJU_TABLE", "".join(trs), "plus/anju 주종 표")
-    s = _replace_marker(s, "ANJU_PICKS", "".join(picks), "plus/anju 추천 조합")
+    s = _replace_marker(s, "ANJU_PICKS", "".join(pick_html), "plus/anju 추천 조합")
 
     # 5) 자료 스크립트 판(날짜)과 구조화 데이터 dateModified
     s = re.sub(r"anju-data\.js\?v=\d+", f"anju-data.js?v={date.replace('-', '')}", s)

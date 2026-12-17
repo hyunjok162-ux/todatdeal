@@ -52,7 +52,14 @@ def load_engine():
     globalThis.window = globalThis;
     function El(id) { this.id = id; this.innerHTML = ''; this.textContent = ''; this.style = {};
       this.dataset = {}; this.classList = { add(){}, remove(){} }; }
-    El.prototype.addEventListener = function () {};
+    El.prototype.addEventListener = function (type, fn) {
+      this._handlers = this._handlers || {};
+      (this._handlers[type] = this._handlers[type] || []).push(fn);
+    };
+    El.prototype.setAttribute = function () {};
+    El.prototype.removeAttribute = function () {};
+    El.prototype.setSelectionRange = function () {};
+    El.prototype.focus = function () {};
     El.prototype.appendChild = function (c) { this._kids = this._kids || []; this._kids.push(c); return c; };
     El.prototype.select = function () { globalThis.document._selected = this.value; };
     El.prototype.remove = function () {
@@ -67,6 +74,7 @@ def load_engine():
       getElementById(id) { return els[id] || (els[id] = new El(id)); },
       querySelectorAll() { return []; },
       querySelector() { return null; },
+      getSelection() { return { rangeCount: 0, removeAllRanges() {}, addRange() {} }; },
       createElement() { return new El('x'); },
       body: new El('body'),
       _clickHandlers: [],
@@ -100,12 +108,17 @@ def main() -> int:
         for (let m = 0; m < 3; m++) {
           window.__anju.state.drink = d;
           window.__anju.state.mood = m;
-          const sets = window.__anju.draw();
-          out.push({ d: names[d], m: m, sets: sets.map(function (s) {
-            return { cost: s.cost, ord: window.__anju.ord(s), items: s.items.map(function (x) {
-              return { b: x.b, n: x.n, p: x.p, pv: x.pv, main: !!(x.mm & (1 << d)), side: !!(x.sm & (1 << d)) };
-            }) };
-          }) });
+          for (let rep = 0; rep < 10; rep++) {
+            const sets = window.__anju.draw();
+            const subs = window.__anju.subs(sets);
+            out.push({ d: names[d], m: m, rep: rep, sets: sets.map(function (s, i) {
+              return { cost: s.cost, sub: subs[i], no: i + 1, ord: window.__anju.ord(s),
+                items: s.items.map(function (x) {
+                  return { b: x.b, n: x.n, p: x.p, pv: x.pv, grp: x.grp,
+                           main: !!(x.mm & (1 << d)), side: !!(x.sm & (1 << d)) };
+                }) };
+            }) });
+          }
         }
       }
       return out;
@@ -116,9 +129,36 @@ def main() -> int:
     brand_seen = set()
     multi = 0
     total_sets = 0
+    repeat_screens = 0
+    repeat_worst = {}
     for r in results:
         if not (3 <= len(r["sets"]) <= 5):
             problems.append(f'{r["d"]}/mood{r["m"]}: 세트 {len(r["sets"])}개 (3~5개여야 함)')
+        # 카드 소제목 — 같은 주종·분위기 카드가 두 장으로 보이지 않게 번호·소제목이 다 달라야 한다
+        subs = [s.get("sub") or "" for s in r["sets"]]
+        if any(not t.strip() for t in subs):
+            problems.append(f'{r["d"]}/mood{r["m"]}: 소제목 없는 카드 {subs}')
+        if len(set(subs)) != len(subs):
+            problems.append(f'{r["d"]}/mood{r["m"]}: 카드 소제목이 겹침 {subs}')
+        # 같은 계열(숙취스틱·김치 등)이 한 화면의 세트들 사이에서 겹치는지 — 안주끼리만 본다
+        # (탄산수·콜라 같은 곁들임 음료는 계열 풀이 좁아 종류만 바꿔 쓰는 것이 정상)
+        screen_grp = {}
+        for s in r["sets"]:
+            for x in s["items"]:
+                if x["main"]:
+                    screen_grp.setdefault(x["grp"], []).append(x["n"])
+        all_grp = {}
+        for s in r["sets"]:
+            for x in s["items"]:
+                all_grp.setdefault(x["grp"], []).append(x["n"])
+        if len(all_grp.get("숙취해소", [])) > 1:
+            problems.append(f'{r["d"]}/mood{r["m"]}: 숙취해소가 한 화면에 여러 번 {all_grp["숙취해소"]}')
+        dup = {g: v for g, v in screen_grp.items() if len(v) > 1}
+        # 김치·두부·오징어처럼 풀에 몇 종뿐인 계열은 겹칠 수밖에 없다 — 넓은 풀에서 겹치는 경우만 문제로 센다
+        wide = {g: v for g, v in dup.items() if len(v) > 1}
+        if wide:
+            repeat_screens += 1
+            repeat_worst.setdefault(r["d"], []).append(wide)
         seen_draw = set()
         for s in r["sets"]:
             total_sets += 1
@@ -129,6 +169,10 @@ def main() -> int:
             names = [x["n"] for x in s["items"]]
             if len(set(names)) != len(names):
                 problems.append(f'{r["d"]}/mood{r["m"]}: 같은 상품 반복 {names}')
+            # 한 세트 안에서는 같은 계열이 두 번 나오면 안 된다(예: 숙취스틱 2개)
+            grps = [x["grp"] for x in s["items"]]
+            if len(set(grps)) != len(grps):
+                problems.append(f'{r["d"]}/mood{r["m"]}: 한 세트에 같은 계열 반복 {names} {grps}')
             if not any(x["main"] for x in s["items"]):
                 problems.append(f'{r["d"]}/mood{r["m"]}: 메인 안주 없음 {names}')
             if not all(x["main"] or x["side"] for x in s["items"]):
@@ -162,6 +206,12 @@ def main() -> int:
                     problems.append(f'{r["d"]}/mood{r["m"]}: 쿠팡 검색어 인코딩 오류 {o["cp"]}')
                 if o["main"] not in [x["n"] for x in s["items"] if x["main"]]:
                     problems.append(f'{r["d"]}/mood{r["m"]}: 쿠팡 검색어가 메인 안주가 아님')
+
+    # 계열 겹침 — 숙취해소는 위에서 무조건 막았고, 그 밖의 계열은 데이터가 모자라는 주종만 조금 허용한다
+    if repeat_screens > len(results) * 0.1:
+        sample = next(iter(repeat_worst.items()))
+        problems.append(f"계열이 겹친 화면이 {repeat_screens}/{len(results)} — 세트끼리 같은 계열이 다시 나옴 "
+                        f"(예: {sample[0]} {sample[1][0]})")
 
     # 자료 전체에서도 비식품·주류를 한 번 더 확인
     allb = json.loads(ctx.eval("JSON.stringify(window.__anju.items.map(function(x){return x.n;}))"))
@@ -214,6 +264,51 @@ def main() -> int:
         problems.append("조합 스크립트에 preventDefault 호출이 있음 — <a href=intent://> 기본 이동을 막지 않아야 함")
     if "closest('a.cpe')" not in eng or "navigator.clipboard.writeText" not in eng:
         problems.append("쿠팡이츠 버튼 클릭 시 편의점 이름을 복사하는 코드가 없음")
+
+    # 📋 조합 복사 버튼 — 카톡 인앱에서도 되도록 동기 execCommand('copy')를 먼저 쓰고,
+    # 성공하면 버튼 글자가 '✅ 복사됐어요!' 로 바뀌는지
+    if "if (legacyCopy(text)) return Promise.resolve(true)" not in eng:
+        problems.append("조합 복사가 비동기 클립보드부터 시도함 — 동기 execCommand('copy')를 먼저 써야 함")
+    if "✅ 복사됐어요!" not in eng:
+        problems.append("조합 복사 성공 문구(✅ 복사됐어요!)가 없음")
+    if '<span class="setno">#' not in eng:
+        problems.append("카드마다 #번호를 붙이는 코드가 없음")
+    if ".setno" not in html or ".set-sub" not in html:
+        problems.append("번호·소제목 스타일(.setno/.set-sub)이 없음")
+        
+    # 세트 카드의 '조합 복사' 버튼을 눌렀을 때 클릭 순간에 글이 복사되는지(비동기 아님)
+    probe_btn = r"""
+    JSON.stringify((function () {
+      const doc = globalThis.document;
+      window.__anju.state.drink = 2; window.__anju.state.mood = 1;
+      window.__anju.render();
+      const el = doc.getElementById('anjuSets');
+      const hs = (el._handlers && el._handlers.click) || [];
+      if (!hs.length) return { error: '세트 카드 클릭 핸들러 없음' };
+      const out = [];
+      window.__anju.state.sets.forEach(function (s, i) {
+        doc._selected = null; doc._copied = null;
+        const btn = { textContent: '📋 조합 복사하기', dataset: { copy: String(i) } };
+        const tgt = { closest: function (sel) { return sel === '[data-copy]' ? btn : null; } };
+        hs.forEach(function (fn) { fn({ target: tgt }); });
+        out.push({ i: i, copied: doc._copied, sub: s.sub });
+      });
+      return out;
+    })())
+    """
+    copied_sets = json.loads(ctx.eval(probe_btn))
+    if isinstance(copied_sets, dict) and copied_sets.get("error"):
+        problems.append(f"조합 복사 버튼 검사 불가: {copied_sets['error']}")
+    else:
+        for c in copied_sets:
+            text = c.get("copied") or ""
+            if not text:
+                problems.append(f"조합 복사 버튼({c['i'] + 1}번 카드)이 클릭 순간에 글을 복사하지 못함")
+                continue
+            if "편의점 술안주 조합" not in text or "👉 https://gguldeal.kr/plus/anju/" not in text:
+                problems.append(f"조합 복사 글이 모자람: {text[:60]!r}")
+            if not c.get("sub") or c["sub"] not in text:
+                problems.append(f"복사한 글에 카드 소제목이 없음: sub={c.get('sub')!r}")
 
     # 클릭 시뮬레이션 — a.cpe 클릭 핸들러가 data-store 값을 동기로 복사하고 기본 이동을 막지 않는지
     probe_copy = r"""

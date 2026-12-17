@@ -54,6 +54,9 @@
   .set-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .set-top .nm { font-size: 12.5px; font-weight: 900; color: var(--ink); }
   .set-top .cost { margin-left: auto; font-size: 13.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  /* 세트마다 붙는 번호·소제목 — 같은 주종·분위기 카드가 두 장으로 보이지 않게 구분한다 */
+  .setno { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 20px; padding: 0 6px; border-radius: 7px; background: linear-gradient(135deg, #FF7A45, #FFA24D); color: #fff; font-size: 11px; font-weight: 900; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+  .set-sub { margin: 0 !important; font-size: 11.8px; font-weight: 900; color: #B8400F; letter-spacing: -0.3px; line-height: 1.45; word-break: keep-all; }
   .bch { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; border: 1px solid; }
   .bch.cu { color: #6E2C91; background: #F4ECFA; border-color: #E3D2F1; }
   .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
@@ -117,6 +120,8 @@
     .result-line { background: #33231A; border-color: #5A3D2B; color: #E2BFA8; }
     .set { background: #2A1D16; border-color: #4A3427; }
     .set-top .nm { color: #FFF2E9; }
+    .set-sub { color: #FFB68E; }
+    .setno { background: linear-gradient(135deg, #D2552B, #C97B2C); }
     .si + .si { border-top-color: #4A3427; }
     .si .ph { background: #33231A; border-color: #4A3427; }
     .si .n { color: #FFF2E9; }
@@ -213,7 +218,7 @@
   <section class="card">
     <h2><span class="num">⭐</span>오늘의 추천 조합</h2>
     <p class="p-sub">오늘 행사 상품으로 미리 짜 본 조합입니다. 위에서 조건을 바꾸면 더 많이 나와요.</p>
-    <div id="anjuPicks"><!--ANJU_PICKS--><div class="pick"><div class="h"><b>🍺 맥주 · 혼술</b><span class="c">4,700원</span></div><ul><li><span class="bch mini cu">CU</span>사조 불닭숯불구이후랑크 <span class="pg p21">2+1</span> 2,200원 → 개당 1,466원</li><li><span class="bch mini e24">이마트24</span>롯데 펩시콜라제로카페인 500ml <span class="pg p11">1+1</span> 2,500원 → 개당 1,250원</li></ul><p class="e">합계 4,700원 → 5개 · 정가로 살 때보다 1,984원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 맥주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="CU" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EC%82%AC%EC%A1%B0%20%EB%B6%88%EB%8B%AD%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%ED%9B%84%EB%9E%91%ED%81%AC" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><b>🍶 소주 · 혼술</b><span class="c">7,900원</span></div><ul><li><span class="bch mini se">세븐일레븐</span>CJ 맥스봉직화구이꼬치바 90g <span class="pg p21">2+1</span> 2,900원 → 개당 1,933원</li><li><span class="bch mini se">세븐일레븐</span>HK 헛개컨디션 100ml <span class="pg p21">2+1</span> 5,000원 → 개당 3,333원</li></ul><p class="e">합계 7,900원 → 6개 · 정가로 살 때보다 2,634원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 소주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="세븐일레븐" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=CJ%20%EB%A7%A5%EC%8A%A4%EB%B4%89%EC%A7%81%ED%99%94%EA%B5%AC%EC%9D%B4%EA%BC%AC%EC%B9%98%EB%B0%94%2090g" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><b>🥃 하이볼 · 혼술</b><span class="c">4,800원</span></div><ul><li><span class="bch mini cu">CU</span>동서 리츠크래커 <span class="pg p21">2+1</span> 2,000원 → 개당 1,333원</li><li><span class="bch mini gs">GS25</span>진격의거인 이온자몽 500ml <span class="pg p11">1+1</span> 2,800원 → 개당 1,400원</li></ul><p class="e">합계 4,800원 → 5개 · 정가로 살 때보다 2,067원 아껴요. 💡 고소한 치즈·크래커라서 하이볼 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="CU" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EB%8F%99%EC%84%9C%20%EB%A6%AC%EC%B8%A0%ED%81%AC%EB%9E%98%EC%BB%A4" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><!--/ANJU_PICKS--></div>
+    <div id="anjuPicks"><!--ANJU_PICKS--><div class="pick"><div class="h"><span class="setno">#1</span><b>🍺 맥주 · 혼술</b><span class="c">4,700원</span></div><p class="set-sub">가성비 데워 먹는 안주</p><ul><li><span class="bch mini cu">CU</span>사조 불닭숯불구이후랑크 <span class="pg p21">2+1</span> 2,200원 → 개당 1,466원</li><li><span class="bch mini e24">이마트24</span>롯데 펩시콜라제로카페인 500ml <span class="pg p11">1+1</span> 2,500원 → 개당 1,250원</li></ul><p class="e">합계 4,700원 → 5개 · 정가로 살 때보다 1,984원 아껴요. 💡 따뜻하게 데워 먹는 안주라서 맥주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="CU" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EC%82%AC%EC%A1%B0%20%EB%B6%88%EB%8B%AD%EC%88%AF%EB%B6%88%EA%B5%AC%EC%9D%B4%ED%9B%84%EB%9E%91%ED%81%AC" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><span class="setno">#2</span><b>🍶 소주 · 혼술</b><span class="c">6,500원</span></div><p class="set-sub">든든 국물·숙취해소</p><ul><li><span class="bch mini gs">GS25</span>삼양 맵탱마늘조개라면(봉) <span class="pg p21">2+1</span> 1,500원 → 개당 1,000원</li><li><span class="bch mini se">세븐일레븐</span>HK 헛개컨디션 100ml <span class="pg p21">2+1</span> 5,000원 → 개당 3,333원</li></ul><p class="e">합계 6,500원 → 6개 · 정가로 살 때보다 2,167원 아껴요. 💡 뜨끈한 국물라서 소주 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="GS25" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EC%82%BC%EC%96%91%20%EB%A7%B5%ED%83%B1%EB%A7%88%EB%8A%98%EC%A1%B0%EA%B0%9C%EB%9D%BC%EB%A9%B4%28%EB%B4%89%29" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><div class="pick"><div class="h"><span class="setno">#3</span><b>🥃 하이볼 · 혼술</b><span class="c">4,700원</span></div><p class="set-sub">가성비 치즈·크래커</p><ul><li><span class="bch mini cu">CU</span>오뚜기 라망스트링치즈 <span class="pg p21">2+1</span> 1,700원 → 개당 1,133원</li><li><span class="bch mini gs">GS25</span>썬키스트 애사비제로스파클링500 <span class="pg p11">1+1</span> 3,000원 → 개당 1,500원</li></ul><p class="e">합계 4,700원 → 5개 · 정가로 살 때보다 2,067원 아껴요. 💡 고소한 치즈·크래커라서 하이볼 한 잔에 잘 어울려요.</p><div class="set-acts"><a class="cpe" href="https://www.coupangeats.com/" data-store="CU" target="_blank" rel="noopener noreferrer">🛵 쿠팡이츠 배달</a><a class="cp" href="https://www.coupang.com/np/search?q=%EC%98%A4%EB%9A%9C%EA%B8%B0%20%EB%9D%BC%EB%A7%9D%EC%8A%A4%ED%8A%B8%EB%A7%81%EC%B9%98%EC%A6%88" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 주문</a></div></div><!--/ANJU_PICKS--></div>
   </section>
 
   <!-- ── 고르는 팁 ──────────────────────────────── -->
@@ -357,7 +362,7 @@
   // 주종별 안주 성격 — 한 줄 팁에 쓴다
   const CATS = [
     [['육포', '오징어', '먹태', '노가리', '쥐포'], '짭짤한 마른안주'],
-    [['치킨', '닭강정', '후랑크', '소시지', '만두', '꼬치', '핫바', '어묵바'], '따뜻하게 데워 먹는 안주'],
+    [['치킨', '닭강정', '후랑크', '소시지', '만두', '꼬치', '핫바', '어묵바', '어묵', '오뎅'], '따뜻하게 데워 먹는 안주'],
     [['과자', '스낵', '칩', '나쵸', '나초', '프레첼', '땅콩', '아몬드', '믹스넛', '견과'], '손이 가는 과자·견과'],
     [['치즈', '스트링', '크래커', '살라미', '하몽', '올리브'], '고소한 치즈·크래커'],
     [['곱창', '막창', '닭발', '족발', '편육', '순대', '포차', '무뼈'], '매콤한 안주'],
@@ -365,6 +370,7 @@
     // 김치를 '김'으로 잘못 잡지 않게 김치·두부를 먼저 보고, 김은 뒤에서 '김치'가 아닐 때만 잡는다
     [['김치', '두부', '묵'], '담백한 김치·두부'],
     [['참치', /김(?!치)/], '밥에 얹어도 좋은 안주'],
+    [['장조림', '장아찌', '젓갈'], '밥반찬으로 좋은 안주'],
     [['전', '부침'], '노릇하게 부친 안주'],
     [['초콜릿', '초코'], '달콤한 초콜릿'],
     [['닭가슴살'], '담백한 단백질 안주'],
@@ -382,9 +388,44 @@
   const cntOf = (pv) => pv === '2+1' ? 3 : (pv === '1+1' ? 2 : 1);
   const fam = (n) => n.replace(/[^0-9a-z가-힣]/g, '').slice(0, 10);
 
+  /* 같은 계열로 묶어 한 화면에 두 번 나오지 않게 하는 낱말 —
+     브랜드·맛·용량만 다른 같은 계열 상품(숙취스틱·컨디션스틱 등)이 세트마다 겹치지 않게 한다. */
+  const FAMILY = [
+    [/숙취|컨디션|모닝이즈백|모닝케어|여명|상쾌환|알디콤|워크업|웨이크업|깨수깡/, '숙취해소'],
+    [/탄산수|스파클링/, '탄산수'],
+    [/사이다/, '사이다'],
+    [/콜라|펩시|코카/, '콜라'],
+    [/이온|게토|포카리/, '이온음료'],
+    [/토닉/, '토닉'],
+    [/김치/, '김치'],
+    [/두부|연두|묵/, '두부'],
+    [/어묵|오뎅/, '어묵'],
+    [/라면|탕면|우동|국수|칼국수/, '라면'],
+    [/만두|교자/, '만두'],
+    [/육포|쥐포/, '육포'],
+    [/오징어|먹태|노가리/, '오징어'],
+    [/꼬치|핫바|후랑크|프랑크|소시지/, '소시지·꼬치'],
+    [/치즈/, '치즈'],
+    [/크래커/, '크래커'],
+    [/땅콩|아몬드|견과|넛/, '견과'],
+    [/초콜릿|초코/, '초콜릿'],
+    [/감자칩|포테이토칩|스낵|과자|칩/, '과자'],
+    [/닭가슴살/, '닭가슴살']
+  ];
+  function famLabel(n) {
+    for (let i = 0; i < FAMILY.length; i++) if (FAMILY[i][0].test(n)) return FAMILY[i][1];
+    return '';
+  }
+  /* 용량·개수 표기를 지운 상품 이름 — 같은 상품의 다른 용량도 같은 계열로 본다 */
+  const nameKey = (n) => (n.toLowerCase()
+    .replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|입|개|팩|봉|병|캔|매|호|p)/g, '')
+    .replace(/[^0-9a-z가-힣]/g, '')) || n.replace(/\s+/g, '');
+  const famKey = (n) => famLabel(n) || nameKey(n).slice(0, 8);
+
   const ITEMS = D.items.map((a) => ({
     b: a[0], n: a[1], p: a[2], pv: a[3] || '', img: a[4] || '', mm: a[5] | 0, sm: a[6] | 0,
-    up: unitOf(a[2], a[3] || ''), cnt: cntOf(a[3] || ''), fam: fam(a[1])
+    up: unitOf(a[2], a[3] || ''), cnt: cntOf(a[3] || ''), fam: fam(a[1]),
+    k: nameKey(a[1]), grp: famKey(a[1]), cat: catOf(a[1])
   }));
 
   const state = { drink: 0, mood: 0, sets: [] };
@@ -415,41 +456,78 @@
     const comps = !sides.length ? [[2, 0], [3, 0]]
       : mood.side === 2 ? [[1, 2], [2, 1], [1, 1]]
       : mood.main === 2 ? [[2, 1], [1, 2], [1, 1]] : [[1, 1], [2, 1]];
-    const want = 4, sets = [], used = new Set(), sigs = new Set();
-    let guard = 0, lo = mood.lo, hi = mood.hi, relaxed = false;
-    while (sets.length < want && guard++ < want * 160) {
-      if (guard % 40 === 0) {
-        lo = Math.max(Math.round(lo * 0.8), Math.round(mood.lo * 0.7));
-        hi = Math.min(Math.round(hi * 1.25), Math.round(mood.hi * 1.3));
+    const want = 4, lo0 = mood.lo, hi0 = mood.hi;
+    // 숙취해소는 브랜드·맛·용량만 다른 같은 것으로 보이니, 한 화면에 한 번만 나오게 끝까지 막는다
+    const HARD = { '숙취해소': 1 };
+    const sideGroups = new Set(sides.map((x) => x.grp));
+
+    function build(strict) {
+      const sets = [], sigs = new Set();
+      // 이미 쓴 상품(k)과 계열별 횟수(grpCount) — 한 화면 안에서 겹치지 않게 센다
+      const usedName = new Set(), grpCount = new Map();
+      let guard = 0, lo = lo0, hi = hi0;
+
+      /* 후보 고르기 — 한 세트 안에서는 같은 상품·같은 계열을 넣지 않고,
+         세트들 사이에서도 같은 계열을 다시 쓰지 않는다(strict).
+         와인 곁들임 탄산수처럼 풀이 좁은 주종은 "아직 적게 쓴 계열"부터 골라 종류만 바꿔 채운다. */
+      function pick(pool, takenName, takenGrp) {
+        let best = [], bestC = Infinity;
+        for (let i = 0; i < pool.length; i++) {
+          const x = pool[i];
+          if (takenName.has(x.k) || takenGrp.has(x.grp)) continue;   // 한 세트 안 중복 금지
+          if (usedName.has(x.k)) continue;                            // 같은 상품은 어떤 세트에도 두 번 금지
+          const c = grpCount.get(x.grp) || 0;
+          if (HARD[x.grp] && c > 0) continue;
+          if (strict && c > 0) continue;                              // 앞선 세트에서 쓴 계열은 다시 쓰지 않는다
+          if (c < bestC) { bestC = c; best = [x]; }
+          else if (c === bestC) best.push(x);
+        }
+        if (!best.length) return null;
+        return best[Math.floor(Math.random() * Math.min(best.length, 30))];
       }
-      if (guard === want * 60) relaxed = true;   // 그래도 모자라면 같은 상품군 반복을 풀어 준다
-      const comp = comps[Math.floor(Math.random() * comps.length)];
-      if (mains.length < comp[0] || sides.length < comp[1]) continue;
-      const set = [], taken = new Set();
-      let ok = true;
-      for (let i = 0; i < comp[0]; i++) {
-        const cand = mains.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
-        if (!cand.length) { ok = false; break; }
-        const it = cand[Math.floor(Math.random() * Math.min(cand.length, 25))];
-        taken.add(it.n); set.push(it);
+
+      while (sets.length < want && guard++ < want * 240) {
+        if (guard % 80 === 0) {   // 조건이 좁아 모자라면 예산 범위를 조금씩 넓힌다
+          lo = Math.max(Math.round(lo * 0.85), Math.round(lo0 * 0.7));
+          hi = Math.min(Math.round(hi * 1.15), Math.round(hi0 * 1.3));
+        }
+        const comp = comps[Math.floor(Math.random() * comps.length)];
+        if (mains.length < comp[0] || sides.length < comp[1]) continue;
+        const set = [], takenName = new Set(), takenGrp = new Set();
+        let ok = true;
+        for (let i = 0; i < comp[0] + comp[1]; i++) {
+          const it = pick(i < comp[0] ? mains : sides, takenName, takenGrp);
+          if (!it) { ok = false; break; }
+          takenName.add(it.k); takenGrp.add(it.grp); set.push(it);
+        }
+        if (!ok) continue;
+        const cost = set.reduce((s, x) => s + x.p, 0);
+        if (cost < lo || cost > hi) continue;
+        const sig = set.map((x) => x.n).sort().join('|');
+        if (sigs.has(sig)) continue;   // 같은 세트가 두 번 나오지 않게
+        sigs.add(sig);
+        set.forEach((x) => { usedName.add(x.k); grpCount.set(x.grp, (grpCount.get(x.grp) || 0) + 1); });
+        sets.push({ items: set, cost: cost });
       }
-      if (!ok) continue;
-      for (let i = 0; i < comp[1]; i++) {
-        const cand = sides.filter((x) => !taken.has(x.n) && (relaxed || !used.has(x.fam)));
-        if (!cand.length) { ok = false; break; }
-        const it = cand[Math.floor(Math.random() * Math.min(cand.length, 35))];
-        taken.add(it.n); set.push(it);
-      }
-      if (!ok) continue;
-      const cost = set.reduce((s, x) => s + x.p, 0);
-      if (cost < lo || cost > hi) continue;
-      const sig = set.map((x) => x.n).sort().join('|');
-      if (sigs.has(sig)) continue;   // 같은 세트가 두 번 나오지 않게
-      sigs.add(sig);
-      set.forEach((x) => used.add(x.fam));
-      sets.push({ items: set, cost: cost });
+      return sets;
     }
-    return sets;
+
+    // 1) 계열이 한 화면에 한 번만 나오는 쪽으로 먼저 짠다.
+    // 2) 곁들임 계열이 모자라는 주종(와인·소주)은 계열을 나눠 쓰지 못하므로, 적게 쓴 계열부터 채운다.
+    const canStrict = !sides.length || sideGroups.size >= want;
+    let best = [];
+    if (canStrict) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const s = build(true);
+        if (s.length > best.length) best = s;
+        if (best.length >= want) break;
+      }
+    }
+    if (best.length < want) {
+      const s = build(false);
+      if (s.length > best.length) best = s;
+    }
+    return best;
   }
 
   function catOf(name) {
@@ -464,6 +542,62 @@
     return '오늘 행사 안주';
   }
 
+  /* 카드 소제목 — 세트 안 상품의 성격을 짧게 줄여 카드끼리 구분되게 한다 */
+  const CAT_SHORT = {
+    '짭짤한 마른안주': '마른안주', '고소한 마른안주': '마른안주',
+    '따뜻하게 데워 먹는 안주': '데워 먹는 안주', '손이 가는 과자·견과': '과자·견과',
+    '고소한 치즈·크래커': '치즈·크래커', '매콤한 안주': '매콤안주', '뜨끈한 국물': '국물',
+    '담백한 김치·두부': '김치·두부', '밥에 얹어도 좋은 안주': '밥반찬', '밥반찬으로 좋은 안주': '밥반찬',
+    '노릇하게 부친 안주': '부침', '달콤한 초콜릿': '초콜릿', '담백한 단백질 안주': '닭가슴살'
+  };
+
+  function subOf(s, bit) {
+    const parts = [];
+    s.items.forEach((it) => {
+      if (!(it.mm & bit)) return;
+      const lab = CAT_SHORT[it.cat] || '';
+      if (lab && parts.indexOf(lab) < 0) parts.push(lab);
+    });
+    // 곁들임이 숙취해소면 소제목에 남긴다 — 탄산수·이온음료 같은 음료는 안주 소제목에 넣지 않는다
+    s.items.forEach((it) => {
+      if (!(it.mm & bit) && it.grp === '숙취해소' && parts.indexOf('숙취해소') < 0) parts.push('숙취해소');
+    });
+    return parts.slice(0, 2).join('·');
+  }
+
+  function mainFamOf(s, bit) {
+    const m = s.items.find((x) => x.mm & bit);
+    return m ? (famLabel(m.n) || '') : '';
+  }
+
+  // 값이 가장 싼 세트는 '가성비', 가장 비싼 세트는 '든든'으로 시작하고,
+  // 그래도 소제목이 겹치면 메인 안주 계열(라면·만두 등)을 붙여 네 장이 서로 다른 이름을 갖게 한다
+  function subsFor(sets) {
+    const bit = 1 << state.drink;
+    const order = sets.map((s, i) => ({ i: i, c: s.cost })).sort((a, b) => a.c - b.c);
+    const tier = {};
+    order.forEach((o, r) => {
+      tier[o.i] = order.length > 1 && r === 0 ? '가성비'
+        : (order.length > 1 && r === order.length - 1 ? '든든' : '균형');
+    });
+    const used = new Set();
+    return sets.map((s, i) => {
+      const body = subOf(s, bit);
+      const fam = mainFamOf(s, bit);
+      const cands = [];
+      [tier[i], '실속', '균형', '든든'].forEach((t) => {
+        cands.push((t + ' ' + body).trim());
+        if (fam) cands.push((t + ' ' + body + '·' + fam).trim());
+      });
+      for (let k = 0; k < cands.length; k++) {
+        if (!used.has(cands[k])) { used.add(cands[k]); return cands[k]; }
+      }
+      const t = (tier[i] + ' ' + body + ' ' + (i + 1)).trim();
+      used.add(t);
+      return t;
+    });
+  }
+
   function tipOf(set) {
     const main = set.items.find((x) => x.mm) || set.items[0];
     const cat = catOf(main.n);
@@ -472,6 +606,7 @@
   }
   function setText(s) {
     const lines = [DR[state.drink].e + ' 편의점 술안주 조합 · ' + DR[state.drink].n + ' / ' + MOODS[state.mood].tag];
+    if (s.sub) lines.push('#' + (s.no || 1) + ' ' + s.sub);
     lines.push(s.items.length + '종 ' + won(s.cost));
     s.items.forEach((it) => {
       lines.push('· [' + BRN[it.b] + '] ' + it.n + ' — ' + it.pv + ' ' + won(it.p) + ' (개당 ' + won(it.up) + ')');
@@ -500,8 +635,10 @@
     const u = ordOf(s);
     return '<article class="set">' +
       '<div class="set-top">' +
+      '<span class="setno">#' + (idx + 1) + '</span>' +
       '<span class="nm">' + DR[state.drink].e + ' ' + DR[state.drink].n + ' · ' + MOODS[state.mood].tag + '</span>' +
       '<span class="cost">' + won(s.cost) + '</span></div>' +
+      '<p class="set-sub">' + (s.sub || '') + '</p>' +
       '<div>' + items + '</div>' +
       '<div class="set-sum">결제 <b>' + won(s.cost) + '</b> → <b>' + got + '개</b> · 정가로 살 때보다 <b>' + won(save) + '</b> 아껴요</div>' +
       '<p class="set-tip">💡 ' + tipOf(s) + '</p>' +
@@ -522,6 +659,9 @@
       setsEl.innerHTML = '';
       return;
     }
+    // 카드마다 번호와 소제목을 붙여, 같은 '주종 · 분위기' 카드가 두 장으로 보이지 않게 한다
+    const subs = subsFor(state.sets);
+    state.sets.forEach((s, i) => { s.no = i + 1; s.sub = subs[i]; });
     sumEl.innerHTML = DR[state.drink].e + ' <b>' + DR[state.drink].n + '</b> · ' + mood.tag +
       ' 조합 <b>' + state.sets.length + '</b>세트 — 편의점 4사 행사 상품 전체에서 골랐어요. 상품마다 어느 편의점 행사인지 배지로 표시했어요.';
     setsEl.innerHTML = state.sets.map(cardHTML).join('');
@@ -540,22 +680,37 @@
     tTimer = setTimeout(() => { box.style.opacity = '0'; }, 1900);
   }
   function copyText(text) {
+    // 카카오톡 인앱·안드로이드 웹뷰는 navigator.clipboard 가 있어도 클릭 직후가 아니거나
+    // 보안 컨텍스트가 아니면 조용히 막힌다. 그래서 클릭 순간에 동기 execCommand('copy')를
+    // 먼저 시도하고, 실패했을 때만 비동기 클립보드로 넘어간다(복사 버튼이 안 먹는 문제 대응).
+    if (legacyCopy(text)) return Promise.resolve(true);
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+      try {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+      } catch (e) { return Promise.resolve(false); }
     }
-    return Promise.resolve(legacyCopy(text));
+    return Promise.resolve(false);
   }
   function legacyCopy(text) {
+    const sel = document.getSelection ? document.getSelection() : null;
+    const saved = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    const ta = document.createElement('textarea');
     try {
-      const ta = document.createElement('textarea');
       ta.value = text;
-      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      if (ta.setAttribute) ta.setAttribute('readonly', '');
+      // 화면 밖으로 밀지 않는다 — ios·일부 웨뷰는 화면 밖 요소를 선택하지 못해 복사가 실패한다
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0.01;z-index:-1';
       document.body.appendChild(ta);
       ta.select();
+      if (ta.setSelectionRange) ta.setSelectionRange(0, text.length);
       const ok = document.execCommand('copy');
       ta.remove();
-      return ok;
-    } catch (e) { return false; }
+      if (saved && sel) { sel.removeAllRanges(); sel.addRange(saved); }
+      return !!ok;
+    } catch (e) {
+      if (ta.remove) ta.remove();
+      return false;
+    }
   }
 
   /* 🛵 쿠팡이츠 배달 버튼 — 누르면 그 세트 대표 편의점 이름(CU·GS25·세븐일레븐·이마트24)을 복사한다.
@@ -588,7 +743,16 @@
     if (c) {
       const s = state.sets[+c.dataset.copy];
       if (!s) return;
-      copyText(setText(s)).then((ok) => toast(ok ? '📋 조합을 복사했어요 — 카톡·메모에 붙여넣기' : '복사가 막혔어요 — 길게 눌러 직접 복사해 주세요'));
+      const label = c.textContent;
+      copyText(setText(s)).then((ok) => {
+        if (ok) {
+          c.textContent = '✅ 복사됐어요!';
+          setTimeout(() => { c.textContent = label; }, 1800);
+          toast('✅ 복사됐어요! 카톡·메모에 붙여넣기 하세요');
+        } else {
+          toast('복사가 막혔어요 — 📤 공유하기로 카톡에 보내 주세요');
+        }
+      });
       return;
     }
     const sn = ev.target.closest('[data-send]');
@@ -599,7 +763,7 @@
       if (navigator.share) {
         navigator.share({ title: '오늘 편의점 술안주 조합', text: text, url: SITE }).catch(() => {});
       } else {
-        copyText(text).then((ok) => toast(ok ? '📋 조합을 복사했어요 — 카톡에 붙여넣기' : '공유를 지원하지 않는 브라우저예요'));
+        copyText(text).then((ok) => toast(ok ? '✅ 복사됐어요! 카톡에 붙여넣기 하세요' : '공유를 지원하지 않는 브라우저예요'));
       }
     }
   });
@@ -624,7 +788,8 @@
 
   // 화면에는 영향이 없는 점검용 손잡이 — 배포 전 조합 검사(deals-collector/check_anju.py)가 쓴다
   window.__anju = { state: state, draw: drawSets, render: render, items: ITEMS, ord: ordOf,
-    eatsLinks: eatsLinks, eatsApp: EATS_APP, isAndroid: IS_ANDROID };
+    eatsLinks: eatsLinks, eatsApp: EATS_APP, isAndroid: IS_ANDROID,
+    fam: famKey, subs: subsFor };
 
   // 정적 HTML 로 미리 그려 둔 '오늘의 추천 조합' 카드의 쿠팡이츠 버튼도 같은 규칙으로
   const picksEl = document.getElementById('anjuPicks');
