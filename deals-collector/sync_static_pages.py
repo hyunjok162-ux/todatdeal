@@ -1038,6 +1038,7 @@ ANJU_FAMILY = [
     (re.compile(r"탄산수|스파클링"), "탄산수"),
     (re.compile(r"사이다"), "사이다"),
     (re.compile(r"콜라|펩시|코카"), "콜라"),
+    (re.compile(r"비타500|비타c|비타민|비타데이"), "비타500"),
     (re.compile(r"이온|게토|포카리"), "이온음료"),
     (re.compile(r"토닉"), "토닉"),
     (re.compile(r"김치"), "김치"),
@@ -1048,11 +1049,11 @@ ANJU_FAMILY = [
     (re.compile(r"육포|쥐포"), "육포"),
     (re.compile(r"오징어|먹태|노가리"), "오징어"),
     (re.compile(r"꼬치|핫바|후랑크|프랑크|소시지"), "소시지·꼬치"),
+    (re.compile(r"감자칩|포테이토칩|스낵|과자|칩"), "과자"),
     (re.compile(r"치즈"), "치즈"),
     (re.compile(r"크래커"), "크래커"),
     (re.compile(r"땅콩|아몬드|견과|넛"), "견과"),
     (re.compile(r"초콜릿|초코"), "초콜릿"),
-    (re.compile(r"감자칩|포테이토칩|스낵|과자|칩"), "과자"),
     (re.compile(r"닭가슴살"), "닭가슴살"),
 ]
 
