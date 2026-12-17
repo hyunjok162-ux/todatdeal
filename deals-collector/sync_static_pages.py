@@ -15,6 +15,8 @@
   7. night/index.html  — 5천 원 이하 야식 조합 15가지.
   8. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·절약 큰 순 60개 표·기준 날짜).
   9. sitemap.xml       — compare 상세 URL 과 위 일일 페이지들의 lastmod 를 deals.json 날짜로 맞춘다.
+ 10. plus/weather-outfit/ — 오늘 날씨에 맞는 1+1·2+1 행사 상품(핫팩·따뜻한 차·생수·아이스티·립밤·마스크)을
+                         네 묶음으로 나눠 다시 그린다. 날씨 자체는 페이지가 Open-Meteo 에서 바로 받아 온다.
 
 표준 라이브러리만 쓴다.  사용법:
   python3 deals-collector/sync_static_pages.py            # 실제로 고침
@@ -887,7 +889,8 @@ def sync_sitemap_daily(deals: dict, dry: bool) -> list[str]:
     """일일 행사 페이지(/new/·/night/·브랜드·품목·술안주)의 lastmod 를 deals.json 날짜로 맞춘다."""
     path = ROOT / "sitemap.xml"
     before = path.read_text(encoding="utf-8")
-    urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/", "https://gguldeal.kr/plus/anju/"}
+    urls = {"https://gguldeal.kr/new/", "https://gguldeal.kr/night/", "https://gguldeal.kr/plus/anju/",
+            "https://gguldeal.kr/plus/weather-outfit/"}
     urls |= {f"https://gguldeal.kr/{BRAND_PATH[c]}/{promo_path(p)}/" for c in BRAND_ORDER for p in PROMOS}
     urls |= {f"https://gguldeal.kr/item/{c[0]}/" for c in ITEM_CATS}
     changed = 0
@@ -1261,77 +1264,166 @@ def sync_anju(deals: dict, dry: bool) -> list[str]:
     return logs
 
 
-# ── 11. 대형마트 주간 전단 (/plus/mart-flyers/) · 오늘 밤 TV (/plus/tonight-tv/)
+# ── 10. 오늘 날씨별 옷차림 (/plus/weather-outfit/)
 #
-#   전단은 매주 목요일에 바뀐다. 페이지 안의 '이번 주 전단 기간'(MART_WEEK)과
-#   '다음 전단 안내'(MART_META)를 그 주 목~수 기준으로 다시 써서, 손대지 않아도
-#   날짜가 실제 주간과 어긋나지 않게 한다. 오늘 밤 TV 편성은 주말 단위 고정 자료라
-#   건드리지 않고, 두 페이지의 sitemap lastmod 만 오늘로 맞춘다.
+#   날씨 자체는 페이지가 Open-Meteo 공개 API 에서 바로 받아 오고(키 없음),
+#   여기서는 deals.json 의 1+1·2+1 행사 상품 중 '날씨와 관련된 것'만 네 묶음으로 나눠
+#   plus/weather-outfit/index.html 의 <!--WX_DEALS--> 자리에 매일 새로 넣는다.
+#
+#     cold — 핫팩·따뜻한 차·립밤·호빵    (기온 8°C 이하)
+#     rain — 우산·우비                   (지금은 행사 목록에 거의 없어 안내 문구만)
+#     hot  — 생수·아이스티·이온음료       (기온 23°C 이상)
+#     dry  — 립밤·로션·KF 마스크          (습도 40% 아래·미세먼지 나쁨)
+WX_CONDITIONS = [
+    {"key": "cold", "emoji": "❄️", "name": "추울 때 — 핫팩·따뜻한 차",
+     "tip": "기온 8°C 이하거나 체감이 0°C 아래일 때 챙길 것. 오늘 1+1·2+1 행사 상품이에요.",
+     "q": "핫팩",
+     "groups": [
+         ("핫팩·손난로", re.compile(r"핫팩|온열팩|손난로|발열|보온")),
+         ("따뜻한 차", re.compile(r"쌍화|생강|헛개|대추|홍삼|보리차|결명자|유자차|레몬차|국화차|둥굴레")),
+         ("따뜻한 간식", re.compile(r"코코아|핫초코|초코라떼|호빵|붕어빵|찐빵|어묵|오뎅")),
+         ("립밤", re.compile(r"립밤|립케어")),
+     ]},
+    {"key": "rain", "emoji": "🌧️", "name": "비·눈 올 때",
+     "tip": "편의점 1+1 행사에는 우산이 거의 올라오지 않아요. 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다.",
+     "q": "우산",
+     "groups": [
+         ("우산·우비", re.compile(r"우산|양산|판초|우비|레인코트|장화|방수")),
+     ]},
+    {"key": "hot", "emoji": "🔥", "name": "더울 때 — 생수·아이스티",
+     "tip": "기온 23°C 이상이거나 습도가 높을 때. 2+1은 3개를 한 번에 계산해야 행사가 붙어요.",
+     "q": "생수",
+     "groups": [
+         ("생수", re.compile(r"생수|삼다수|백산수|아이시스|미네랄워터")),
+         ("이온음료", re.compile(r"이온|게토|포카리|파워에이드")),
+         ("아이스티·아이스커피", re.compile(r"아이스티|아이스커피|콜드브루|제로아이스|아이스아메리카노")),
+         ("선케어", re.compile(r"선크림|선스틱|선스프레이")),
+         ("아이스크림", re.compile(r"아이스크림|파인트|빙과|빠삐코|월드콘|메로나|투게더|스크류바|죠스바|구구콘")),
+     ]},
+    {"key": "dry", "emoji": "🍂", "name": "건조·미세먼지 — 립밤·로션·마스크",
+     "tip": "습도 40% 아래로 떨어지거나 미세먼지가 나쁠 때 챙길 것.",
+     "q": "립밤",
+     "groups": [
+         ("립밤·보습", re.compile(r"립밤|립케어|핸드크림|바디로션|보습")),
+         ("KF 마스크", re.compile(r"KF94|KF80|비말|덴탈마스크")),
+     ]},
+]
+WX_PRICE_MAX = 20000   # 이보다 비싼 것(선물세트·대용량)은 빼고 고른다
+WX_PER_CAT = 8         # 한 묶음에 보여 줄 상품 수 상한(페이지가 길어지지 않게)
 
-def _kst_today():
-    from datetime import datetime, timedelta, timezone
-    return (datetime.now(timezone.utc) + timedelta(hours=9)).date()
+
+def wx_keys(name: str) -> set:
+    """이름이 사실상 같은 상품(용량·병·펫 표기만 다른 것)을 한 가족으로 묶는 서명들.
+
+    앞 8자(같은 브랜드의 비슷한 이름)와 끝 3자(편의점마다 이름을 조금 다르게 적은
+    같은 제품 — 동화 부채표쌍화원 / 동화약품 쌍화원)를 함께 본다. 하나라도 겹치면 같은 것으로 본다.
+    """
+    n = re.sub(r"\d+(?:\.\d+)?\s*(?:ml|mL|ML|g|kg|G|입|p|P|매|개)?", "", name or "")
+    c = re.sub(r"[^0-9a-z가-힣]", "", n.lower())
+    return {"p:" + c[:8], "t:" + c[-3:]}
 
 
-# 이 페이지 전단 목록의 기준일(마지막 전단 발급일). 전단을 새로 받아 목록을 고칠 때 같이 바꿔 준다.
-MART_FLYER_ANCHOR = "2026-12-17"
+def wx_rows(deals: dict, groups: list, seen: set, per_group: int = 2) -> list[dict]:
+    """묶음별로 값이 싼 것부터, 브랜드가 겹치지 않게 한 묶음에 2개까지 고른다."""
+    out: list[dict] = []
+    for label, pat in groups:
+        cand = [it for it in deals["priced"]
+                if (it.get("promo") or "") in PROMOS
+                and 0 < (it.get("price") or 0) <= WX_PRICE_MAX
+                and pat.search(it.get("name") or "")]
+        cand.sort(key=lambda it: (unit_price(it["price"], it.get("promo") or ""), it["price"], it["name"]))
+        chosen, brands, local = [], set(), set(seen)
+        for it in cand:                      # 1차 — 브랜드가 겹치지 않는 것부터
+            if len(chosen) >= per_group:
+                break
+            keys = wx_keys(it["name"])
+            if it["brand_code"] in brands or (keys & local):
+                continue
+            chosen.append(it)
+            brands.add(it["brand_code"])
+            local |= keys
+        for it in cand:                      # 2차 — 모자라면 브랜드 상관없이
+            if len(chosen) >= per_group:
+                break
+            keys = wx_keys(it["name"])
+            if it in chosen or (keys & local):
+                continue
+            chosen.append(it)
+            local |= keys
+        for it in chosen:
+            seen |= wx_keys(it["name"])
+            out.append({"it": it, "group": label})
+    return out
 
 
-def sync_mart_flyers(deals: dict, dry: bool) -> list[str]:
-    from datetime import date, timedelta
+def wx_item_html(it: dict) -> str:
+    promo = it.get("promo") or ""
+    b = it["brand_code"]
+    cls = "p21" if promo == "2+1" else "p11"
+    return ('<li><a class="nm" href="/?q=' + quote(it["name"]) + '">'
+            f'<span class="bch {BRAND_CLS[b]}">{BRAND_LABEL[b]}</span>{esc(it["name"])}</a>'
+            f'<span class="pr"><span class="pg {cls}">{esc(promo)}</span>{won(it["price"])}'
+            f'<br>개당 <b>{won(unit_price(it["price"], promo))}</b></span></li>')
 
+
+def wx_block(cond: dict, rows: list[dict]) -> str:
+    head = (f'<div class="wx-cat" data-cat="{cond["key"]}">'
+            f'<div class="wx-cat-h"><b>{cond["emoji"]} {cond["name"]}</b>'
+            '<span class="wx-now-tag" hidden>지금 날씨</span></div>'
+            f'<p class="wx-cat-tip">{cond["tip"]}</p>')
+    if rows:
+        body = '<ul class="wx-items">' + "".join(wx_item_html(r["it"]) for r in rows) + "</ul>"
+        more = f'<a class="wx-more" href="/?q={quote(cond["q"])}">‘{cond["q"]}’ 상품 전체 보기 →</a>'
+    else:
+        body = ('<p class="wx-cat-tip" style="margin:0 !important;">오늘 행사 목록에는 이 묶음 상품이 없어요. '
+                '행사는 매일 새벽 새로 받습니다.</p>')
+        more = ""
+    return head + body + more + "</div>"
+
+
+def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
     logs: list[str] = []
-    page = ROOT / "plus" / "mart-flyers" / "index.html"
-    today = _kst_today()
-    # 전단은 목요일(weekday 3)에 갱신 — 기준일이 속한 목~수 주간을 페이지에 적는다
-    anchor = date.fromisoformat(MART_FLYER_ANCHOR)
-    start = anchor - timedelta(days=(anchor.weekday() - 3) % 7)
-    end = start + timedelta(days=6)
-    nxt = start + timedelta(days=7)
-    fresh = today <= end
-    wd = "월화수목금토일"
+    page = ROOT / "plus" / "weather-outfit" / "index.html"
+    if not page.is_file():
+        sys.exit("plus/weather-outfit/index.html 이 없습니다 — 날씨 옷차림 페이지를 확인하세요.")
 
-    def fmt(d) -> str:
-        return f"{d.month}월 {d.day}일({wd[d.weekday()]})"
+    date = deals["date"]
+    seen: set = set()
+    blocks, total = [], 0
+    for cond in WX_CONDITIONS:
+        rows = wx_rows(deals, cond["groups"], seen)[:WX_PER_CAT]
+        total += len(rows)
+        blocks.append(wx_block(cond, rows))
+    if total < 4:
+        sys.exit(f"plus/weather-outfit: 날씨 관련 행사 상품이 {total}개뿐입니다 — 분류 낱말을 확인하세요.")
 
-    if page.exists():
-        before = page.read_text(encoding="utf-8")
-        tail = "" if fresh else (
-            f' <b>· {fmt(nxt)} 새 전단이 나왔습니다 — 아래 목록은 지난 주 기준이니 위 공식 전단에서 확인하세요</b>')
-        week = (f'<span class="ago" data-ago="{anchor.isoformat()}"></span> · '
-                f"이번 주 전단 {fmt(start)} ~ {fmt(end)}{tail}")
-        meta = (f"전단은 보통 목요일에 바뀝니다 — 이번 주 전단은 {fmt(start)}에 나왔고, "
-                f"다음 전단은 {fmt(nxt)}입니다." if fresh else
-                f"이 목록은 {fmt(start)} 전단 기준입니다. 새 전단({fmt(nxt)})이 나왔으니 "
-                f"이번 주 값은 위 공식 전단 링크에서 확인해 주세요.")
-        s = _replace_marker(before, "MART_WEEK", week, "plus/mart-flyers 주간 표기")
-        s = _replace_marker(s, "MART_META", meta, "plus/mart-flyers 다음 전단 안내")
-        _apply(page, before, s, dry, logs,
-               f"plus/mart-flyers/: 이번 주 전단 {fmt(start)}~{fmt(end)} 표기 갱신"
-               + ("" if fresh else " (+ 새 전단 안내)"))
+    meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b>{len(deals["priced"]):,}개</b> 중 날씨 관련 '
+            f'<b>{total}개</b> · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
 
+    before = page.read_text(encoding="utf-8")
+    s = _replace_marker(before, "WX_META", meta, "plus/weather-outfit 기준 줄")
+    s = _replace_marker(s, "WX_DEALS", "".join(blocks), "plus/weather-outfit 날씨별 1+1 목록")
+    s = re.sub(r'("dateModified":")[^"]*(")', rf"\g<1>{date}\g<2>", s)
+
+    # sitemap.xml 에 없으면 /plus/anju/ 뒤에 한 번 넣는다(lastmod 는 sync_sitemap_daily 가 맞춘다)
     sm_path = ROOT / "sitemap.xml"
     sm = sm_path.read_text(encoding="utf-8")
-    changed = False
-    for path, freq in (("mart-flyers", "weekly"), ("tonight-tv", "daily")):
-        url = f"https://gguldeal.kr/plus/{path}/"
-        block = (f"  <url>\n    <loc>{url}</loc>\n    <lastmod>{today.isoformat()}</lastmod>\n"
-                 f"    <changefreq>{freq}</changefreq>\n    <priority>0.8</priority>\n  </url>\n")
-        if url not in sm:
+    if "https://gguldeal.kr/plus/weather-outfit/" not in sm:
+        block = (f"  <url>\n    <loc>https://gguldeal.kr/plus/weather-outfit/</loc>\n    <lastmod>{date}</lastmod>\n"
+                 f"    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n")
+        anchor = "https://gguldeal.kr/plus/anju/"
+        if anchor in sm:
+            i = sm.find(anchor)
+            end = sm.find("  </url>\n", i) + len("  </url>\n")
+            sm = sm[:end] + block + sm[end:]
+        else:
             sm = sm.replace("</urlset>", block + "</urlset>")
-            changed = True
-            continue
-        i = sm.find(url)
-        j = sm.find("  </url>", i)
-        seg = sm[i:j]
-        new_seg = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today.isoformat()}</lastmod>", seg, count=1)
-        if new_seg != seg:
-            sm = sm[:i] + new_seg + sm[j:]
-            changed = True
-    if changed:
         if not dry:
             sm_path.write_text(sm, encoding="utf-8")
-        logs.append(f"sitemap.xml: 마트 전단·오늘 밤 TV lastmod → {today.isoformat()}")
+        logs.append("sitemap.xml: /plus/weather-outfit/ URL 추가")
+
+    _apply(page, before, s, dry, logs,
+           f"plus/weather-outfit/: 날씨 관련 1+1 {total}개 · {date} 기준으로 다시 그림")
     return logs
 
 
@@ -1351,7 +1443,7 @@ def main() -> int:
     logs += sync_night(deals, args.dry_run)
     logs += sync_item_pages(deals, args.dry_run)
     logs += sync_anju(deals, args.dry_run)
-    logs += sync_mart_flyers(deals, args.dry_run)
+    logs += sync_weather_outfit(deals, args.dry_run)
     logs += sync_sitemap_daily(deals, args.dry_run)
     tag = "[미리보기] " if args.dry_run else ""
     print(f'{tag}deals.json {deals["date"]} 기준 · 편의점 {len(deals["items"]):,}개')

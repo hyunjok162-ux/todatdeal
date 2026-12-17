@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>window.__pwaPrompt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;});</script>
+<meta name="theme-color" content="#FEE500">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="꿀딜">
+<title>오늘 옷차림 — 기온별 옷차림 8단계·날씨별 준비물·핫팩 1+1 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="지금 있는 곳의 기온·체감온도·강수확률을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 기온 8단계별 겉옷·상의·하의·준비물과, 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 오늘 편의점 1+1·2+1 행사 상품까지 한 화면에 모았습니다.">
+<meta name="keywords" content="오늘 옷차림, 기온별 옷차림, 날씨별 옷차림, 오늘 날씨, 체감온도, 강수확률, 일교차, 핫팩 1+1, 편의점 1+1, 우산, 미세먼지 마스크, 립밤, 꿀딜, 생활 꿀팁">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gguldeal.kr/plus/weather-outfit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="오늘 옷차림 — 기온별 옷차림 8단계·날씨별 준비물·핫팩 1+1">
+<meta property="og:description" content="지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 8단계별 겉옷·상의·하의·준비물과 날씨에 맞는 편의점 1+1 행사 상품까지 한 화면에.">
+<meta property="og:url" content="https://gguldeal.kr/plus/weather-outfit/">
+<meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A3%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/pages.css?v=2">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) · gguldeal.kr -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQHZQHY57F');
+</script>
+<style>
+  .p-sub { font-size: 12.8px; font-weight: 700; color: var(--sub); margin: 0 0 4px !important; }
+
+  /* 도시 고르기 */
+  .cities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 2px 0 10px; }
+  .cities button { padding: 9px 3px; border-radius: 11px; border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 12.3px; font-weight: 900; color: #6B4426; cursor: pointer; line-height: 1.2; letter-spacing: -0.4px; }
+  .cities button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .cities button:active { transform: scale(0.98); }
+  .cities button.geo { grid-column: 1 / -1; margin-top: 2px; background: #EFF6FF; border-color: #CFE6FF; color: #0B5BAF; font-size: 12.5px; }
+  .cities button.geo.on { background: linear-gradient(135deg, #E3F0FF, #EFF6FF); border-color: #A9CFF7; color: #0B5BAF; }
+  .cities button.geo[disabled] { opacity: 0.6; }
+
+  /* 지금 날씨 상자 */
+  .wx-box { border: 1px solid var(--line); border-radius: 16px; background: #FFFDF9; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .wx-main { display: flex; align-items: center; gap: 10px; }
+  .wx-ico { font-size: 30px; line-height: 1; flex: 0 0 auto; }
+  .wx-temp { font-size: 30px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; line-height: 1; flex: 0 0 auto; }
+  .wx-temp small { font-size: 14px; font-weight: 900; margin-left: 1px; }
+  .wx-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .wx-txt b { font-size: 14px; font-weight: 900; letter-spacing: -0.3px; }
+  .wx-txt small { font-size: 11.3px; font-weight: 800; color: var(--sub); line-height: 1.4; }
+  .wx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .wx-grid div { background: #FFF6EC; border: 1px solid #F6E0C4; border-radius: 10px; padding: 6px 3px 7px; text-align: center; }
+  .wx-grid span { display: block; font-size: 10.3px; font-weight: 800; color: var(--sub); line-height: 1.3; }
+  .wx-grid b { font-size: 12.5px; font-weight: 900; color: #7A4520; font-variant-numeric: tabular-nums; }
+  .wx-outfit { margin: 0 !important; font-size: 12.8px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+  .wx-outfit b { color: #B8400F; }
+  .wx-extra { margin: 0 !important; font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.6; }
+  .wx-extra .warn { color: #B42318; font-weight: 900; }
+
+  /* 기온 슬라이더 */
+  .slider-wrap { margin-top: 12px; padding-top: 11px; border-top: 1px dashed #F1E0D2; }
+  .slider-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 900; color: var(--sub); margin-bottom: 2px; }
+  .slider-head b { font-size: 15px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; cursor: pointer; }
+  input[type=range]::-webkit-slider-runnable-track { height: 9px; border-radius: 999px; background: linear-gradient(90deg, #7FB2F0 0%, #9BE7C4 34%, #FFD166 62%, #FF8A5B 100%); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 25px; height: 25px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid #FF5E3A; box-shadow: 0 2px 7px rgba(120, 60, 30, 0.28); }
+  input[type=range]::-moz-range-track { height: 9px; border-radius: 999px; background: linear-gradient(90deg, #7FB2F0 0%, #9BE7C4 34%, #FFD166 62%, #FF8A5B 100%); }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #FF5E3A; }
+  input[type=range]:focus-visible { outline: 2px solid #FFB68E; outline-offset: 3px; border-radius: 999px; }
+  .slider-scale { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: var(--sub); opacity: 0.8; margin-top: -2px; }
+
+  /* 기온 구간 안내 */
+  .band { border: 1px solid #F6D8C2; background: #FFF8F1; border-radius: 13px; padding: 10px 12px 11px; margin-top: 8px; }
+  .band .bh { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .band .bt { font-size: 14.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; }
+  .band .bl { font-size: 11.5px; font-weight: 900; color: #7A4520; background: #FFEFE0; border: 1px solid #F6D8C2; border-radius: 999px; padding: 1px 8px; }
+  .band dl { display: grid; grid-template-columns: 44px 1fr; gap: 3px 8px; margin: 8px 0 0; font-size: 12.4px; }
+  .band dt { font-weight: 900; color: var(--sub); font-size: 11.4px; padding-top: 1px; }
+  .band dd { margin: 0; font-weight: 800; color: #4A3629; line-height: 1.55; }
+  .band .btip { margin: 8px 0 0 !important; font-size: 11.8px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+
+  .redo { width: 100%; margin-top: 9px; padding: 11px; border: none; border-radius: 13px; background: linear-gradient(136deg, #FF5E3A, #FF8A2F); color: #fff; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 94, 58, 0.22); letter-spacing: -0.2px; }
+  .redo:active { transform: scale(0.99); }
+  .redo.ghost { background: #fff; color: #B8400F; border: 1.5px solid #F6D6C6; box-shadow: none; }
+
+  /* 8단계 목록 */
+  .bands { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .bands li { display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF9; }
+  .bands li.now { border-color: #F6C6A8; background: #FFF3E6; box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.08); }
+  .bands .bk { display: flex; flex-direction: column; gap: 1px; }
+  .bands .bk b { font-size: 12.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; line-height: 1.3; letter-spacing: -0.4px; }
+  .bands .bk small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .bands .bd { font-size: 12.4px; font-weight: 800; color: #4A3629; line-height: 1.55; }
+  .bands .nd { display: block; margin-top: 2px; font-size: 11.6px; font-weight: 700; color: #7A4520; }
+  .bands .nd em { font-style: normal; font-weight: 900; color: var(--sub); font-size: 11px; margin-right: 3px; }
+
+  /* 날씨별 1+1 */
+  .wx-cat { border: 1px solid var(--line); border-radius: 15px; background: #FFFDF9; padding: 11px 12px 12px; }
+  .wx-cat + .wx-cat { margin-top: 9px; }
+  .wx-cat.on { border-color: #F6C6A8; background: #FFF8F1; box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.09); }
+  .wx-cat-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+  .wx-cat-h b { font-size: 13px; font-weight: 900; letter-spacing: -0.3px; }
+  .wx-now-tag { font-size: 10px; font-weight: 900; color: #fff; background: linear-gradient(136deg, #FF5E3A, #FF9500); padding: 2px 8px; border-radius: 999px; }
+  .wx-cat-tip { margin: 0 0 7px !important; font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+  .wx-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+  .wx-items li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; padding: 7px 9px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+  .wx-items .nm { display: flex; align-items: flex-start; gap: 5px; font-size: 12.2px; font-weight: 900; line-height: 1.4; letter-spacing: -0.3px; word-break: keep-all; color: inherit; text-decoration: none; border-bottom: none !important; }
+  .wx-items .nm .bch { flex: 0 0 auto; margin-right: 0; margin-top: 1px; }
+  .wx-items .pr { text-align: right; font-size: 11.2px; font-weight: 800; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .wx-items .pr b { color: #B8400F; font-size: 12.3px; }
+  .bch { display: inline-block; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid; margin-right: 4px; vertical-align: 1px; letter-spacing: -0.2px; }
+  .bch.cu { color: #6E2C91; background: #F4ECFA; border-color: #E3D2F1; }
+  .bch.gs { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .bch.se { color: #066750; background: #E8F7F2; border-color: #CBEBDD; }
+  .bch.e24 { color: #A35A05; background: #FEF6E6; border-color: #F4DFB4; }
+  .pg { display: inline-block; font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 999px; border: 1px solid; margin-right: 3px; vertical-align: 1px; }
+  .pg.p11 { color: #B42318; background: #FFEDEB; border-color: #F8CFC9; }
+  .pg.p21 { color: #0B5BAF; background: #EAF4FF; border-color: #CFE6FF; }
+  .wx-more { display: inline-flex; align-items: center; gap: 3px; margin-top: 8px; font-size: 11.5px; font-weight: 900; color: #B8400F; text-decoration: none; border-bottom: 1px solid #F6C6B2 !important; }
+  .wx-hint { margin: 0 0 9px !important; padding: 9px 11px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 12px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+  .wx-hint b { color: #B8400F; }
+
+  /* 상황별 팁 */
+  .tips2 { display: flex; flex-direction: column; gap: 8px; }
+  .tips2 .tipbox { border: 1px solid var(--line); border-radius: 13px; background: #FFFDF9; padding: 10px 12px; }
+  .tips2 .tipbox b { display: block; font-size: 12.8px; font-weight: 900; margin-bottom: 3px; }
+  .tips2 .tipbox p { margin: 0 !important; font-size: 12px; font-weight: 700; color: var(--sub); line-height: 1.65; }
+
+  .xlink { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .xlink a { display: flex; flex-direction: column; gap: 1px; padding: 9px 10px; border-radius: 11px; border: 1px solid var(--line); background: #FFFDF9; text-decoration: none; border-bottom: 1px solid var(--line) !important; }
+  .xlink a b { font-size: 12px; font-weight: 900; color: #6B4426; }
+  .xlink a small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
+  .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+  .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
+  .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid #CDEBD6; background: #EFF9F1; color: #17672F; vertical-align: 1px; }
+
+  @media (max-width: 360px) {
+    .cities { grid-template-columns: repeat(3, 1fr); }
+    .wx-temp { font-size: 27px; }
+    .wx-grid b { font-size: 11.8px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .cities button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .cities button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .cities button.geo { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .cities button.geo.on { background: #17324A; border-color: #35608A; }
+    .wx-box { background: #2A1D16; border-color: #4A3427; }
+    .wx-txt b { color: #FFF2E9; }
+    .wx-grid div { background: #35251A; border-color: #4E3A18; }
+    .wx-grid b { color: #F5C271; }
+    .wx-outfit { color: #E2BFA8; }
+    .slider-wrap { border-top-color: #4A3427; }
+    .band { background: #33231A; border-color: #5A3D2B; }
+    .band .bl { background: #3F2A1D; border-color: #5A3D2B; color: #E2BFA8; }
+    .band dd { color: #EBD2C2; }
+    .band .btip { color: #E2BFA8; }
+    .redo.ghost { background: #2E1F17; color: #FFB68E; border-color: #4A3128; }
+    .bands li { background: #2A1D16; border-color: #4A3427; }
+    .bands li.now { background: #3A2419; border-color: #7A4B33; }
+    .bands .bd { color: #EBD2C2; }
+    .bands .nd { color: #E2BFA8; }
+    .wx-cat { background: #2A1D16; border-color: #4A3427; }
+    .wx-cat.on { background: #33231A; border-color: #7A4B33; }
+    .wx-items li { background: #221710; border-color: #4A3427; }
+    .wx-items .nm { color: #FFF2E9; }
+    .wx-hint { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
+    .tips2 .tipbox { background: #2A1D16; border-color: #4A3427; }
+    .tips2 .tipbox b { color: #FFF2E9; }
+    .xlink a { background: #2E1F17; border-color: #4A3427; }
+    .xlink a b { color: #FFD9C2; }
+    .share-row a, .share-row button { background: #2E1F17; border-color: #4A3427; color: #FFB68E; }
+    .tag-pill { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .bch.cu { background: #35213F; border-color: #4A2F5C; color: #D9A8FF; }
+    .bch.gs { background: #13293D; border-color: #24425F; color: #8FC2FF; }
+    .bch.se { background: #10302A; border-color: #21493D; color: #78DEC0; }
+    .bch.e24 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+  }
+</style>
+<script type="application/ld+json" id="wxPageLd">
+{"@context":"https://schema.org","@type":"WebPage","name":"오늘 옷차림 — 기온별 옷차림 8단계·날씨별 준비물·핫팩 1+1","url":"https://gguldeal.kr/plus/weather-outfit/","inLanguage":"ko","dateModified":"2026-12-17","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"기온별 옷차림은 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"기온을 4°C 이하부터 28°C 이상까지 여덟 구간으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 하루 평균이 아니라 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었습니다. 같은 기온이라도 바람·습도·실내 난방에 따라 다르게 느껴지니 체감온도를 참고하세요."}},
+{"@type":"Question","name":"날씨 정보는 어디서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"키 없이 쓸 수 있는 공개 날씨 API인 Open-Meteo에서 기온·체감온도·습도·강수확률·최저·최고 기온을 바로 받아 옵니다. 미세먼지는 같은 곳의 대기질 자료(CAMS)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요."}},
+{"@type":"Question","name":"도시 목록에 우리 동네가 없어요.","acceptedAnswer":{"@type":"Answer","text":"서울·성남·분당·부산·인천·대구·대전·광주·제주 여덟 곳은 버튼으로 바로 볼 수 있고, 목록에 없는 곳은 '현재 위치로 보기'를 눌러 지금 있는 곳의 날씨를 받아 오면 됩니다. 브라우저 위치 권한을 허용해야 하며, 권한을 거부했거나 위치를 못 받으면 가까운 도시 버튼을 눌러 주세요."}},
+{"@type":"Question","name":"날씨를 불러오지 못하면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"전파가 약하거나 광고 차단 앱이 요청을 막으면 날씨가 비어 있을 수 있습니다. 그때는 아래 '기온으로 직접 보기' 슬라이더를 움직여 지금 기온을 맞추면 같은 옷차림 안내가 바로 나옵니다. 8단계 표와 편의점 1+1 목록은 날씨와 상관없이 그대로 볼 수 있습니다."}},
+{"@type":"Question","name":"핫팩·우산 1+1은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"화면의 1+1 목록은 편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 행사 상품 중 날씨와 관련된 것만 골라 정리한 것입니다. 매일 새벽 새 목록으로 바뀌고, 매장 재고와는 다를 수 있습니다. 우산은 행사 목록에 거의 올라오지 않아 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다."}},
+{"@type":"Question","name":"일교차가 큰 날은 어떻게 입나요?","acceptedAnswer":{"@type":"Answer","text":"하루 최저 기온에 맞춰 겉옷을 고르고, 안에는 얇은 니트나 셔츠를 입어 벗고 입기 쉽게 겹쳐 입는 것이 좋습니다. 오늘 최고와 최저의 차이가 8도 이상이면 아침·저녁용 겉옷을 꼭 챙기세요."}}
+]}
+</script>
+</head>
+<body>
+
+<header class="phead">
+  <a class="brand" href="/">
+    <span class="brand-mark">🛒</span>
+    <span class="brand-txt"><b>오늘의 먹거리 &amp; 꿀딜</b><small>편의점 4사 1+1·2+1 행사 모음</small></span>
+  </a>
+  <a class="home-btn" href="/">홈으로</a>
+</header>
+
+<main class="pwrap">
+  <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#오늘날씨옷차림</a></p>
+  <h1 class="ptitle">오늘 날씨별<br>옷차림</h1>
+  <p class="plead">지금 있는 곳의 <b>기온·체감온도·강수확률</b>을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 <b>기온 8단계</b>로 겉옷·상의·하의·준비물을 정리했고, 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 <b>오늘 편의점 1+1·2+1</b> 행사 상품도 같이 모았어요.</p>
+  <p class="pmeta" id="wxMeta"><!--WX_META-->2026-12-17 기준 · 편의점 1+1·2+1 행사 <b>6,514개</b> 중 날씨 관련 <b>19개</b> · <span class="ago" data-ago="2026-12-17"></span> · 매일 새벽 갱신<!--/WX_META--></p>
+
+  <!-- ── 지금 내 동네 날씨 ───────────────────────── -->
+  <section class="card" id="wxNow">
+    <h2><span class="num">🌤</span>지금 내 동네 날씨</h2>
+    <p class="p-sub">도시를 고르거나 현재 위치를 눌러 주세요. 지금 기온과 오늘 최저·최고·강수확률을 함께 봅니다.</p>
+    <div class="cities" id="wxCities" role="group" aria-label="도시 고르기">
+      <button type="button" data-city="seoul" class="on">서울</button>
+      <button type="button" data-city="seongnam">성남·분당</button>
+      <button type="button" data-city="busan">부산</button>
+      <button type="button" data-city="incheon">인천</button>
+      <button type="button" data-city="daegu">대구</button>
+      <button type="button" data-city="daejeon">대전</button>
+      <button type="button" data-city="gwangju">광주</button>
+      <button type="button" data-city="jeju">제주</button>
+      <button type="button" class="geo" id="wxGeo">📍 현재 위치로 보기</button>
+    </div>
+
+    <div class="wx-box" id="wxBox" aria-live="polite">
+      <div class="wx-main">
+        <span class="wx-ico" id="wxIco" aria-hidden="true">🌤</span>
+        <span class="wx-temp"><b id="wxTemp">--</b><small>°C</small></span>
+        <span class="wx-txt"><b id="wxSky">날씨를 불러오는 중…</b><small id="wxSub">서울 · 잠시만 기다려 주세요</small></span>
+      </div>
+      <div class="wx-grid">
+        <div><span>체감</span><b id="wxFeel">-</b></div>
+        <div><span>오늘 최저</span><b id="wxMin">-</b></div>
+        <div><span>오늘 최고</span><b id="wxMax">-</b></div>
+        <div><span>강수확률</span><b id="wxPop">-</b></div>
+      </div>
+      <p class="wx-outfit" id="wxOutfit">기온을 불러오면 오늘 입을 옷을 알려 드려요.</p>
+      <p class="wx-extra" id="wxExtra"></p>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="slider-head"><span>기온으로 직접 보기 (날씨가 안 뜰 때도 OK)</span><b id="wxSliderVal">4°C</b></div>
+      <input type="range" id="wxSlider" min="-10" max="35" step="1" value="4" aria-label="기온 슬라이더">
+      <div class="slider-scale"><span>-10°</span><span>35°</span></div>
+      <div class="band" id="wxSliderBand"></div>
+      <button class="redo ghost" type="button" id="wxUseNow">🌡️ 지금 기온으로 맞추기</button>
+    </div>
+  </section>
+
+  <!-- ── 기온별 옷차림 8단계 ─────────────────────── -->
+  <section class="card">
+    <h2><span class="num">🧥</span>기온별 옷차림 8단계</h2>
+    <p class="p-sub">기온만 보고 고를 수 있게 여덟 구간으로 나눴습니다. 준비물까지 같이 챙기세요.</p>
+    <ul class="bands" id="wxTable">
+          <li data-band="28"><span class="bk"><b>28°C 이상</b><small>한여름</small></span><span class="bd">민소매·반팔·린넨·반바지·샌들<span class="nd"><em>준비물</em> 선크림·모자·휴대선풍기·생수</span></span></li>
+          <li data-band="23"><span class="bk"><b>23~27°C</b><small>초여름</small></span><span class="bd">반팔·얇은 셔츠·반바지·면바지<span class="nd"><em>준비물</em> 선크림·모자·얇은 겉옷</span></span></li>
+          <li data-band="20"><span class="bk"><b>20~22°C</b><small>선선</small></span><span class="bd">긴팔티·셔츠·면바지·얇은 가디건<span class="nd"><em>준비물</em> 얇은 겉옷·손수건</span></span></li>
+          <li data-band="17"><span class="bk"><b>17~19°C</b><small>초가을</small></span><span class="bd">맨투맨·얇은 니트·청바지·가디건<span class="nd"><em>준비물</em> 얇은 겉옷·긴 양말</span></span></li>
+          <li data-band="12"><span class="bk"><b>12~16°C</b><small>가을</small></span><span class="bd">재킷·맨투맨·니트·긴바지<span class="nd"><em>준비물</em> 재킷·얇은 스카프</span></span></li>
+          <li data-band="9"><span class="bk"><b>9~11°C</b><small>쌀쌀</small></span><span class="bd">트렌치코트·야상·울자켓·니트<span class="nd"><em>준비물</em> 목도리(얇게)·바람막이</span></span></li>
+          <li data-band="5"><span class="bk"><b>5~8°C</b><small>초겨울</small></span><span class="bd">코트·울자켓·경량패딩·히트텍+니트<span class="nd"><em>준비물</em> 목도리·장갑·핫팩</span></span></li>
+          <li data-band="4"><span class="bk"><b>4°C 이하</b><small>한겨울</small></span><span class="bd">패딩·다운·무스탕·히트텍+기모맨투맨<span class="nd"><em>준비물</em> 목도리·장갑·귀마개·핫팩</span></span></li>
+    </ul>
+    <p class="note">같은 날에도 아침·저녁은 5~10도씩 벌어집니다. <b>하루 최저 기온</b>에 맞춰 겉옷을 하나 더 챙기고, 벗고 입기 쉬운 겹겹이 차림이 좋아요.</p>
+  </section>
+
+  <!-- ── 오늘 날씨에 맞는 편의점 1+1 ─────────────── -->
+  <section class="card">
+    <h2><span class="num">🛒</span>오늘 날씨에 맞는 편의점 1+1</h2>
+    <p class="p-sub">편의점 4사가 공개한 오늘의 1+1·2+1 행사 상품 중 날씨와 관련된 것만 골랐습니다. 상품명을 누르면 꿀딜 목록에서 그 상품을 모아 볼 수 있어요.</p>
+    <p class="wx-hint" id="wxDealsHint">지금 날씨에 맞는 묶음을 맨 위로 올려 드려요.</p>
+    <div id="wxDeals">
+      <!--WX_DEALS--><div class="wx-cat" data-cat="cold"><div class="wx-cat-h"><b>❄️ 추울 때 — 핫팩·따뜻한 차</b><span class="wx-now-tag" hidden>지금 날씨</span></div><p class="wx-cat-tip">기온 8°C 이하거나 체감이 0°C 아래일 때 챙길 것. 오늘 1+1·2+1 행사 상품이에요.</p><ul class="wx-items"><li><a class="nm" href="/?q=%EB%B0%94%EB%A5%B8%EC%83%9D%EA%B0%81%20%EB%B0%B0%EB%94%B0%EC%88%9C%EC%83%9D%EA%B0%811P%28%EC%98%A8%EC%97%B4%ED%8C%A9%29"><span class="bch gs">GS25</span>바른생각 배따순생각1P(온열팩)</a><span class="pr"><span class="pg p11">1+1</span>1,500원<br>개당 <b>750원</b></span></li><li><a class="nm" href="/?q=%EB%8F%99%ED%99%94%20%EB%B6%80%EC%B1%84%ED%91%9C%EC%8C%8D%ED%99%94%EC%9B%90%20100ml"><span class="bch cu">CU</span>동화 부채표쌍화원 100ml</a><span class="pr"><span class="pg p11">1+1</span>1,400원<br>개당 <b>700원</b></span></li><li><a class="nm" href="/?q=%EC%97%90%EC%9D%B4%EC%8A%A4%20%ED%9D%91%EB%8F%84%EB%9D%BC%EC%A7%80%EB%B0%B0%EC%83%9D%EA%B0%95%EC%A7%84%EC%95%A1%2015g"><span class="bch e24">이마트24</span>에이스 흑도라지배생강진액 15g</a><span class="pr"><span class="pg p11">1+1</span>1,500원<br>개당 <b>750원</b></span></li><li><a class="nm" href="/?q=%EC%82%BC%EB%A6%BD%20%EA%B9%80%EC%B9%98%ED%83%80%EC%BD%94%ED%98%B8%EB%B9%B5%281%EC%9E%85%29"><span class="bch gs">GS25</span>삼립 김치타코호빵(1입)</a><span class="pr"><span class="pg p11">1+1</span>2,200원<br>개당 <b>1,100원</b></span></li><li><a class="nm" href="/?q=%EC%82%BC%EB%A6%BD%20%EB%8B%A8%ED%8C%A5%ED%98%B8%EB%B9%B51%EC%9E%85"><span class="bch cu">CU</span>삼립 단팥호빵1입</a><span class="pr"><span class="pg p21">2+1</span>1,800원<br>개당 <b>1,200원</b></span></li><li><a class="nm" href="/?q=%EB%8B%88%EB%B2%A0%EC%95%84%20%ED%8F%AC%EB%A7%A8%EC%95%A1%ED%8B%B0%EB%B8%8C%EB%A6%BD%EC%BC%80%EC%96%B4"><span class="bch cu">CU</span>니베아 포맨액티브립케어</a><span class="pr"><span class="pg p21">2+1</span>4,100원<br>개당 <b>2,733원</b></span></li><li><a class="nm" href="/?q=%EB%8B%88%EB%B2%A0%EC%95%84%20%EB%A6%BD%EC%BC%80%EC%96%B4%EC%97%90%EC%84%BC%EC%85%9C%204.8g"><span class="bch e24">이마트24</span>니베아 립케어에센셜 4.8g</a><span class="pr"><span class="pg p21">2+1</span>5,500원<br>개당 <b>3,666원</b></span></li></ul><a class="wx-more" href="/?q=%ED%95%AB%ED%8C%A9">‘핫팩’ 상품 전체 보기 →</a></div><div class="wx-cat" data-cat="rain"><div class="wx-cat-h"><b>🌧️ 비·눈 올 때</b><span class="wx-now-tag" hidden>지금 날씨</span></div><p class="wx-cat-tip">편의점 1+1 행사에는 우산이 거의 올라오지 않아요. 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다.</p><p class="wx-cat-tip" style="margin:0 !important;">오늘 행사 목록에는 이 묶음 상품이 없어요. 행사는 매일 새벽 새로 받습니다.</p></div><div class="wx-cat" data-cat="hot"><div class="wx-cat-h"><b>🔥 더울 때 — 생수·아이스티</b><span class="wx-now-tag" hidden>지금 날씨</span></div><p class="wx-cat-tip">기온 23°C 이상이거나 습도가 높을 때. 2+1은 3개를 한 번에 계산해야 행사가 붙어요.</p><ul class="wx-items"><li><a class="nm" href="/?q=%ED%95%9C%EA%B5%AD%20%EB%AA%BD%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%83%9D%EC%88%98%20500ml"><span class="bch se">세븐일레븐</span>한국 몽베스트생수 500ml</a><span class="pr"><span class="pg p11">1+1</span>1,100원<br>개당 <b>550원</b></span></li><li><a class="nm" href="/?q=%EB%86%8D%EC%8B%AC%20%EB%B0%B1%EC%82%B0%EC%88%98%20500ml"><span class="bch cu">CU</span>농심 백산수 500ml</a><span class="pr"><span class="pg p21">2+1</span>1,000원<br>개당 <b>666원</b></span></li><li><a class="nm" href="/?q=%EC%9C%A0%EC%96%B4%EC%8A%A4%20%EB%B9%84%ED%83%80500%EC%9D%B4%EC%98%A8%EC%95%A1%ED%8B%B0%EB%B8%8CL"><span class="bch gs">GS25</span>유어스 비타500이온액티브L</a><span class="pr"><span class="pg p11">1+1</span>2,000원<br>개당 <b>1,000원</b></span></li><li><a class="nm" href="/?q=%EC%B9%A0%EC%84%B1%20%EA%B2%8C%ED%86%A0%EB%A0%88%EC%9D%B4%EB%9F%B0%20600ml"><span class="bch se">세븐일레븐</span>칠성 게토레이런 600ml</a><span class="pr"><span class="pg p11">1+1</span>2,400원<br>개당 <b>1,200원</b></span></li><li><a class="nm" href="/?q=%EB%A1%AF%EB%8D%B0%20%EC%A0%9C%EB%A1%9C%EC%95%84%EC%9D%B4%EC%8A%A4%EC%BD%9C%EB%9D%BC%20130ml"><span class="bch se">세븐일레븐</span>롯데 제로아이스콜라 130ml</a><span class="pr"><span class="pg p11">1+1</span>1,500원<br>개당 <b>750원</b></span></li><li><a class="nm" href="/?q=HK%20%EB%82%A9%EC%9E%91%EB%B3%B5%EC%88%AD%EC%95%84%EC%95%84%EC%9D%B4%EC%8A%A4%ED%8B%B0%20500ml"><span class="bch gs">GS25</span>HK 납작복숭아아이스티 500ml</a><span class="pr"><span class="pg p11">1+1</span>2,500원<br>개당 <b>1,250원</b></span></li><li><a class="nm" href="/?q=%EC%8B%B8%EC%9D%B4%EB%8B%89%20%ED%86%A4%EC%97%85%EC%84%A0%ED%81%AC%EB%A6%BC%282ml%2A6%EA%B0%9C%29"><span class="bch gs">GS25</span>싸이닉 톤업선크림(2ml*6개)</a><span class="pr"><span class="pg p11">1+1</span>3,000원<br>개당 <b>1,500원</b></span></li><li><a class="nm" href="/?q=%EC%8B%B8%EC%9D%B4%EB%8B%89%20%EC%97%94%EC%A1%B0%EC%9D%B4%EC%9B%8C%ED%84%B0%ED%94%84%EB%A3%A8%ED%94%84%EC%84%A0%EC%8A%A4%ED%8B%B1"><span class="bch gs">GS25</span>싸이닉 엔조이워터프루프선스틱</a><span class="pr"><span class="pg p11">1+1</span>13,900원<br>개당 <b>6,950원</b></span></li></ul><a class="wx-more" href="/?q=%EC%83%9D%EC%88%98">‘생수’ 상품 전체 보기 →</a></div><div class="wx-cat" data-cat="dry"><div class="wx-cat-h"><b>🍂 건조·미세먼지 — 립밤·로션·마스크</b><span class="wx-now-tag" hidden>지금 날씨</span></div><p class="wx-cat-tip">습도 40% 아래로 떨어지거나 미세먼지가 나쁠 때 챙길 것.</p><ul class="wx-items"><li><a class="nm" href="/?q=%EB%B0%94%EC%84%B8%EB%A6%B0%20%EB%B3%B4%EC%8A%B5%EC%8B%9C%ED%8A%B8%EB%A7%88%EC%8A%A4%ED%81%AC1P"><span class="bch gs">GS25</span>바세린 보습시트마스크1P</a><span class="pr"><span class="pg p21">2+1</span>2,000원<br>개당 <b>1,333원</b></span></li><li><a class="nm" href="/?q=%EB%8B%88%EB%B2%A0%EC%95%84%20%EB%A6%BD%EC%BC%80%EC%96%B4%EB%8D%94%EB%A7%88SOS%EC%BC%80%EC%96%B4"><span class="bch e24">이마트24</span>니베아 립케어더마SOS케어</a><span class="pr"><span class="pg p21">2+1</span>6,500원<br>개당 <b>4,333원</b></span></li><li><a class="nm" href="/?q=%ED%81%AC%EB%A6%AC%20KF94%EA%B2%80%EC%A0%95%EB%8C%80%ED%98%951P"><span class="bch cu">CU</span>크리 KF94검정대형1P</a><span class="pr"><span class="pg p21">2+1</span>1,800원<br>개당 <b>1,200원</b></span></li><li><a class="nm" href="/?q=%EC%95%84%EC%97%90%EB%A5%B4%20KF94%EB%9D%BC%EC%9D%B4%ED%8A%B8%EB%B8%94%EB%9E%99M"><span class="bch cu">CU</span>아에르 KF94라이트블랙M</a><span class="pr"><span class="pg p21">2+1</span>2,000원<br>개당 <b>1,333원</b></span></li></ul><a class="wx-more" href="/?q=%EB%A6%BD%EB%B0%A4">‘립밤’ 상품 전체 보기 →</a></div><!--/WX_DEALS-->
+    </div>
+  </section>
+
+  <!-- ── 상황별 팁 ──────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">💡</span>날씨별로 하나만 더 챙기기</h2>
+    <div class="tips2">
+      <div class="tipbox">
+        <b>🌧️ 비·눈 오는 날</b>
+        <p>접이식 우산은 가방에 늘 넣어 두고, 신발은 젖어도 되는 것으로. 양말 여분 하나와 젖은 자국이 덜 보이는 어두운 색 하의가 편합니다. 눈이 오면 바닥이 미끄러우니 굽 낮은 신발이 안전해요.</p>
+      </div>
+      <div class="tipbox">
+        <b>🌡️ 일교차 8도 이상</b>
+        <p>얇은 니트나 셔츠 위에 재킷을 걸치는 겹겹이 차림이 답입니다. 오늘 최저 기온에 맞춰 겉옷을 고르면 아침에 춥지 않고, 낮에는 벗어 들고 다니면 됩니다.</p>
+      </div>
+      <div class="tipbox">
+        <b>😷 미세먼지·건조한 날</b>
+        <p>KF94 마스크와 립밤·핸드크림을 챙기세요. 실내에서는 물을 자주 마시고, 세탁물은 실내 건조가 낫습니다. 렌즈보다 안경이 눈이 덜 따가워요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ───────────────────────────────────── -->
+  <section class="card">
+    <h2><span class="num">❓</span>자주 묻는 질문</h2>
+    <details class="faq" open>
+      <summary>기온별 옷차림은 어떤 기준인가요?</summary>
+      <div class="ans">기온을 <b>4°C 이하부터 28°C 이상까지 여덟 구간</b>으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었어요. 같은 기온이라도 <b>바람·습도·실내 난방</b>에 따라 다르게 느껴지니 체감온도를 참고하세요.</div>
+    </details>
+    <details class="faq">
+      <summary>날씨 정보는 어디서 가져오나요?</summary>
+      <div class="ans">키 없이 쓸 수 있는 공개 날씨 API인 <b>Open-Meteo</b>에서 기온·체감온도·습도·강수확률·최저·최고 기온을 바로 받아 옵니다. 미세먼지는 같은 곳의 대기질 자료(<b>CAMS</b>)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요.</div>
+    </details>
+    <details class="faq">
+      <summary>도시 목록에 우리 동네가 없어요.</summary>
+      <div class="ans">서울·성남·분당·부산·인천·대구·대전·광주·제주 여덟 곳은 버튼으로 바로 볼 수 있고, 목록에 없는 곳은 <b>📍 현재 위치로 보기</b>를 눌러 지금 있는 곳의 날씨를 받아 오면 됩니다. 브라우저 위치 권한을 허용해야 하며, 권한을 거부했거나 위치를 못 받으면 가까운 도시 버튼을 눌러 주세요.</div>
+    </details>
+    <details class="faq">
+      <summary>날씨를 불러오지 못하면 어떻게 하나요?</summary>
+      <div class="ans">전파가 약하거나 광고 차단 앱이 요청을 막으면 날씨가 비어 있을 수 있습니다. 그때는 <b>기온으로 직접 보기</b> 슬라이더를 움직여 지금 기온을 맞추면 같은 옷차림 안내가 바로 나옵니다. 8단계 표와 편의점 1+1 목록은 날씨와 상관없이 그대로 볼 수 있어요.</div>
+    </details>
+    <details class="faq">
+      <summary>핫팩·우산 1+1은 어디서 확인하나요?</summary>
+      <div class="ans">화면의 1+1 목록은 편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 <b>오늘의 행사 상품</b> 중 날씨와 관련된 것만 골라 정리한 것입니다. 매일 새벽 새 목록으로 바뀌고 매장 재고와는 다를 수 있어요. <b>우산은 행사 목록에 거의 올라오지 않아</b> 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다.</div>
+    </details>
+    <details class="faq">
+      <summary>일교차가 큰 날은 어떻게 입나요?</summary>
+      <div class="ans">하루 <b>최저 기온</b>에 맞춰 겉옷을 고르고, 안에는 얇은 니트나 셔츠를 입어 <b>벗고 입기 쉬운 겹겹이 차림</b>이 좋습니다. 오늘 최고와 최저의 차이가 8도 이상이면 아침·저녁용 겉옷을 꼭 챙기세요.</div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2># 더보기 · 생활 볼거리</h2>
+    <div class="xlink">
+      <a href="/"><b>🛒 오늘의 꿀딜</b><small>편의점 1+1·2+1 전체</small></a>
+      <a href="/plus/anju/"><b>🍻 편의점 술안주 조합</b><small>오늘 1+1로 안주 짜기</small></a>
+      <a href="/plus/fridge/"><b>🧊 #냉털레시피</b><small>남은 재료로 뭐 만들지?</small></a>
+      <a href="/plus/free-deals/"><b>🎁 #무료쿠폰·앱테크</b><small>오늘 챙길 포인트</small></a>
+    </div>
+    <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡 공유</button>
+      <button type="button" data-share="native">📤 이 페이지 공유</button>
+      <button type="button" data-share="copy">🔗 링크 복사</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/">오늘의 행사 보기</a>
+      <a class="btn ghost" href="/plus/anju/">술안주 조합 보기</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <nav class="fnav">
+    <a href="/">홈</a>
+    <a href="/guide.html">이용 가이드</a>
+    <a href="/plus/free-deals/">무료쿠폰·앱테크</a>
+    <a href="/plus/hot-items/">다이소·올영</a>
+    <a href="/plus/anju/">술안주 조합</a>
+    <a href="/plus/weather-outfit/" class="on">날씨 옷차림</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+    <a href="/contact.html">문의하기</a>
+  </nav>
+  <span class="fcopy">© 2026 TodayDeal (오늘의 먹거리 &amp; 꿀딜). 가격·행사는 각 편의점 공개 정보 기준입니다.</span>
+  <span class="fdisc">날씨는 Open-Meteo 공개 자료를 그대로 보여 주며 기상청·에어코리아 발표와 다를 수 있습니다. 이 페이지는 CU·GS25·세븐일레븐·이마트24의 공식 서비스가 아니고, 행사·가격은 매장과 시기에 따라 달라질 수 있습니다. 옷차림 안내는 참고용입니다.</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 도시 ─────────────────────────────────────── */
+  var CITIES = [
+    { k: 'seoul',    n: '서울',     lat: 37.5665, lon: 126.9780 },
+    { k: 'seongnam', n: '성남·분당', lat: 37.4198, lon: 127.1267 },
+    { k: 'busan',    n: '부산',     lat: 35.1796, lon: 129.0756 },
+    { k: 'incheon',  n: '인천',     lat: 37.4563, lon: 126.7052 },
+    { k: 'daegu',    n: '대구',     lat: 35.8714, lon: 128.6014 },
+    { k: 'daejeon',  n: '대전',     lat: 36.3504, lon: 127.3845 },
+    { k: 'gwangju',  n: '광주',     lat: 35.1595, lon: 126.8526 },
+    { k: 'jeju',     n: '제주',     lat: 33.4996, lon: 126.5312 }
+  ];
+
+  /* ── 기온 8단계 ───────────────────────────────── */
+  var BANDS = [
+    { lo: 28, k: '28', label: '28°C 이상', mood: '한여름', outer: '얇은 셔츠·가디건(실내 냉방용)',
+      top: '민소매·반팔·린넨', bottom: '반바지·린넨바지·치마',
+      need: '선크림·모자·휴대선풍기·생수·쿨링타월',
+      tip: '가볍게 입되 햇빛은 꼭 막으세요. 실내 냉방이 세니 얇은 겉옷 하나.' },
+    { lo: 23, k: '23', label: '23~27°C', mood: '초여름', outer: '얇은 셔츠·얇은 가디건',
+      top: '반팔·반팔티·얇은 셔츠', bottom: '반바지·면바지·청바지',
+      need: '선크림·모자·휴대선풍기',
+      tip: '한낮엔 반팔, 아침저녁엔 얇은 겉옷 하나면 충분해요.' },
+    { lo: 20, k: '20', label: '20~22°C', mood: '선선', outer: '얇은 가디건·셔츠',
+      top: '긴팔티·셔츠·얇은 니트', bottom: '면바지·청바지',
+      need: '얇은 겉옷·손수건',
+      tip: '가디건 한 장이면 하루가 편해요.' },
+    { lo: 17, k: '17', label: '17~19°C', mood: '초가을', outer: '가디건·얇은 재킷·맨투맨',
+      top: '맨투맨·얇은 니트·셔츠', bottom: '청바지·면바지',
+      need: '얇은 겉옷·긴 양말',
+      tip: '아침저녁은 쌀쌀하니 겉옷 하나는 챙기세요.' },
+    { lo: 12, k: '12', label: '12~16°C', mood: '가을', outer: '재킷·가디건·야상',
+      top: '맨투맨·니트·긴팔티', bottom: '청바지·긴바지',
+      need: '재킷·얇은 스카프',
+      tip: '재킷 한 장이면 충분한 선선한 날이에요.' },
+    { lo: 9, k: '9', label: '9~11°C', mood: '쌀쌀', outer: '트렌치코트·야상·울자켓',
+      top: '니트·맨투맨+이너', bottom: '기모바지·청바지',
+      need: '얇은 목도리·바람막이',
+      tip: '바람이 불면 체감이 뚝 떨어져요. 목을 감싸세요.' },
+    { lo: 5, k: '5', label: '5~8°C', mood: '초겨울', outer: '코트·울자켓·경량패딩',
+      top: '히트텍+니트·맨투맨', bottom: '기모바지·레깅스 안감',
+      need: '목도리·장갑·핫팩',
+      tip: '울코트에 히트텍, 목도리까지 챙기세요.' },
+    { lo: -99, k: '4', label: '4°C 이하', mood: '한겨울', outer: '패딩·다운·무스탕',
+      top: '히트텍+기모맨투맨·니트', bottom: '기모바지·방한 레깅스',
+      need: '목도리·장갑·귀마개·핫팩',
+      tip: '노출을 줄이고 패딩·장갑·핫팩으로 무장하세요.' }
+  ];
+
+  /* ── 하늘 상태(WMO 코드) ──────────────────────── */
+  var SKY = {
+    0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
+    45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
+    51: ['🌦️', '이슬비'], 53: ['🌦️', '이슬비'], 55: ['🌧️', '이슬비'],
+    56: ['🌧️', '어는 이슬비'], 57: ['🌧️', '어는 이슬비'],
+    61: ['🌧️', '비'], 63: ['🌧️', '비'], 65: ['🌧️', '강한 비'],
+    66: ['🌧️', '어는 비'], 67: ['🌧️', '어는 비'],
+    71: ['🌨️', '눈'], 73: ['🌨️', '눈'], 75: ['❄️', '많은 눈'], 77: ['❄️', '눈 알갱이'],
+    80: ['🌦️', '소나기'], 81: ['🌧️', '소나기'], 82: ['⛈️', '강한 소나기'],
+    85: ['🌨️', '눈 소나기'], 86: ['❄️', '눈 소나기'],
+    95: ['⛈️', '뇌우'], 96: ['⛈️', '뇌우·우박'], 99: ['⛈️', '뇌우·우박']
+  };
+  var RAIN_CODES = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99];
+
+  var el = {
+    cities: $('wxCities'), geo: $('wxGeo'), box: $('wxBox'),
+    ico: $('wxIco'), temp: $('wxTemp'), sky: $('wxSky'), sub: $('wxSub'),
+    feel: $('wxFeel'), min: $('wxMin'), max: $('wxMax'), pop: $('wxPop'),
+    outfit: $('wxOutfit'), extra: $('wxExtra'),
+    slider: $('wxSlider'), sliderVal: $('wxSliderVal'), sliderBand: $('wxSliderBand'), useNow: $('wxUseNow'),
+    table: $('wxTable'), deals: $('wxDeals'), hint: $('wxDealsHint'), meta: $('wxMeta')
+  };
+
+  var state = { city: 'seoul', label: '서울', temp: null, feel: null, min: null, max: null,
+                pop: null, code: null, rh: null, pm10: null, pm25: null, at: '', fromGeo: false };
+  function setStateLabel(label, fromGeo) { state.label = label; state.fromGeo = !!fromGeo; }
+
+  function bandOf(t) {
+    for (var i = 0, n = BANDS.length; i < n; i++) if (t >= BANDS[i].lo) return BANDS[i];
+    return BANDS[BANDS.length - 1];
+  }
+  function round1(v) { return Math.round(v); }
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  /* ── 기온 구간 안내 렌더 ──────────────────────── */
+  function bandHTML(b) {
+    return '<div class="bh"><span class="bt">' + b.label + '</span><span class="bl">' + b.mood + '</span></div>' +
+      '<dl>' +
+      '<dt>겉옷</dt><dd>' + b.outer + '</dd>' +
+      '<dt>상의</dt><dd>' + b.top + '</dd>' +
+      '<dt>하의</dt><dd>' + b.bottom + '</dd>' +
+      '<dt>준비물</dt><dd>' + b.need + '</dd>' +
+      '</dl>' +
+      '<p class="btip">💡 ' + b.tip + '</p>';
+  }
+
+  function paintBand(t) {
+    var b = bandOf(t);
+    if (el.sliderBand) el.sliderBand.innerHTML = bandHTML(b);
+    if (el.sliderVal) el.sliderVal.textContent = round1(t) + '°C';
+    if (el.table) {
+      var rows = el.table.querySelectorAll('[data-band]');
+      var want = b.k;
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].classList.toggle('now', rows[i].getAttribute('data-band') === want);
+      }
+    }
+  }
+
+  /* ── 날씨에 맞는 1+1 묶음 강조 ────────────────── */
+  function isRain() {
+    if (state.code != null && RAIN_CODES.indexOf(state.code) >= 0) return true;
+    return state.pop != null && state.pop >= 50;
+  }
+  function paintDeals(t) {
+    if (!el.deals) return;
+    var conds = [];
+    if (isRain()) conds.push('rain');
+    if (t <= 8) conds.push('cold');
+    if (t >= 23) conds.push('hot');
+    if ((state.rh != null && state.rh <= 40) || (state.pm10 != null && state.pm10 > 80)) conds.push('dry');
+
+    var cats = el.deals.querySelectorAll('.wx-cat');
+    for (var i = 0; i < cats.length; i++) {
+      var on = conds.indexOf(cats[i].getAttribute('data-cat')) >= 0;
+      cats[i].classList.toggle('on', on);
+      var tag = cats[i].querySelector('.wx-now-tag');
+      if (tag) tag.hidden = !on;
+    }
+    // 지금 날씨에 맞는 묶음을 맨 위로 (DOM 순서만 바꾸고 내용은 그대로)
+    for (var j = conds.length - 1; j >= 0; j--) {
+      var node = el.deals.querySelector('.wx-cat[data-cat="' + conds[j] + '"]');
+      if (node) el.deals.insertBefore(node, el.deals.firstChild);
+    }
+
+    if (el.hint) {
+      var parts = [];
+      if (isRain()) parts.push('비·눈');
+      if (t <= 8) parts.push('추위');
+      if (t >= 23) parts.push('더위');
+      if (conds.indexOf('dry') >= 0) parts.push('건조·미세먼지');
+      if (conds.length) {
+        el.hint.innerHTML = '지금 <b>' + round1(t) + '°C</b>' + (state.pop != null ? ' · 강수확률 <b>' + state.pop + '%</b>' : '') +
+          ' — <b>' + parts.join('·') + '</b>에 맞는 1+1 묶음을 맨 위로 올렸어요.';
+      } else {
+        el.hint.innerHTML = '지금 <b>' + round1(t) + '°C</b>' +
+          (state.pop != null ? ' · 강수확률 <b>' + state.pop + '%</b>' : '') +
+          ' — 오늘은 1+1 행사보다 <b>얇은 겉옷</b>이 더 중요해요. 아래는 날씨별로 챙길 만한 1+1 상품입니다.';
+      }
+    }
+  }
+
+  /* ── 화면 그리기 ─────────────────────────────── */
+  function paintWeather() {
+    if (state.temp == null) return;
+    var sky = SKY[state.code] || ['🌡️', '날씨'];
+    el.ico.textContent = sky[0];
+    el.temp.textContent = round1(state.temp);
+    el.sky.textContent = sky[1];
+    el.sub.textContent = state.label + (state.fromGeo ? ' (현재 위치)' : '') + (state.at ? ' · ' + state.at + ' 기준' : '');
+    el.feel.textContent = state.feel == null ? '-' : round1(state.feel) + '°';
+    el.min.textContent = state.min == null ? '-' : round1(state.min) + '°';
+    el.max.textContent = state.max == null ? '-' : round1(state.max) + '°';
+    el.pop.textContent = state.pop == null ? '-' : state.pop + '%';
+
+    var b = bandOf(state.temp);
+    el.outfit.innerHTML = '지금 <b>' + round1(state.temp) + '°C</b>면 <b>' + b.label + '</b> — ' +
+      b.outer + ', ' + b.need + '까지 챙기면 좋아요.';
+
+    var notes = [];
+    if (state.min != null && state.max != null) {
+      var diff = Math.round(state.max - state.min);
+      if (diff >= 8) notes.push('<span class="warn">일교차 ' + diff + '도</span> — 아침·저녁 겉옷 챙기세요');
+      else notes.push('오늘 ' + round1(state.min) + '° / ' + round1(state.max) + '°');
+    }
+    if (state.feel != null && state.temp - state.feel >= 2) {
+      notes.push('바람 때문에 체감은 ' + Math.abs(Math.round(state.temp - state.feel)) + '도 더 낮아요');
+    }
+    if (state.pop != null && state.pop >= 50) notes.push('우산 챙기세요(강수확률 ' + state.pop + '%)');
+    if (state.pm10 != null) {
+      var lv = state.pm10 <= 30 ? '좋음' : (state.pm10 <= 80 ? '보통' : (state.pm10 <= 150 ? '나쁨' : '매우 나쁨'));
+      notes.push('미세먼지 ' + lv + ' (PM10 ' + Math.round(state.pm10) + ')');
+      if (state.pm10 > 80) notes[notes.length - 1] = '<span class="warn">' + notes[notes.length - 1] + ' — 마스크</span>';
+    }
+    el.extra.innerHTML = notes.join(' · ');
+  }
+
+  function setSlider(t) {
+    t = clamp(Math.round(t), -10, 35);
+    el.slider.value = String(t);
+    paintBand(t);
+    paintDeals(t);
+  }
+
+  /* ── 날씨 받아오기 ───────────────────────────── */
+  function withTimeout(url) {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = null;
+    var p = fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+    return new Promise(function (resolve, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error('timeout'));
+      }, 8000);
+      p.then(function (v) { clearTimeout(timer); resolve(v); },
+             function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function forecastURL(lat, lon) {
+    return 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+      '&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m' +
+      '&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code' +
+      '&timezone=Asia%2FSeoul&forecast_days=1';
+  }
+  function airURL(lat, lon) {
+    return 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + lat + '&longitude=' + lon +
+      '&current=pm10,pm2_5&timezone=Asia%2FSeoul';
+  }
+
+  var seq = 0;
+  function load(lat, lon, label, fromGeo) {
+    var my = ++seq;
+    setStateLabel(label, fromGeo);
+    el.sky.textContent = label + ' 날씨 불러오는 중…';
+    el.sub.textContent = '잠시만 기다려 주세요';
+
+    withTimeout(forecastURL(lat, lon)).then(function (d) {
+      if (my !== seq) return;
+      var c = d.current || {}, dy = d.daily || {};
+      state.temp = c.temperature_2m;
+      state.feel = c.apparent_temperature;
+      state.code = c.weather_code;
+      state.rh = c.relative_humidity_2m;
+      state.min = (dy.temperature_2m_min || [])[0];
+      state.max = (dy.temperature_2m_max || [])[0];
+      state.pop = (dy.precipitation_probability_max || [])[0];
+      state.at = (c.time || '').slice(11, 16);
+      state.pm10 = null;
+      paintWeather();
+      setSlider(state.temp);
+
+      withTimeout(airURL(lat, lon)).then(function (a) {
+        if (my !== seq) return;
+        var ac = (a && a.current) || {};
+        state.pm10 = typeof ac.pm10 === 'number' ? ac.pm10 : null;
+        state.pm25 = typeof ac.pm2_5 === 'number' ? ac.pm2_5 : null;
+        paintWeather();
+        paintDeals(Number(el.slider.value));
+      }).catch(function () { /* 대기질은 없어도 그대로 */ });
+    }).catch(function () {
+      if (my !== seq) return;
+      el.ico.textContent = '🌡️';
+      el.temp.textContent = '--';
+      el.sky.textContent = '날씨를 불러오지 못했어요';
+      el.sub.textContent = '아래 기온 슬라이더로 지금 기온을 맞춰 주세요';
+      el.feel.textContent = '-'; el.min.textContent = '-'; el.max.textContent = '-'; el.pop.textContent = '-';
+      el.outfit.innerHTML = '전파가 약하거나 광고 차단 앱이 요청을 막았을 수 있어요. 아래 <b>기온으로 직접 보기</b>를 움직이면 같은 옷차림 안내가 나옵니다.';
+      el.extra.textContent = '';
+      paintBand(Number(el.slider.value));
+      paintDeals(Number(el.slider.value));
+    });
+  }
+
+  function cityByKey(k) {
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].k === k) return CITIES[i];
+    return CITIES[0];
+  }
+  function markCity(k) {
+    var btns = el.cities.querySelectorAll('button[data-city]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i].getAttribute('data-city') === k);
+  }
+
+  /* ── 이벤트 ──────────────────────────────────── */
+  el.cities.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-city]') : null;
+    if (!b) return;
+    var c = cityByKey(b.getAttribute('data-city'));
+    markCity(c.k);
+    el.geo.classList.remove('on');
+    try { localStorage.setItem('gguldeal_wx_city', c.k); } catch (e) {}
+    load(c.lat, c.lon, c.n, false);
+  });
+
+  el.geo.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      el.sky.textContent = '이 브라우저는 위치를 지원하지 않아요';
+      el.sub.textContent = '도시 버튼을 눌러 주세요';
+      return;
+    }
+    el.geo.disabled = true;
+    el.geo.textContent = '📍 위치 확인 중…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      el.geo.disabled = false;
+      el.geo.textContent = '📍 현재 위치로 보기';
+      el.geo.classList.add('on');
+      markCity('');
+      // 가장 가까운 도시를 함께 알려 준다(25km 안이면 '인근')
+      var best = null, bestD = 1e9;
+      for (var i = 0; i < CITIES.length; i++) {
+        var d = Math.pow(CITIES[i].lat - pos.coords.latitude, 2) + Math.pow(CITIES[i].lon - pos.coords.longitude, 2);
+        if (d < bestD) { bestD = d; best = CITIES[i]; }
+      }
+      var near = Math.sqrt(bestD) * 111;
+      var label = near <= 25 ? best.n + ' 인근' : '현재 위치';
+      load(pos.coords.latitude, pos.coords.longitude, label, true);
+    }, function () {
+      el.geo.disabled = false;
+      el.geo.textContent = '📍 현재 위치로 보기';
+      el.sub.textContent = '위치 권한이 막혀 있어요 — 도시 버튼을 눌러 주세요';
+    }, { timeout: 8000, maximumAge: 300000 });
+  });
+
+  el.slider.addEventListener('input', function () {
+    paintBand(Number(el.slider.value));
+    paintDeals(Number(el.slider.value));
+  });
+
+  el.useNow.addEventListener('click', function () {
+    if (state.temp == null) {
+      el.outfit.innerHTML = '아직 기온을 못 받아 왔어요. 슬라이더를 움직여 지금 기온을 맞춰 주세요.';
+      return;
+    }
+    setSlider(state.temp);
+    el.sliderBand.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  /* ── 처음 그리기 ─────────────────────────────── */
+  var saved = null;
+  try { saved = localStorage.getItem('gguldeal_wx_city'); } catch (e) {}
+  var start = cityByKey(saved || 'seoul');
+  markCity(start.k);
+  // 날씨를 받기 전에도 계절에 맞는 기온으로 안내를 먼저 그려 둔다
+  var m = new Date().getMonth() + 1;
+  var seasonal = { 1: -2, 2: 1, 3: 7, 4: 13, 5: 18, 6: 23, 7: 27, 8: 27, 9: 22, 10: 15, 11: 9, 12: 2 }[m];
+  setSlider(seasonal == null ? 15 : seasonal);
+  load(start.lat, start.lon, start.n, false);
+
+  // 배포 전 점검용 손잡이 — 화면에는 영향이 없다
+  window.__wx = { state: state, band: bandOf, load: load, paintDeals: paintDeals, setSlider: setSlider };
+})();
+</script>
+
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+(function () {
+  var KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  var URL = 'https://gguldeal.kr/plus/weather-outfit/';
+  var TITLE = '오늘 옷차림 — 날씨별 기온 8단계 · 꿀딜';
+  var DESC = '지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 8단계별 겉옷·준비물과 날씨에 맞는 편의점 1+1까지.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      var res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '오늘 옷차림 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach(function (el) {
+    el.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var kind = el.dataset.share;
+      if (kind === 'copy') {
+        copy(URL).then(function (ok) { alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'); });
+        return;
+      }
+      if (kind === 'kakao' && shareKakao()) return;
+      if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(function () {});
+      else copy(URL).then(function (ok) { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+    });
+  });
+})();
+</script>
+<script>
+/* 기준일 — 오늘(한국 시간) 기준 며칠 지난 자료인지 자동 표기 */
+(function () {
+  function kstDayNum(d) { var k = new Date(d.getTime() + 9 * 3600 * 1000); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); }
+  function daysAgo(iso) { var p = iso.split('-').map(Number); return Math.round((kstDayNum(new Date()) - Date.UTC(p[0], p[1] - 1, p[2])) / 86400000); }
+  document.querySelectorAll('[data-ago]').forEach(function (el) {
+    var n = daysAgo(el.dataset.ago);
+    el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
+  });
+})();
+</script>
+<script src="/pwa.js?v=4" defer></script>
+</body>
+</html>
