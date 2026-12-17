@@ -3,7 +3,7 @@
 
 매일 새벽 자동 수집(sync_static_pages.py → sync_free_coupons)에서 불린다.
 공개적으로 HTTP 200으로 안정적으로 읽히는 소스만 쓴다(2026-12-18 확인):
-  · Google 뉴스 검색 RSS (hl=ko&gl=KR) — 키워드 20개
+  · Google 뉴스 검색 RSS (hl=ko&gl=KR) — 키워드 40개
   · 뽐뿌·알구몬·클리앙·올리브영·CGV·세븐일레븐 등은 403/타임아웃이라 쓰지 않는다.
 
 하는 일
