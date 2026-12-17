@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>오늘 옷차림 — 기온별 옷차림 8단계·날씨별 준비물·핫팩 1+1 (2026년 12월) | 꿀딜</title>
-<meta name="description" content="지금 있는 곳의 기온·체감온도·강수확률을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 기온 8단계별 겉옷·상의·하의·준비물과, 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 오늘 편의점 1+1·2+1 행사 상품까지 한 화면에 모았습니다.">
-<meta name="keywords" content="오늘 옷차림, 기온별 옷차림, 날씨별 옷차림, 오늘 날씨, 체감온도, 강수확률, 일교차, 핫팩 1+1, 편의점 1+1, 우산, 미세먼지 마스크, 립밤, 꿀딜, 생활 꿀팁">
+<meta name="description" content="지금 있는 곳의 기온·체감온도·강수확률을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 기온 8단계별 겉옷·상의·하의·준비물과, 실제 착장 사진(OOTD)으로 출근·캐주얼·데이트 코디를, 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 오늘 편의점 1+1·2+1 행사 상품까지 한 화면에 모았습니다.">
+<meta name="keywords" content="오늘 옷차림, 기온별 옷차림, 날씨별 옷차림, 오늘 날씨, OOTD, 오늘의 착장, 출근룩, 꾸안꾸, 체감온도, 강수확률, 일교차, 핫팩 1+1, 편의점 1+1, 우산, 미세먼지 마스크, 립밤, 꿀딜, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/weather-outfit/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="오늘 옷차림 — 기온별 옷차림 8단계·날씨별 준비물·핫팩 1+1">
-<meta property="og:description" content="지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 8단계별 겉옷·상의·하의·준비물과 날씨에 맞는 편의점 1+1 행사 상품까지 한 화면에.">
+<meta property="og:description" content="지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 실제 착장 사진(OOTD)으로 출근·캐주얼·데이트 코디와 기온 8단계별 겉옷·준비물, 날씨에 맞는 편의점 1+1까지 한 화면에.">
 <meta property="og:url" content="https://gguldeal.kr/plus/weather-outfit/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -91,12 +91,16 @@
 
   /* 8단계 목록 */
   .bands { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .bands li { display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: start; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF9; }
+  .bands li { display: grid; grid-template-columns: 58px 1fr; gap: 9px; align-items: start; padding: 8px 10px 9px 8px; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF9; cursor: pointer; }
+  .bands li:hover { border-color: #F6D8C2; }
   .bands li.now { border-color: #F6C6A8; background: #FFF3E6; box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.08); }
-  .bands .bk { display: flex; flex-direction: column; gap: 1px; }
-  .bands .bk b { font-size: 12.5px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; line-height: 1.3; letter-spacing: -0.4px; }
-  .bands .bk small { font-size: 10.5px; font-weight: 800; color: var(--sub); }
-  .bands .bd { font-size: 12.4px; font-weight: 800; color: #4A3629; line-height: 1.55; }
+  .bands .bthumb { display: block; width: 58px; aspect-ratio: 3 / 4; border-radius: 9px; overflow: hidden; background: #F3E4D8; }
+  .bands .bthumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+  .bands .bk { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .bands .bk b { font-size: 13px; font-weight: 900; color: #B8400F; font-variant-numeric: tabular-nums; line-height: 1.3; letter-spacing: -0.4px; }
+  .bands .bk small { font-size: 10.5px; font-weight: 800; color: var(--sub); background: #FFF1E6; border: 1px solid #F6E0CC; border-radius: 999px; padding: 0 6px; }
+  .bands .bd { font-size: 12.4px; font-weight: 800; color: #4A3629; line-height: 1.5; display: block; margin-top: 2px; }
+  .bands .bd .bn { display: block; margin-top: 1px; }
   .bands .nd { display: block; margin-top: 2px; font-size: 11.6px; font-weight: 700; color: #7A4520; }
   .bands .nd em { font-style: normal; font-weight: 900; color: var(--sub); font-size: 11px; margin-right: 3px; }
 
@@ -141,10 +145,30 @@
   .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
   .ago { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; border: 1px solid #CDEBD6; background: #EFF9F1; color: #17672F; vertical-align: 1px; }
 
+  /* ── 오늘의 OOTD (실제 착장 사진) ─────────────── */
+  .ootd-tabs { display: flex; gap: 5px; margin: 0 0 9px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ootd-tabs::-webkit-scrollbar { display: none; }
+  .ootd-tabs button { flex: 0 0 auto; padding: 7px 9px; border-radius: 999px; border: 1.5px solid var(--line); background: #FFFDF9; font-family: inherit; font-size: 11.6px; font-weight: 900; color: #6B4426; cursor: pointer; letter-spacing: -0.5px; white-space: nowrap; line-height: 1.25; }
+  .ootd-tabs button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .ootd-tabs button:active { transform: scale(0.98); }
+  .ootd-photo { position: relative; border-radius: 15px; overflow: hidden; background: #F3E4D8; aspect-ratio: 3 / 4; }
+  .ootd-photo .ootd-bg { position: absolute; top: -14px; left: -14px; width: calc(100% + 28px); height: calc(100% + 28px); object-fit: cover; filter: blur(16px) saturate(0.85) brightness(0.96); opacity: 0.6; }
+  .ootd-photo #wxOotdImg { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; transition: opacity 0.18s ease; }
+  .ootd-photo img[data-fade] { opacity: 0.35; }
+  .ootd-badge { position: absolute; left: 9px; top: 9px; padding: 4px 9px; border-radius: 999px; background: rgba(24, 14, 8, 0.6); color: #FFF6EC; font-size: 11px; font-weight: 900; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+  .ootd-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 !important; padding: 30px 11px 10px; background: linear-gradient(to top, rgba(24, 14, 8, 0.74), rgba(24, 14, 8, 0)); color: #FFF6EC; font-size: 11.8px; font-weight: 800; line-height: 1.45; letter-spacing: -0.3px; }
+  .ootd-cap b { color: #FFDFC0; font-weight: 900; }
+  .ootd-dl { display: grid; grid-template-columns: 46px 1fr; gap: 4px 8px; margin: 11px 0 0; font-size: 12.4px; }
+  .ootd-dl dt { font-weight: 900; color: var(--sub); font-size: 11.4px; padding-top: 1px; }
+  .ootd-dl dd { margin: 0; font-weight: 800; color: #4A3629; line-height: 1.5; }
+  .ootd-tip { margin: 9px 0 0 !important; padding: 9px 11px; border-radius: 12px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 12px; font-weight: 800; color: #7A4520; line-height: 1.6; }
+  .ootd-credit { margin: 7px 0 0 !important; font-size: 10.6px; font-weight: 700; color: var(--sub); line-height: 1.5; }
+
   @media (max-width: 360px) {
     .cities { grid-template-columns: repeat(3, 1fr); }
     .wx-temp { font-size: 27px; }
     .wx-grid b { font-size: 11.8px; }
+    .ootd-tabs { flex-wrap: wrap; overflow: visible; }
   }
 
   @media (prefers-color-scheme: dark) {
@@ -182,6 +206,13 @@
     .bch.gs { background: #13293D; border-color: #24425F; color: #8FC2FF; }
     .bch.se { background: #10302A; border-color: #21493D; color: #78DEC0; }
     .bch.e24 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .bands .bk small { background: #3F2A1D; border-color: #5A3D2B; color: #E2BFA8; }
+    .bands .bthumb { background: #3A2A20; }
+    .ootd-tabs button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .ootd-tabs button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
+    .ootd-photo { background: #3A2A20; }
+    .ootd-dl dd { color: #EBD2C2; }
+    .ootd-tip { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
   }
 </style>
 <script type="application/ld+json" id="wxPageLd">
@@ -195,6 +226,7 @@
 {"@type":"Question","name":"날씨를 불러오지 못하면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"전파가 약하거나 광고 차단 앱이 요청을 막으면 날씨가 비어 있을 수 있습니다. 그때는 아래 '기온으로 직접 보기' 슬라이더를 움직여 지금 기온을 맞추면 같은 옷차림 안내가 바로 나옵니다. 8단계 표와 편의점 1+1 목록은 날씨와 상관없이 그대로 볼 수 있습니다."}},
 {"@type":"Question","name":"핫팩·우산 1+1은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"화면의 1+1 목록은 편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 행사 상품 중 날씨와 관련된 것만 골라 정리한 것입니다. 매일 새벽 새 목록으로 바뀌고, 매장 재고와는 다를 수 있습니다. 우산은 행사 목록에 거의 올라오지 않아 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다."}},
 {"@type":"Question","name":"일교차가 큰 날은 어떻게 입나요?","acceptedAnswer":{"@type":"Answer","text":"하루 최저 기온에 맞춰 겉옷을 고르고, 안에는 얇은 니트나 셔츠를 입어 벗고 입기 쉽게 겹쳐 입는 것이 좋습니다. 오늘 최고와 최저의 차이가 8도 이상이면 아침·저녁용 겉옷을 꼭 챙기세요."}}
+{"@type":"Question","name":"옷차림 사진은 실제 상품인가요?","acceptedAnswer":{"@type":"Answer","text":"화면의 옷차림 사진은 스타일을 보여 주는 무료 사진(Pexels 라이선스)이며 특정 브랜드나 판매 상품이 아닙니다. 지금 기온 구간에 어울리는 차림을 눈으로 보여 드리려고 붙였고, 상황 탭을 누르면 같은 기온에서 출근·캐주얼·데이트 조합으로 바뀝니다. 사고 싶은 옷은 가지고 계신 옷이나 쇼핑몰에서 비슷한 것으로 맞추시면 됩니다."}}
 ]}
 </script>
 </head>
@@ -211,7 +243,7 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#오늘날씨옷차림</a></p>
   <h1 class="ptitle">오늘 날씨별<br>옷차림</h1>
-  <p class="plead">지금 있는 곳의 <b>기온·체감온도·강수확률</b>을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 <b>기온 8단계</b>로 겉옷·상의·하의·준비물을 정리했고, 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 <b>오늘 편의점 1+1·2+1</b> 행사 상품도 같이 모았어요.</p>
+  <p class="plead">지금 있는 곳의 <b>기온·체감온도·강수확률</b>을 바로 불러와 오늘 뭘 입을지 알려 드립니다. 4°C 이하부터 28°C 이상까지 <b>기온 8단계</b>로 겉옷·상의·하의·준비물을 정리했고, <b>실제 착장 사진</b>으로 출근·캐주얼·데이트 코디까지 눈으로 고를 수 있어요. 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 <b>오늘 편의점 1+1·2+1</b> 행사 상품도 같이 모았습니다.</p>
   <p class="pmeta" id="wxMeta"><!--WX_META-->2026-12-17 기준 · 편의점 1+1·2+1 행사 <b>6,514개</b> 중 날씨 관련 <b>19개</b> · <span class="ago" data-ago="2026-12-17"></span> · 매일 새벽 갱신<!--/WX_META--></p>
 
   <!-- ── 지금 내 동네 날씨 ───────────────────────── -->
@@ -255,19 +287,45 @@
     </div>
   </section>
 
+  <!-- ── 오늘의 OOTD — 실제 착장 사진 ───────────── -->
+  <section class="card" id="wxOotd">
+    <h2><span class="num">👗</span>오늘의 OOTD · 실제 착장</h2>
+    <p class="p-sub">지금 기온에 맞는 옷을 실제로 입은 모습으로 보여 드립니다. 상황을 누르면 겉옷부터 상의·하의·신발·가방까지 조합이 바뀝니다.</p>
+    <div class="ootd-tabs" id="wxOotdTabs" role="tablist" aria-label="상황 고르기">
+      <button type="button" role="tab" data-look="office" class="on" aria-selected="true">💼 출근·오피스</button>
+      <button type="button" role="tab" data-look="casual" aria-selected="false">👟 편한 캐주얼</button>
+      <button type="button" role="tab" data-look="date" aria-selected="false">✨ 꾸안꾸·데이트</button>
+    </div>
+    <div class="ootd-photo" id="wxOotdPhoto">
+      <img class="ootd-bg" id="wxOotdBg" src="/plus/weather-outfit/img/ootd/4-office.jpg" alt="" aria-hidden="true" width="40" height="40" decoding="async">
+      <img id="wxOotdImg" src="/plus/weather-outfit/img/ootd/4-office.jpg" alt="한파 출근룩 — 무스탕 코트에 기모 청바지, 부츠" width="640" height="800" decoding="async">
+      <span class="ootd-badge" id="wxOotdBadge">4°C 이하 · 출근·오피스룩</span>
+      <p class="ootd-cap" id="wxOotdCap"><b>무스탕·퍼 코트 + 기모 타이츠</b> — 한파에도 꾸민 출근룩</p>
+    </div>
+    <dl class="ootd-dl" id="wxOotdDl">
+      <dt>아우터</dt><dd>무스탕·퍼 코트</dd>
+      <dt>상의</dt><dd>히트텍 + 니트</dd>
+      <dt>하의</dt><dd>기모 레깅스·타이츠</dd>
+      <dt>신발</dt><dd>방한 부츠</dd>
+      <dt>포인트</dt><dd>장갑·목도리</dd>
+    </dl>
+    <p class="ootd-tip" id="wxOotdTip">💡 출근길 10분이 제일 추워요. 장갑과 목도리는 가방에 넣지 말고 겉에 걸치세요.</p>
+    <p class="ootd-credit">사진은 옷차림 참고용 무료 사진(Pexels 라이선스)이며 특정 브랜드·상품이 아닙니다. 날씨를 불러오면 지금 기온·상황에 맞춰 사진과 조합이 바뀹니다.</p>
+  </section>
+
   <!-- ── 기온별 옷차림 8단계 ─────────────────────── -->
   <section class="card">
     <h2><span class="num">🧥</span>기온별 옷차림 8단계</h2>
     <p class="p-sub">기온만 보고 고를 수 있게 여덟 구간으로 나눴습니다. 준비물까지 같이 챙기세요.</p>
     <ul class="bands" id="wxTable">
-          <li data-band="28"><span class="bk"><b>28°C 이상</b><small>한여름</small></span><span class="bd">민소매·반팔·린넨·반바지·샌들<span class="nd"><em>준비물</em> 선크림·모자·휴대선풍기·생수</span></span></li>
-          <li data-band="23"><span class="bk"><b>23~27°C</b><small>초여름</small></span><span class="bd">반팔·얇은 셔츠·반바지·면바지<span class="nd"><em>준비물</em> 선크림·모자·얇은 겉옷</span></span></li>
-          <li data-band="20"><span class="bk"><b>20~22°C</b><small>선선</small></span><span class="bd">긴팔티·셔츠·면바지·얇은 가디건<span class="nd"><em>준비물</em> 얇은 겉옷·손수건</span></span></li>
-          <li data-band="17"><span class="bk"><b>17~19°C</b><small>초가을</small></span><span class="bd">맨투맨·얇은 니트·청바지·가디건<span class="nd"><em>준비물</em> 얇은 겉옷·긴 양말</span></span></li>
-          <li data-band="12"><span class="bk"><b>12~16°C</b><small>가을</small></span><span class="bd">재킷·맨투맨·니트·긴바지<span class="nd"><em>준비물</em> 재킷·얇은 스카프</span></span></li>
-          <li data-band="9"><span class="bk"><b>9~11°C</b><small>쌀쌀</small></span><span class="bd">트렌치코트·야상·울자켓·니트<span class="nd"><em>준비물</em> 목도리(얇게)·바람막이</span></span></li>
-          <li data-band="5"><span class="bk"><b>5~8°C</b><small>초겨울</small></span><span class="bd">코트·울자켓·경량패딩·히트텍+니트<span class="nd"><em>준비물</em> 목도리·장갑·핫팩</span></span></li>
-          <li data-band="4"><span class="bk"><b>4°C 이하</b><small>한겨울</small></span><span class="bd">패딩·다운·무스탕·히트텍+기모맨투맨<span class="nd"><em>준비물</em> 목도리·장갑·귀마개·핫팩</span></span></li>
+          <li data-band="28" data-t="30"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t28.jpg" alt="28°C 이상 옷차림 예시 — 민소매에 데님 반바지" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>28°C 이상</b><small>한여름</small></span><span class="bn">민소매·반팔·린넨·반바지·샌들</span><span class="nd"><em>준비물</em> 선크림·모자·휴대선풍기·생수</span></span></li>
+          <li data-band="23" data-t="25"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t23.jpg" alt="23~27°C 옷차림 예시 — 셔츠에 청바지" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>23~27°C</b><small>초여름</small></span><span class="bn">반팔·얇은 셔츠·반바지·면바지</span><span class="nd"><em>준비물</em> 선크림·모자·얇은 겉옷</span></span></li>
+          <li data-band="20" data-t="21"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t20.jpg" alt="20~22°C 옷차림 예시 — 크림 자켓에 데님" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>20~22°C</b><small>선선</small></span><span class="bn">긴팔티·셔츠·면바지·얇은 가디건</span><span class="nd"><em>준비물</em> 얇은 겉옷·손수건</span></span></li>
+          <li data-band="17" data-t="18"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t17.jpg" alt="17~19°C 옷차림 예시 — 그레이 맨투맨에 청바지" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>17~19°C</b><small>초가을</small></span><span class="bn">맨투맨·얇은 니트·청바지·가디건</span><span class="nd"><em>준비물</em> 얇은 겉옷·긴 양말</span></span></li>
+          <li data-band="12" data-t="14"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t12.jpg" alt="12~16°C 옷차림 예시 — 그린 롱코트에 청바지" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>12~16°C</b><small>가을</small></span><span class="bn">재킷·맨투맨·니트·긴바지</span><span class="nd"><em>준비물</em> 재킷·얇은 스카프</span></span></li>
+          <li data-band="9" data-t="10"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t9.jpg" alt="9~11°C 옷차림 예시 — 네이비 코트에 청바지" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>9~11°C</b><small>쌀쌀</small></span><span class="bn">트렌치코트·야상·울자켓·니트</span><span class="nd"><em>준비물</em> 목도리(얇게)·바람막이</span></span></li>
+          <li data-band="5" data-t="6"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t5.jpg" alt="5~8°C 옷차림 예시 — 롱코트에 맨투맨" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>5~8°C</b><small>초겨울</small></span><span class="bn">코트·울자켓·경량패딩·히트텍+니트</span><span class="nd"><em>준비물</em> 목도리·장갑·핫팩</span></span></li>
+          <li data-band="4" data-t="0"><span class="bthumb"><img src="/plus/weather-outfit/img/ootd/t4.jpg" alt="4°C 이하 옷차림 예시 — 블랙 숏패딩에 화이트 팬츠" width="58" height="78" loading="lazy" decoding="async"></span><span class="bd"><span class="bk"><b>4°C 이하</b><small>한겨울</small></span><span class="bn">패딩·다운·무스탕·히트텍+기모맨투맨</span><span class="nd"><em>준비물</em> 목도리·장갑·귀마개·핫팩</span></span></li>
     </ul>
     <p class="note">같은 날에도 아침·저녁은 5~10도씩 벌어집니다. <b>하루 최저 기온</b>에 맞춰 겉옷을 하나 더 챙기고, 벗고 입기 쉬운 겹겹이 차림이 좋아요.</p>
   </section>
@@ -327,6 +385,10 @@
     <details class="faq">
       <summary>일교차가 큰 날은 어떻게 입나요?</summary>
       <div class="ans">하루 <b>최저 기온</b>에 맞춰 겉옷을 고르고, 안에는 얇은 니트나 셔츠를 입어 <b>벗고 입기 쉬운 겹겹이 차림</b>이 좋습니다. 오늘 최고와 최저의 차이가 8도 이상이면 아침·저녁용 겉옷을 꼭 챙기세요.</div>
+    </details>
+    <details class="faq">
+      <summary>옷차림 사진은 실제 상품인가요?</summary>
+      <div class="ans">사진은 스타일을 보여 주는 <b>무료 사진(Pexels 라이선스)</b>이며 특정 브랜드나 판매 상품이 아닙니다. 지금 기온 구간에 어울리는 차림을 눈으로 보여 드리려고 붙였고, 상황 탭을 누르면 같은 기온에서 <b>출근·캐주얼·데이트</b> 조합이 바뀩니다. 사고 싶은 옷은 가지고 계신 옷이나 쇼핑몰에서 비슷한 것으로 맞추시면 됩니다.</div>
     </details>
   </section>
 
@@ -418,6 +480,124 @@
       tip: '노출을 줄이고 패딩·장갑·핫팩으로 무장하세요.' }
   ];
 
+  /* ── 오늘의 OOTD — 기온 × 상황 착장 데이터 ───── */
+  var OOTD_PATH = '/plus/weather-outfit/img/ootd/';
+  var LOOK_LABEL = { office: '출근·오피스룩', casual: '편한 캐주얼', date: '꾸안꾸·데이트' };
+  var LOOKS = {
+    '28': {
+      office: { alt: '한여름 오피스룩 — 흰 셔츠에 검정 반바지', cap: '흰 셔츠 + 검정 반바지',
+        outer: '없음 (실내 냉방용 얇은 가디건 하나)', top: '화이트·스트라이프 셔츠', bottom: '검정 면 반바지',
+        shoes: '로퍼·샌들', acc: '크로스백·선글라스',
+        tip: '밖은 햇빛, 사무실은 냉방이 세요. 얇은 가디건 하나를 가방에 넣어 두면 하루가 편해요.' },
+      casual: { alt: '한여름 캐주얼 — 민소매 티에 데님 반바지, 스니커즈', cap: '민소매 티 + 데님 반바지',
+        outer: '없음', top: '민소매·반팔 티', bottom: '데님 반바지',
+        shoes: '스니커즈', acc: '볼캡·캔버스백·선크림',
+        tip: '한낮 자외선이 제일 세요. 모자와 선크림, 물 한 병은 꼭 챙기세요.' },
+      date: { alt: '한여름 데이트룩 — 화이트 린넨 원피스에 앵클부츠', cap: '화이트 린넨 원피스 + 앵클부츠',
+        outer: '없음 (저녁엔 얇은 셔츠)', top: '린넨 슬리브리스', bottom: '화이트 린넨 스커트',
+        shoes: '앵클부츠·스니커즈', acc: '헤어 스카프·크로스백',
+        tip: '밝은 색은 열을 덜 받아요. 저녁 바람이 불면 얇은 셔츠를 걸치세요.' }
+    },
+    '23': {
+      office: { alt: '초여름 오피스룩 — 흰 티에 네이비 펜슬 스커트', cap: '화이트 티 + 네이비 펜슬 스커트',
+        outer: '얇은 셔츠(겸 아우터)', top: '화이트 티·셔츠', bottom: '네이비 펜슬 스커트',
+        shoes: '플랫·로퍼', acc: '크로스백·손목시계',
+        tip: '소매를 한 번 걷으면 편하게, 실내에서 내리면 그대로 오피스룩이에요.' },
+      casual: { alt: '초여름 캐주얼 — 하늘색 셔츠에 베이지 면바지', cap: '하늘색 셔츠 + 베이지 면바지',
+        outer: '얇은 셔츠', top: '하늘색 옥스퍼드 셔츠', bottom: '베이지 면바지',
+        shoes: '스니커즈', acc: '볼캡·숄더백',
+        tip: '아침저녁은 선선해요. 가벼운 셔츠를 걸치면 낮에도 덥지 않아요.' },
+      date: { alt: '초여름 데이트룩 — 네이비 슬리브리스에 화이트 데님', cap: '슬리브리스 니트 + 화이트 데님',
+        outer: '없음 (얇은 가디건)', top: '네이비 슬리브리스 니트', bottom: '화이트 데님 팬츠',
+        shoes: '샌들·뮬', acc: '스트로햇·미니백',
+        tip: '위는 붙게, 아래는 통 넓게. 이 조합이 다리를 길어 보이게 해요.' }
+    },
+    '20': {
+      office: { alt: '선선한 날 오피스 캐주얼 — 크림 자켓에 데님', cap: '크림 싱글 자켓 + 데님',
+        outer: '크림 싱글 자켓', top: '검정 이너·셔츠', bottom: '데님 팬츠',
+        shoes: '로퍼·앵클부츠', acc: '숄더백·안경',
+        tip: '자켓만 걸치면 회사룩이 돼요. 금요일엔 데님으로 풀어 보세요.' },
+      casual: { alt: '선선한 날 캐주얼 — 오트밀 니트에 청바지', cap: '오트밀 니트 + 청바지',
+        outer: '얇은 니트(겸 아우터)', top: '오트밀 라운드 니트', bottom: '청바지',
+        shoes: '스니커즈', acc: '숄더백',
+        tip: '니트는 어깨가 편한 걸로. 목이 시리면 얇은 목도리 하나 더.' },
+      date: { alt: '선선한 날 데이트룩 — 라이트 블루 셔츠에 블랙 스커트', cap: '라이트 블루 셔츠 + 블랙 스커트',
+        outer: '없음 (카디건 걸치기)', top: '라이트 블루 셔츠', bottom: '블랙 미니 스커트',
+        shoes: '화이트 스니커즈', acc: '에코백·선글라스',
+        tip: '셔츠는 살짝 넣어 입으면 허리가 잡혀요. 스커트에 스니커즈로 가볍게.' }
+    },
+    '17': {
+      office: { alt: '초가을 오피스룩 — 블랙 자켓에 와이드 팬츠', cap: '블랙 자켓 + 와이드 팬츠',
+        outer: '블랙 자켓', top: '블랙 이너·셔츠', bottom: '블랙 와이드 팬츠',
+        shoes: '로퍼·힐', acc: '보틀백',
+        tip: '아침저녁은 쌀쌀해요. 자켓을 챙기면 낮에는 벗어 들면 됩니다.' },
+      casual: { alt: '초가을 캐주얼 — 그레이 맨투맨에 청바지, 스니커즈', cap: '그레이 맨투맨 + 청바지',
+        outer: '맨투맨', top: '그레이 맨투맨', bottom: '청바지',
+        shoes: '스니커즈', acc: '볼캡·에코백',
+        tip: '맨투맨은 어깨가 편한 핏으로. 소매를 걷으면 더 가벼워 보여요.' },
+      date: { alt: '초가을 데이트룩 — 레드 니트에 청바지', cap: '레드 니트 + 청바지',
+        outer: '가디건·니트', top: '레드 니트', bottom: '청바지',
+        shoes: '스니커즈', acc: '크로스백·선글라스',
+        tip: '한 가지 색만 강하게. 나머지는 무채색으로 두면 세련돼 보여요.' }
+    },
+    '12': {
+      office: { alt: '가을 오피스룩 — 블랙 셋업 수트', cap: '블랙 셋업 + 수트 팬츠',
+        outer: '블랙 수트 자켓', top: '터틀넥·셔츠', bottom: '수트 팬츠',
+        shoes: '로퍼·힐', acc: '토트백',
+        tip: '수트 안에 얇은 터틀넥을 넣으면 12도에도 따뜻해요.' },
+      casual: { alt: '가을 캐주얼 — 그린 롱코트에 화이트 데님', cap: '그린 롱코트 + 화이트 데님',
+        outer: '그린 롱코트', top: '얇은 니트·터틀넥', bottom: '화이트 데님',
+        shoes: '화이트 앵클부츠·스니커즈', acc: '크로스백',
+        tip: '코트 색을 하나만 살리면 나머지는 아무거나 입어도 돼요.' },
+      date: { alt: '가을 데이트룩 — 베이지 트렌치에 니하이 부츠', cap: '트렌치 + 미니 스커트 + 니하이 부츠',
+        outer: '베이지 트렌치코트', top: '얇은 니트·셔츠', bottom: '미니 스커트·기모 타이츠',
+        shoes: '니하이 부츠', acc: '숄더백',
+        tip: '트렌치는 허리끈을 묶어야 핏이 살아요.' }
+    },
+    '9': {
+      office: { alt: '쌀쌀한 날 출근룩 — 베이지 코트에 청바지', cap: '베이지 코트 + 청바지 (출근길)',
+        outer: '베이지 트렌치·울코트', top: '니트', bottom: '청바지',
+        shoes: '부츠·스니커즈', acc: '숄더백·안경',
+        tip: '출근길은 코트+스니커즈가 제일 편해요. 양말은 발목까지 올려 주세요.' },
+      casual: { alt: '쌀쌀한 날 캐주얼 — 네이비 코트에 청바지', cap: '네이비 코트 + 청바지',
+        outer: '네이비 롱코트', top: '니트·셔츠', bottom: '청바지',
+        shoes: '스니커즈', acc: '크로스백·머플러',
+        tip: '바람이 불면 체감이 뚝 떨어져요. 목을 감싸는 머플러 하나.' },
+      date: { alt: '쌀쌀한 날 데이트룩 — 롱 트렌치에 슬랙스', cap: '롱 트렌치 + 니트 + 슬랙스',
+        outer: '롱 트렌치코트', top: '니트', bottom: '슬랙스',
+        shoes: '부츠·로퍼', acc: '숄더백·목도리',
+        tip: '9도까지 내려가면 얇은 목도리를 더하세요. 목만 따뜻해도 다릅니다.' }
+    },
+    '5': {
+      office: { alt: '초겨울 출근룩 — 베이지 코트에 터틀넥', cap: '울 코트 + 터틀넥',
+        outer: '베이지 울코트·트렌치', top: '터틀넥 니트나 히트텍', bottom: '슬랙스·데님',
+        shoes: '로퍼·부츠', acc: '토트백·장갑',
+        tip: '코트 안에 히트텍을 한 겹. 실내에서 벗어도 단정해요.' },
+      casual: { alt: '초겨울 캐주얼 — 롱코트에 블랙 니트', cap: '롱코트 + 블랙 니트 + 스커트',
+        outer: '롱코트·경량패딩', top: '블랙 니트', bottom: '스커트·기모 타이츠',
+        shoes: '부츠·스니커즈', acc: '크로스백·핫팩',
+        tip: '롱코트는 기장이 무릎 아래로 오면 바람을 잘 막아 줘요.' },
+      date: { alt: '초겨울 데이트룩 — 캐멀 코트에 화이트 데님', cap: '캐멀 코트 + 화이트 데님 + 부츠',
+        outer: '캐멀 롱코트', top: '니트', bottom: '화이트 데님',
+        shoes: '앵클부츠', acc: '숄더백·목도리',
+        tip: '코트와 부츠 색을 맞추면 훨씬 비싸 보여요.' }
+    },
+    '4': {
+      office: { alt: '한파 출근룩 — 무스탕 코트에 기모 타이츠', cap: '무스탕·퍼 코트 + 기모 타이츠',
+        outer: '무스탕·퍼 코트', top: '히트텍 + 니트', bottom: '기모 레깅스·타이츠',
+        shoes: '방한 부츠', acc: '장갑·목도리',
+        tip: '출근길 10분이 제일 추워요. 장갑과 목도리는 가방에 넣지 말고 겉에 걸치세요.' },
+      casual: { alt: '한파 캐주얼 — 블랙 숏패딩에 화이트 기모 팬츠', cap: '숏패딩 + 화이트 기모 팬츠 + 부츠',
+        outer: '숏패딩(블랙·덕다운)', top: '니트·기모 맨투맨', bottom: '화이트 기모 팬츠',
+        shoes: '방한 앵클부츠', acc: '머플러·장갑·핫팩',
+        tip: '숏패딩은 허리까지 와야 따뜻해요. 목은 꼭 막으세요.' },
+      date: { alt: '한파 데이트룩 — 레오파드 퍼 코트에 니트비니', cap: '퍼 코트 + 터틀넥 + 니트비니',
+        outer: '퍼·레오파드 코트', top: '화이트 터틀넥', bottom: '기모진·그레이 팬츠',
+        shoes: '부츠·스니커즈', acc: '니트비니·장갑',
+        tip: '실내에 들어가면 더워요. 안은 얇게, 겉옷만 두껍게 입으세요.' }
+    }
+  };
+
   /* ── 하늘 상태(WMO 코드) ──────────────────────── */
   var SKY = {
     0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
@@ -439,7 +619,9 @@
     feel: $('wxFeel'), min: $('wxMin'), max: $('wxMax'), pop: $('wxPop'),
     outfit: $('wxOutfit'), extra: $('wxExtra'),
     slider: $('wxSlider'), sliderVal: $('wxSliderVal'), sliderBand: $('wxSliderBand'), useNow: $('wxUseNow'),
-    table: $('wxTable'), deals: $('wxDeals'), hint: $('wxDealsHint'), meta: $('wxMeta')
+    table: $('wxTable'), deals: $('wxDeals'), hint: $('wxDealsHint'), meta: $('wxMeta'),
+    ootdTabs: $('wxOotdTabs'), ootdImg: $('wxOotdImg'), ootdBg: $('wxOotdBg'), ootdPhoto: $('wxOotdPhoto'), ootdBadge: $('wxOotdBadge'),
+    ootdCap: $('wxOotdCap'), ootdDl: $('wxOotdDl'), ootdTip: $('wxOotdTip')
   };
 
   var state = { city: 'seoul', label: '서울', temp: null, feel: null, min: null, max: null,
@@ -562,6 +744,60 @@
     el.slider.value = String(t);
     paintBand(t);
     paintDeals(t);
+    paintOotd(t);
+  }
+
+  /* ── 오늘의 OOTD 그리기 ─────────────────────── */
+  var look = 'office';
+  var ootdKey = '';
+  var preloading = false;
+
+  function paintOotd(t) {
+    if (!el.ootdImg) return;
+    var b = bandOf(t);
+    var set = LOOKS[b.k];
+    if (!set) return;
+    var sit = set[look] ? look : 'casual';
+    var L = set[sit];
+    var key = b.k + '|' + sit;
+    if (key === ootdKey) return;
+    ootdKey = key;
+
+    el.ootdImg.src = OOTD_PATH + b.k + '-' + sit + '.jpg';
+    el.ootdImg.alt = L.alt;
+    if (el.ootdBg) el.ootdBg.src = el.ootdImg.src;
+    el.ootdImg.onload = function () {
+      // 사진 비율에 맞춰 액자를 맞춘다(위아래 여백 없이 착장 전체가 보이게)
+      var r = el.ootdImg.naturalWidth / el.ootdImg.naturalHeight;
+      if (el.ootdPhoto && r > 0) {
+        r = Math.max(0.55, Math.min(0.86, r));
+        el.ootdPhoto.style.aspectRatio = String(Math.round(r * 1000) / 1000);
+      }
+    };
+    if (el.ootdBadge) el.ootdBadge.textContent = round1(t) + '°C · ' + b.label + ' · ' + LOOK_LABEL[sit];
+    if (el.ootdCap) el.ootdCap.innerHTML = '<b>' + L.cap + '</b>';
+    if (el.ootdDl) {
+      el.ootdDl.innerHTML =
+        '<dt>아우터</dt><dd>' + L.outer + '</dd>' +
+        '<dt>상의</dt><dd>' + L.top + '</dd>' +
+        '<dt>하의</dt><dd>' + L.bottom + '</dd>' +
+        '<dt>신발</dt><dd>' + L.shoes + '</dd>' +
+        '<dt>포인트</dt><dd>' + L.acc + '</dd>';
+    }
+    if (el.ootdTip) el.ootdTip.innerHTML = '💡 ' + L.tip;
+
+    // 같은 기온의 다른 상황 사진은 화면이 안정된 뒤에 미리 받아 둔다(탭 전환이 바로 되도록)
+    if (!preloading) {
+      preloading = true;
+      var warm = function () {
+        ['office', 'casual', 'date'].forEach(function (k) {
+          if (k !== sit && set[k]) { var im = new Image(); im.src = OOTD_PATH + b.k + '-' + k + '.jpg'; }
+        });
+        preloading = false;
+      };
+      if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 });
+      else setTimeout(warm, 3000);
+    }
   }
 
   /* ── 날씨 받아오기 ───────────────────────────── */
@@ -689,7 +925,37 @@
   el.slider.addEventListener('input', function () {
     paintBand(Number(el.slider.value));
     paintDeals(Number(el.slider.value));
+    paintOotd(Number(el.slider.value));
   });
+
+  /* ── OOTD 상황 탭 ───────────────────────────────── */
+  if (el.ootdTabs) {
+    el.ootdTabs.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-look]') : null;
+      if (!b) return;
+      look = b.getAttribute('data-look') || 'office';
+      var btns = el.ootdTabs.querySelectorAll('button[data-look]');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i] === b;
+        btns[i].classList.toggle('on', on);
+        btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      ootdKey = '';
+      paintOotd(Number(el.slider.value));
+    });
+  }
+
+  /* ── 8단계 목록을 누르면 그 기온의 OOTD로 이동 ── */
+  if (el.table) {
+    el.table.addEventListener('click', function (ev) {
+      var li = ev.target.closest ? ev.target.closest('li[data-band]') : null;
+      if (!li) return;
+      var t = Number(li.getAttribute('data-t'));
+      if (!isNaN(t)) setSlider(t);
+      var card = document.getElementById('wxOotd');
+      if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  }
 
   el.useNow.addEventListener('click', function () {
     if (state.temp == null) {
@@ -712,7 +978,8 @@
   load(start.lat, start.lon, start.n, false);
 
   // 배포 전 점검용 손잡이 — 화면에는 영향이 없다
-  window.__wx = { state: state, band: bandOf, load: load, paintDeals: paintDeals, setSlider: setSlider };
+  window.__wx = { state: state, band: bandOf, load: load, paintDeals: paintDeals, setSlider: setSlider, paintOotd: paintOotd, looks: LOOKS };
+  if (el.ootdImg) el.ootdImg.addEventListener('error', function () { el.ootdImg.style.visibility = 'hidden'; });
 })();
 </script>
 
