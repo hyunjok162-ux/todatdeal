@@ -7,11 +7,12 @@
   1. index.html        — 심어 둔 첫 화면 목록(DATA)을 deals.json 으로 교체하고,
                          목록 위 개수 표시를 '총 6,652개 · 편의점 6,591 + 쿠폰·프랜차이즈 61' 처럼
                          구성까지 보이게 고친다(편의점 목록과 큐레이션 목록이 섞여 있어서).
-  2. top/index.html    — 가성비 TOP 20(1+1 절약액 큰 순)과 '기준' 날짜를 deals.json 기준으로 다시 그린다.
+  2. new/index.html    — 가성비 TOP 20(1+1 절약액 큰 순, <!--TOP20--> 자리)과 '기준' 날짜를 deals.json 기준으로 다시 그린다.
+                         (2026-12-18: /top/ 은 /new/#top20 으로 넘기는 안내 페이지만 남기고 목록은 이 페이지 두 번째 섹션으로 합쳤다)
   3. compare/index.html— 브랜드 교차 비교 표(같은 상품이 2사 이상에서 행사 중)를 다시 그린다.
   4. compare/<상품>/   — 교차 비교 상세 페이지를 현재 상품군에 맞춰 만들고, 없어진 상품 페이지는 치운다.
   5. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1·2+1 전체 카드 목록을 다시 그린다.
-  6. new/index.html    — 이번 달 행사 캘린더: 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
+  6. new/index.html    — 이번 달 행사 캘린더(첫 섹션): 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
   7. night/index.html  — 5천 원 이하 야식 조합 15가지.
   8. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·절약 큰 순 60개 표·기준 날짜).
   9. sitemap.xml       — compare 상세 URL 과 위 일일 페이지들의 lastmod 를 deals.json 날짜로 맞춘다.
@@ -159,7 +160,9 @@ def build_top_items(deals: dict) -> list[dict]:
 
 
 def sync_top(deals: dict, dry: bool) -> list[str]:
-    path = ROOT / "top" / "index.html"
+    # 2026-12-18: 가성비 TOP 20 과 이번 달 행사 캘린더를 /new/ 한 페이지 두 섹션으로 합쳤다.
+    #   top/index.html 은 /new/#top20 으로 넘기는 안내 페이지만 남기고, 목록은 여기(new)에 쓴다.
+    path = ROOT / "new" / "index.html"
     before = path.read_text(encoding="utf-8")
     s = before
     logs = []
@@ -176,23 +179,18 @@ def sync_top(deals: dict, dry: bool) -> list[str]:
             f'<span class="sv">· {won(save)} 절약</span></div></div></article>')
     new_list = '<div class="toplist">' + "".join(parts) + '</div>'
 
-    i = s.find('<div class="toplist">')
-    if i == -1:
-        sys.exit("top/index.html 에서 toplist 를 찾지 못했습니다.")
-    k = s.find('<div class="links">', i)  # tolist 바로 다음 링크 묶음
-    if k == -1:
-        sys.exit("top/index.html 에서 toplist 끝을 찾지 못했습니다.")
-    j = s.rfind("</div>", i, k) + len("</div>")
-    if s[i:j] != new_list:
-        s = s[:i] + new_list + s[j:]
-        logs.append("top/index.html: TOP 20 목록을 deals.json 기준으로 다시 그림")
+    marker = re.compile(r"(<!--TOP20-->).*?(<!--/TOP20-->)", re.S)
+    if not marker.search(s):
+        sys.exit("new/index.html 에서 <!--TOP20--> 마커를 찾지 못했습니다.")
+    s = marker.sub(lambda m: m.group(1) + new_list + m.group(2), s, count=1)
+    if marker.search(before).group(0) != marker.search(s).group(0):
+        logs.append("new/index.html: 가성비 TOP 20 목록을 deals.json 기준으로 다시 그림")
 
-    s2 = re.sub(r'<div class="meta">[^<]*</div>', f'<div class="meta">{deals["kor_ym"]} · {deals["date"]} 기준</div>',
-                s, count=1)
-    s3 = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f'{deals["date"]} 기준', s2)
+    # 기준 날짜 — new() 가 같은 날짜로 다시 쓰지만, 이 함수만 돌려도 어긋나지 않게 맞춰 둔다
+    s3 = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f'{deals["date"]} 기준', s)
     if s3 != s:
         s = s3
-        logs.append(f'top/index.html: 기준 날짜를 {deals["date"]} 로 갱신')
+        logs.append(f'new/index.html: 가성비 TOP 20 기준 날짜를 {deals["date"]} 로 갱신')
 
     if not dry and s != before:
         path.write_text(s, encoding="utf-8")
@@ -382,7 +380,7 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
         loc = re.search(r"<loc>([^<]+)</loc>", b).group(1)
         if re.match(r"https://gguldeal\.kr/compare/.+/$", loc):
             continue  # 상세 URL 은 /compare/ 항목 뒤에서 새로 채운다
-        if loc in ("https://gguldeal.kr/", "https://gguldeal.kr/top/", "https://gguldeal.kr/compare/"):
+        if loc in ("https://gguldeal.kr/", "https://gguldeal.kr/compare/"):
             b = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{deals['date']}</lastmod>", b)
         out.append(b)
         if loc == "https://gguldeal.kr/compare/":
@@ -390,7 +388,7 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
     new_sm = _close_sitemap(sm_before[:sm_before.find("  <url>")] + "".join(out))
     old_detail = sum(1 for b in blocks if re.match(r"https://gguldeal\.kr/compare/.+/$",
                                                    re.search(r"<loc>([^<]+)</loc>", b).group(1)))
-    if new_sm.count("  <url>") != len(blocks) - old_detail + len(new_detail):
+    if new_sm.count("  <url>") != len(out):
         sys.exit("sitemap.xml 재구성에 실패했습니다 — 항목 수가 맞지 않습니다.")
     if new_sm != sm_before:
         logs.append(f"sitemap.xml: compare 상세 {len(slug_of)}개 URL · 기준 날짜 갱신")
@@ -600,17 +598,20 @@ def sync_new(deals: dict, dry: bool) -> list[str]:
     n11 = sum(1 for it in items if it.get("promo") == "1+1")
     n21 = sum(1 for it in items if it.get("promo") == "2+1")
 
-    title = f"{ym} 편의점 행사 캘린더 — 4사 1+1·2+1 총정리 | 꿀딜"
-    desc = f"{month} 기준 편의점 4사 행사 {len(items):,}개를 브랜드별로 정리했습니다."
+    title = f"{ym} 편의점 꿀딜 — 가성비 TOP 20 · 행사 캘린더 | 꿀딜"
+    desc = (f"{month} 기준 편의점 4사 행사 {len(items):,}개 요약과 "
+            f"실제로 아끼는 금액이 큰 1+1 상품 TOP 20을 한 페이지에 정리했습니다.")
     s = _sub1(s, r"<title>.*?</title>", f"<title>{esc(title)}</title>", "new 제목")
     s = _sub1(s, r'(<meta name="description" content=")[^"]*(")',
               f'<meta name="description" content="{esc(desc)}"', "new 설명")
-    s = _sub1(s, r"<h1>.*?</h1>", f"<h1>{ym} 편의점 행사 캘린더</h1>", "new 제목줄")
+    s = _sub1(s, r"<h1>.*?</h1>",
+              f"<h1>{ym} 편의점 꿀딜<br>가성비 TOP 20 · 행사 캘린더</h1>", "new 제목줄")
     s = _sub1(s, r'<div class="meta">[^<]*</div>',
               f'<div class="meta">{date} 기준 · 4사 {len(items):,}개 행사 상품</div>', "new 기준 줄")
     s = _sub1(s, r'<p class="lead">.*?</p>',
-              f'<p class="lead">이번 달 편의점 4사 행사를 한 장에 정리했습니다. '
-              f'1+1이 {n11:,}개, 2+1이 {n21:,}개이고, 브랜드별로 주목할 만한 것만 골라 실었습니다.</p>',
+              f'<p class="lead">이번 달 편의점 4사 행사를 한 장에 정리했습니다. 위쪽은 '
+              f'<b>실제로 아끼는 금액이 큰 1+1 상품 20개</b>, 아래쪽은 <b>브랜드별 행사 요약과 주목할 특가</b>입니다. '
+              f'1+1이 {n11:,}개, 2+1이 {n21:,}개입니다.</p>',
               "new 안내문")
 
     rows = []

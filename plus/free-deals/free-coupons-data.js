@@ -1,6 +1,6 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 00:51 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 01:07 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-18T00:51+09:00",
+ "updated_at": "2026-12-18T01:07+09:00",
  "count": 42,
  "queries": 34,
  "items": [
@@ -236,6 +236,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-14T11:45+09:00"
   },
   {
+   "title": "[유통단신] 배민, 다회용기 주문 시 7000원 할인 쿠폰 제공 外 스타벅스 코리아·bhc·여기어때·매일유업·대상웰라이프",
+   "url": "https://www.getnews.co.kr/news/articleViewAmp.html?idxno=890573",
+   "source": "글로벌경제신문",
+   "category": "delivery",
+   "published": "2026-12-14T10:24+09:00"
+  },
+  {
    "title": "MK Pick | 메링 쇼핑, 연말 첫 구매 페스타로 ‘최대 5만원 할인쿠폰’ 제공",
    "url": "https://www.mk.co.kr/news/pick/12232123",
    "source": "매일경제",
@@ -250,18 +257,11 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-14T09:51+09:00"
   },
   {
-   "title": "교촌치킨, 연말 맞아 ‘럭키박스’ 이벤트...쿠폰 100% 당첨 혜택",
-   "url": "https://www.popcornnews.net/news/articleView.html?idxno=143961",
-   "source": "팝콘뉴스",
+   "title": "배달의민족 연말 다회용기 주문 할인행사 진행, 최대 1만 원 쿠폰 지급",
+   "url": "https://www.businesspost.co.kr/BP?command=article_view&num=454376",
+   "source": "비즈니스포스트",
    "category": "delivery",
-   "published": "2026-12-14T09:30+09:00"
-  },
-  {
-   "title": "배달의민족, 다회용기 프로모션…주문 시 최대 1만원 할인 쿠폰",
-   "url": "https://www.news1.kr/industry/distribution/6385466",
-   "source": "뉴스1",
-   "category": "delivery",
-   "published": "2026-12-14T09:02+09:00"
+   "published": "2026-12-14T09:47+09:00"
   },
   {
    "title": "무신사, 올영 고객 '환승' 넘어 재구매까지…내년 1월 쿠폰 승부수",

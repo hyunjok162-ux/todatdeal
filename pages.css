@@ -255,3 +255,31 @@ details.faq .ans { margin: 8px 0 0; font-size: 13.4px; line-height: 1.72; color:
   .btn.ghost { background: #2E1F17; color: #FFB68E !important; border-color: #4A3128 !important; }
   .link-row a { background: #33231A; border-color: #4A3128 !important; color: #EBC3A9; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   생활 볼거리 묶음 탭 (2026-12-18)
+   시청 3종(실시간TV·오늘밤TV·OTT순위), 쿠폰 5종(무료쿠폰·생일·카페·마트·다이소),
+   먹거리 5종(오늘뭐먹지·냉털·술안주·야식칼로리·5천원야식)을 한 줄 탭으로 묶는다.
+   각 페이지 위쪽에 같은 탭이 있어 서로 갈아탈 수 있다.
+   ───────────────────────────────────────────────────────────── */
+.series-nav {
+  display: flex; gap: 5px; margin: 0 0 14px; padding: 5px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px;
+}
+.series-nav::-webkit-scrollbar { display: none; }
+.series-nav a,
+.series-nav span {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 11px; border-radius: 10px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+  color: var(--sub); text-decoration: none !important; line-height: 1.2;
+}
+.series-nav .on {
+  background: linear-gradient(135deg, #FFEADD, #FFF3E4); color: #D2400F;
+}
+.series-nav a:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) {
+  .series-nav { background: #2A1D15; border-color: #463229; }
+  .series-nav .on { background: #3A2419; color: #FFB68E; }
+}

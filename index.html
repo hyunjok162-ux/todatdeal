@@ -589,27 +589,6 @@
     .deal-row .meta-line .copy-chip { font-size: 10px; padding: 5px 6px; }
   }
 
-  /* ── 알뜰 팁 요약 + 사이트 푸터 ─────────────── */
-  .tips-card { gap: 9px; }
-  .tips-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-  .tips-list li {
-    position: relative; padding-left: 19px;
-    font-size: 12.5px; line-height: 1.55; color: #4A3629;
-  }
-  .tips-list li::before {
-    content: "✓"; position: absolute; left: 2px; top: 0;
-    font-size: 11px; font-weight: 900; color: var(--coral);
-  }
-  .tips-list b { color: var(--ink); font-weight: 900; }
-  .tips-more {
-    display: inline-flex; align-items: center; justify-content: center;
-    align-self: flex-start; margin-top: 2px;
-    font-size: 12.5px; font-weight: 900; text-decoration: none;
-    color: #B8400F; background: #FFF3E6; border: 1.5px solid #F6DCC6;
-    padding: 9px 13px; border-radius: 12px;
-  }
-  .tips-more:active { transform: scale(0.98); }
-
   .site-foot {
     margin: 4px 0 0; padding: 4px 2px 2px; text-align: center;
     font-size: 11px; font-weight: 800; color: var(--sub); line-height: 1.6;
@@ -667,67 +646,44 @@
   .plus-tile.new { background: linear-gradient(135deg, #FFF3E6, #FFFBF4); border-color: #F6C6A8; }
   .plus-tile.new b { color: #B8400F; }
   .plus-tile:active { transform: scale(0.98); }
+  /* 시청 3종 통합 타일 — 두 칸을 다 쓰는 가로 타일 */
+  .plus-tile.wide { flex-direction: row; align-items: center; gap: 12px; grid-column: 1 / -1; min-height: 0; padding: 16px 15px; }
+  .plus-tile.wide .tg-ico { font-size: 30px; }
 
-  /* ── 🔍 자주 찾는 생활·절약 태그 (파스텔 알약) ── */
-  .tag-card { gap: 7px; padding: 12px 13px 13px; }
-  .tag-card .card-title { font-size: 13.5px; }
-  .tag-card .hint { font-size: 10px; }
-  .tag-group { display: flex; flex-direction: column; gap: 6px; }
-  .tag-cap { margin: 0; font-size: 10.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
-  .tag-cloud { display: flex; flex-wrap: wrap; gap: 4px 5px; }
-  .tag-cloud a, .tag-cloud button {
-    display: inline-flex; align-items: center; gap: 3px;
-    padding: 3px 8px; border-radius: 999px; border: 1px solid #F6D9C8;
-    background: #FFF6EF; color: #B8400F; font-family: inherit; font-size: 11px; font-weight: 900;
-    line-height: 1.25; text-decoration: none; cursor: pointer; letter-spacing: -0.2px; word-break: keep-all;
-  }
-  .tag-cloud .t-mint { background: #EFFAF5; border-color: #CBEBDE; color: #0D6B51; }
-  .tag-cloud .t-lav  { background: #F7F1FF; border-color: #E4D6FA; color: #5B2C82; }
-  .tag-cloud .t-butter { background: #FFF9E4; border-color: #F6E7B0; color: #8A6A00; }
-  .tag-cloud .t-sky { background: #EFF7FF; border-color: #D3E7FB; color: #0B4A86; }
-  .tag-cloud a:active, .tag-cloud button:active { transform: scale(0.96); }
-  .tag-note { margin: 0; font-size: 9px; font-weight: 800; color: var(--sub); line-height: 1.45; word-break: keep-all; }
-  @media (prefers-color-scheme: dark) {
-    .tag-cloud a, .tag-cloud button { background: #352512; border-color: #4E3A18; color: #F3CC85; }
-    .tag-cloud .t-mint { background: #10302A; border-color: #21493D; color: #A8E7CE; }
-    .tag-cloud .t-lav { background: #2E203B; border-color: #46305C; color: #E1C8FF; }
-    .tag-cloud .t-butter { background: #352512; border-color: #5A421C; color: #F6DA9A; }
-    .tag-cloud .t-sky { background: #13293D; border-color: #24425F; color: #BBD8FF; }
-  }
   /* PC: 넓어진 폭에 맞춰 타일을 4~5열로 — 타일이 옆으로 늘어나 보이지 않게 */
   @media (min-width: 1024px) {
     .plus-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
   }
 
-  /* ── 편의점 행사 페이지 바로가기 (내부링크) ────── */
-  .seo-card { gap: 9px; }
-  .seo-group { display: flex; flex-direction: column; gap: 5px; }
-  .seo-cap { margin: 0; font-size: 10.5px; font-weight: 900; color: var(--sub); letter-spacing: 0.2px; }
-  .seo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .seo-grid a {
-    display: flex; align-items: center; gap: 5px; min-height: 34px;
-    padding: 6px 9px; border-radius: 10px; text-decoration: none;
-    font-size: 12px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.2;
-    color: #6B4426; background: #FFF8F1; border: 1px solid var(--line);
-    word-break: keep-all;
+  /* ── 목록 아래 더 보기 링크 (교차 비교 · 가성비 TOP/캘린더) ── */
+  .more-links { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .more-links a {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 7px 11px; border-radius: 999px; text-decoration: none;
+    font-size: 12px; font-weight: 900; letter-spacing: -0.2px;
+    color: #8A4A10; background: #FFF7EC; border: 1px solid #FAE3C2;
   }
-  .seo-e { font-size: 13px; line-height: 1; flex: none; }
-  .seo-grid a.gs { color: #0B4A86; background: #F1F8FF; border-color: #D3E7FB; }
-  .seo-grid a.cu { color: #5B2C82; background: #FAF3FF; border-color: #EBD9FB; }
-  .seo-grid a.se { color: #0D5B47; background: #EFFBF5; border-color: #CFEDE0; }
-  .seo-grid a.e24 { color: #8A4A10; background: #FFF7EC; border-color: #FAE3C2; }
-  .seo-grid a:active { transform: scale(0.98); }
-  .seo-grid.seo-3 { grid-template-columns: repeat(3, 1fr); }
-  /* 비교·추천 · 이번 주/달 6개까지 17개 바로가기를 모두 펼쳐서 보여준다 */
-  .seo-more { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
-  @media (min-width: 560px) { .seo-brands { grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 339px) { .seo-grid { grid-template-columns: 1fr; } .seo-grid.seo-3 { grid-template-columns: 1fr; } }
+  .more-links a:active { transform: scale(0.97); }
+
+  /* ── 먹거리 하위 탭 (오늘 뭐먹지 · 냉털 · 술안주 · 야식) ── */
+  .subnav {
+    display: flex; gap: 5px; margin: 0 0 2px; padding: 4px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    background: #FFFDF9; border: 1px solid var(--line); border-radius: 13px;
+  }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav a, .subnav span {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 10px; border-radius: 9px; white-space: nowrap;
+    font-size: 12px; font-weight: 900; letter-spacing: -0.3px;
+    color: var(--sub); text-decoration: none;
+  }
+  .subnav .on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); color: #D2400F; }
+  .subnav a:active { transform: scale(0.97); }
   @media (prefers-color-scheme: dark) {
-    .seo-grid a { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
-    .seo-grid a.gs { background: #13293D; border-color: #24425F; color: #BBD8FF; }
-    .seo-grid a.cu { background: #35213F; border-color: #4A2F5C; color: #E5C4FF; }
-    .seo-grid a.se { background: #10302A; border-color: #21493D; color: #A8E7CE; }
-    .seo-grid a.e24 { background: #352512; border-color: #4E3A18; color: #F3CC85; }
+    .more-links a { background: #352512; border-color: #4E3A18; color: #F3CC85; }
+    .subnav { background: #2A1D15; border-color: #463229; }
+    .subnav .on { background: #3A2419; color: #FFB68E; }
   }
 
   /* 넓은 화면(데스크톱) */
@@ -794,8 +750,6 @@
     .fav-btn { color: #6B5245; }
     .fav-btn.on { color: #FFC44D; }
     .notice { background: #2A1D15; color: #E2BFA8; }
-    .tips-list li { color: #DDC0AE; }
-    .tips-more { color: #FFB68E; background: #33231A; border-color: #4A3128; }
     .site-foot .fnav a { color: #FFB68E; }
     .share-btns a, .share-btns button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
     .share-btns .s-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
@@ -837,51 +791,6 @@
   <!-- TAB 1: 꿀딜 모음 -->
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
 
-    <!-- 🔎 편의점별 행사·꿀딜 콘텐츠 바로가기 (검색 유입용 내부링크 15개 · 이모지, 전부 펼침) -->
-    <nav class="card seo-card" aria-label="편의점 행사·꿀딜 콘텐츠 바로가기">
-      <div class="card-head">
-        <h2 class="card-title">편의점 행사 한눈에 보기</h2>
-        <span class="hint">바로가기 15개</span>
-      </div>
-      <div class="seo-group">
-        <p class="seo-cap">편의점 4사 1+1 · 2+1</p>
-        <div class="seo-grid seo-brands">
-          <a class="gs" href="/gs25/1plus1/"><span class="seo-e" aria-hidden="true">💙</span>GS25 1+1</a>
-          <a class="gs" href="/gs25/2plus1/"><span class="seo-e" aria-hidden="true">💙</span>GS25 2+1</a>
-          <a class="cu" href="/cu/1plus1/"><span class="seo-e" aria-hidden="true">💜</span>CU 1+1</a>
-          <a class="cu" href="/cu/2plus1/"><span class="seo-e" aria-hidden="true">💜</span>CU 2+1</a>
-          <a class="se" href="/7eleven/1plus1/"><span class="seo-e" aria-hidden="true">💚</span>세븐일레븐 1+1</a>
-          <a class="se" href="/7eleven/2plus1/"><span class="seo-e" aria-hidden="true">💚</span>세븐일레븐 2+1</a>
-          <a class="e24" href="/emart24/1plus1/"><span class="seo-e" aria-hidden="true">🧡</span>이마트24 1+1</a>
-          <a class="e24" href="/emart24/2plus1/"><span class="seo-e" aria-hidden="true">🧡</span>이마트24 2+1</a>
-        </div>
-      </div>
-      <div class="seo-group">
-        <p class="seo-cap">품목별로 보기</p>
-        <div class="seo-grid seo-3">
-          <a href="/item/drink/"><span class="seo-e" aria-hidden="true">🥤</span>음료·커피</a>
-          <a href="/item/ramen/"><span class="seo-e" aria-hidden="true">🍜</span>라면·컵라면</a>
-          <a href="/item/snack/"><span class="seo-e" aria-hidden="true">🍪</span>과자·스낵</a>
-        </div>
-      </div>
-      <div class="seo-more">
-        <div class="seo-group">
-          <p class="seo-cap">비교 · 추천</p>
-          <div class="seo-grid">
-            <a href="/compare/"><span class="seo-e" aria-hidden="true">⚖️</span>브랜드 교차 비교</a>
-            <a href="/top/"><span class="seo-e" aria-hidden="true">🏆</span>가성비 TOP 20</a>
-            <a href="/night/"><span class="seo-e" aria-hidden="true">🌙</span>5천 원 야식 조합</a>
-          </div>
-        </div>
-        <div class="seo-group">
-          <p class="seo-cap">이번 주 · 이번 달</p>
-          <div class="seo-grid">
-            <a href="/new/"><span class="seo-e" aria-hidden="true">📅</span>이번 달 행사 캘린더</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
     <div class="card">
       <h2 class="card-title">이번 달 편의점 꿀딜</h2>
       <p class="sub">CU · GS25 · 세븐일레븐 · 이마트24 공식 행사 목록 — 카드를 누르면 그 편의점 상품만 골라져요</p>
@@ -911,6 +820,7 @@
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 최근 조사 기준 시중가(판매처·묶음 단위에 따라 변동 가능)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더보기</button>
+      <div class="more-links"><a href="/compare/"><span aria-hidden="true">⚖️</span>브랜드 교차 비교</a><a href="/new/"><span aria-hidden="true">🏆</span>가성비 TOP 20 · 행사 캘린더</a></div>
       <div class="list-jump"><a href="#gganbo">생활 볼거리 · 공유 바로 보기 ↓</a></div>
     </div>
 
@@ -920,6 +830,14 @@
   <div id="view-menu" style="display:none; flex-direction:column; gap:12px;">
     <div class="card">
       <h2 class="card-title">오늘 뭐 먹지?</h2>
+      <!-- 먹거리 5종을 한 탭 안에서 분기 (12/18) — 냉털·술안주·야식은 각 페이지 위쪽에 같은 탭이 있다 -->
+      <div class="subnav" role="navigation" aria-label="먹거리 메뉴">
+        <span class="on" aria-current="page">🍽 오늘 뭐먹지</span>
+        <a href="/plus/fridge/">🧊 냉털 레시피</a>
+        <a href="/plus/anju/">🍻 술안주 조합</a>
+        <a href="/plus/midnight-kcal/">😴 야식 칼로리</a>
+        <a href="/night/">🌙 5천원 야식</a>
+      </div>
       <div class="chips" id="moodChips">
         <button class="chip on" data-mood="all">전체</button>
         <button class="chip" data-mood="solo">혼밥</button>
@@ -1060,11 +978,9 @@
     <a class="sb sb-food" href="https://map.naver.com/p/search/%EB%A7%9B%EC%A7%91" data-map="맛집" target="_blank" rel="noopener noreferrer">내 주변 맛집</a>
     <p class="sub" style="margin:0; font-weight:700;">브랜드를 누르면 지금 있는 곳 근처 매장이 네이버 지도로 열려요</p>
     <div class="store-etc">
-      <a class="act" href="https://www.coupang.com/" target="_blank" rel="noopener noreferrer">쿠팡</a>
       <a class="act" href="https://map.naver.com/" target="_blank" rel="noopener noreferrer">네이버지도</a>
       <a class="act" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">배민</a>
       <a class="act" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">쿠팡이츠</a>
-      <a class="act" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">유튜브 레시피</a>
     </div>
   </div>
 
@@ -1072,47 +988,23 @@
   <nav class="card plus-card" id="gganbo" aria-label="생활 볼거리 태그 메뉴">
     <div class="card-head">
       <h2 class="card-title"># 더보기 · 생활 볼거리</h2>
-      <span class="hint">태그로 바로가기</span>
+      <span class="hint">9개 · 묶어서 정리</span>
     </div>
     <div class="plus-grid">
-      <a class="plus-tile new" href="/plus/live-tv/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#실시간무료TV</b><small>지상파·뉴스·무료영화</small></span></a>
-      <a class="plus-tile new" href="/plus/free-deals/"><span class="tg-ico" aria-hidden="true">🎁</span><span class="tg-txt"><b>#무료쿠폰·앱테크</b><small>오늘 챙길 포인트</small></span></a>
-      <a class="plus-tile new" href="/plus/hot-items/"><span class="tg-ico" aria-hidden="true">🧴</span><span class="tg-txt"><b>#다이소·올영품절템</b><small>12월 품절대란</small></span></a>
-      <a class="plus-tile new" href="/plus/ott-top10/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#오늘OTT순위</b><small>넷플·티빙·쿠팡</small></span></a>
+      <!-- 시청 3종(실시간TV·오늘밤TV·OTT순위) → 한 타일. 페이지 위쪽 탭에서 갈아탄다 -->
+      <a class="plus-tile new wide" href="/plus/live-tv/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#실시간TV · 오늘밤TV · OTT순위</b><small>지상파·뉴스 온에어 · 오늘 밤 편성 · 넷플·티빙 TOP 10</small></span></a>
+      <!-- 쿠폰 5종(무료쿠폰·생일·카페배달·마트전단·다이소올영) → 허브 2타일 -->
+      <a class="plus-tile new" href="/plus/free-deals/"><span class="tg-ico" aria-hidden="true">🎁</span><span class="tg-txt"><b>#무료쿠폰 · 생일 · 카페</b><small>앱테크 · 생일쿠폰 · 배달할인</small></span></a>
+      <a class="plus-tile new" href="/plus/mart-flyers/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#마트전단 · 다이소올영</b><small>이마트·홈플·롯데 · 품절템</small></span></a>
+      <!-- 먹거리 5종(오늘뭐먹지·냉털·술안주·야식칼로리·야식꿀조합) → 한 타일, 탭 안에서 분기 -->
+      <button type="button" class="plus-tile new" data-jump-tab="menu"><span class="tg-ico" aria-hidden="true">🍽️</span><span class="tg-txt"><b>#오늘뭐먹지</b><small>냉털 · 술안주 · 야식칼로리 · 5천원야식</small></span></button>
       <a class="plus-tile new" href="/plus/balance-game/"><span class="tg-ico" aria-hidden="true">⚖️</span><span class="tg-txt"><b>#1초밸런스게임</b><small>탭하면 바로 결과</small></span></a>
-      <a class="plus-tile new" href="/plus/mart-flyers/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#대형마트전단</b><small>이마트·홈플·롯데 특가</small></span></a>
-      <a class="plus-tile new" href="/plus/tonight-tv/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#오늘밤TV</b><small>예능·드라마·중계</small></span></a>
-      <a class="plus-tile" href="/top/"><span class="tg-ico" aria-hidden="true">🏆</span><span class="tg-txt"><b>#가성비TOP</b><small>이번 달 최저가</small></span></a>
-      <button type="button" class="plus-tile" data-jump-tab="cal"><span class="tg-ico" aria-hidden="true">📅</span><span class="tg-txt"><b>#요일별꿀딜</b><small>오늘 무슨 요일?</small></span></button>
-      <a class="plus-tile" href="/plus/free-deals/#cvs"><span class="tg-ico" aria-hidden="true">📱</span><span class="tg-txt"><b>#편의점앱모음</b><small>4사 앱 쿠폰</small></span></a>
-      <a class="plus-tile new" href="/plus/fridge/"><span class="tg-ico" aria-hidden="true">🧊</span><span class="tg-txt"><b>#냉털레시피</b><small>남은 재료로 뭐 만들지?</small></span></a>
-      <a class="plus-tile new" href="/plus/anju/"><span class="tg-ico" aria-hidden="true">🍻</span><span class="tg-txt"><b>#편의점술안주조합</b><small>오늘 1+1로 안주 짜기</small></span></a>
-      <a class="plus-tile new" href="/plus/midnight-kcal/"><span class="tg-ico" aria-hidden="true">😴</span><span class="tg-txt"><b>#야식칼로리</b><small>야식 70종 칼로리·운동</small></span></a>
-      <a class="plus-tile new" href="/plus/birthday-deals/"><span class="tg-ico" aria-hidden="true">🎂</span><span class="tg-txt"><b>#생일쿠폰총정리</b><small>카페·케이크·영화 23곳</small></span></a>
       <a class="plus-tile new" href="/plus/parking-gas/"><span class="tg-ico" aria-hidden="true">⛽</span><span class="tg-txt"><b>#무료주차·주유</b><small>백화점·마트·오피넷</small></span></a>
       <a class="plus-tile new" href="/plus/weather-outfit/"><span class="tg-ico" aria-hidden="true">🧣</span><span class="tg-txt"><b>#오늘날씨옷차림</b><small>기온별 옷차림·핫팩 1+1</small></span></a>
       <a class="plus-tile new" href="/plus/fortune/"><span class="tg-ico" aria-hidden="true">🔮</span><span class="tg-txt"><b>#오늘의운세</b><small>오늘 내 띠별 운세</small></span></a>
-      <a class="plus-tile new" href="/plus/cafe-delivery/"><span class="tg-ico" aria-hidden="true">☕</span><span class="tg-txt"><b>#카페·배달할인</b><small>스벅별·배민클럽·쿠팡이츠</small></span></a>
       <a class="plus-tile new" href="/plus/supplements/"><span class="tg-ico" aria-hidden="true">💊</span><span class="tg-txt"><b>#영양제궁합</b><small>조합·피할 궁합 체크</small></span></a>
-      <a class="plus-tile" href="/compare/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#브랜드교차비교</b><small>같은 상품 비교</small></span></a>
     </div>
   </nav>
-
-  <!-- 편의점 1+1 알뜰 이용 팁 (요약) -->
-  <div class="card tips-card">
-    <div class="card-head">
-      <h2 class="card-title">편의점 1+1 알뜰 이용 팁</h2>
-      <span class="hint">30초 요약</span>
-    </div>
-    <ul class="tips-list">
-      <li><b>개당 값으로 보세요</b> — 1+1은 정가의 절반, 2+1은 3분의 2. 같은 가격이면 1+1이 더 쌉니다.</li>
-      <li><b>‘개당 싼 순’ 정렬</b> — 1+1·2+1이 섞여 있어도 진짜 싼 순서로 줄을 세워 줍니다.</li>
-      <li><b>2+1은 3개를 한 번에</b> — 계산을 나누면 행사가 적용되지 않습니다.</li>
-      <li><b>앱 쿠폰 → 멤버십 적립 → 카드 청구할인</b> 순서로 겹쳐 쓰세요. 통신사 할인은 행사 상품 제외가 많습니다.</li>
-      <li><b>유제품·도시락은 소비기한 확인</b> — 3개를 다 먹을 수 있을 때만 2+1을 고르세요.</li>
-    </ul>
-    <a class="tips-more" href="guide.html">자세한 활용 가이드 · FAQ 보기 →</a>
-  </div>
 
   <!-- 🔔 현재 페이지 공유하기 -->
   <section class="card share-card" aria-label="현재 페이지 공유하기">
@@ -1127,32 +1019,6 @@
       <button type="button" class="s-copy" data-share="copy"><span class="s-ico" aria-hidden="true">🔗</span>링크 복사</button>
     </div>
   </section>
-
-  <!-- 🔍 자주 찾는 생활·절약 태그 — 검색 유입 + 누르면 바로 걸러 보기 -->
-  <nav class="card tag-card" aria-label="자주 찾는 생활·절약 태그">
-    <div class="card-head">
-      <h2 class="card-title">🔍 자주 찾는 생활·절약 태그</h2>
-      <span class="hint">누르면 바로 모아 보기</span>
-    </div>
-
-    <div class="tag-cloud">
-      <button type="button" data-tag-promo="1+1">#편의점1+1</button>
-      <button type="button" class="t-sky" data-tag-brand="CU">#CU행사</button>
-      <button type="button" class="t-sky" data-tag-brand="GS25">#GS25행사</button>
-      <a class="t-butter" href="/plus/free-deals/">#짠테크</a>
-      <a class="t-mint" href="/plus/free-deals/">#무료앱테크</a>
-      <a class="t-lav" href="/plus/hot-items/">#다이소품절템</a>
-      <a class="t-lav" href="/plus/hot-items/">#올리브영추천템</a>
-      <a class="t-lav" href="/plus/fortune/">#오늘의운세</a>
-      <a class="t-sky" href="/plus/ott-top10/">#넷플릭스순위</a>
-      <a class="t-lav" href="/plus/live-tv/">#무료TV다시보기</a>
-      <a class="t-mint" href="/plus/fridge/">#냉털레시피</a>
-      <a class="t-butter" href="/plus/anju/">#편의점술안주조합</a>
-      <button type="button" data-jump-tab="menu">#오늘뭐먹지</button>
-    </div>
-
-    <p class="tag-note">태그를 누르면 그 조건 상품만 모아 보여요 · 행사는 매장마다 다를 수 있어요</p>
-  </nav>
 
   <footer class="site-foot">
     <nav class="fnav" aria-label="사이트 안내">
@@ -1307,28 +1173,6 @@
     });
   });
 
-  // 🔍 자주 찾는 생활·절약 태그 — 해당 조건으로 아래 목록을 바로 걸러 보여준다
-  function tagJump(target) {
-    const cvsTab = document.querySelector('.tab-btn[data-tab="cvs"]');
-    if (cvsTab && !cvsTab.classList.contains('on')) cvsTab.click();
-    const box = document.getElementById('cvsSearch');
-    if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    if (target) toast('#' + target + ' 상품만 모아 봤어요');
-  }
-  document.querySelectorAll('[data-tag-promo]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const chip = document.querySelector('#promoChips .chip[data-p="' + el.dataset.tagPromo + '"]');
-      if (chip) chip.click();
-      tagJump(el.textContent.replace(/^#/, ''));
-    });
-  });
-  document.querySelectorAll('[data-tag-brand]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const chip = document.querySelector('#brandChips .chip[data-b="' + el.dataset.tagBrand + '"]');
-      if (chip) chip.click();
-      tagJump(el.textContent.replace(/^#/, ''));
-    });
-  });
 })();
 </script>
 
@@ -1934,6 +1778,14 @@
       window.scrollTo(0, 0);
     };
   });
+
+  // 다른 페이지에서 /#menu · /#cal · /?tab=menu 로 들어오면 그 탭을 바로 연다 (먹거리 하위 탭 연결용)
+  (() => {
+    const want = (location.search.match(/[?&]tab=([a-z]+)/) || [])[1] || (location.hash || '').replace('#', '');
+    if (!['cvs', 'menu', 'cal'].includes(want)) return;
+    const btn = document.querySelector('.tab-btn[data-tab="' + want + '"]');
+    if (btn && !btn.classList.contains('on')) btn.click();
+  })();
 
   // 룰렛 — 혼밥 메뉴 50가지 (tags 에 'solo' 가 붙은 메뉴가 정확히 50개)
   const MENUS = [
