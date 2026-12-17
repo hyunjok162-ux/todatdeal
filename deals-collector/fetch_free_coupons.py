@@ -122,7 +122,9 @@ BLOCK = ("주가", "증시", "코스피", "코스닥", "환율", "금리", "부�
          # 도박·성인 스팸
          "슬롯", "고스톱", "카지노", "바카라", "토토", "파친코", "야동", "성인",
          # 게임 아이템·PC 부품 딜은 '무료쿠폰'과 결이 달라 뺀다
-         "게임", "RTX", "그래픽카드", "데스크탑", "노트북", "스팀", "콘솔")
+         "게임", "RTX", "그래픽카드", "데스크탑", "노트북", "스팀", "콘솔",
+         # 마케팅 칼럼·업계 분석
+         "이탈 고객", "본전", "효과 있나요", "써보니")
 # 광고·낚시성 매체
 BAD_SOURCE = ("네이버 프리미엄콘텐츠", "naver blog", "blog naver", "simply wall st",
               "미주중앙일보", "다나와", "jablíčkář", "patron times", "패트론타임스",
@@ -280,6 +282,7 @@ def brand_of(title: str) -> str:
 
 BAD_HOST = ("sortiraparis", "vietnam.vn", "unite.ai", "brunch.co.kr",
             "jumpball", "games.gg", "theleader.co.kr", "wowtoday.co.kr",
+            "openads", "mbiz.heraldcorp",
             ".com.br", ".vn/", ".ru/", "casino", "slot")
 
 
@@ -458,7 +461,7 @@ def render(items: list[dict], meta: dict) -> str:
         f'<button type="button" class="lv-more" id="liveMore" data-fold="{FOLD}">'
         f'나머지 {max(len(items) - FOLD, 0)}건 더 보기</button>',
         f'<p class="lv-meta" id="liveMeta">📡 {stamp} 자동 수집 · {len(items)}건 · '
-        f'키워드 {meta["queries"]}개 · 원문 링크는 기사·이벤트 페이지로 바로 갑니다</p>',
+        f'Google 뉴스 검색 {meta["queries"]}개 키워드 · 제목을 누르면 원문으로 갑니다</p>',
         END,
     ])
 

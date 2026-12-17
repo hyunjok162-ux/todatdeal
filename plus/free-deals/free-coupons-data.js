@@ -1,6 +1,6 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 00:44 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 00:49 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-18T00:44+09:00",
+ "updated_at": "2026-12-18T00:49+09:00",
  "count": 42,
  "queries": 34,
  "items": [
@@ -10,13 +10,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "S저널",
    "category": "life",
    "published": "2026-12-17T18:24+09:00"
-  },
-  {
-   "title": "장바구니 이탈 고객에게 쿠폰 주면 효과 있나요? 본전 계산부터 해 보기",
-   "url": "https://www.openads.co.kr/content/contentDetail?contsId=21747",
-   "source": "오픈애즈",
-   "category": "point",
-   "published": "2026-12-17T17:31+09:00"
   },
   {
    "title": "12월 31일 자정이면 0원 된다…잠자는 카드·통신 포인트 3분 현금화 비법",
@@ -61,13 +54,6 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-17T06:00+09:00"
   },
   {
-   "title": "네이버 버드 써보니 쿠폰 받고 판매자 문의 척척…주문 적용은 아직",
-   "url": "https://www.news1.kr/it-science/internet-platform/6389114",
-   "source": "뉴스1",
-   "category": "point",
-   "published": "2026-12-16T16:26+09:00"
-  },
-  {
    "title": "이마트, 장 볼 때마다 스탬프 모아요…할인쿠폰으로 바꾸고 분기마다 경품 추첨",
    "url": "https://www.hankyung.com/article/2026121627711",
    "source": "한국경제",
@@ -103,11 +89,11 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-16T09:42+09:00"
   },
   {
-   "title": "[보도자료] 이번 주말, 쿠팡플레이가 쏜다! ‘신세계·마녀’ 박훈정 감독 최신작 ‘슬픈 열대’, 단 3일간 0원에",
-   "url": "https://news.coupang.com/archives/69859/",
-   "source": "쿠팡 뉴스룸",
+   "title": "\"박훈정 신작 '슬픈 열대' 3일간 0원\"… 쿠팡플레이, 주말 '쿠플클럽' 특급 혜택",
+   "url": "https://www.newsbuzz.co.kr/news/articleView.html?idxno=27926",
+   "source": "뉴스버즈",
    "category": "life",
-   "published": "2026-12-16T09:25+09:00"
+   "published": "2026-12-16T09:11+09:00"
   },
   {
    "title": "부산교육청, 홍보캐릭터‘부션’카카오톡 이모티콘 무료 배포",
@@ -208,6 +194,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-14T22:45+09:00"
   },
   {
+   "title": "[천지일보] 가로세로 낱말 퀴즈 [144], [143] 답 및 스벅쿠폰 당첨자 발표",
+   "url": "https://www.newscj.com/news/articleView.html?idxno=3457497",
+   "source": "천지일보",
+   "category": "point",
+   "published": "2026-12-14T22:17+09:00"
+  },
+  {
    "title": "'어벤져스: 둠스데이' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?",
    "url": "https://www.ggilbo.com/news/articleView.html?idxno=1199460",
    "source": "금강일보",
@@ -297,6 +290,13 @@ window.GGUL_FREE_COUPONS = {
    "source": "뉴시안",
    "category": "beauty",
    "published": "2026-12-12T16:22+09:00"
+  },
+  {
+   "title": "LG유플러스, 멤버십 쿠폰 발급 하루에서 5일로…소비자 생활패턴 반영",
+   "url": "https://www.e-science.co.kr/news/articleView.html?idxno=142122",
+   "source": "이코노미사이언스",
+   "category": "point",
+   "published": "2026-12-11T15:07+09:00"
   }
  ]
 };
