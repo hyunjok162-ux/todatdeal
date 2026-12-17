@@ -1003,7 +1003,7 @@ ANJU_SIDE_MAX = 5200
 # 조합 팁에 쓰는 안주 성격
 ANJU_CATS = [
     ("육포|오징어|먹태|노가리|쥐포", "짭짤한 마른안주"),
-    ("치킨|닭강정|후랑크|소시지|만두|꼬치|핫바|어묵바|어묵|오뎅", "따뜻하게 데워 먹는 안주"),
+    ("치킨|닭강정|후랑크|소시지|맥스봉|만두|꼬치|핫바|어묵바|어묵|오뎅", "따뜻하게 데워 먹는 안주"),
     ("과자|스낵|칩|나쵸|나초|프레첼|땅콩|아몬드|믹스넛|견과", "손이 가는 과자·견과"),
     ("치즈|스트링|크래커|살라미|하몽|올리브", "고소한 치즈·크래커"),
     ("곱창|막창|닭발|족발|편육|순대|포차|무뼈", "매콤한 안주"),
@@ -1091,6 +1091,11 @@ def anju_set_sub(s: dict, key: str, pools: dict) -> str:
             parts.append(lab)
     if any(it["name"] not in main_names and anju_fam_label(it["name"]) == "숙취해소" for it in s["items"]):
         parts.append("숙취해소")
+    if not parts:
+        m = next((it for it in s["items"] if it["name"] in main_names), None)
+        lab = anju_fam_label(m["name"]) if m else ""
+        if lab:
+            parts.append(lab)
     return "·".join(parts[:2])
 
 
