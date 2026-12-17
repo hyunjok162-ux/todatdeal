@@ -1,6 +1,6 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 02:23 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-18 03:48 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-18T02:23+09:00",
+ "updated_at": "2026-12-18T03:48+09:00",
  "count": 19,
  "queries": 40,
  "items": [
@@ -104,6 +104,15 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-14T16:24+09:00"
   },
   {
+   "title": "교촌치킨, 연말 맞아 '럭키박스'…쿠폰 100% 당첨",
+   "url": "https://www.kyochon.com/event/ing.asp",
+   "article_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAtSHBKUTNvY2dTNjJWZEo5bkY0NEViSDZqZUh1V3pDQ19GQzBvNTQ5SXk1NTZ3MFFXanJuSlFvQVQzYzN6ZUpTemRkbm1RMDh2Slk1cDVtSnBrZjJWRnJBOUNmWkw1ODF4TXVJTmdWUTlDYUZi?oc=5",
+   "coupon": "교촌치킨",
+   "source": "파이낸셜포스트",
+   "category": "delivery",
+   "published": "2026-12-14T11:56+09:00"
+  },
+  {
    "title": "공차, 연말 맞아 할인 행사…공차데이부터 제휴 쿠폰까지",
    "url": "https://gong-cha.co.kr/brand/content/eventlist",
    "article_url": "https://www.joongangenews.com/news/articleView.html?idxno=570882",
@@ -120,15 +129,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "CatchNews",
    "category": "delivery",
    "published": "2026-12-14T09:51+09:00"
-  },
-  {
-   "title": "교촌치킨, 연말 맞아 ‘럭키박스’ 이벤트...쿠폰 100% 당첨 혜택",
-   "url": "https://www.kyochon.com/event/ing.asp",
-   "article_url": "https://www.popcornnews.net/news/articleView.html?idxno=143961",
-   "coupon": "교촌치킨",
-   "source": "팝콘뉴스",
-   "category": "delivery",
-   "published": "2026-12-14T09:30+09:00"
   },
   {
    "title": "배달의민족, 다회용기 프로모션…주문 시 최대 1만원 할인 쿠폰",

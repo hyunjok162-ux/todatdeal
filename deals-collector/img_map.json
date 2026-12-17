@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-17T04:20:54+09:00",
+ "updated_at": "2026-12-18T03:48:15+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.16 09:06",
+ "source_checked": "12.17 09:06",
  "counts": {
   "CU": 1568,
-  "GS25": 1309,
-  "7E": 282,
+  "GS25": 1315,
+  "7E": 286,
   "E24": 0
  },
  "maps": {
@@ -21011,6 +21011,54 @@
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20211216_105014.JPG",
     "match": "exact",
     "source": "dongnemart"
+   },
+   "풍원꿀맛고구마말랭이(45G/봉)": {
+    "src_name": "풍원꿀맛고구마말랭이(45G/봉)",
+    "price": 4900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/5c6b896789af5aecf94c26c22aeb2393.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "호박꿀맛고구마말랭이(45G/봉)": {
+    "src_name": "호박꿀맛고구마말랭이(45G/봉)",
+    "price": 4900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/8ed804169f0b77bf2b47222eb9ce3de7.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "먹태를찍먹30G": {
+    "src_name": "먹태를찍먹30G",
+    "price": 8900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/39029674dc4ff041aec928490e796b33.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "롯데 버터스카치커피캔디60G": {
+    "src_name": "롯데)버터스카치커피캔디60G",
+    "price": 1500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260601_407927.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "춘식이 꼬북칩고구마탕후루맛72G": {
+    "src_name": "춘식이)꼬북칩고구마탕후루맛72G",
+    "price": 1700,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260803_432739.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "프로티원 단백질쉐이크초코": {
+    "src_name": "프로티원)단백질쉐이크초코",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261116_470763.jpg",
+    "match": "exact",
+    "source": "dongnemart"
    }
   },
   "7E": {
@@ -22990,6 +23038,38 @@
     "promo": "2+1",
     "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
     "match": "exact",
+    "source": "dongnemart"
+   },
+   "에이스 키키딸기젤라또바 75g": {
+    "src_name": "에이스)키키딸기젤라또바75g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "에이스 키키망고젤라또바 75g": {
+    "src_name": "에이스)키키망고젤라또바75g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "모리나가 아이스박스자몽 135ml": {
+    "src_name": "모리나가)아이스박스자몽135ml",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "제주한라봉샤베트 65g": {
+    "src_name": "제주)제주한라봉샤베트65g",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "contained",
     "source": "dongnemart"
    }
   },
