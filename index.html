@@ -760,6 +760,58 @@
     .plus-tile.new { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
     .plus-tile.new b { color: #FFB68E; }
   }
+  /* ── 🔥 이번 주말 놓치면 아까운 할인 12 (메인 첫화면 — plus/free-deals 주말 카드 12개 축약본) ── */
+  /* WEEKEND-DEALS:START */
+  .wksec {
+    background: #fff; border: 1px solid #F3E2D5; border-radius: 20px; padding: 12px 10px 11px;
+    display: flex; flex-direction: column; gap: 9px; min-width: 0;
+    box-shadow: 0 3px 14px rgba(190, 116, 74, 0.08);
+  }
+  .wk-head { display: flex; flex-direction: column; gap: 4px; padding: 0 3px; }
+  .wk-title { margin: 0; font-size: 16.5px; font-weight: 900; color: #2A1A12; letter-spacing: -0.7px; line-height: 1.3; word-break: keep-all; }
+  .wk-title em { font-style: normal; color: #C8261A; }
+  .wk-title .wk-nw { white-space: nowrap; }
+  .wk-date { display: inline-block; font-size: 11px; font-weight: 900; color: #B8400F; background: #FFF1E6; border: 1px solid #F6D8C2; border-radius: 999px; padding: 2px 7px; white-space: nowrap; letter-spacing: -0.2px; line-height: 1.4; vertical-align: 1px; }
+  .wk-subrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .wk-sub { margin: 0; font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.45; letter-spacing: -0.2px; word-break: keep-all; }
+  .wk-toplink { flex: none; padding: 4px 9px; border-radius: 999px; background: #FFF8F2; border: 1px solid #F0C9AC; color: #B8400F !important; font-size: 10.5px; font-weight: 900; letter-spacing: -0.2px; text-decoration: none !important; white-space: nowrap; line-height: 1.4; }
+  .wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (min-width: 600px) { .wk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
+  @media (min-width: 1024px) { .wk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .wk-card { min-width: 0; background: #FFFDFB; border: 1px solid #F1E3D8; border-radius: 14px; padding: 5px 5px 7px; box-shadow: 0 2px 8px rgba(120, 70, 40, 0.05); }
+  .wk-main { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; text-align: center; text-decoration: none !important; color: inherit !important; }
+  .wk-img { position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden; background: #fff; }
+  @media (min-width: 600px) { .wk-img { aspect-ratio: 16 / 9; } }
+  .wk-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .wk-end { position: absolute; top: 3px; right: 3px; padding: 1px 5px; border-radius: 999px; font-size: 8.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.5; border: 1px solid #CDEBD6; background: #EFF9F1; color: #17672F; white-space: nowrap; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06); font-variant-numeric: tabular-nums; }
+  .wk-end.d3 { background: #FFF7EC; border-color: #FAE3C2; color: #8A4A10; }
+  .wk-end.d1 { background: #FFEDEB; border-color: #F8CFC9; color: #B42318; }
+  .wk-end.over { background: #F1EDEA; border-color: #E2D8D1; color: #8A7A6E; }
+  .wk-brand { margin-top: 4px; font-size: 11.5px; font-weight: 900; color: #2A1A12; letter-spacing: -0.4px; line-height: 1.25; }
+  .wk-hi { display: block; font-size: 14px; font-weight: 900; color: #C8261A; letter-spacing: -0.5px; line-height: 1.25; word-break: keep-all; }
+  .wk-meta { display: -webkit-box; margin-top: 2px; font-size: 9.5px; font-weight: 700; color: #7B6256; line-height: 1.4; letter-spacing: -0.2px; word-break: keep-all; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .wk-cta { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 9px 12px; border-radius: 13px; background: linear-gradient(135deg, #FF7A3D, #FF4F3A); color: #fff !important; font-size: 13px; font-weight: 900; letter-spacing: -0.3px; text-decoration: none !important; box-shadow: 0 3px 10px rgba(255, 94, 58, 0.22); }
+  .wk-cta:active { transform: translateY(1px); }
+  .wk-main:active { transform: scale(0.995); }
+  @media (prefers-color-scheme: dark) {
+    .wksec { background: #2E1F17; border-color: #4A3427; }
+    .wk-title { color: #FFE7D6; }
+    .wk-title em { color: #FF8B7E; }
+    .wk-date { background: #33231A; border-color: #4A3128; color: #FFB68E; }
+    .wk-toplink { background: #33231A; border-color: #4A3128; color: #FFB68E !important; }
+    .wk-card { background: #241710; border-color: #4A3427; }
+    .wk-brand { color: #FFD9C2; }
+    .wk-hi { color: #FF8B7E; }
+    .wk-meta { color: #C9A48F; }
+    .wk-end.d3 { background: #352512; border-color: #4E3A18; color: #F5C271; }
+    .wk-end.d1 { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
+    .wk-end.over { background: #2A211B; border-color: #463529; color: #B8A292; }
+  }
+  @media (max-width: 360px) {
+    .wk-title { font-size: 15px; }
+    .wk-hi { font-size: 13px; }
+  }
+  /* WEEKEND-DEALS:END */
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/pc-upgrade.css?v=3">
@@ -801,6 +853,118 @@
 
   <!-- TAB 1: 꿀딜 모음 -->
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
+
+    <!-- WEEKEND-DEALS:START -->
+    <!-- 🔥 이번 주말 놓치면 아까운 할인 12 — 아래 카드 데이터·사진은 /plus/free-deals/ 의 주말 할인 12와 같은 내용(2026-12-18 확인) -->
+    <section class="wksec" id="wk-home" aria-labelledby="wkHomeTitle">
+      <div class="wk-head">
+        <h2 class="wk-title" id="wkHomeTitle">🔥 이번 주말 놓치면 아까운 <span class="wk-nw"><em>할인 12</em> <span class="wk-date">(12.19~12.20)</span></span></h2>
+        <div class="wk-subrow">
+          <p class="wk-sub">공식 안내 확인 · 결제 전 조건 한 번 더</p>
+          <a class="wk-toplink" href="/plus/free-deals/">전체 보기 →</a>
+        </div>
+      </div>
+      <div class="wk-grid">
+      <article class="wk-card">
+        <a class="wk-main" href="https://sapp.sulbing.com/event" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/sulbing-strawberry.webp" alt="설빙 생딸기 빙수" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-20">~12.20</span></span>
+          <span class="wk-brand">설빙</span>
+          <strong class="wk-hi">50% 적립</strong>
+          <span class="wk-meta">Npay 포인트·머니로 9,900원↑</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.baskinrobbins.co.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-br-pint.webp" alt="배스킨라빈스 아이스크림 파인트" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-20">~12.20</span></span>
+          <span class="wk-brand">배스킨라빈스</span>
+          <strong class="wk-hi">파인트 5,600원</strong>
+          <span class="wk-meta">배라앱 쿠폰, 이달의 맛 포함 50%</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.burgerking.co.kr/event/detail/1840" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-burgerking-whopper.webp" alt="버거킹 와퍼" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-20">~12.20</span></span>
+          <span class="wk-brand">버거킹</span>
+          <strong class="wk-hi">와퍼 4,900원</strong>
+          <span class="wk-meta">매장 단품, 1인 최대 5개</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.isaac-toast.co.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-isaac-toast.webp" alt="이삭토스트" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-20">~12.20</span></span>
+          <span class="wk-brand">이삭토스트</span>
+          <strong class="wk-hi">전 상품 10% 할인</strong>
+          <span class="wk-meta">카카오페이 굿딜 결제, 횟수 무제한</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.kfckorea.com/promotion/promotionList/detail/1141" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-kfc-zinger.webp" alt="KFC 징거버거" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-21">~12.21</span></span>
+          <span class="wk-brand">KFC</span>
+          <strong class="wk-hi">징거버거 3,900원</strong>
+          <span class="wk-meta">매장·징거벨 앱, 1회 2개</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-emart-sashimi.webp" alt="이마트 제철 방어회" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-20">~12.20</span></span>
+          <span class="wk-brand">이마트</span>
+          <strong class="wk-hi">방어회 19,900원</strong>
+          <span class="wk-meta">240g, 신세계포인트 적립 시 50%</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.lottemart.com/" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-lotte-eggs.webp" alt="롯데마트 행복생생란 30구" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-19">12.19 하루</span></span>
+          <span class="wk-brand">롯데마트</span>
+          <strong class="wk-hi">계란 30구 4,990원</strong>
+          <span class="wk-meta">L.POINT 5,990원 + 카드 1,000원</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.lotteeatz.com/" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-lotteria-snack.webp" alt="롯데리아 버거·아메리카노·치즈스틱" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-31">~12.31</span></span>
+          <span class="wk-brand">롯데리아</span>
+          <strong class="wk-hi">최대 38% 할인</strong>
+          <span class="wk-meta">오후 2~6시, 아메리카노 1,600원</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.twosome.co.kr/" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-twosome.webp" alt="투썸플레이스 아메리카노와 수제 청 음료" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-31">~12.31</span></span>
+          <span class="wk-brand">투썸플레이스</span>
+          <strong class="wk-hi">음료 40% 할인</strong>
+          <span class="wk-meta">SKT VIP, 오전 9~11시</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.starbucks.co.kr/whats_new/campaign_list.do" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-starbucks.webp" alt="스타벅스 아메리카노 두 잔" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-31">~12.31</span></span>
+          <span class="wk-brand">스타벅스</span>
+          <strong class="wk-hi">아메리카노 1+1</strong>
+          <span class="wk-meta">신한카드 쿠폰 월 2회, 매장 POS</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-gongcha.webp" alt="공차 블랙 밀크티" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-31">~12.31</span></span>
+          <span class="wk-brand">공차</span>
+          <strong class="wk-hi">음료 30% 할인</strong>
+          <span class="wk-meta">신한카드 Top&#x27;s Club, 17종</span>
+        </a>
+      </article>
+      <article class="wk-card">
+        <a class="wk-main" href="https://www.kfckorea.com/promotion/promotionList/detail/1139" target="_blank" rel="noopener noreferrer">
+          <span class="wk-img"><img src="/plus/free-deals/img/deal-kfc-hotwing.webp" alt="KFC 핫윙 6조각" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2027-01-04">~1.4</span></span>
+          <span class="wk-brand">KFC</span>
+          <strong class="wk-hi">핫윙 6조각 5,900원</strong>
+          <span class="wk-meta">매장·징거벨 (딜리버리 6,900원)</span>
+        </a>
+      </article>
+      </div>
+      <a class="wk-cta" href="/plus/free-deals/">🍯 꿀조합 메뉴 · 전체 쿠폰 보기 <span aria-hidden="true">→</span></a>
+    </section>
+    <!-- WEEKEND-DEALS:END -->
 
     <div class="card">
       <h2 class="card-title">이번 달 편의점 꿀딜</h2>
@@ -1184,6 +1348,21 @@
     });
   });
 
+  /* 🔥 이번 주말 할인 12 — 마감 D-day (한국 시간 기준) */
+  /* WEEKEND-DEALS:JS:START */
+  (function () {
+    const KST = 9 * 3600 * 1000;
+    const dayNum = (d) => { const k = new Date(d.getTime() + KST); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); };
+    document.querySelectorAll('.wk-end[data-end]').forEach((el) => {
+      const p = el.dataset.end.split('-').map(Number);
+      const n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - dayNum(new Date())) / 86400000);
+      el.classList.remove('ok', 'd1', 'd3', 'over');
+      el.classList.add(n < 0 ? 'over' : n === 0 ? 'd1' : n <= 3 ? 'd3' : 'ok');
+      const base = el.textContent.replace(/\s·\s.*$/, '');
+      el.textContent = n < 0 ? base + ' · 마감' : n === 0 ? base + ' · 오늘 마감' : base + ' · D-' + n;
+    });
+  })();
+  /* WEEKEND-DEALS:JS:END */
 })();
 </script>
 
