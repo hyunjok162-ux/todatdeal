@@ -192,6 +192,9 @@
   .store .warn { margin: 7px 0 0; padding: 7px 9px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 11.8px; font-weight: 800; color: #7A4520; line-height: 1.6; }
 
   table.biz { min-width: 100%; }
+  table.pk th:nth-child(1), table.pk td:nth-child(1) { width: 23%; }
+  table.pk th:nth-child(2), table.pk td:nth-child(2) { width: 42%; }
+  table.pk th:nth-child(3), table.pk td:nth-child(3) { width: 35%; }
   table.biz td, table.biz th { font-size: 11.6px; padding: 7px 6px; }
   .src { font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
   .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
@@ -375,7 +378,7 @@
           <h2><span class="num">₩</span>얼마 사면 몇 시간 무료인가</h2>
           <p>롯데·신세계·현대의 도심 점포는 시작점이 거의 같습니다. <b>당일 5만 원 1시간 · 10만 원 2시간 · 15만 원 3시간</b>, 하루 최대 3시간입니다. 현대 판교점만 20만 원에 5시간 칸이 하나 더 있습니다.</p>
           <div class="tbl-wrap">
-            <table class="tbl biz">
+            <table class="tbl biz pk">
               <thead><tr><th>점포</th><th>주차요금</th><th>구매금액별 무료</th></tr></thead>
               <tbody>
                 <tr><td>롯데 본점</td><td>최초 30분 3,000원<br>이후 10분당 1,000원</td><td>5·10·15만 원 → <b>1·2·3시간</b><br>(1일 최대 3시간)</td></tr>
