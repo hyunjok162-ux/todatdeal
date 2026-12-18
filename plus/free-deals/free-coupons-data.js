@@ -1,13 +1,13 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-19 03:39 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-19 04:25 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-19T03:39+09:00",
+ "updated_at": "2026-12-19T04:25+09:00",
  "count": 17,
  "queries": 40,
  "items": [
   {
    "title": "CU·세븐일레븐, 삼립 김우동 2+1 행사…두 달 연속 할인",
    "url": "https://play.google.com/store/apps/details?id=com.bgfcu.membership",
-   "article_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE41aEU3QTd2YjdMU0pZS0ZUWEN6d3FWSEhPbENOR0h0Unc5d01UTjc1bjJCdnlaVWxhSHE0MnQ4b1hGM3JXYlVScUYwVnVCNS0tclhtUVRjMlc?oc=5",
+   "article_url": "https://theviewers.co.kr/View.aspx?No=4365280",
    "coupon": "포켓CU",
    "source": "뷰어스",
    "category": "cvs",
@@ -16,7 +16,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "롯데하이마트, 이달 말까지 난방가전 할인…중문 실측도 무료",
    "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE0tQkpfU0J2SXBVejkwbE5DbHRDSGRUenVxeEZfd3hvY1BSWHhWM1RwN2h0WDlmSUZoMFpVQnBpRFJsZHExTWJSbzE2NjRVeE41eFhDcFhONTJyc1pr?oc=5",
+   "article_url": "https://www.newspim.com/news/view/20261218000136",
    "coupon": "이마트",
    "source": "뉴스핌",
    "category": "cvs",
@@ -25,7 +25,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "bhc, 앱 '연말 감사제' 진행…신메뉴 투표 참여 시 총 1만5000원 상당 쿠폰팩 받아",
    "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1LWGZvNnR2OTVSQnVfLVpYOXpvWEgyVkNlUWhILVVsZVFWc29MYU43WGtRZjhQeENNRnFBR1hTeXlkbTd1OHhBdmgwZDI5UTFTYnN1R0dPZUs0aEZmUGxxWDNScGJWdmJIYlA1Wl9pNzlibkXSAXdBVV95cUxPNExwRTZnRzM1ODhOR2kxLWpURmhJdG9DQmNMU04tMUpuVThIdlhvUU1hOW1wNVdMNFZVMDFsRllaOER1bmI0dS1IWVYxa09sdU5RWFZkNFZucmszMU82LWtWRkVoQjcwcXJyUWc3b1dEYjh0SS0wZw?oc=5",
+   "article_url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=515184",
    "coupon": "bhc",
    "source": "핀포인트뉴스",
    "category": "delivery",
@@ -34,7 +34,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "속초시립박물관 캐릭터 이모티콘 무료 배포…′모리·노리·어리′",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE05ZF8tSENqblJwNXB4OU5PTlpiMHFCM21OT2M1ZXczOUlpaFNtVm9vTGFBNzA4dUlxQU16bW5wOWdQMmlHZnB0NDRnSjY0SElBZFdvNW5sbzhRVVHSAVZBVV95cUxPTnVFOFB2eW1aYzctampXODlKc1p0NVEtM1RqXzR1QVM4RzdDNmN6Z1lXTmhmVUMtbGs2MmVPYl9lcmt2TjRWTTFqVnQ2THJndlhHWDd2UQ?oc=5",
+   "article_url": "https://korean-vibe.com/article/179546224236477",
    "coupon": "카카오 이모티콘",
    "source": "K-VIBE",
    "category": "point",
