@@ -1467,6 +1467,103 @@ def wx_item_html(it: dict) -> str:
             f'<br>개당 <b>{won(unit_price(it["price"], promo))}</b></span></li>')
 
 
+# ── 방한용품(겨울 착장 카드 아래) ───────────────────
+#   착장 사진 아래에 '오늘 편의점에서 1+1·2+1로 사는 방한용품'을 붙인다.
+#   실제 deals.json 에 있는 것만, 없으면 없다고 그대로 적는다.
+WINTER_GROUPS = [
+    ("핫팩·온열팩", re.compile(r"핫팩|온열|손난로|발열시트|보온팩|핫시트")),
+    ("장갑", re.compile(r"장갑")),
+    ("목도리·넥워머", re.compile(r"목도리|머플러|넥워머|목워머|귀마개|방한")),
+    ("방한 마스크", re.compile(r"방한|기모마스크|넥마스크|보온마스크")),
+    ("기모양말·레그워머", re.compile(r"양말|레그워머|타이즈|레깅스|수면양말")),
+    ("보온용품", re.compile(r"담요|무릎|찜질|핫패드|발열|온수")),
+]
+WINTER_PRICE_MAX = 20000
+WINTER_MAX = 8          # 카드 그리드에 올릴 최대 개수
+
+
+def wx_winter_rows(deals: dict) -> list[dict]:
+    rows, seen = [], set()
+    for label, pat in WINTER_GROUPS:
+        for it in deals["priced"]:
+            if (it.get("promo") or "") not in PROMOS:
+                continue
+            if not (0 < (it.get("price") or 0) <= WINTER_PRICE_MAX):
+                continue
+            if not pat.search(it.get("name") or ""):
+                continue
+            keys = wx_keys(it["name"])
+            if keys & seen:
+                continue
+            seen |= keys
+            rows.append({"it": it, "group": label})
+    rows.sort(key=lambda r: (r["group"], unit_price(r["it"]["price"], r["it"].get("promo") or "")))
+    return rows
+
+
+def wx_winter_card(it: dict, group: str) -> str:
+    promo = it.get("promo") or ""
+    b = it["brand_code"]
+    tag = "2+1" if promo == "2+1" else "1+1"
+    img = it.get("img") or ""
+    if img:
+        media = f'<img class="wv-im" src="{esc(img)}" alt="" loading="lazy" decoding="async">'
+    else:
+        media = f'<span class="wv-noim" aria-hidden="true">{WINTER_EMOJI.get(group, "🧣")}</span>'
+    return (f'<a class="wv-card" href="/?q={quote(it["name"])}" aria-label="{esc(BRAND_LABEL[b])} {esc(it["name"])} {esc(promo)}">'
+            f'{media}'
+            f'<span class="wv-nm"><span class="bch {BRAND_CLS[b]}">{BRAND_LABEL[b]}</span>{esc(it["name"])}</span>'
+            f'<span class="wv-pr"><span class="wv-tag">{esc(tag)}</span><b>{won(it["price"])}</b>'
+            f'<span>개당 {won(unit_price(it["price"], promo))}</span></span></a>')
+
+
+WINTER_EMOJI = {"핫팩·온열팩": "🔥", "장갑": "🧤", "목도리·넥워머": "🧣",
+                "방한 마스크": "😷", "기모양말·레그워머": "🧦", "보온용품": "🛏️"}
+
+
+def wx_winter_more(deals: dict, used: set) -> str:
+    """방한용품이 적은 날 보태 보여 줄 것 — 같은 날 실제 행사 중 따뜻한 차·립밤·호빵.
+    방한용품 개수에는 넣지 않고 '함께 챙길 것'으로 따로 적는다."""
+    pat = re.compile(r"쌕화|생강|헛개|대추|홍삼|보리차|결명자|유자차|레몬차|국화차|둥굴레|코코아|핫초코|초코라떼|호빵|붕어빵|진빵|어묵|립밤|립케어")
+    out, seen = [], set(used)
+    for it in deals["priced"]:
+        if (it.get("promo") or "") not in PROMOS or not (0 < (it.get("price") or 0) <= WINTER_PRICE_MAX):
+            continue
+        if not pat.search(it.get("name") or ""):
+            continue
+        keys = wx_keys(it["name"])
+        if keys & seen:
+            continue
+        seen |= keys
+        out.append(it)
+    out.sort(key=lambda it: unit_price(it["price"], it.get("promo") or ""))
+    out = out[:5]
+    if not out:
+        return ""
+    lis = "".join(wx_item_html(it) for it in out)
+    return ('<div class="wv-more" style="grid-column:1/-1;">'
+            '<p class="wv-sub">☕ 함께 챙기면 좋은 것 — 따뜻한 차·립밤·호빵</p>'
+            f'<ul class="wx-items">{lis}</ul>'
+            '<a class="wx-more" href="/?q=%EC%83%81%EA%B0%95">‘따뜻한 차’ 상품 전체 보기 →</a></div>')
+
+
+def wx_winter_block(deals: dict) -> tuple[str, int]:
+    rows = wx_winter_rows(deals)[:WINTER_MAX]
+    used = set()
+    for r in rows:
+        used |= wx_keys(r["it"]["name"])
+    if not rows:
+        empty = ('<p class="wv-empty">오늘 편의점 4사 1+1·2+1 행사 목록에는 방한용품(핫팩·장갑·목도리·넥워머·기모양말)이 '
+                 '<b>0건</b>입니다. 행사 목록은 매일 새벽 새로 받아 오니 내일 다시 확인해 주세요.</p>')
+        return empty + wx_winter_more(deals, used), 0
+    html = "".join(wx_winter_card(r["it"], r["group"]) for r in rows)
+    if len(rows) < 4:
+        html += ('<p class="wv-empty" style="grid-column:1/-1;text-align:left;">오늘은 방한용품 행사가 적은 날이에요. '
+                 '아래에 같은 날 행사 중인 따뜻한 차·립밤도 함께 모았습니다.</p>')
+    html += wx_winter_more(deals, used)
+    return html, len(rows)
+
+
 def wx_block(cond: dict, rows: list[dict]) -> str:
     head = (f'<div class="wx-cat" data-cat="{cond["key"]}">'
             f'<div class="wx-cat-h"><b>{cond["emoji"]} {cond["name"]}</b>'
@@ -1495,15 +1592,21 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
         rows = wx_rows(deals, cond["groups"], seen)[:WX_PER_CAT]
         total += len(rows)
         blocks.append(wx_block(cond, rows))
+
+    before = page.read_text(encoding="utf-8")
+    # 방한용품 블록은 날씨 묶음 개수와 상관없이 늘 갱신한다(0건이면 0건이라고 적는다)
+    winter_html, winter_n = wx_winter_block(deals)
+    s = _replace_marker(before, "WX_WINTER", winter_html, "plus/weather-outfit 방한용품 목록")
+    s = re.sub(r'(<div id="wxWinter" data-count=")[^"]*(")', rf'\g<1>{winter_n}\g<2>', s)
     if total < 4:
-        # 이 페이지만의 문제로 매일 도는 동기화 전체를 멈추지 않는다 — 어제 화면을 그대로 두고 기록만 남긴다
-        return [f"plus/weather-outfit/: 날씨 관련 행사 상품이 {total}개뿐이라 이번에는 그대로 둡니다(분류 낱말 확인)"]
+        # 이 페이지만의 문제로 매일 도는 동기화 전체를 멈추지 않는다 — 날씨 묶음은 어제 화면을 그대로 두고 기록만 남긴다
+        _apply(page, before, s, dry, logs, f"plus/weather-outfit/: 방한용품 {winter_n}건만 다시 그림")
+        return logs + [f"plus/weather-outfit/: 날씨 관련 행사 상품이 {total}개뿐이라 날씨 묶음은 그대로 둡니다(분류 낱말 확인)"]
 
     meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b>{len(deals["priced"]):,}개</b> 중 날씨 관련 '
             f'<b>{total}개</b> · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
 
-    before = page.read_text(encoding="utf-8")
-    s = _replace_marker(before, "WX_META", meta, "plus/weather-outfit 기준 줄")
+    s = _replace_marker(s, "WX_META", meta, "plus/weather-outfit 기준 줄")
     s = _replace_marker(s, "WX_DEALS", "".join(blocks), "plus/weather-outfit 날씨별 1+1 목록")
     s = re.sub(r'("dateModified":")[^"]*(")', rf"\g<1>{date}\g<2>", s)
     # 제목의 '(2026년 12월)' 이 달이 바뀌어도 낡지 않게 함께 고친다
