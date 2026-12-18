@@ -1133,6 +1133,7 @@
     return Math.ceil(charged / rt.step) * rt.unit;
   }
   function fmtH(h) { return h > 0 ? h + '시간' : '0시간'; }
+  function freeBig(fh) { return fh > 0 ? fmtH(fh) + ' 무료' : '구매금액 무료 없음'; }
 
   function calc() {
     const cfg = STORES[selEl.value] || STORES.lotte;
@@ -1161,7 +1162,7 @@
     const saved = Math.max(0, raw - fee);
     const nt = nextTier(cfg, buy);
 
-    let h = '<div class="big">' + fmtH(fh) + ' 무료 <small>' + FMT(buy) + '원 구매</small></div>';
+    let h = '<div class="big">' + freeBig(fh) + ' <small>' + FMT(buy) + '원 구매</small></div>';
     if (nt) {
       h += '<div class="line">' + FMT(nt.need) + '원 더 사면 <b>' + fmtH(nt.hours) + ' 무료</b>' + (nt.add > 0 ? ' (지금보다 +' + nt.add + '시간)' : '') + '</div>';
     } else {
