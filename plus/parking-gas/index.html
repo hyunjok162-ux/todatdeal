@@ -873,7 +873,7 @@
       + ' · ' + (S.filter === 'all' ? '' : FILTER_LABEL[S.filter] + ' ') + '<b>' + matched.length.toLocaleString('ko-KR') + '곳</b>';
     if (S.lat != null) line += ' · 가까운 순';
     else if (S.gu) line += ' · 구 중심에서 가까운 순';
-    if (freeNow) line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
+    if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
     statusEl.innerHTML = line;
 
     if (!matched.length) {
