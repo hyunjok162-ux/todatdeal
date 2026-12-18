@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%BA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -208,6 +208,10 @@
   <h1 class="ptitle">돈 안 내고 보는<br>실시간 TV · 무료 다시보기</h1>
   <p class="plead">지상파 4사와 24시간 뉴스 채널을 <b>방송사 공식 온에어 페이지</b>로 바로 열고, 한국영상자료원·방송사 공식 채널의 <b>무료 영화·다큐·옛날 프로그램</b>까지 모았습니다. 회원가입 없이 바로 되는 것부터 표시했어요.</p>
   <p class="pmeta">최종 확인 2026년 12월 14일 <span class="ago" data-ago="2026-12-14"></span> · 방송사 공식 페이지만 수록 · 지상파는 편성표까지 연결</p>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-share="copy">🔗 링크 복사</button>
+  </div>
 
   <nav class="card" aria-label="페이지 목차">
     <div class="card-head" style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
@@ -532,6 +536,63 @@
     el.textContent = n <= 0 ? '오늘 확인' : n + '일 전 확인';
     el.classList.add(n <= 2 ? 'fresh' : n <= 6 ? 'mid' : 'old');
   });
+})();
+</script>
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+/* 페이지 공유 — 카카오 SDK → 기기 공유창(navigator.share) → 링크 복사 */
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/live-tv/';
+  const TITLE = '실시간 티비보기 · 무료 TV 온에어 & 무료 영화 다시보기';
+  const DESC = 'KBS·SBS·MBC·EBS·YTN 지상파·뉴스 공식 온에어 12개 채널과 한국영상자료원 무료 영화·다큐 바로가기를 한 장에.';
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(40,22,12,.95);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:88vw;text-align:center;line-height:1.45';
+  document.body.appendChild(box);
+  let t = null;
+  const toast = (m) => { box.textContent = m; box.style.opacity = '1'; clearTimeout(t); t = setTimeout(() => { box.style.opacity = '0'; }, 2000); };
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '실시간TV 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(TITLE + ' ' + URL).then((ok) => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요'));
+  }));
 })();
 </script>
 <script src="/pwa.js?v=4" defer></script>

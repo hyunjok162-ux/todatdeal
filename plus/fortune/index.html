@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AE%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -217,6 +217,10 @@
   <h1 class="ptitle"><span class="emoji">🔮</span> 오늘의 운세<br>내 띠만 누르면 바로</h1>
   <p class="plead">쥐띠부터 돼지띠까지 12띠. 내 띠를 한 번 누르면 <b>총운·금전운·애정운</b>과 <b>행운 색상·행운 편의점 간식</b>까지 한 화면에 나옵니다. 누른 띠는 이 기기에 저장되고, 다른 띠를 눌러도 내 띠는 바뀌지 않아요.</p>
   <p class="pmeta" id="ftMeta">오늘의 운세 · 매일 자정에 새로 바뀝니다</p>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-top-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-top-share="topcopy">🔗 링크 복사</button>
+  </div>
 
   <!-- ── 내 띠 고르기 ─────────────────────────── -->
   <section class="card" id="pickCard">
@@ -890,9 +894,13 @@
   }
 
   function bindShare() {
-    document.querySelectorAll('.res-btns [data-act]').forEach((btn) => {
+    document.querySelectorAll('.res-btns [data-act], [data-top-share]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const act = btn.dataset.act;
+        const act = btn.dataset.act || btn.dataset.topShare;
+        if (act === 'topcopy') {
+          copyText(pageBase()).then((ok) => toast(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+          return;
+        }
         if (act === 'copy') {
           copyText(shareText()).then((ok) => toast(ok ? '🔗 링크와 결과를 복사했어요' : '복사가 막혔어요'));
           return;

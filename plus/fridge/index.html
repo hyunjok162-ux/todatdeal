@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -364,6 +364,10 @@
   <h1 class="ptitle">🧊 냉털 레시피<br>냉장고 털어 한 끼</h1>
   <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나·둘만 더 사면 되는 음식</b>, <b>고른 재료가 들어가는 요리</b>까지 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요. <b>요리를 누르면 사진과 함께 조리시간·계량 재료·단계별 만드는 법</b>이 펼쳐집니다.</p>
   <p class="pmeta">재료 300가지 · 레시피 <span id="rcCount">285</span>개 · 음식 사진 285장 · 최종 확인 2026년 12월 17일</p>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-share="copy">🔗 링크 복사</button>
+  </div>
 
   <div class="stat-row">
     <div class="st"><b id="stIng">0</b><small>고른 재료</small></div>
@@ -1021,6 +1025,63 @@ document.getElementById("fbClear").addEventListener("click", clearAll);
 
 buildCats();
 render();
+</script>
+<!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script>
+/* 페이지 공유 — 카카오 SDK → 기기 공유창(navigator.share) → 링크 복사 */
+(function () {
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const URL = 'https://gguldeal.kr/plus/fridge/';
+  const TITLE = '냉털 레시피 — 냉장고 파먹기·남은 재료 요리 추천';
+  const DESC = '냉장고에 남은 재료를 누르면 지금 바로 만들 수 있는 음식과 하나·둘만 더 사면 되는 요리, 부족한 재료는 오늘 편의점 1+1·2+1 행사까지.';
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(40,22,12,.95);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:88vw;text-align:center;line-height:1.45';
+  document.body.appendChild(box);
+  let t = null;
+  const toast = (m) => { box.textContent = m; box.style.opacity = '1'; clearTimeout(t); t = setTimeout(() => { box.style.opacity = '0'; }, 2000); };
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: URL, webUrl: URL } },
+        buttons: [{ title: '냉털 레시피 보기', link: { mobileWebUrl: URL, webUrl: URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
+    } catch (e) { return Promise.resolve(false); }
+  }
+  document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const kind = el.dataset.share;
+    if (kind === 'copy') {
+      copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      return;
+    }
+    if (kind === 'kakao' && shareKakao()) return;
+    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
+    else copy(TITLE + ' ' + URL).then((ok) => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요'));
+  }));
+})();
 </script>
 <script src="/pwa.js?v=4" defer></script>
 </body>

@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B4%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -138,6 +138,10 @@
   <h1 class="ptitle">요즘 난리 난<br>다이소 · 올리브영 품절템 <small style="display:block;font-size:13px;font-weight:900;color:var(--sub);margin-top:6px;">12월 13일 확인 기준 · 순위는 그 뒤로 바뀔 수 있어요</small></h1>
   <p class="plead">SNS에서 ‘오픈런’ 이야기가 나오는 것들, 실제 판매 순위와 가격으로 확인했습니다. 뭘 사고 뭘 안 사야 하는지까지.</p>
   <p class="pmeta">최종 정리 2026년 12월 13일 <span class="ago" data-ago="2026-12-13"></span> · 다이소몰·올리브영 공개 랭킹 기준 · 실제 재고는 공식몰에서 확인</p>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-share="copy">🔗 링크 복사</button>
+  </div>
 
   <section class="card">
     <h2><span class="num">!</span>먼저 알아둘 것</h2>
@@ -372,6 +376,7 @@
       <a href="/"><b>🛒 오늘의 꿀딜</b><small>편의점 1+1·2+1</small></a>
     </div>
     <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡·링크 공유</button>
       <button type="button" data-share="native">📤 이 페이지 공유</button>
       <button type="button" data-share="copy">🔗 링크 복사</button>
     </div>
@@ -397,6 +402,7 @@
   <span class="fdisc">이 페이지는 다이소몰·올리브영이 공개한 판매·조회 순위와 상품 정보를 정리한 것이며, 해당 브랜드의 공식 서비스가 아닙니다. 상품 사진은 각 판매처·브랜드 공개 이미지를 썸네일로 사용했습니다. 가격·재고·기획 구성은 수시로 바뀌니 구매 전 판매처에서 확인해 주세요.</span>
 </footer>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 상품 사진 로드 실패 시 깜끔한 아이콘 폴백 */
 function hotImgFail(el) {
@@ -454,6 +460,30 @@ function hotImgFail(el) {
   const toast = (m) => { box.textContent = m; box.style.opacity = '1'; clearTimeout(t); t = setTimeout(() => { box.style.opacity = '0'; }, 1800); };
   const url = location.href.split('#')[0];
   const TITLE = '다이소·올리브영 품절대란템 (12월 13일 확인 기준)';
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const SHARE_URL = 'https://gguldeal.kr/plus/hot-items/';
+  const SHARE_DESC = '다이소·올리브영 품절템 랭킹과 가격, 3만 원 루틴 계산기, 재고 확인 팁까지 — 사기 전에 한 번 보세요.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: SHARE_DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+        buttons: [{ title: '품절템 보기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
     try {
@@ -464,6 +494,12 @@ function hotImgFail(el) {
   }
   document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('click', (ev) => {
     ev.preventDefault();
+    if (el.dataset.share === 'kakao') {
+      if (shareKakao()) return;
+      if (navigator.share) navigator.share({ title: TITLE, text: SHARE_DESC, url }).catch(() => {});
+      else copy(SHARE_DESC + ' ' + url).then(ok => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
+      return;
+    }
     if (el.dataset.share === 'copy') { copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요')); return; }
     if (navigator.share) navigator.share({ title: TITLE, url }).catch(() => {});
     else copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));

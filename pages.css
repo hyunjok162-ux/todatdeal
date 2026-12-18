@@ -283,3 +283,20 @@ details.faq .ans { margin: 8px 0 0; font-size: 13.4px; line-height: 1.72; color:
   .series-nav { background: #2A1D15; border-color: #463229; }
   .series-nav .on { background: #3A2419; color: #FFB68E; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   페이지 상단 공유 버튼 (2026-12-18) — 카톡·링크 공유하기
+   ───────────────────────────────────────────────────────────── */
+.share-top { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 2px 0; }
+.share-top button {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--line);
+  background: #fff; color: #C1390F; font-family: inherit; font-size: 12.8px; font-weight: 900;
+  letter-spacing: -0.2px; cursor: pointer; white-space: nowrap;
+}
+.share-top .st-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+.share-top button:active { transform: scale(0.97); }
+@media (prefers-color-scheme: dark) {
+  .share-top button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+  .share-top .st-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+}

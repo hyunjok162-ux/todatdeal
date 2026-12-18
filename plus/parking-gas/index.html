@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%BD%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -81,12 +81,14 @@
   .bd.night { color: #4B3672; background: #F1ECFA; border-color: #D9CFF0; }
   .bd.pay { color: #6B4426; background: #FFF6EC; border-color: #F6E0C4; }
   .pcond { margin-top: 7px; font-size: 12.2px; font-weight: 800; color: #4A3629; line-height: 1.6; }
-  .plinks { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
-  .plinks a {
-    display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 999px;
+  .plinks { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
+  .plinks a, .plinks button {
+    display: inline-flex; align-items: center; gap: 4px; padding: 7px 9px; border-radius: 999px;
     border: 1px solid var(--line); background: #fff; color: #C1390F !important; font-size: 11.8px;
     font-weight: 900; text-decoration: none; border-bottom: 1px solid var(--line) !important;
+    font-family: inherit; line-height: inherit; cursor: pointer;
   }
+  .plinks button:active { transform: scale(0.97); }
   .more-wrap { margin-top: 10px; }
   .more-wrap button {
     width: 100%; padding: 12px; border-radius: 13px; border: 1.5px dashed var(--line);
@@ -206,6 +208,30 @@
   .src { font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
   .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
+
+  /* ── 상단·기록 공유 버튼 ─────────────────── */
+  .share-top { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 2px 0; }
+  .share-top button {
+    flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--line); background: #fff;
+    color: #C1390F; font-family: inherit; font-size: 12.8px; font-weight: 900; letter-spacing: -0.2px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .share-top .st-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+  .share-top button:active, .sv-share:active { transform: scale(0.97); }
+  .sv-share {
+    width: 100%; margin-top: 10px; padding: 12px; border-radius: 13px;
+    border: 1.5px solid var(--line); background: #FFF6EC; color: #B8400F;
+    font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; letter-spacing: -0.2px;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 16px); z-index: 99;
+    max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 999px;
+    background: rgba(36, 23, 16, 0.92); color: #FFF8F2; font-size: 12.8px; font-weight: 900;
+    text-align: center; line-height: 1.45; opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .tag-pill { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11.5px; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6D8C2 !important; }
 
   @media (prefers-color-scheme: dark) {
@@ -221,7 +247,10 @@
     .bd.wk { background: #352512; border-color: #4E3A18; color: #F5C271; }
     .bd.night { background: #2A2140; border-color: #403464; color: #C9B6F2; }
     .bd.pay { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
-    .plinks a { background: #2E1F17; border-color: #4A3427; color: #FFB68E !important; }
+    .plinks a, .plinks button { background: #2E1F17; border-color: #4A3427; color: #FFB68E !important; }
+    .share-top button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .share-top .st-kakao { background: #FEE500; border-color: #F5DA00; color: #3C1E1E; }
+    .sv-share { background: #35251A; border-color: #4E3A18; color: #FFB68E; }
     .maplinks a { background: #2E1F17; border-color: #4A3427; color: #FFB68E !important; }
     .cout { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
     .cout .big, .cout .line b { color: #FFB68E; }
@@ -276,6 +305,10 @@
     <a href="#calcCard">🧮 계산기</a>
     <a href="#saveCard">💰 아낀 기록</a>
   </nav>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-share="copy">🔗 링크 복사</button>
+  </div>
 
   <!-- ══════ 1. 무료주차 찾기 ══════ -->
   <section class="card tool" id="findCard">
@@ -369,6 +402,7 @@
     </div>
     <div class="slist" id="svList"></div>
     <p class="micro" style="margin-top:10px;">기록은 이 휴대폰 브라우저에만 저장됩니다. 앱을 지우거나 브라우저 데이터를 지우면 함께 사라져요.</p>
+    <button type="button" class="sv-share" id="svShare" data-share-save="1">💬 내 아낀 주차비 공유하기</button>
   </section>
 
   <!-- ══════ 참고 ══════ -->
@@ -672,6 +706,8 @@
   </section>
 </main>
 
+<div class="toast" id="pkToast" role="status" aria-live="polite"></div>
+
 <footer class="site-foot">
   <nav class="fnav">
     <a href="/">홈</a>
@@ -847,10 +883,16 @@
 
     const nm = esc(r[0] || '이름 없는 주차장');
     const q = encodeURIComponent((r[0] || '공영주차장'));
+    const hTxt = hoursText(r), fTxt = feeText(r);
+    const sumTxt = (st.freeToday ? (st.alwaysFree ? '무료' : '오늘 무료') + ' · ' : '') + hTxt + ' · ' + fTxt;
     const mapLinks = (r[2] != null)
       ? '<a href="https://map.kakao.com/link/to/' + q + ',' + r[2] + ',' + r[3] + '" target="_blank" rel="noopener noreferrer">🗺 카카오맵 길찾기</a>'
         + '<a href="https://map.naver.com/p/search/' + encodeURIComponent((r[0] || '') + ' 주차장') + '" target="_blank" rel="noopener noreferrer">🟢 네이버지도</a>'
       : '<a href="https://map.naver.com/p/search/' + encodeURIComponent(r[1]) + '" target="_blank" rel="noopener noreferrer">🟢 네이버지도에서 찾기</a>';
+    const shareBtn = '<button type="button" data-pkshare="1"'
+      + ' data-nm="' + esc(r[0] || '공영주차장') + '" data-ad="' + esc(r[1] || '') + '"'
+      + ' data-sum="' + esc(sumTxt) + '" data-lat="' + (r[2] != null ? r[2] : '') + '" data-lng="' + (r[3] != null ? r[3] : '') + '"'
+      + '>💬 공유</button>';
 
     return '<div class="pitem">'
       + '<div class="ptop"><b>' + nm + '</b>'
@@ -858,8 +900,8 @@
       + '</div>'
       + '<div class="paddr">' + esc(r[1]) + (r[4] && meters != null ? ' · ' + r[4].toLocaleString('ko-KR') + '면' : '') + ' · ' + esc(r[19] || '주차장') + '</div>'
       + '<div>' + badges.join('') + '</div>'
-      + '<div class="pcond">' + esc(hoursText(r)) + ' · ' + esc(feeText(r)) + '</div>'
-      + '<div class="plinks">' + mapLinks + '</div>'
+      + '<div class="pcond">' + esc(hTxt) + ' · ' + esc(fTxt) + '</div>'
+      + '<div class="plinks">' + mapLinks + shareBtn + '</div>'
       + '</div>';
   }
 
@@ -1349,6 +1391,19 @@
   const URL = 'https://gguldeal.kr/plus/parking-gas/';
   const TITLE = '내 위치로 무료주차 찾기 · 주차비 아낀 기록 — 꿀딜';
   const DESC = '가까운 공영·무료주차장 거리순, 구매금액별 무료 시간 계산, 아낀 주차비 누적 기록까지 한 화면에.';
+  const IMG = 'https://gguldeal.kr/og-image.png?v=6';
+  const FMT = (n) => Math.round(n || 0).toLocaleString('ko-KR');
+
+  const toastEl = document.getElementById('pkToast');
+  let toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) { alert(msg); return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2300);
+  }
+
   function kakaoReady() {
     try {
       if (!window.Kakao) return false;
@@ -1356,21 +1411,21 @@
       return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
     } catch (e) { return false; }
   }
-  function shareKakao() {
+  function kakaoFeed(o) {
     if (!kakaoReady()) return false;
     try {
       const res = Kakao.Share.sendDefault({
         objectType: 'feed',
-        content: { title: TITLE, description: DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
-                   link: { mobileWebUrl: URL, webUrl: URL } },
-        buttons: [{ title: '무료주차 찾기 열기', link: { mobileWebUrl: URL, webUrl: URL } }]
+        content: { title: o.title, description: o.desc, imageUrl: IMG,
+                   link: { mobileWebUrl: o.url, webUrl: o.url } },
+        buttons: (o.buttons || []).slice(0, 2).map((b) => ({
+          title: b.title, link: { mobileWebUrl: b.url, webUrl: b.url }
+        }))
       });
       if (res && typeof res.catch === 'function') res.catch(() => {});
       return true;
     } catch (e) { return false; }
   }
-  kakaoReady();
-
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
     try {
@@ -1380,17 +1435,110 @@
       const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
     } catch (e) { return Promise.resolve(false); }
   }
+  function track(method, item) {
+    try { gtag('event', 'share', { method: method, content_type: 'parking', item_id: item || 'page' }); } catch (e) {}
+  }
+  /* 카톡 공유 → 기기 공유창(navigator.share) → 공유 문구 복사 순으로 시도 */
+  function shareOrFallback(o) {
+    if (o.kakao && kakaoFeed(o.kakao)) { track('kakao', o.id); return; }
+    if (navigator.share) {
+      const res = navigator.share({ title: o.shareTitle, text: o.shareText, url: o.url });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      track('native', o.id);
+      return;
+    }
+    copy(o.copyText || o.url).then((ok) => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+    track('copy', o.id);
+  }
+  kakaoReady();
+
+  function sharePage() {
+    shareOrFallback({
+      id: 'page',
+      url: URL,
+      kakao: { title: TITLE, desc: DESC, url: URL, buttons: [{ title: '무료주차 찾기', url: URL }] },
+      shareTitle: TITLE, shareText: DESC, copyText: TITLE + '\n' + URL
+    });
+  }
+
+  /* 페이지 공유 버튼(상단·하단) — 카톡/공유하기, 기기 공유, 링크 복사 */
   document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
     ev.preventDefault();
     const kind = el.dataset.share;
     if (kind === 'copy') {
-      copy(URL).then((ok) => alert(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      track('copy', 'page');
       return;
     }
-    if (kind === 'kakao' && shareKakao()) return;
-    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
-    else copy(URL).then((ok) => { if (ok) alert('🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요'); });
+    if (kind === 'native') {
+      if (navigator.share) {
+        const res = navigator.share({ title: TITLE, text: DESC, url: URL });
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+        track('native', 'page');
+      } else {
+        copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+        track('copy', 'page');
+      }
+      return;
+    }
+    sharePage();
   }));
+
+  /* 주차장 카드 공유 — 이름·주소·무료/운영시간·요금 요약 + 지도·꿀딜 링크 */
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button[data-pkshare]');
+    if (!btn) return;
+    const nm = btn.dataset.nm || '공영주차장';
+    const ad = btn.dataset.ad || '';
+    const sum = btn.dataset.sum || '';
+    const lat = btn.dataset.lat, lng = btn.dataset.lng;
+    const hasGeo = !!(lat && lng);
+    const mapUrl = hasGeo
+      ? 'https://map.kakao.com/link/to/' + encodeURIComponent(nm) + ',' + lat + ',' + lng
+      : 'https://map.naver.com/p/search/' + encodeURIComponent((nm + ' ' + ad).trim());
+    const mapLabel = hasGeo ? '카카오맵 길찾기' : '지도에서 찾기';
+    const desc = (ad ? ad + ' · ' : '') + sum;
+    const text = '📍 ' + nm + '\n' + (ad ? ad + '\n' : '') + sum + '\n🗺 ' + mapUrl + '\n💬 ' + URL;
+    shareOrFallback({
+      id: 'spot',
+      url: URL,
+      kakao: {
+        title: nm.length > 40 ? nm.slice(0, 40) : nm,
+        desc: desc.length > 110 ? desc.slice(0, 108) + '…' : desc,
+        url: mapUrl,
+        buttons: [{ title: mapLabel, url: mapUrl }, { title: '꿀딜에서 보기', url: URL }]
+      },
+      shareTitle: nm + ' — 무료주차 정보',
+      shareText: text,
+      copyText: text
+    });
+  });
+
+  /* 아낀 주차비 요약 공유 */
+  const svShare = document.getElementById('svShare');
+  if (svShare) svShare.addEventListener('click', () => {
+    let list = [];
+    try { list = (window.__parkingSave && window.__parkingSave.list()) || []; } catch (e) {}
+    if (!list.length) { sharePage(); return; }
+    const now = new Date();
+    const ym = now.getFullYear() + '-' + now.getMonth();
+    let month = 0, total = 0;
+    list.forEach((x) => {
+      total += x.a;
+      const d = new Date(x.t);
+      if (d.getFullYear() + '-' + d.getMonth() === ym) month += x.a;
+    });
+    const monthTxt = month > 0 ? '이번 달 ' + FMT(month) + '원' : '총 ' + FMT(total) + '원';
+    const title = '주차비 ' + monthTxt + ' 아꼈어요!';
+    const desc = '꿀딜 무료주차로 이번 달 ' + FMT(month) + '원 · 총 누적 ' + FMT(total) + '원 (' + list.length + '번) 아꼈어요. 내 주변 무료주차 찾아보세요.';
+    const text = '💰 ' + title + '\n' + desc + '\n' + URL;
+    shareOrFallback({
+      id: 'savings',
+      url: URL,
+      kakao: { title: title, desc: desc, url: URL, buttons: [{ title: '무료주차 찾기', url: URL }] },
+      shareTitle: title, shareText: desc, copyText: text
+    });
+  });
 })();
 </script>
 <script src="/pwa.js?v=4" defer></script>

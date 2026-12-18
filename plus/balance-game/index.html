@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/pages.css?v=3">
+<link rel="stylesheet" href="/pages.css?v=4">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7401489676912206" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) · gguldeal.kr -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQHZQHY57F"></script>
@@ -114,6 +114,10 @@
   <h1 class="ptitle">1초 밸런스게임<br>당신의 선택은?</h1>
   <p class="plead">붕어빵 팥이냐 슈크림이냐. 고민할 필요 없이 <b>끌리는 쪽을 탭</b>하면 바로 결과 비율이 나옵니다. 10문제면 30초, 결과는 이 기기에 저장돼요.</p>
   <p class="pmeta">60개 질문 중 랜덤 10문제 · 정답 없음 · 2026년 12월 기준</p>
+  <div class="share-top" aria-label="이 페이지 공유하기">
+    <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
+    <button type="button" data-share="copy">🔗 링크 복사</button>
+  </div>
 
   <p class="friend" id="friendBox"></p>
 
@@ -138,6 +142,7 @@
       <span class="cnt" id="sumCnt"></span>
     </div>
     <div class="share-row">
+      <button type="button" data-share="kakao">💬 카톡·링크 공유</button>
       <button type="button" data-share="result">📤 결과 공유</button>
       <button type="button" data-share="copy">🔗 링크 복사</button>
     </div>
@@ -238,6 +243,7 @@
   <span class="fdisc">선택 기록은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 쿠키·광고에 대한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</span>
 </footer>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* ⚖️ 1초 밸런스게임 — 60개 질문 풀에서 매번 랜덤 10문제 */
 (() => {
@@ -477,10 +483,41 @@
     } catch (e) { return Promise.resolve(false); }
   }
 
+  const TITLE = '1초 밸런스게임 — 당신의 선택은?';
+  const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
+  const SHARE_URL = 'https://gguldeal.kr/plus/balance-game/';
+  const SHARE_DESC = '붕어빵 팥 vs 슈크림, 60가지 질문 중 랜덤 10문제를 1초에 탭하면 결과 비율과 취향 유형이 바로 나와요.';
+  function kakaoReady() {
+    try {
+      if (!window.Kakao) return false;
+      if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
+      return !!(Kakao.isInitialized() && Kakao.Share && typeof Kakao.Share.sendDefault === 'function');
+    } catch (e) { return false; }
+  }
+  function shareKakao() {
+    if (!kakaoReady()) return false;
+    try {
+      const res = Kakao.Share.sendDefault({
+        objectType: 'feed',
+        content: { title: TITLE, description: SHARE_DESC, imageUrl: 'https://gguldeal.kr/og-image.png?v=6',
+                   link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+        buttons: [{ title: '밸런스게임 하기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }]
+      });
+      if (res && typeof res.catch === 'function') res.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  kakaoReady();
   document.querySelectorAll('[data-share]').forEach(el => {
     el.addEventListener('click', (ev) => {
       ev.preventDefault();
       const base = location.href.split('?')[0].split('#')[0];
+      if (el.dataset.share === 'kakao') {
+        if (shareKakao()) return;
+        if (navigator.share) navigator.share({ title: TITLE, text: SHARE_DESC, url: base }).catch(() => {});
+        else copy(SHARE_DESC + ' ' + base).then(ok => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기!' : '복사가 막혔어요'));
+        return;
+      }
       if (el.dataset.share === 'copy') {
         copy(base).then(ok => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요'));
         return;
