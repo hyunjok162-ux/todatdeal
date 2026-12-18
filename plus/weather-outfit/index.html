@@ -976,7 +976,7 @@
     if (!el.outfit) return;
     var b = bandView(bandOf(t));
     // 지금 사진에 보이는 코디(L.sum)를 먼저 쓰고, 없으면 구간 summary·겉옷으로 만든다
-    var pick = pickLook(b.k, look);
+    var pick = pickLook(b.k, look, variant);
     var dressed = (pick && pick.L.sum) ? pick.L.sum : (b.summary ? b.summary : b.outer);
     var live = state.temp != null && round1(t) === round1(state.temp);
     el.outfit.innerHTML = (live ? '지금 ' : '') + '<b>' + round1(t) + '°C</b>면 <b>' + b.label + '</b> — ' +
@@ -1171,7 +1171,7 @@
     }
     paintOotd(t);
     paintOutfitLine(t);
-    var p = pickLook(b.k, look);
+    var p = pickLook(b.k, look, variant);
     if (!quiet) {
       say('🎲 ' + b.label + ' · ' + LOOK_LABEL[look] + ' — ' + (p ? p.L.cap : '') +
         (n > 1 ? ' 로 바꿨어요 (' + (variant + 1) + '/' + n + ')' : ' 로 바꿨어요'));
@@ -1323,7 +1323,8 @@
     var b = bandView(bandOf(t));
     if (!lookSet(b.k)) return;
     var sit = lookList(b.k, look).length ? look : 'casual';
-    var pick = pickLook(b.k, sit);
+    // 뽑기로 고른 코디 번호(variant)를 그대로 쓴다 — 안 넘기면 늘 첫 번째 착장만 나온다
+    var pick = pickLook(b.k, sit, variant);
     if (!pick) return;
     var L = pick.L;
     variant = pick.i;
