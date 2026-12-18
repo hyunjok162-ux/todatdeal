@@ -87,6 +87,12 @@
     background: #fff; font-family: inherit; font-size: 13px; font-weight: 900; color: #7A4520; cursor: pointer;
   }
   .empty { padding: 16px 12px; border-radius: 13px; background: #FFF6EC; border: 1px dashed #F6E0C4; font-size: 12.5px; font-weight: 800; color: #7A4520; line-height: 1.7; }
+  .maplinks { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+  .maplinks a {
+    display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: #fff; color: #C1390F !important; font-size: 11.8px;
+    font-weight: 900; text-decoration: none; border-bottom: 1px solid var(--line) !important;
+  }
 
   /* ── 계산기 ──────────────────────────────── */
   .calc { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
@@ -185,8 +191,8 @@
   .store dd b { color: #B8400F; font-weight: 900; }
   .store .warn { margin: 7px 0 0; padding: 7px 9px; border-radius: 10px; background: #FFF6EC; border: 1px solid #F6E0C4; font-size: 11.8px; font-weight: 800; color: #7A4520; line-height: 1.6; }
 
-  table.biz { min-width: 420px; }
-  table.biz td, table.biz th { font-size: 12.2px; padding: 7px 9px; }
+  table.biz { min-width: 100%; }
+  table.biz td, table.biz th { font-size: 11.6px; padding: 7px 6px; }
   .src { font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.7; }
   .share-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .share-row a, .share-row button { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: #C1390F; font-family: inherit; font-size: 12px; font-weight: 900; text-decoration: none; cursor: pointer; }
@@ -206,6 +212,7 @@
     .bd.night { background: #2A2140; border-color: #403464; color: #C9B6F2; }
     .bd.pay { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
     .plinks a { background: #2E1F17; border-color: #4A3427; color: #FFB68E !important; }
+    .maplinks a { background: #2E1F17; border-color: #4A3427; color: #FFB68E !important; }
     .cout { background: #35251A; border-color: #4E3A18; color: #E2BFA8; }
     .cout .big, .cout .line b { color: #FFB68E; }
     .cout .big small { color: #E2BFA8; }
@@ -281,6 +288,10 @@
     <p class="status" id="pStatus">위치를 받거나 시·도를 고르면 가까운 순서로 보여 드립니다.</p>
     <div class="plist" id="pList"></div>
     <div class="more-wrap"><button type="button" id="pMore" hidden>20곳 더 보기</button></div>
+    <p class="maplinks" id="pMapRow" hidden>
+      <a href="https://map.kakao.com/?q=%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener noreferrer">🗺 카카오맵에서 주변 공영주차장 더 보기</a>
+      <a href="https://map.naver.com/p/search/%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener noreferrer">🟢 네이버지도에서 보기</a>
+    </p>
     <p class="micro" style="margin-top:11px;">무료 여부·운영시간은 지자체가 신고한 값이라 <b>현장 안내판이 최종</b>입니다. 주말·공휴일 무료 표시가 없는 곳은 요금이 붙을 수 있어요.</p>
   </section>
 
@@ -884,6 +895,8 @@
     }
     moreEl.hidden = matched.length <= S.shown;
     moreEl.textContent = '20곳 더 보기 (' + (matched.length - S.shown).toLocaleString('ko-KR') + '곳 남음)';
+    const mapRow = document.getElementById('pMapRow');
+    if (mapRow) mapRow.hidden = false;
   }
 
   function setFilter(f) {
