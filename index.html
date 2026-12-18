@@ -802,7 +802,7 @@
     .plus-tile.new { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
     .plus-tile.new b { color: #FFB68E; }
   }
-  /* ── 🔥 이번 주말 놓치면 아까운 할인 12 (메인 첫화면 — plus/free-deals 주말 카드 12개 축약본) ── */
+  /* ── 🔥 이번 주말 놓치면 아까운 할인 12 (메인 첫화면 전용 — 2026-12-19 /plus/free-deals/ 중복 카드·탭 제거) ── */
   /* WEEKEND-DEALS:START */
   .wksec {
     background: #fff; border: 1px solid #F3E2D5; border-radius: 20px; padding: 12px 10px 11px;
@@ -816,7 +816,6 @@
   .wk-date { display: inline-block; font-size: 11px; font-weight: 900; color: #B8400F; background: #FFF1E6; border: 1px solid #F6D8C2; border-radius: 999px; padding: 2px 7px; white-space: nowrap; letter-spacing: -0.2px; line-height: 1.4; vertical-align: 1px; }
   .wk-subrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .wk-sub { margin: 0; font-size: 10.5px; font-weight: 800; color: var(--sub); line-height: 1.45; letter-spacing: -0.2px; word-break: keep-all; }
-  .wk-toplink { flex: none; padding: 4px 9px; border-radius: 999px; background: #FFF8F2; border: 1px solid #F0C9AC; color: #B8400F !important; font-size: 10.5px; font-weight: 900; letter-spacing: -0.2px; text-decoration: none !important; white-space: nowrap; line-height: 1.4; }
   .wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   @media (min-width: 600px) { .wk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
   @media (min-width: 1024px) { .wk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -853,7 +852,6 @@
     .wk-title { color: #FFE7D6; }
     .wk-title em { color: #FF8B7E; }
     .wk-date { background: #33231A; border-color: #4A3128; color: #FFB68E; }
-    .wk-toplink { background: #33231A; border-color: #4A3128; color: #FFB68E !important; }
     .wk-card { background: #241710; border-color: #4A3427; }
     .wk-brand { color: #FFD9C2; }
     .wk-hi { color: #FF8B7E; }
@@ -908,13 +906,12 @@
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
 
     <!-- WEEKEND-DEALS:START -->
-    <!-- 🔥 이번 주말 놓치면 아까운 할인 12 — 아래 카드 데이터·사진은 /plus/free-deals/ 의 주말 할인 12와 같은 내용(2026-12-18 확인) -->
+    <!-- 🔥 이번 주말 놓치면 아까운 할인 12 — 메인 첫화면 전용 섹션(2026-12-18 추가 · 12-19 /plus/free-deals/ 주말 탭·카드 제거). 사진은 /plus/free-deals/img/ 경로를 그대로 쓴다 -->
     <section class="wksec" id="wk-home" aria-labelledby="wkHomeTitle">
       <div class="wk-head">
         <h2 class="wk-title" id="wkHomeTitle">🔥 이번 주말 놓치면 아까운 <span class="wk-nw"><em>할인 12</em> <span class="wk-date">(12.19~12.20)</span></span></h2>
         <div class="wk-subrow">
           <p class="wk-sub">공식 안내 확인 · 결제 전 조건 한 번 더</p>
-          <a class="wk-toplink" href="/plus/free-deals/">전체 보기 →</a>
         </div>
       </div>
       <div class="wk-grid" id="wkGrid">
@@ -1223,7 +1220,7 @@
       <!-- 시청 3종(실시간TV·오늘밤TV·OTT순위) → 한 타일. 페이지 위쪽 탭에서 갈아탄다 -->
       <a class="plus-tile new wide" href="/plus/live-tv/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#실시간TV · 오늘밤TV · OTT순위</b><small>지상파·뉴스 온에어 · 오늘 밤 편성 · 넷플·티빙 TOP 10</small></span></a>
       <!-- 쿠폰 5종(무료쿠폰·생일·카페배달·마트전단·다이소올영) → 허브 2타일 -->
-      <a class="plus-tile new" href="/plus/free-deals/"><span class="tg-ico" aria-hidden="true">🎁</span><span class="tg-txt"><b>#주말할인 · 꿀조합</b><small>이번 주말 할인 12 · 무료쿠폰·앱테크</small></span></a>
+      <a class="plus-tile new" href="/plus/free-deals/"><span class="tg-ico" aria-hidden="true">🎁</span><span class="tg-txt"><b>#무료쿠폰 · 꿀조합</b><small>무료쿠폰·포인트 앱테크 · 설빙·공차 꿀조합</small></span></a>
       <a class="plus-tile new" href="/plus/mart-flyers/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#마트전단 · 다이소올영</b><small>이마트·홈플·롯데 · 품절템</small></span></a>
       <!-- 먹거리 5종(오늘뭐먹지·냉털·술안주·야식칼로리·야식꿀조합) → 한 타일, 탭 안에서 분기 -->
       <button type="button" class="plus-tile new" data-jump-tab="menu"><span class="tg-ico" aria-hidden="true">🍽️</span><span class="tg-txt"><b>#오늘뭐먹지</b><small>냉털 · 술안주 · 야식칼로리 · 5천원야식</small></span></button>
