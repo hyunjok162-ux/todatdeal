@@ -85,12 +85,44 @@ def fetch_standard():
 
 
 def hhmm(v):
-    """'0900' / '2400' / '' → 분 단위 정수. 없으면 -1."""
+    """'0900' / '09:00' / '2400' → 분 단위 정수. 없거나 0이면 -1."""
     v = (v or "").strip()
+    if not v:
+        return -1
+    if ":" in v:
+        h, _, m = v.partition(":")
+        if not (h.strip().isdigit() and m.strip().isdigit()):
+            return -1
+        return min(1440, int(h) * 60 + int(m))
     if not v.isdigit():
         return -1
     n = int(v)
     return min(1440, (n // 100) * 60 + n % 100)
+
+
+DAY_BITS = {"평일": 1, "토요일": 2, "공휴일": 4}
+
+
+def oper_mask(oper_day, default=7):
+    """'평일+토요일+공휴일' → 7, '평일+토요일' → 3"""
+    if not oper_day:
+        return default
+    m = 0
+    for k, bit in DAY_BITS.items():
+        if k in oper_day:
+            m |= bit
+    return m or default
+
+
+def span(o, c):
+    """여는·닫는 시각을 (start, end) 분으로. 닫는 시각이 0이면 모름, 열기 시작과 같으면 하루 종일로 본다."""
+    if o < 0 or c < 0:
+        return -1, -1
+    if c == 0:
+        return -1, -1
+    if c <= o:
+        c = 1440
+    return o, c
 
 
 def num(v):
@@ -144,13 +176,18 @@ def sigungu(addr):
 def rec_seoul(r):
     addr = "서울특별시 " + (r["주소"] or "").strip()
     kind = fee_kind(r["유무료구분명"])
-    wd_o, wd_c = hhmm(r["평일 운영 시작시각(HHMM)"]), hhmm(r["평일 운영 종료시각(HHMM)"])
-    sa_o, sa_c = hhmm(r["주말 운영 시작시각(HHMM)"]), hhmm(r["주말 운영 종료시각(HHMM)"])
-    hl_o, hl_c = hhmm(r["공휴일 운영 시작시각(HHMM)"]), hhmm(r["공휴일 운영 종료시각(HHMM)"])
+    wd_o, wd_c = span(hhmm(r["평일 운영 시작시각(HHMM)"]), hhmm(r["평일 운영 종료시각(HHMM)"]))
+    sa_o, sa_c = span(hhmm(r["주말 운영 시작시각(HHMM)"]), hhmm(r["주말 운영 종료시각(HHMM)"]))
+    hl_o, hl_c = span(hhmm(r["공휴일 운영 시작시각(HHMM)"]), hhmm(r["공휴일 운영 종료시각(HHMM)"]))
     free_sat = yn(r.get("토요일 유,무료 구분명"))
     free_hol = yn(r.get("공휴일 유,무료 구분명"))
     if kind == 0:                      # 요금 자체가 무료면 토·공휴일도 무료
         free_sat = free_hol = 1
+    mask = 1
+    if sa_o >= 0:
+        mask |= 2
+    if hl_o >= 0:
+        mask |= 4
     return [
         (r["주차장명"] or "").strip(),
         addr,
@@ -162,7 +199,7 @@ def rec_seoul(r):
         night_free(kind, wd_c, sa_c, hl_c),
         num(r["기본 주차 요금"]), num(r["기본 주차 시간(분 단위)"]),
         num(r["추가 단위 요금"]), num(r["추가 단위 시간(분 단위)"]),
-        (r["주차장 종류명"] or "").replace(" 주차장", ""), 0,
+        (r["주차장 종류명"] or "").replace(" 주차장", ""), 0, mask,
     ]
 
 
@@ -171,9 +208,14 @@ def rec_std(r):
     jibun = (r.get("LNMADR") or "").strip()
     addr = road or jibun
     kind = fee_kind(r.get("PARKINGCHRGE_INFO"))
-    wd_o, wd_c = hhmm(r.get("WEEKDAY_OPER_OPEN_HHMM")), hhmm(r.get("WEEKDAY_OPER_COLSE_HHMM"))
-    sa_o, sa_c = hhmm(r.get("SAT_OPER_OPER_OPEN_HHMM")), hhmm(r.get("SAT_OPER_CLOSE_HHMM"))
-    hl_o, hl_c = hhmm(r.get("HOLIDAY_OPER_OPEN_HHMM")), hhmm(r.get("HOLIDAY_CLOSE_OPEN_HHMM"))
+    wd_o, wd_c = span(hhmm(r.get("WEEKDAY_OPER_OPEN_HHMM")), hhmm(r.get("WEEKDAY_OPER_COLSE_HHMM")))
+    sa_o, sa_c = span(hhmm(r.get("SAT_OPER_OPER_OPEN_HHMM")), hhmm(r.get("SAT_OPER_CLOSE_HHMM")))
+    hl_o, hl_c = span(hhmm(r.get("HOLIDAY_OPER_OPEN_HHMM")), hhmm(r.get("HOLIDAY_CLOSE_OPEN_HHMM")))
+    mask = oper_mask(r.get("OPER_DAY"))
+    if sa_o < 0:
+        mask &= ~2
+    if hl_o < 0:
+        mask &= ~4
     try:
         lat = round(float(r.get("LATITUDE")), 5)
         lng = round(float(r.get("LONGITUDE")), 5)
@@ -188,7 +230,7 @@ def rec_std(r):
         night_free(kind, wd_c, sa_c, hl_c),
         num(r.get("BASIC_CHARGE")), num(r.get("BASIC_TIME")),
         num(r.get("ADD_UNIT_CHARGE")), num(r.get("ADD_UNIT_TIME")),
-        (r.get("PRKPLCE_TYPE") or "").strip(), 1,
+        (r.get("PRKPLCE_TYPE") or "").strip(), 1, mask,
     ]
 
 

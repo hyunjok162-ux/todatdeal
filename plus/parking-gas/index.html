@@ -252,7 +252,7 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#무료주차찾기</a></p>
   <h1 class="ptitle">내 위치로 무료주차 찾기<br>&amp; 주차비 아낀 기록</h1>
-  <p class="plead">장 보고 나오면 주차비 1만 원. 갈 곳을 미리 찾아 두고, 얼마 아꼈는지 남겨 두세요. <b>가까운 공영·무료주차장</b>, <b>구매금액별 무료 시간 계산</b>, <b>아낀 주차비 기록</b> 세 가지입니다.</p>
+  <p class="plead">장 보고 나오면 주차비 1만 원. 갈 곳은 미리 찾고, 아낀 돈은 남겨 두세요 — <b>가까운 무료주차장</b>, <b>구매금액 계산기</b>, <b>아낀 주차비 기록</b>.</p>
   <p class="pmeta">2026-12-18 기준 · 공영주차장 10,388곳(서울·경기·인천·부산·대구·대전·광주) · 서울시·행정안전부 공개자료</p>
 
   <!-- ══════ 1. 무료주차 찾기 ══════ -->
@@ -274,7 +274,7 @@
     <div class="chips" id="pFilters">
       <button type="button" data-f="all" class="on">전체</button>
       <button type="button" data-f="now">지금 무료</button>
-      <button type="button" data-f="weekend">주말·공휴일 무료</button>
+      <button type="button" data-f="weekend">주말·공휴일</button>
       <button type="button" data-f="night">야간 무료</button>
     </div>
 
@@ -623,7 +623,7 @@
   <section class="card">
     <h2><span class="num">📌</span>자료 기준</h2>
     <p class="src">
-      2026년 12월 18일에 확인했습니다. 위쪽 무료주차 찾기의 목록은 <b>서울특별시 공영주차장 안내 정보</b>(data.seoul.go.kr, 2026-11-02 동기화)와 <b>행정안전부 전국주차장정보표준데이터</b>(지자체가 신고한 자료를 매월 취합, 레코드 기준일 2026-10~11)에서 서울·경기·인천·부산·대구·대전·광주 7개 시·도 10,388곳을 뽑아 만들었습니다. 무료 여부·운영시간·요금은 지자체 신고값이고, 좌표가 없는 곳은 거리순 목록에서 빠집니다. 일요일은 자료의 공휴일 칸을 기준으로 계산합니다.
+      2026년 12월 18일에 확인했습니다. 위쪽 무료주차 찾기의 목록은 <b>서울특별시 공영주차장 안내 정보</b>(data.seoul.go.kr, 2026-11-02 동기화)와 <b>행정안전부 전국주차장정보표준데이터</b>(지자체가 신고한 자료를 매월 취합, 레코드 기준일 2026-10~11)에서 서울·경기·인천·부산·대구·대전·광주 7개 시·도 10,388곳을 뽑아 만들었습니다. 무료 여부·운영시간·요금·쉬는 날은 지자체 신고값이고, 좌표가 없는 곳은 거리순 목록에서 빠집니다. 일요일은 자료의 공휴일 칸을 기준으로 계산합니다.
       아래 참고의 기준표는 롯데·신세계·현대백화점 점포별 주차 안내, 갤러리아·AK플라자 지점 안내, 각 사 앱 주차권 공지, <b>이마트 공식 주차 안내</b>(eapp.emart.com), 한국석유공사 <b>오피넷</b>, 기획재정부 유류세 인하 연장 발표(2026년 11월 11일), 산업통상부·대한민국 정책브리핑의 착한 주유소 자료, 카드사 공시와 2026년 카드 비교 자료, 서울특별시 주차장 설치 및 관리 조례를 기준으로 했습니다.
       주차요금·무료 기준·카드 혜택은 <b>예고 없이 바뀌고 점포마다 다릅니다.</b> 계산기의 금액은 공식 단가로 계산한 <b>예상값</b>이며 실제 정산액과 다를 수 있습니다. 방문 전에 해당 점포 안내를 한 번 더 확인하세요.
       이 페이지는 각 유통사·기관의 공식 서비스가 아니며, 링크는 제휴 링크가 아닌 <b>공식 안내로 가는 링크</b>입니다.
@@ -699,6 +699,7 @@
    ══════════════════════════════════════════════════════════ */
 (function () {
   const BASE = '/plus/parking-gas/data/';
+  const DV = '2';   /* 자료를 다시 구울 때 이 숫자를 올린다(캐시 회피) */
   const $ = (id) => document.getElementById(id);
   const sidoEl = $('rSido'), guEl = $('rGu'), listEl = $('pList'), statusEl = $('pStatus'), moreEl = $('pMore');
   const geoBtn = $('geoBtn'), geoHint = $('geoHint');
@@ -726,38 +727,40 @@
   /* ── 자료 ─────────────────────────────── */
   async function loadIndex() {
     if (IDX) return IDX;
-    const res = await fetch(BASE + 'index.json?v=1');
+    const res = await fetch(BASE + 'index.json?v=' + DV);
     IDX = await res.json();
     return IDX;
   }
   async function loadRegion(key) {
     if (CACHE[key]) return CACHE[key];
-    const res = await fetch(BASE + key + '.json?v=1');
+    const res = await fetch(BASE + key + '.json?v=' + DV);
     CACHE[key] = await res.json();
     return CACHE[key];
   }
 
   /* ── 무료 여부·운영시간 ────────────────── */
-  function todayCell(r) {
+  const FILTER_LABEL = { all: '전체', now: '지금 무료', weekend: '주말·공휴일 무료', night: '야간 무료' };
+
+  function dayInfo(r) {
     const dow = new Date().getDay();
-    if (dow === 0) return { o: r[10], c: r[11], label: '공휴일', freeFlag: r[13], dow };
-    if (dow === 6) return { o: r[8], c: r[9], label: '토', freeFlag: r[12], dow };
-    return { o: r[6], c: r[7], label: '평일', freeFlag: -1, dow };
+    if (dow === 0) return { o: r[10], c: r[11], bit: 4, freeFlag: r[13], dow };
+    if (dow === 6) return { o: r[8], c: r[9], bit: 2, freeFlag: r[12], dow };
+    return { o: r[6], c: r[7], bit: 1, freeFlag: -1, dow };
   }
   function state(r) {
-    const t = todayCell(r);
+    const t = dayInfo(r);
+    const mask = r[21] == null ? 7 : r[21];
+    const closedToday = !(mask & t.bit);
     const now = new Date().getHours() * 60 + new Date().getMinutes();
-    const known = t.o >= 0 && t.c >= 0 && t.o !== t.c;
+    const known = !closedToday && t.o >= 0 && t.c > 0;
     let openNow = null;
-    if (known) {
-      const closesLate = t.c === 0 || t.c > 1440;
-      openNow = closesLate ? now >= t.o : (now >= t.o && now < t.c);
-    }
+    if (closedToday) openNow = false;
+    else if (known) openNow = t.c >= 1439 ? now >= t.o : (now >= t.o && now < t.c);
     const alwaysFree = r[5] === 0;
     const weekend = t.dow === 0 || t.dow === 6;
     return {
-      openNow, known, alwaysFree, weekend,
-      freeToday: alwaysFree || (weekend && t.freeFlag === 1),
+      openNow, known, closedToday, alwaysFree, weekend,
+      freeToday: !closedToday && (alwaysFree || (weekend && t.freeFlag === 1)),
       weekendFree: alwaysFree || r[12] === 1 || r[13] === 1,
       nightFree: r[14] === 1,
     };
@@ -775,23 +778,33 @@
     const h = Math.floor(m / 60), mi = m % 60;
     return String(h).padStart(2, '0') + (mi ? ':' + String(mi).padStart(2, '0') : ':00');
   };
+  const spanTxt = (o, c) => {
+    if (o < 0) return '휴무';
+    if (o === 0 && c >= 1439) return '24시간';
+    return fmtT(o) + '~' + fmtT(c);
+  };
   function hoursText(r) {
-    const wd = (r[6] >= 0 && r[7] > 0) ? fmtT(r[6]) + '~' + fmtT(r[7]) : '';
-    if (!wd) return '운영시간 정보 없음';
-    if (r[6] === 0 && r[7] >= 1440) return '24시간';
-    let out = '평일 ' + wd;
-    if (r[8] >= 0 && r[9] > 0 && (r[8] !== r[6] || r[9] !== r[7])) out += ' · 토 ' + fmtT(r[8]) + '~' + fmtT(r[9]);
-    return out;
+    const mask = r[21] == null ? 7 : r[21];
+    if (r[6] < 0 && r[8] < 0 && r[10] < 0) return '운영시간 정보 없음';
+    if (mask === 7 && r[6] === 0 && r[7] >= 1439 && (r[8] < 0 || r[8] === 0) && (r[10] < 0 || r[10] === 0)) return '24시간';
+    const parts = [];
+    if (mask & 1) parts.push('평일 ' + spanTxt(r[6], r[7]));
+    if (!(mask & 2)) parts.push('토 휴무');
+    else if (r[8] >= 0 && (r[8] !== r[6] || r[9] !== r[7])) parts.push('토 ' + spanTxt(r[8], r[9]));
+    if (!(mask & 4)) parts.push('일·공휴일 휴무');
+    else if (r[10] >= 0 && (r[10] !== r[6] || r[11] !== r[7])) parts.push('일·공휴일 ' + spanTxt(r[10], r[11]));
+    return parts.join(' · ');
   }
   function feeText(r) {
+    const F = (n) => n.toLocaleString('ko-KR');
     if (r[5] === 0) return '무료';
     if (r[5] === 2) return '일부 무료·일부 유료(현장 확인)';
     if (r[15] > 0 && r[16] > 0) {
-      let t = '기본 ' + r[15].toLocaleString('ko-KR') + '원/' + r[16] + '분';
-      if (r[17] > 0 && r[18] > 0) t += ' + ' + r[17].toLocaleString('ko-KR') + '원/' + r[18] + '분';
+      let t = '기본 ' + F(r[15]) + '원/' + r[16] + '분';
+      if (r[17] > 0 && r[18] > 0) t += (r[17] === r[15] && r[18] === r[16]) ? ' · 이후 같은 요율' : ' + ' + F(r[17]) + '원/' + r[18] + '분';
       return t;
     }
-    if (r[15] === 0 && r[17] > 0) return '기본 ' + r[16] + '분 무료 후 ' + r[17].toLocaleString('ko-KR') + '원/' + r[18] + '분';
+    if (r[15] === 0 && r[17] > 0) return '기본 ' + r[16] + '분 무료 후 ' + F(r[17]) + '원/' + r[18] + '분';
     return '요금 정보 확인 필요';
   }
 
@@ -801,9 +814,10 @@
     const badges = [];
     if (st.freeToday) badges.push('<span class="bd free">' + (st.alwaysFree ? '무료' : '오늘 무료') + '</span>');
     if (st.freeToday && st.openNow === true) badges.push('<span class="bd open">지금 열려 있음</span>');
+    if (st.closedToday) badges.push('<span class="bd pay">오늘 휴무</span>');
     if (!st.alwaysFree && (r[12] === 1 || r[13] === 1)) badges.push('<span class="bd wk">' + (r[12] === 1 && r[13] === 1 ? '토·공휴일 무료' : r[12] === 1 ? '토요일 무료' : '공휴일 무료') + '</span>');
     if (st.nightFree) badges.push('<span class="bd night">야간 무료</span>');
-    if (r[5] !== 0) badges.push('<span class="bd pay">' + esc(feeText(r).split(' + ')[0].split(' 후 ')[0]) + '</span>');
+    if (r[5] !== 0) badges.push('<span class="bd pay">유료</span>');
 
     const nm = esc(r[0] || '이름 없는 주차장');
     const q = encodeURIComponent((r[0] || '공영주차장'));
@@ -854,13 +868,17 @@
     const show = matched.slice(0, S.shown);
 
     const where = S.place || (S.gu ? d.name + ' ' + S.gu : d.name);
-    statusEl.innerHTML = '<b>' + esc(where) + '</b> · ' + now.getMonth() + 1 + '월 ' + now.getDate() + '일(' + dowTxt + ') ' + hh + ':' + mi
-      + ' · ' + d.count.toLocaleString('ko-KR') + '곳 중 <b>' + matched.length.toLocaleString('ko-KR') + '곳</b>'
-      + (S.lat != null ? ' · 가까운 순' : (S.gu ? ' · 구 중심에서 가까운 순' : ''))
-      + (freeNow ? ' · 이 중 <b>지금 무료 ' + freeNow + '곳</b>' : '');
+    const M = now.getMonth() + 1;
+    let line = '<b>' + esc(where) + '</b> · ' + M + '월 ' + now.getDate() + '일(' + dowTxt + ') ' + hh + ':' + mi
+      + ' · ' + (S.filter === 'all' ? '' : FILTER_LABEL[S.filter] + ' ') + '<b>' + matched.length.toLocaleString('ko-KR') + '곳</b>';
+    if (S.lat != null) line += ' · 가까운 순';
+    else if (S.gu) line += ' · 구 중심에서 가까운 순';
+    if (freeNow) line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
+    statusEl.innerHTML = line;
 
     if (!matched.length) {
-      listEl.innerHTML = '<div class="empty">이 조건에 맞는 곳이 없어요. 위에서 <b>전체</b>로 바꾸거나 다른 구를 골라 보세요.<br>“주말·공휴일 무료”는 자료에 그렇게 신고된 곳만 나옵니다.</div>';
+      listEl.innerHTML = '<div class="empty">이 조건에 맞는 곳이 없어요. 위에서 <b>전체</b>로 바꾸거나 다른 구를 골라 보세요.<br>'
+        + (S.filter === 'night' ? '이 지역은 자료에 ‘야간에도 무료’로 신고된 곳이 없습니다.' : '“주말·공휴일”은 자료에 그렇게 신고된 곳만 나옵니다.') + '</div>';
     } else {
       listEl.innerHTML = show.map((x) => card(x.r, x.m)).join('');
     }
