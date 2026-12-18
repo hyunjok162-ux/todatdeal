@@ -1557,6 +1557,8 @@ def wx_winter_block(deals: dict) -> tuple[str, int]:
                  '<b>0건</b>입니다. 행사 목록은 매일 새벽 새로 받아 오니 내일 다시 확인해 주세요.</p>')
         return empty + wx_winter_more(deals, used), 0
     html = "".join(wx_winter_card(r["it"], r["group"]) for r in rows)
+    if len(rows) == 1:   # 한 개뿐인 날은 가로로 눕혀 한 줄로 보여 준다
+        html = html.replace('<a class="wv-card"', '<a class="wv-card wv-one"', 1)
     if len(rows) < 4:
         html += ('<p class="wv-empty" style="grid-column:1/-1;text-align:left;">오늘은 방한용품 행사가 적은 날이에요. '
                  '아래에 같은 날 행사 중인 따뜻한 차·립밤도 함께 모았습니다.</p>')
