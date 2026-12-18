@@ -156,7 +156,7 @@
   .stat {
     appearance: none; -webkit-appearance: none; font-family: inherit; color: inherit;
     display: flex; flex-direction: column; align-items: center;
-    width: 100%; border-radius: 13px; padding: 8px 4px; text-align: center;
+    width: 100%; border-radius: 12px; padding: 6px 4px; text-align: center;
     border: 1px solid transparent; cursor: pointer;
     transition: transform 0.08s, box-shadow 0.16s, background 0.16s, border-color 0.16s;
   }
@@ -166,16 +166,16 @@
   .st-GS25 { background: var(--gs-soft); border-color: #CFE3FB; }
   .st-7E { background: var(--se-soft); border-color: #CCEBDF; }
   .st-E24 { background: var(--e24-soft); border-color: #F6E1B8; }
-  .stat-b { display: block; font-size: 10.5px; font-weight: 900; margin-bottom: 2px; letter-spacing: -0.2px; }
+  .stat-b { display: block; font-size: 10px; font-weight: 900; margin-bottom: 1px; letter-spacing: -0.2px; line-height: 1.25; }
   .st-CU .stat-b { color: var(--cu); }
   .st-GS25 .stat-b { color: #0057B8; }
   .st-7E .stat-b { color: var(--se); }
   .st-E24 .stat-b { color: #9A5200; }
-  .stat-n { display: block; font-size: 13px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .stat-s { display: block; font-size: 9.5px; color: var(--sub); font-weight: 700; }
+  .stat-n { display: block; font-size: 12.5px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; white-space: nowrap; }
+  .stat-s { display: inline; margin-left: 1px; font-size: 9px; color: var(--sub); font-weight: 700; }
 
   /* 선택된 편의점 카드 — 브랜드 색으로 채워 아래 필터 칩과 상태를 맞춘다 */
-  .stat.on { border-width: 2px; padding: 7px 3px; }
+  .stat.on { border-width: 2px; padding: 5px 3px; }
   .st-CU.on { background: var(--cu); border-color: #4C1D66; box-shadow: 0 5px 14px rgba(110, 44, 145, 0.30); }
   .st-GS25.on { background: var(--gs); border-color: #0057B8; box-shadow: 0 5px 14px rgba(0, 122, 255, 0.30); }
   .st-7E.on { background: var(--se); border-color: #005B44; box-shadow: 0 5px 14px rgba(0, 128, 96, 0.28); }
@@ -206,10 +206,28 @@
   }
 
   .count-line {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 12px; color: var(--sub); font-weight: 800; gap: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    font-size: 12px; color: var(--sub); font-weight: 800; gap: 2px 8px; word-break: keep-all;
   }
   .count-line b { color: var(--coral); font-weight: 900; }
+  /* 개수 줄 + 정렬을 한 줄로 — 예전 .tools-row 두 줄을 합쳤다 */
+  .list-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .list-bar .count-line { flex: 1; min-width: 0; }
+  .list-bar .sort-sel { flex: none; padding: 6px 9px; }
+  /* 모바일에서는 브랜드·묶음 칩을 가로 스크롤 한 줄로 (카테고리 칩과 같은 방식) */
+  @media (max-width: 1023px) {
+    #brandChips { flex-wrap: nowrap; overflow-x: auto; padding: 1px 0 3px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #brandChips::-webkit-scrollbar { display: none; }
+    #brandChips .chip { flex: 0 0 auto; padding: 6px 10px; font-size: 12px; }
+  }
+  /* ggul-visit.js가 넣는 '지금 진행 중인 행사 N개' 줄은 히어로·4사 타일·개수 줄과 숫자가 겹쳐서 숨긴다 */
+  #ggul-summary { display: none !important; }
+  /* '오늘의 꿀딜 3개' 박스 — 카드 안 카드처럼 보이던 겉 테두리만 덜고 매끄럽게 */
+  #ggul-today {
+    background: transparent !important; border: 0 !important; border-top: 1px dashed var(--line) !important;
+    border-radius: 0 !important; padding: 10px 0 0 !important;
+  }
+  #ggul-today > div:first-child { margin-bottom: 5px !important; font-size: 12px !important; }
 
   /* ── 딜 목록 ───────────────────────────── */
   .deal-list { display: flex; flex-direction: column; gap: 8px; }
@@ -233,13 +251,28 @@
   .acc-drink { border-left-color: #4338CA; --tint: #EEEFFC; }
 
   .deal-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .deal-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .deal-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
   .deal-row .nm {
     font-size: 12.5px; font-weight: 800; line-height: 1.3; word-break: break-all;
     -webkit-user-select: all; user-select: all; cursor: copy;
   }
   .deal-row .px { font-size: 11.5px; color: var(--sub); font-variant-numeric: tabular-nums; font-weight: 700; }
-  .meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .meta-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  /* 카드 오른쪽 — 행사 배지(1+1/2+1)와 찜 별·링크 열기 버튼만 작게 */
+  .deal-side { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; align-self: center; }
+  .side-btns { display: flex; align-items: center; gap: 1px; }
+  .deal-side .fav-btn { margin: 0; padding: 1px 2px; }
+  .acts-btn {
+    appearance: none; -webkit-appearance: none; font-family: inherit;
+    font-size: 11px; font-weight: 900; line-height: 1; padding: 4px 5px;
+    border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--sub); cursor: pointer;
+  }
+  .acts-btn[aria-expanded="true"] { background: var(--amber-soft); border-color: #F4DBAE; color: #8A5200; }
+  /* 재고찾기·가까운 매장·쿠팡 검색·이름 복사는 🔗 를 누를 때만 펼친다 */
+  .deal-acts { display: none; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .deal-row.open .deal-acts { display: flex; }
+  .deal-acts .act, .deal-acts .btn-stock { font-size: 10px; padding: 5px 6px; border-radius: 8px; gap: 3px; }
+  .deal-acts .copy-chip { font-size: 10px; padding: 5px 6px; }
 
   /* 상품 사진 — 카드 왼쪽 정사각형 썸네일. 사진이 없거나 못 받으면 🛍️ 아이콘만 남는다 */
   .deal-thumb {
@@ -396,6 +429,15 @@
   .btn-more .more-main { font-size: 14px; font-weight: 900; letter-spacing: -0.2px; }
   .btn-more .more-main b { color: var(--coral); }
   .btn-more .more-sub { font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: -0.1px; }
+  .btn-more[hidden] { display: none !important; }
+  /* 펼친 뒤 접기 — '더보기' 아래 작은 알약 버튼 */
+  .btn-less {
+    align-self: center; width: auto; padding: 7px 15px; border-radius: 999px;
+    border-style: dashed; flex-direction: row; gap: 5px;
+  }
+  .btn-less .more-main { font-size: 12px; }
+  .btn-less .more-main b { color: var(--sub); }
+  .btn-less .more-sub { font-size: 10.5px; }
   .list-jump { margin: 10px 0 2px; text-align: center; }
   #gganbo { scroll-margin-top: 14px; }
   .list-jump a {
@@ -529,7 +571,6 @@
 
   .unit {
     font-size: 10.5px; font-weight: 900; color: #B4490F;
-    background: #FFF1E8; border: 1px solid #F8D6C2; padding: 3px 6px; border-radius: 7px;
     white-space: nowrap;
   }
   .fav-btn {
@@ -583,8 +624,9 @@
   @media (max-width: 430px) {
     .deal-row .meta-line { gap: 4px; }
     .deal-row .meta-line .act,
-    .deal-row .meta-line .btn-stock { font-size: 10px; padding: 5px 6px; border-radius: 8px; gap: 3px; }
-    .deal-row .meta-line .copy-chip { font-size: 10px; padding: 5px 6px; }
+    .deal-row .meta-line .btn-stock,
+    .deal-acts .act, .deal-acts .btn-stock { font-size: 10px; padding: 5px 6px; border-radius: 8px; gap: 3px; }
+    .deal-row .meta-line .copy-chip, .deal-acts .copy-chip { font-size: 10px; padding: 5px 6px; }
   }
 
   .site-foot {
@@ -647,23 +689,10 @@
   /* 시청 3종 통합 타일 — 두 칸을 다 쓰는 가로 타일 */
   .plus-tile.wide { flex-direction: row; align-items: center; gap: 12px; grid-column: 1 / -1; min-height: 0; padding: 16px 15px; }
   .plus-tile.wide .tg-ico { font-size: 30px; }
-  /* 첫화면은 대표 타일만 — 나머지는 '전체 볼거리 더 보기' 토글로 펼친다 (DOM에는 모두 남아 있다) */
-  .plus-tile.plus-more { display: none; }
-  .plus-card.open .plus-tile.plus-more { display: flex; }
-  .plus-morebtn {
-    appearance: none; -webkit-appearance: none; font-family: inherit; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%;
-    min-height: 42px; padding: 10px 12px; border-radius: 13px;
-    background: #FFF8F2; border: 1.5px dashed #F0C9AC; color: #B8400F;
-    font-size: 13px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.3;
-  }
-  .plus-morebtn:active { transform: scale(0.99); }
-  .plus-morebtn .pm-caret { display: inline-block; font-size: 10px; transition: transform 0.15s; }
-  .plus-card.open .plus-morebtn .pm-caret { transform: rotate(180deg); }
 
-  /* PC: 첫화면 대표 타일 4개(와이드 1 + 일반 4)가 한 줄에 맞게 4열 — 펼쳐도 4열 두 줄로 가지런하다 */
+  /* PC: 넓어진 폭에 맞춰 타일을 4~5열로 — 타일이 옆으로 늘어나 보이지 않게 */
   @media (min-width: 1024px) {
-    .plus-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .plus-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
   }
 
   /* ── 목록 아래 더 보기 링크 (교차 비교 · 가성비 TOP/캘린더) ── */
@@ -756,7 +785,9 @@
     .tab-btn.on { color: #FFB68E; background: #3A2419; }
     .fresh-bar { background: rgba(39,26,19,0.85); color: #D7B7A4; }
     .fresh-bar.warn { background: #35250F; border-color: #5C451C; color: #F3CC85; }
-    .unit { background: #3A2315; border-color: #5C3A1E; color: #FFC49B; }
+    .unit { color: #FFC49B; }
+    .acts-btn { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .acts-btn[aria-expanded="true"] { background: #352512; border-color: #5A421C; color: #F3CB84; }
     .sort-sel { background: #2E1F17; }
     .fav-btn { color: #6B5245; }
     .fav-btn.on { color: #FFC44D; }
@@ -770,7 +801,6 @@
     .plus-tile small { color: #C9A48F; }
     .plus-tile.new { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
     .plus-tile.new b { color: #FFB68E; }
-    .plus-morebtn { background: #33231A; border-color: #4A3128; color: #FFB68E; }
   }
   /* ── 🔥 이번 주말 놓치면 아까운 할인 12 (메인 첫화면 — plus/free-deals 주말 카드 12개 축약본) ── */
   /* WEEKEND-DEALS:START */
@@ -992,7 +1022,7 @@
 
     <div class="card">
       <h2 class="card-title">이번 달 편의점 꿀딜</h2>
-      <p class="sub">CU · GS25 · 세븐일레븐 · 이마트24 공식 행사 목록 — 카드를 누르면 그 편의점 상품만 골라져요</p>
+      <p class="sub">4사 공식 행사 목록 · 카드를 누르면 그 편의점만 골라져요</p>
       <div class="stats" id="stats"></div>
       <input class="search-input" id="cvsSearch" placeholder="검색 (예: 스프라이트, 핫바, 아메리카노)">
       <div class="cat-bar" id="catChips"></div>
@@ -1003,9 +1033,8 @@
         <button class="chip" data-p="2+1">2+1</button>
         <button class="chip" data-p="할인">할인·쿠폰</button>
       </div>
-      <div class="count-line"><span id="countLine">-</span><span id="shownLine"></span></div>
-      <div class="tools-row">
-        <span class="tools-hint">⭐ 를 누르면 찜한 상품만 모아 볼 수 있어요</span>
+      <div class="list-bar">
+        <div class="count-line"><span id="countLine">-</span><span id="shownLine"></span></div>
         <select class="sort-sel" id="sortSel" aria-label="정렬">
           <option value="default">기본 정렬</option>
           <option value="price">가격 낮은 순</option>
@@ -1014,11 +1043,12 @@
       </div>
       <button class="stock-tip" type="button" data-stock-open>
         <span class="st-ico" aria-hidden="true">📱</span>
-        <span class="st-body"><b>매장 재고 확인 팁</b> — <b>📋 이름 복사</b> 뒤 <b>공식 앱</b>(우리동네GS·포켓CU·세븐일레븐·이마트24)에 붙여넣으면 끝! <b>4사 방법 보기 ›</b><small class="st-sub">재고찾기 = 4사 앱 경로·주의사항 · 📍 가까운 매장·🛒 쿠팡 검색은 새 창 · 사진은 각 사 공식 이미지(없으면 🛍️)</small></span>
+        <span class="st-body"><b>매장 재고 확인 팁</b> — 📋 이름 복사 → 공식 앱에 붙여넣기 <b>4사 방법 보기 ›</b></span>
       </button>
       <div class="diet-note" id="dietNote" hidden>🔎 <b>다이어트·저당 35종</b> — 스레드·커뮤니티에서 회자되는 간식과 쿠팡 로켓배송 인기 다이어트 식품을 골랐어요. 가격은 최근 조사 기준 시중가(판매처·묶음 단위에 따라 변동 가능)이고, <b>🛒 쿠팡 검색</b>은 제휴·수수료 없는 일반 검색 링크예요.</div>
       <div class="deal-list" id="dealList"></div>
       <button class="btn-more" id="moreBtn" style="display:none;">더보기</button>
+      <button class="btn-more btn-less" id="lessBtn" type="button" hidden>접기</button>
       <div class="more-links"><a href="/compare/"><span aria-hidden="true">⚖️</span>브랜드 교차 비교</a><a href="/new/"><span aria-hidden="true">🏆</span>가성비 TOP 20 · 행사 캘린더</a></div>
       <div class="list-jump"><a href="#gganbo">생활 볼거리 · 공유 바로 보기 ↓</a></div>
     </div>
@@ -1187,9 +1217,9 @@
   <nav class="card plus-card" id="gganbo" aria-label="생활 볼거리 태그 메뉴">
     <div class="card-head">
       <h2 class="card-title"># 더보기 · 생활 볼거리</h2>
-      <span class="hint">대표 5개 · 전체 9개</span>
+      <span class="hint">9개 · 묶어서 정리</span>
     </div>
-    <div class="plus-grid" id="plusGrid">
+    <div class="plus-grid">
       <!-- 시청 3종(실시간TV·오늘밤TV·OTT순위) → 한 타일. 페이지 위쪽 탭에서 갈아탄다 -->
       <a class="plus-tile new wide" href="/plus/live-tv/"><span class="tg-ico" aria-hidden="true">📺</span><span class="tg-txt"><b>#실시간TV · 오늘밤TV · OTT순위</b><small>지상파·뉴스 온에어 · 오늘 밤 편성 · 넷플·티빙 TOP 10</small></span></a>
       <!-- 쿠폰 5종(무료쿠폰·생일·카페배달·마트전단·다이소올영) → 허브 2타일 -->
@@ -1197,14 +1227,12 @@
       <a class="plus-tile new" href="/plus/mart-flyers/"><span class="tg-ico" aria-hidden="true">🛒</span><span class="tg-txt"><b>#마트전단 · 다이소올영</b><small>이마트·홈플·롯데 · 품절템</small></span></a>
       <!-- 먹거리 5종(오늘뭐먹지·냉털·술안주·야식칼로리·야식꿀조합) → 한 타일, 탭 안에서 분기 -->
       <button type="button" class="plus-tile new" data-jump-tab="menu"><span class="tg-ico" aria-hidden="true">🍽️</span><span class="tg-txt"><b>#오늘뭐먹지</b><small>냉털 · 술안주 · 야식칼로리 · 5천원야식</small></span></button>
+      <a class="plus-tile new" href="/plus/balance-game/"><span class="tg-ico" aria-hidden="true">⚖️</span><span class="tg-txt"><b>#1초밸런스게임</b><small>탭하면 바로 결과</small></span></a>
+      <a class="plus-tile new" href="/plus/parking-gas/"><span class="tg-ico" aria-hidden="true">⛽</span><span class="tg-txt"><b>#무료주차·주유</b><small>백화점·마트·오피넷</small></span></a>
       <a class="plus-tile new" href="/plus/weather-outfit/"><span class="tg-ico" aria-hidden="true">🧣</span><span class="tg-txt"><b>#오늘날씨옷차림</b><small>기온별 옷차림·핫팩 1+1</small></span></a>
-      <!-- ↓ 첫화면에는 접어 두는 타일 — '전체 볼거리 더 보기' 토글로 펼친다 (DOM에는 남아 있어 크롤러·접근성 유지) -->
-      <a class="plus-tile new plus-more" href="/plus/parking-gas/"><span class="tg-ico" aria-hidden="true">⛽</span><span class="tg-txt"><b>#무료주차·주유</b><small>백화점·마트·오피넷</small></span></a>
-      <a class="plus-tile new plus-more" href="/plus/balance-game/"><span class="tg-ico" aria-hidden="true">⚖️</span><span class="tg-txt"><b>#1초밸런스게임</b><small>탭하면 바로 결과</small></span></a>
-      <a class="plus-tile new plus-more" href="/plus/fortune/"><span class="tg-ico" aria-hidden="true">🔮</span><span class="tg-txt"><b>#오늘의운세</b><small>오늘 내 띠별 운세</small></span></a>
-      <a class="plus-tile new plus-more" href="/plus/supplements/"><span class="tg-ico" aria-hidden="true">💊</span><span class="tg-txt"><b>#영양제궁합</b><small>조합·피할 궁합 체크</small></span></a>
+      <a class="plus-tile new" href="/plus/fortune/"><span class="tg-ico" aria-hidden="true">🔮</span><span class="tg-txt"><b>#오늘의운세</b><small>오늘 내 띠별 운세</small></span></a>
+      <a class="plus-tile new" href="/plus/supplements/"><span class="tg-ico" aria-hidden="true">💊</span><span class="tg-txt"><b>#영양제궁합</b><small>조합·피할 궁합 체크</small></span></a>
     </div>
-    <button type="button" class="plus-morebtn" id="plusMoreBtn" aria-expanded="false" aria-controls="plusGrid">전체 볼거리 더 보기 <span class="pm-caret" aria-hidden="true">▾</span></button>
   </nav>
 
   <!-- 🔔 현재 페이지 공유하기 -->
@@ -1250,7 +1278,7 @@
     <p class="stock-prod" id="stockProd">상품명을 복사해 공식 앱에서 검색하세요</p>
     <button class="stock-copybtn" id="stockCopy" type="button" hidden>📋 상품명 복사</button>
     <ul class="stock-list" id="stockList"></ul>
-    <p class="stock-note">행사 적용은 <b>1+1(2개)</b>·<b>2+1(3개)</b> 이상 재고가 있어야 하며, 방문 전 매장에 확인하는 게 가장 정확합니다.</p>
+    <p class="stock-note">행사 적용은 <b>1+1(2개)</b>·<b>2+1(3개)</b> 이상 재고가 있어야 하며, 방문 전 매장에 확인하는 게 가장 정확합니다. 가까운 매장·쿠팡 검색은 새 창으로 열리고, 사진은 각 사 공식 이미지입니다(없으면 🛍️ 표시).</p>
     <div class="stock-acts">
       <a class="act naver" id="stockMap" href="https://map.naver.com/p/search/%ED%8E%B8%EC%9D%98%EC%A0%90" target="_blank" rel="noopener noreferrer" data-map="편의점">📍 주변 편의점 매장</a>
       <a class="act" id="stockApp" href="https://www.gs25.com/" target="_blank" rel="noopener noreferrer" hidden>📦 앱 열기</a>
@@ -1402,20 +1430,6 @@
     }
   })();
   /* WEEKEND-DEALS:JS:END */
-
-  /* # 더보기 · 생활 볼거리 — 첫화면 대표 5개만 보이고 나머지 4개는 토글로 펼친다 (DOM은 그대로 유지) */
-  (function () {
-    const card = document.getElementById('gganbo');
-    const btn = document.getElementById('plusMoreBtn');
-    if (!card || !btn) return;
-    const MORE = '전체 볼거리 더 보기 <span class="pm-caret" aria-hidden="true">▾</span>';
-    const LESS = '전체 볼거리 접기 <span class="pm-caret" aria-hidden="true">▾</span>';
-    btn.addEventListener('click', () => {
-      const open = card.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.innerHTML = open ? LESS : MORE;
-    });
-  })();
 })();
 </script>
 
@@ -1812,12 +1826,12 @@
     else toast('상품명을 길게 눌러 복사해 주세요');
   });
 
-  // 브랜드 요약
+  // 브랜드 요약 (컴팩트 타일: 브랜드명 + 1,545개 한 줄)
   function paintHeader() {
     document.getElementById('stats').innerHTML = BRANDS.map(b => {
       const n = (DATA.items[b.code] || []).length;
       return `<button class="stat st-${b.code}" type="button" data-sb="${b.code}" aria-pressed="false" aria-label="${b.label} ${num(n)}개 — 누르면 ${b.label} 상품만 보기">`
-        + `<span class="stat-b">${b.label}</span><span class="stat-n">${num(n)}</span><span class="stat-s">개</span></button>`;
+        + `<span class="stat-b">${b.label}</span><span class="stat-n">${num(n)}<span class="stat-s">개</span></span></button>`;
     }).join('');
     syncBrandUI();
     paintFresh(DATA.meta || null);
@@ -1848,10 +1862,10 @@
     });
   }
 
-  // 목록은 처음 20개만 그리고, 아래 '더 보기' 버튼을 누를 때마다 20개씩 더 그린다.
-  // (60개씩 한 번에 그리면 첫 화면이 너무 길어져 하단 생활 볼거리·공유바에 닿기 어렵다)
-  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 20, filtered = [];
-  const PAGE = 20;
+  // 목록은 처음 10개만 그리고, '더보기'마다 10개씩 더 그린다. 펼친 뒤에는 '접기'로 처음 10개만 다시 본다.
+  // (예전 20개씩은 첫 화면이 너무 길어져 하단 생활 볼거리·공유바에 닿기 어려웠다)
+  let selBrand = 'all', selPromo = 'all', selSort = 'default', q = '', shown = 10, filtered = [];
+  const PAGE = 10;
 
   // 브랜드 선택 상태를 위쪽 요약 카드와 아래 필터 칩에 똑같이 반영한다.
   function syncBrandUI() {
@@ -1936,9 +1950,13 @@
       <div class="deal-body">
         <div class="nm" data-copy="${ATTR(d.n)}"><span class="brand-tag ${brandClass(d.c)}">${brandName(d.c)}</span>${ESC(d.n)}</div>
         ${d.note ? `<div class="note-line">${ESC(d.note)}</div>` : ''}
-        <div class="meta-line"><span class="px">${bn}${price}</span>${unit}${acts}</div>
+        <div class="meta-line"><span class="px">${bn}${price}</span>${unit}</div>
+        <div class="deal-acts">${acts}</div>
       </div>
-      ${star}<span class="promo-pill ${promoClass(d.pr)}">${ESC(d.pr)}</span>
+      <div class="deal-side">
+        <span class="promo-pill ${promoClass(d.pr)}">${ESC(d.pr)}</span>
+        <div class="side-btns">${star}<button class="acts-btn" type="button" aria-expanded="false" aria-label="재고찾기·가까운 매장·쿠팡 검색·이름 복사 펼치기" title="재고·매장·쿠팡·복사">🔗</button></div>
+      </div>
     </div>`;
   }
 
@@ -1958,11 +1976,10 @@
         + ` <span style="font-size:11px;color:#999;font-weight:700">· 편의점 ${num(cvsTotal())} + 쿠폰·프랜차이즈 ${num(ALL.length - cvsTotal())}</span>`
         : `총 <b>${num(filtered.length)}</b>개`);
     document.getElementById('shownLine').textContent =
-      filtered.length > shown
-        ? `${num(shown)}개 표시 중 · 남은 ${num(filtered.length - shown)}개`
-        : (filtered.length ? '전체 표시' : '');
+      filtered.length && filtered.length <= shown ? '전체 표시' : '';
 
     const btn = document.getElementById('moreBtn');
+    const less = document.getElementById('lessBtn');
     const rest = filtered.length - shown;
     if (rest > 0) {
       btn.style.display = 'flex';
@@ -1973,9 +1990,28 @@
     } else {
       btn.style.display = 'none';
     }
+    if (less) {
+      const folded = shown > PAGE;
+      less.hidden = !folded;
+      less.style.display = folded ? 'flex' : 'none';
+      if (folded) {
+        less.innerHTML = `<span class="more-main">접기 <b>처음 ${PAGE}개만</b></span>`;
+        less.setAttribute('aria-label', `접기 — 처음 ${PAGE}개만 보기`);
+      }
+    }
   }
 
   document.getElementById('moreBtn').onclick = () => { shown += PAGE; render(); };
+  const lessBtn = document.getElementById('lessBtn');
+  if (lessBtn) lessBtn.onclick = () => {
+    shown = PAGE;
+    render();
+    const list = document.getElementById('dealList');
+    if (list) {
+      const off = window.innerWidth >= 1024 ? 70 : 12;
+      window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+    }
+  };
   document.getElementById('cvsSearch').addEventListener('input', e => { q = e.target.value; applyFilter(); });
   brandHost.querySelectorAll('.chip').forEach(c => c.onclick = () => setBrand(c.dataset.b));
 
@@ -2385,6 +2421,16 @@
   applyFilter();
   // 결과가 0개일 때 안내에 달린 '전체 상품 보기' — 검색어를 비우고 다시 그린다
   document.getElementById('dealList').addEventListener('click', e => {
+    // 🔗 버튼 — 카드마다 재고찾기·가까운 매장·쿠팡 검색·이름 복사를 펼치고 접는다
+    const ab = e.target.closest ? e.target.closest('.acts-btn') : null;
+    if (ab) {
+      const row = ab.closest('.deal-row');
+      if (row) {
+        const open = row.classList.toggle('open');
+        ab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      return;
+    }
     if (!e.target.closest('[data-clear-q]')) return;
     q = '';
     const qBox = document.getElementById('cvsSearch');
