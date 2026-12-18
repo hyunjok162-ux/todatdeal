@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>이마트·홈플러스·롯데마트 이번 주 전단 특가 (2026년 12월 3주) | 꿀딜</title>
-<meta name="description" content="2026년 12월 17일(목) 갱신된 이마트·홈플러스·롯데마트 주간 전단 특가 80품목을 음식·상품 사진과 함께. 방어회 19,900원, 삼겹살 1kg 9,900원, 감귤 3kg 8,980원, 1+1 세제·치약까지 조건(포인트·행사카드)과 마트별 공식 전단 바로가기.">
+<meta name="description" content="2026년 12월 17일(목) 갱신된 이마트·홈플러스·롯데마트 주간 전단 특가 80품목을 음식·상품 사진과 함께. 방어회 19,900원(12/20 마감), 삼겹살 1kg 9,900원, 감귤 3kg 8,980원, 1+1 세제·치약까지 조건(포인트·행사카드)과 마트별 공식 전단 바로가기. 홈플러스는 대형마트 임시휴업 중이라 익스프레스 행사 기준입니다.">
 <meta name="keywords" content="이마트 전단, 홈플러스 전단, 롯데마트 전단, 이번주 전단, 마트 특가, 대형마트 할인, 주간 전단, 삼겹살 특가, 감귤 특가, 방어회 특가, 1+1 행사, L.POINT, 신세계포인트, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/mart-flyers/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="이마트·홈플러스·롯데마트 이번 주 전단 특가">
-<meta property="og:description" content="12월 17일 갱신 전단 80품목을 사진으로. 방어회 19,900원, 삼겹살 1kg 9,900원. 포인트·행사카드 조건까지 같이 적었습니다.">
+<meta property="og:description" content="12월 17일 갱신 전단 80품목을 사진으로. 방어회 19,900원(12/20 마감), 삼겹살 1kg 9,900원. 포인트·행사카드 조건까지 같이 적었습니다. 홈플러스는 익스프레스 기준.">
 <meta property="og:url" content="https://gguldeal.kr/plus/mart-flyers/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -133,6 +133,19 @@
   .mcard .acts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
   .mcard .acts a { font-size: 11px; font-weight: 900; padding: 5px 9px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2 !important; color: #B8400F; text-decoration: none !important; }
 
+  /* ── 홈플러스 임시휴업 안내 · 주말 팁 ──────── */
+  .hpwarn { border-color: #F3C7C9 !important; background: #FFF6F6 !important; }
+  .hpwarn h2 { color: #A8121A !important; }
+  .hpwarn p { font-size: 12.5px; line-height: 1.65; font-weight: 800; color: #6B2A2A; margin: 0; word-break: keep-all; }
+  .hpwarn .src { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #9A6A6A; line-height: 1.5; }
+  .mnote { margin: 7px 0 0; padding: 8px 10px; border-radius: 10px; background: #FFF4F4; border: 1px solid #F5CFD1; font-size: 11px; font-weight: 800; color: #8A1C22; line-height: 1.5; word-break: keep-all; }
+  .mnote b { color: #A8121A; }
+  .wktips { margin-top: 10px; padding: 10px 11px; border-radius: 12px; background: #FFF9E8; border: 1px dashed #EFD08D; }
+  .wktips > b { display: block; font-size: 12.5px; font-weight: 900; color: #7A4A10; margin-bottom: 5px; }
+  .wktips ul { margin: 0; padding-left: 16px; }
+  .wktips li { font-size: 11.5px; font-weight: 800; color: #6B513C; line-height: 1.6; margin-bottom: 4px; word-break: keep-all; }
+  .wktips li b { color: #B8400F; }
+
   /* ── 사진 출처 ─────────────────────────────── */
   .credits { margin-top: 10px; border-top: 1px dashed #F0D9C6; padding-top: 9px; }
   .credits summary { font-size: 11.5px; font-weight: 900; color: #8A6A52; cursor: pointer; }
@@ -190,6 +203,16 @@
     .ago.fresh { background: #14291C; border-color: #275137; color: #9BE6B2; }
     .ago.mid { background: #352512; border-color: #4E3A18; color: #F5C271; }
     .ago.old { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
+    .hpwarn { border-color: #5C2A2A !important; background: #2E1A1A !important; }
+    .hpwarn h2 { color: #FFB4AE !important; }
+    .hpwarn p { color: #F0C9C4; }
+    .hpwarn .src { color: #C99A96; }
+    .mnote { background: #33201F; border-color: #542A2B; color: #FFC9C4; }
+    .mnote b { color: #FF9E98; }
+    .wktips { background: #33291A; border-color: #5A4720; }
+    .wktips > b { color: #F5C271; }
+    .wktips li { color: #E8C7AE; }
+    .wktips li b { color: #FFB68E; }
   }
   @media (max-width: 400px) {
     .mtabs button { font-size: 11.5px; padding: 8px 1px; }
@@ -218,6 +241,14 @@
   <h1 class="ptitle">이번 주 <span class="emoji">🛒</span><br>대형마트 전단 특가</h1>
   <p class="plead">이마트 · 홈플러스 · 롯데마트가 <b>이번 주 전단</b>에 올린 특가를 사진과 함께 한 화면에 모았습니다. 값이 <b>포인트 적립·행사카드 조건</b>일 때는 그 조건도 카드 안에 같이 적었습니다 — 계산대에서 안 맞는 일이 없게요.</p>
   <p class="pmeta"><!--MART_WEEK--><span class="ago" data-ago="2026-12-17"></span> · 이번 주 전단 12월 17일(목) ~ 12월 23일(수)<!--/MART_WEEK--> · 3사 80품목 · 읽는 시간 약 5분</p>
+
+  <!-- ── 홈플러스 방문 전 확인 (2026-12-18 확인) ── -->
+  <section class="card hpwarn" id="hpNotice" aria-label="홈플러스 방문 전 확인">
+    <h2><span class="num">⚠️</span>홈플러스 대형마트는 임시휴업 중 — 이번 주 홈플러스 행사는 익스프레스 기준</h2>
+    <p>홈플러스 <b>대형마트 67개점은 2026년 11월 27일부터 임시휴업</b> 중이고, 12월 18일 기준 재개일은 정해지지 않았습니다(인수합병 절차 진행). <b>홈플러스 익스프레스(SSM)는 정상 영업</b>이라 이 페이지의 홈플러스 행사(옥수수 먹인 돼지 <b>삼겹살·목심 1kg 9,900원</b> 포함)는 <b>홈플러스 익스프레스 행사 페이지</b> 기준입니다. 대형마트에 가려고 했다면 가까운 익스프레스 점포나 홈플러스 앱에서 취급·재고를 먼저 확인하세요. 점포 안 임대매장은 별도로 영업합니다.</p>
+    <span class="src">근거: 연합뉴스·아주경제 등 2026-11-25 보도(11/27부터 대형마트 67개점 임시휴업, 재개 시점 미정) · 홈플러스 익스프레스 행사 페이지(promoNo=21237 · storeType=EXP)</span>
+  </section>
+
   <div class="share-top" aria-label="이 페이지 공유하기">
     <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
     <button type="button" data-share="copy">🔗 링크 복사</button>
@@ -240,19 +271,27 @@
     <div class="mcards">
       <div class="mcard">
         <div class="top"><b>이마트</b><span>12/17~12/23</span></div>
-        <p>33주년 <b>삼삼초월 고객감사제</b>. 감귤 3kg 8,980원, 척아이롤 100g 2,990원, 알찬란 30구 5,980원. 방어회는 12/20까지, 주꾸미는 12/18 하루, 킹크랩은 12/19 하루.</p>
+        <p>33주년 <b>삼삼초월 고객감사제</b>. 감귤 3kg 8,980원, 척아이롤 100g 2,990원, 알찬란 30구 5,980원. <b>방어회·4일 특가는 12/20(일) 마감</b>, 주꾸미는 12/18 하루, 킹크랩은 12/19 하루. 척아이롤·감귤·알찬란은 전단 기간인 12/23(수)까지입니다.</p>
         <div class="acts"><a href="https://eapp.emart.com/leaflet/leafletView_EL.do?trcknCode=AddLV" target="_blank" rel="noopener noreferrer">공식 전단 보기 ↗</a></div>
       </div>
       <div class="mcard hp">
-        <div class="top"><b>홈플러스</b><span>12/17~12/22</span></div>
-        <p>옥수수 먹인 돼지 <b>삼겹살·목심 1kg 9,900원</b>(목~일 4일간), 생연어 400g 16,900원, 딸기 500g 2팩 17,900원. 크리스마스 전에 하루 일찍 끝나니 12/22(화)까지입니다.</p>
-        <div class="acts"><a href="https://mfront.homeplus.co.kr/exhibit?promoNo=21237" target="_blank" rel="noopener noreferrer">이번 주 행사 보기 ↗</a></div>
+        <div class="top"><b>홈플러스 익스프레스</b><span>12/17~12/22</span></div>
+        <p><b>대형마트 67개점은 임시휴업 중</b>(재개일 미정)이라 이번 주 행사는 정상 영업 중인 <b>익스프레스</b> 기준입니다. 옥수수 먹인 돼지 <b>삼겹살·목심 1kg 9,900원</b>(목~일 4일간), 생연어 400g 16,900원, 딸기 500g 2팩 17,900원. 크리스마스 전에 하루 일찍 끝나니 12/22(화)까지입니다.</p>
+        <div class="acts"><a href="https://mfront.homeplus.co.kr/exhibit?promoNo=21237" target="_blank" rel="noopener noreferrer">익스프레스 행사 보기 ↗</a></div>
       </div>
       <div class="mcard lt">
         <div class="top"><b>롯데마트</b><span>신선 12/23 · 가공·생활 12/30</span></div>
-        <p><b>연말 홈파티</b> 전단. 한우 등심 행사카드 50%, 북경식 오리구이 7,990원, 세제·치약 1+1 30여 종. 1+1 돈까스·만두·우유는 12/20(일)에 먼저 끝납니다.</p>
+        <p><b>연말 홈파티</b> 전단. 한우 등심 행사카드 50%, 북경식 오리구이 7,990원, 세제·치약 1+1 30여 종. 1+1 돈까스·만두·우유는 12/20(일)에 먼저 끝납니다. 행복생생란 30구는 L.POINT 5,990원(12/17~12/20), <b>12/19(토) 하루만 행사카드 1,000원 추가할인 → 4,990원</b>입니다.</p>
         <div class="acts"><a href="https://www.mlotte.net/" target="_blank" rel="noopener noreferrer">공식 전단 보기 ↗</a></div>
       </div>
+    </div>
+    <div class="wktips">
+      <b>🗓️ 주말(12/19 토 ~ 12/20 일) 챙길 것</b>
+      <ul>
+        <li><b>12/19(토) 단 하루</b> — 롯데마트 행복생생란 30구: L.POINT 회원 5,990원 + 행사카드 1,000원 추가할인 → <b>4,990원</b>(행사카드 BC 계열 제외). 이마트 킹크랩 100g 7,974원(신세계포인트 40%).</li>
+        <li><b>12/20(일) 마감</b> — 이마트 제철 방어회 240g 19,900원(신세계포인트 적립 시 50%, 12/17~12/20 4일간)과 4일 특가(인기라면 33종 3개 이상 33% 등). 롯데마트 행복생생란 5,990원·제주 타이벡 감귤 행사가·1+1 돈까스·만두·우유.</li>
+        <li><b>헷갈리지 마세요</b> — 이마트 척아이롤 2,990원(행사카드 전액 50%)은 4일 특가가 아니라 <b>전단 기간인 12/23(수)까지</b>입니다(공식 전단 기준). 감귤 3kg 8,980원·알찬란 30구 5,980원도 12/23까지.</li>
+      </ul>
     </div>
   </section>
 
@@ -288,9 +327,9 @@
     <ul>
       <li><b>이마트는 ‘신세계포인트 적립가’가 많습니다</b> — 표시가가 적립 후 값이면, 결제 전에 이마트 회원·신세계포인트 적립을 꼭 해야 합니다. ‘행사카드’ 값은 이마트e·삼성·신한·현대·BC·NH농협·롯데·IBK기업·광주·수협·전북JB 카드로 <b>전액 결제</b>할 때입니다.</li>
       <li><b>롯데마트는 L.POINT와 행사카드가 따로</b> — ‘L.POINT 회원가’는 회원이어야 적용되고, 행사카드 할인은 롯데·삼성·신한·KB국민·NH농협·우리카드이며 <b>BC 계열(신한BC·KB국민BC·NH농협BC·우리BC)은 빠집니다</b>.</li>
-      <li><b>홈플러스 ‘TODAY PICK’은 목~일 4일</b> — 삼겹살·목심 1kg 9,900원처럼 4일만 하는 품목이 많습니다. 전단 전체 기간(12/22까지)과 끝나는 날이 다릅니다.</li>
+      <li><b>홈플러스 ‘TODAY PICK’은 목~일 4일, 그리고 익스프레스 기준</b> — 삼겹살·목심 1kg 9,900원은 12/17(목)~12/20(일) 4일간, 홈플러스 익스프레스(SSM) 행사 페이지 기준입니다. 대형마트 67개점은 임시휴업 중이라 익스프레스 점포에서 확인하세요. 전단 전체 기간(12/22까지)과 끝나는 날이 다릅니다.</li>
       <li><b>1+1은 2개를 한 번에</b> — 교차구매가 되면 다른 맛·다른 용량으로 섞어도 되지만, 계산을 나누면 행사가 적용되지 않습니다.</li>
-      <li><b>단 하루 특가는 요일을 보세요</b> — 이마트 주꾸미 12/18(금), 킹크랩 12/19(토), 롯데마트 행복생생란 추가할인 12/19(토)처럼 하루짜리가 섞여 있습니다.</li>
+      <li><b>단 하루 특가는 요일을 보세요</b> — 이마트 주꾸미 12/18(금), 킹크랩 12/19(토), 롯데마트 행복생생란 30구 행사카드 1,000원 추가할인(5,990원 → <b>4,990원</b>) 12/19(토)처럼 하루짜리가 섞여 있습니다. 반대로 이마트 방어회·인기라면 33종 등 4일 특가는 <b>12/20(일)에 끝납니다</b>.</li>
     </ul>
   </section>
 
@@ -300,7 +339,7 @@
     <p>전단 이미지 원본과 그 주 점포별 행사는 각 사 공식 페이지에서 확인하는 게 가장 정확합니다.</p>
     <div class="link-row">
       <a href="https://eapp.emart.com/leaflet/leafletView_EL.do?trcknCode=AddLV" target="_blank" rel="noopener noreferrer">이마트 전단 보기</a>
-      <a href="https://mfront.homeplus.co.kr/exhibit?promoNo=21237" target="_blank" rel="noopener noreferrer">홈플러스 이번 주 행사</a>
+      <a href="https://mfront.homeplus.co.kr/exhibit?promoNo=21237" target="_blank" rel="noopener noreferrer">홈플러스 익스프레스 행사</a>
       <a href="https://www.mlotte.net/" target="_blank" rel="noopener noreferrer">롯데마트 전단 보기</a>
     </div>
     <div class="link-row">
@@ -308,13 +347,17 @@
       <a href="https://www.homeplus.co.kr/" target="_blank" rel="noopener noreferrer">홈플러스 홈</a>
       <a href="https://www.lottemart.com/" target="_blank" rel="noopener noreferrer">롯데마트 홈</a>
     </div>
-    <p class="muted"><!--MART_META-->전단은 보통 목요일에 바뀝니다 — 이번 주 전단은 12월 17일(목)에 나왔고, 다음 전단은 12월 24일(목)입니다.<!--/MART_META--> 홈플러스의 연말 대형 행사(<b>윈터 홈플런</b>)는 이번 주 기준 공식 일정이 아직 나오지 않았습니다. 공지가 뜨면 이 페이지에 반영합니다.</p>
+    <p class="muted"><!--MART_META-->전단은 보통 목요일에 바뀝니다 — 이번 주 전단은 12월 17일(목)에 나왔고, 다음 전단은 12월 24일(목)입니다.<!--/MART_META--> 홈플러스 대형마트는 2026년 11월 27일부터 임시휴업 중(재개일 미정)이라 이 페이지의 홈플러스 정보는 정상 영업 중인 <b>홈플러스 익스프레스</b> 행사 기준입니다. 공식 재개 공지가 뜨면 이 페이지에 반영합니다.</p>
   </section>
 
   <!-- ── FAQ ───────────────────────────────────── -->
   <section class="card">
     <h2><span class="num">5</span>자주 묻는 질문</h2>
     <details class="faq" open>
+      <summary>홈플러스 대형마트에 가면 살 수 있나요?</summary>
+      <div class="ans">홈플러스 <b>대형마트 67개점은 2026년 11월 27일부터 임시휴업</b> 중이고, 12월 18일 기준 재개일이 정해지지 않았습니다. 이 페이지의 홈플러스 행사는 정상 영업 중인 <b>홈플러스 익스프레스(SSM)</b> 행사 페이지 기준이니 가까운 익스프레스 점포나 홈플러스 앱에서 확인하세요. 점포 안 임대매장은 별도로 영업합니다.</div>
+    </details>
+    <details class="faq">
       <summary>전단은 언제 바뀌나요?</summary>
       <div class="ans">세 마트 모두 보통 <b>목요일</b>에 새 전단으로 바뀝니다. 이번 주는 12월 17일(목)에 갱신됐고, 이마트·롯데마트는 12월 23일(수), 홈플러스는 12월 22일(화)까지입니다. 롯데마트는 연말 홈파티 전단이라 가공식품·생활용품이 12월 30일(수)까지 이어집니다.</div>
     </details>
@@ -324,7 +367,7 @@
     </details>
     <details class="faq">
       <summary>세 마트 중 어디가 제일 싼가요?</summary>
-      <div class="ans">품목이 달라서 한 마트가 무조건 싸다고 말할 수 없습니다. 이번 주는 <b>삼겹살·목심</b>이 홈플러스 1kg 9,900원, 이마트는 브랜드 삼겹살·목심 40% 적립가, 롯데마트는 100g 3,390원으로 방식이 다릅니다. <b>100g당 값</b>으로 바꿔 비교하면 판단이 쉽습니다 — 1kg 9,900원은 100g당 990원입니다.</div>
+      <div class="ans">품목이 달라서 한 마트가 무조건 싸다고 말할 수 없습니다. 이번 주는 <b>삼겹살·목심</b>이 홈플러스 익스프레스 1kg 9,900원, 이마트는 브랜드 삼겹살·목심 40% 적립가, 롯데마트는 100g 3,390원으로 방식이 다릅니다. <b>100g당 값</b>으로 바꿔 비교하면 판단이 쉽습니다 — 1kg 9,900원은 100g당 990원입니다.</div>
     </details>
     <details class="faq">
       <summary>1+1이 2개 이상 할인보다 유리한가요?</summary>
@@ -380,7 +423,7 @@
 const DEALS = [
 
   /* ── 이마트 · 12.17(목)~12.23(수) ── */
-  {m:'emart',c:'fresh',n:'헤비앤텐더 프라임 척아이롤 스테이크',s:'100g · 냉장 · 미국산',p:'2,990원',w:'5,980원',d:'행사카드 전액 결제 시 50%',im:'steak'},
+  {m:'emart',c:'fresh',n:'헤비앤텐더 프라임 척아이롤 스테이크',s:'100g · 냉장 · 미국산',p:'2,990원',w:'5,980원',d:'행사카드 전액 결제 시 50% · 12/17~12/23',im:'steak'},
   {m:'emart',c:'fresh',n:'제철 방어회',s:'240g/팩 · 국산',p:'19,900원',w:'39,800원',d:'신세계포인트 적립 시 50% · 12/17~12/20 4일간',t:'4일',im:'sashimi'},
   {m:'emart',c:'fresh',n:'알찬란 대란',s:'30구 · 국내산',p:'5,980원',w:'7,680원',d:'신세계포인트 적립 시 1,700원 할인',im:'eggs'},
   {m:'emart',c:'fresh',n:'주꾸미 명가',s:'300g',p:'6,986원',w:'9,980원',d:'12/18(금) 단 하루 · 포인트 30% + e머니 20% 적립',t:'하루',im:'octopus'},
@@ -438,7 +481,7 @@ const DEALS = [
   {m:'lotte',c:'fresh',n:'프리미엄 파타고니아 생연어',s:'500g · 칠레산',p:'22,900원',w:'',d:'행사가',im:'salmon'},
   {m:'lotte',c:'fresh',n:'대방어 · 참돔 모둠회',s:'300g 내외 · 냉장',p:'33,900원',w:'',d:'입점점에 한함',im:'sashimi'},
   {m:'lotte',c:'fresh',n:'봉지굴',s:'260g · 국산',p:'6,990원',w:'',d:'행사가',im:'oyster'},
-  {m:'lotte',c:'fruit',n:'행복생생란 대란',s:'30입 · 국산',p:'5,990원',w:'7,990원',d:'L.POINT 25% · 12/19(토) 행사카드 1,000원 추가 → 4,990원',t:'4일',im:'eggs'},
+  {m:'lotte',c:'fruit',n:'행복생생란 대란',s:'30입 · 국산',p:'5,990원',w:'7,990원',d:'12/19(토) 단 하루 행사카드 1천원 추가 → 4,990원 · L.POINT 5,990원',t:'하루',im:'eggs'},
   {m:'lotte',c:'fruit',n:'AI선별 영주 소백산 사과',s:'4~6입/봉 · 14 Brix',p:'9,990원',w:'',d:'행사가',im:'apple'},
   {m:'lotte',c:'fruit',n:'제주 타이벡 감귤',s:'2kg · 11 Brix 이상',p:'7,960원',w:'8,960원',d:'12/17~12/20 행사카드 1,000원 추가 → 6,960원',t:'4일',im:'mandarin'},
   {m:'lotte',c:'fruit',n:'양파',s:'2.5kg/망 · 국산',p:'5,990원',w:'',d:'끝장채소 · 12/18~12/20',t:'4일',im:'onion'},
@@ -537,7 +580,7 @@ window.martImgFail = function (img) {
 (function () {
   const MART = {
     emart:    { name: '이마트',   term: '12/17~12/23', go: 'https://eapp.emart.com/leaflet/leafletView_EL.do?trcknCode=AddLV' },
-    homeplus: { name: '홈플러스', term: '12/17~12/22', go: 'https://mfront.homeplus.co.kr/exhibit?promoNo=21237' },
+    homeplus: { name: '홈플러스', term: '익스프레스 · 12/17~12/22', go: 'https://mfront.homeplus.co.kr/exhibit?promoNo=21237' },
     lotte:    { name: '롯데마트', term: '신선 ~12/23 · 생활 ~12/30', go: 'https://www.mlotte.net/' }
   };
   const ORDER = ['emart', 'homeplus', 'lotte'];
@@ -645,9 +688,13 @@ window.martImgFail = function (img) {
       const rows = show.filter((x) => x.m === k);
       if (!rows.length) return;
       const m = MART[k];
+      const note = k === 'homeplus'
+        ? '<p class="mnote">⚠️ 홈플러스 <b>대형마트 67개점은 임시휴업 중</b>(2026-11-27부터 · 재개일 미정) — 아래 가격은 정상 영업 중인 <b>홈플러스 익스프레스(SSM)</b> 행사 기준입니다. 방문 전 익스프레스 점포·앱에서 재고를 확인하세요.</p>'
+        : '';
       html += '<div class="mblock mb-' + k + '"><div class="mhead"><span class="mname">' + m.name + '</span>'
         + '<span class="mterm">' + m.term + '</span>'
         + '<a class="mgo" href="' + m.go + '" target="_blank" rel="noopener noreferrer">전단 ↗</a></div>'
+        + note
         + '<div class="dgrid">' + rows.map(card).join('') + '</div></div>';
     });
     listEl.innerHTML = html;
@@ -700,7 +747,7 @@ window.martImgFail = function (img) {
   const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
   const URL = 'https://gguldeal.kr/plus/mart-flyers/';
   const TITLE = '이번 주 대형마트 전단 특가 — 이마트·홈플러스·롯데마트';
-  const DESC = '12월 17일 갱신 전단 80품목을 사진으로. 방어회 19,900원, 삼겹살 1kg 9,900원, 1+1 세제·치약까지 포인트·행사카드 조건도 같이.';
+  const DESC = '12월 17일 갱신 전단 80품목을 사진으로. 방어회 19,900원(12/20 마감), 삼겹살 1kg 9,900원, 1+1 세제·치약까지 포인트·행사카드 조건도 같이. 홈플러스는 익스프레스 기준.';
   function kakaoReady() {
     try {
       if (!window.Kakao) return false;
