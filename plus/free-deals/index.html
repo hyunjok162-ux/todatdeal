@@ -364,6 +364,13 @@
   .wk-note { padding: 12px 14px; font-size: 12px; font-weight: 700; color: #7A4B33; line-height: 1.6; letter-spacing: -0.2px; }
   .wk-note b { color: #B8400F; }
 
+  /* 브랜드별 꿀조합 전용 페이지 바로가기 (2026-12-18) */
+  .wk-brandlinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .wk-brandlinks a { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 9px 7px; border-radius: 13px; border: 1px solid #F3D2BD !important; background: #FFFDF9; text-decoration: none !important; text-align: center; }
+  .wk-brandlinks a b { font-size: 10.8px; font-weight: 900; color: #6B4426; letter-spacing: -0.3px; line-height: 1.35; word-break: keep-all; }
+  .wk-brandlinks a small { font-size: 9.2px; font-weight: 800; color: var(--sub); letter-spacing: -0.2px; line-height: 1.4; word-break: keep-all; }
+  .wk-brandlinks a:active { transform: scale(.98); }
+
   @media (prefers-color-scheme: dark) {
     .wk-tabs button { background: #2E1F17; border-color: #4A3427; }
     .wk-tabs button b { color: #FFD9C2; }
@@ -386,6 +393,8 @@
     .wk-topps span { background: #33231A; border-color: #4A3128; color: #FFD9C2; }
     .wk-note { color: #E2BFA8; }
     .wk-note b { color: #FFB68E; }
+    .wk-brandlinks a { background: #241710; border-color: #4A3427 !important; }
+    .wk-brandlinks a b { color: #FFD9C2; }
   }
   @media (max-width: 360px) {
     .wk-title { font-size: 18.5px; }
@@ -550,6 +559,11 @@
   </div>
 
   <div class="wk-panel" id="wk-combo" role="tabpanel" aria-labelledby="wk-tab-combo" hidden>
+    <nav class="wk-brandlinks" aria-label="브랜드별 꿀조합 전용 페이지 바로가기">
+      <a href="/plus/yoajung-combo/"><b>🍨 요아정<br>꿀조합 12</b><small>토핑 조합 12</small></a>
+      <a href="/plus/subway-combo/"><b>🥪 서브웨이<br>꿀조합 12</b><small>빵·치즈·소스</small></a>
+      <a href="/plus/isaac-combo/"><b>🍞 이삭토스트<br>꿀조합 8</b><small>추가·소스 포인트</small></a>
+    </nav>
     <section class="wk-sec" id="wk-c-sulbing" aria-label="설빙 올겨울 꿀조합 4">
       <div class="wk-sec-head">
         <p class="wk-kicker">설빙 생딸기 시즌 · 올겨울 신메뉴</p>
@@ -716,6 +730,12 @@
       </div>
       <p class="wk-foot">토핑은 유료 추가 기준 · <a href="https://www.gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer">공차 공식 이벤트 ↗</a></p>
     </section>
+
+    <nav class="wk-brandlinks" aria-label="브랜드별 꿀조합 전용 페이지 바로가기">
+      <a href="/plus/yoajung-combo/"><b>🍨 요아정<br>꿀조합 12</b><small>토핑 조합 12</small></a>
+      <a href="/plus/subway-combo/"><b>🥪 서브웨이<br>꿀조합 12</b><small>빵·치즈·소스</small></a>
+      <a href="/plus/isaac-combo/"><b>🍞 이삭토스트<br>꿀조합 8</b><small>추가·소스 포인트</small></a>
+    </nav>
   </div>
 
   <div class="wk-panel wk-all" id="wk-all" role="tabpanel" aria-labelledby="wk-tab-all" hidden>
