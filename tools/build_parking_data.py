@@ -262,9 +262,36 @@ def region_of(addr):
 
 
 def dedupe(records):
-    """한 출처 안에서는 같은 주차장코드가 없으니 그대로 두고,
-    두 출처(서울시 CSV·표준데이터)가 같은 곳을 가리키는 것만 하나로 줄인다."""
-    out = list(records)
+    """같은 주차장이 여러 번 들어오는 것을 막는다.
+    (이름+주소), (이름+좌표)가 같으면 같은 곳으로 본다."""
+    seen = set()
+    out = []
+    for r in records:
+        k1 = (r[0], r[1])
+        k2 = (r[0], r[2], r[3]) if r[2] is not None else None
+        if k1 in seen or (k2 is not None and k2 in seen):
+            continue
+        seen.add(k1)
+        if k2 is not None:
+            seen.add(k2)
+        out.append(r)
+    return out
+
+
+def unique_by(rows, key):
+    """원본 자료가 같은 주차장을 여러 줄로 반복해 놓는 경우가 있어(서울: 주차장코드당 최대 37줄)
+    주차장코드 기준으로 한 줄만 남긴다."""
+    seen = set()
+    out = []
+    for r in rows:
+        k = (r.get(key) or "").strip()
+        if not k:
+            out.append(r)
+            continue
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
     return out
 
 
@@ -272,6 +299,10 @@ def main():
     cached = "--cached" in sys.argv
     seoul_rows = fetch_seoul() if not cached or os.path.exists(os.path.join(CACHE, "seoul.csv")) else []
     std_rows = fetch_standard()
+    print("원본: 서울 %d줄 · 표준 %d줄" % (len(seoul_rows), len(std_rows)))
+    seoul_rows = unique_by(seoul_rows, "주차장코드")
+    std_rows = unique_by(std_rows, "PRKPLCE_NO")
+    print("코드 기준: 서울 %d곳 · 표준 %d곳" % (len(seoul_rows), len(std_rows)))
 
     buckets = {k: [] for k in REGIONS}
     for r in seoul_rows:
