@@ -343,7 +343,105 @@
     .more a { background: #2E1F17; border-color: #4A3427 !important; }
     .more a b { color: #FFD9C2; }
     .more a small { color: #C9A48F; }
+    .sit-chip { background: #33231A; border-color: #5A4032; color: #FFC29B; }
+    .sit-chip .sit-n { color: #C9A48F; }
+    .sit-chip.on { background: linear-gradient(136deg, #FF5E3A, #FF8A2F); border-color: transparent; color: #fff; }
+    .sit-chip.on .sit-n { color: #FFE9DA; }
+    .favbox { background: #2E1F17; border-color: #5A4032; }
+    .all-toggle { background: #2A1D15; border-color: #5A4032; color: #FFC29B; }
+    .fs-btn { background: #2E1F17; border-color: #4A3427; color: #FFC29B; }
+    .fs-info { color: #C7A392; }
+    .sel-sum .sel-chip .sc-urg { color: #FFC29B; }
+    .sel-sum .sel-chip .sc-x { color: #C9A48F; }
+    .sel-sum .sel-chip.urg { background: #4A2318; border-color: #8A4A30; color: #FFB68E; }
+    .sel-sum .sel-chip.urg .sc-urg { color: #FFB68E; }
+    .sel-sum .sel-chip.urg .sc-x { color: #C9A48F; }
+    .sel-hint { color: #B99880; }
+    .dh-chips span.urg { background: #4A2318; border-color: #8A4A30; color: #FFB68E; }
+    .deal-hit { background: #33231A; border-color: #5A4032; color: #FFE3D2; }
+    .deal-hit .dh-ing { color: #FFB68E; }
+    .deal-hit .dh-price { color: #FFE3D2; }
+    .deal-hit small { color: #FFB68E; }
+    .deal-hit .dh-prod { color: #C7A392; }
+    .deal-hit .dh-promo { background: #4A2318; border-color: #8A4A30; color: #FFB68E; }
+    .deal-hit .dh-go { color: #C9A48F; }
+    .deal-src { color: #A98A79; }
   }
+
+  /* ── 상황 태그 필터 ─────────────────────── */
+  .sit-row { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 12px; }
+  .sit-cap { font-size: 11.5px; font-weight: 900; color: var(--sub); line-height: 1.4; }
+  .sit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sit-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid #F3C9A8; background: #fff; color: #B8400F;
+    border-radius: 999px; padding: 7px 11px; cursor: pointer;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+    line-height: 1.1; -webkit-tap-highlight-color: transparent;
+  }
+  .sit-chip:active { transform: scale(0.97); }
+  .sit-chip .sit-n { font-size: 10.5px; font-weight: 900; color: #C99B7D; }
+  .sit-chip.on {
+    background: linear-gradient(136deg, #FF5E3A, #FF9500); border-color: transparent; color: #fff;
+    box-shadow: 0 3px 10px rgba(255, 94, 58, 0.24);
+  }
+  .sit-chip.on .sit-n { color: #FFE9DA; }
+
+  /* ── 자주 쓰는 재료 · 전체 펼치기 · 내 냉장고 ── */
+  .favbox { background: #FFF4E6; border-color: #F6D8B8; }
+  .favbox .cat-h { cursor: default; }
+  .all-toggle {
+    display: block; width: 100%; margin-top: 2px; padding: 11px;
+    border-radius: 12px; border: 1.5px dashed #F3C9A8; background: #FFF9F3;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; color: #B8400F; cursor: pointer;
+  }
+  .fridge-save { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; }
+  .fs-btn {
+    flex: 1 1 0; min-width: 0; padding: 10px 8px; border-radius: 12px; cursor: pointer;
+    border: 1.5px solid #F3C9A8; background: #FFF9F3; color: #B8400F;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .fs-btn:active { transform: scale(0.98); }
+  .fs-info { flex: 1 1 100%; font-size: 11px; font-weight: 800; color: var(--sub); line-height: 1.4; }
+
+  /* 고른 재료 칩 — 이름을 누르면 ⏰ 임박 토글, ×로 빼기 */
+  .sel-sum .sel-chip { display: inline-flex; align-items: center; padding: 0; overflow: hidden; gap: 0; }
+  .sel-sum .sel-chip .sc-urg {
+    border: 0; background: none; padding: 4px 4px 4px 9px; font-family: inherit; font-size: 12px;
+    font-weight: 900; color: #B8400F; cursor: pointer; line-height: 1.2;
+  }
+  .sel-sum .sel-chip .sc-x {
+    border: 0; background: none; padding: 4px 8px 4px 4px; font-family: inherit;
+    font-size: 12px; font-weight: 900; color: #C99B7D; cursor: pointer; line-height: 1.2;
+  }
+  .sel-sum .sel-chip.urg { background: #FFE9E3; border-color: #FF9E8A; color: #C1390F; }
+  .sel-sum .sel-chip.urg .sc-urg { color: #C1390F; }
+  .sel-hint { flex: 1 1 100%; font-size: 11px; font-weight: 800; color: #A8744C; line-height: 1.45; }
+  .dh-chips span.urg { background: #FFE9E3; border-color: #FFB7A6; color: #C1390F; }
+
+  /* ── 부족한 재료 오늘 1+1·2+1 행사 가격 ───── */
+  .deal-hits { flex: 1 1 100%; display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+  .deal-hit {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px;
+    padding: 8px 10px; border-radius: 11px; background: #FFF6EC;
+    border: 1px solid #F6D8B8; text-decoration: none !important; color: var(--ink);
+  }
+  .deal-hit:active { transform: scale(0.99); }
+  .deal-hit .dh-ing { font-size: 12.5px; font-weight: 900; color: #B8400F; }
+  .deal-hit .dh-deal { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 12px; font-weight: 900; }
+  .deal-hit .dh-brand { font-size: 10.5px; font-weight: 900; color: #fff; background: #8A4A20; border-radius: 6px; padding: 1px 6px; }
+  .deal-hit .dh-brand.b-cu { background: #6E2C91; }
+  .deal-hit .dh-brand.b-gs { background: #007AFF; }
+  .deal-hit .dh-brand.b-se { background: #008060; }
+  .deal-hit .dh-brand.b-e24 { background: #D97706; }
+  .deal-hit .dh-promo { font-style: normal; font-size: 10.5px; font-weight: 900; color: #C1390F; background: #FFE9DC; border: 1px solid #FFC9AE; border-radius: 6px; padding: 1px 6px; }
+  .deal-hit .dh-price { color: var(--ink); }
+  .deal-hit small { font-size: 11px; font-weight: 900; color: #C1390F; }
+  .deal-hit .dh-prod { flex: 1 1 100%; font-size: 11px; font-weight: 800; color: #7E5B44; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .deal-hit .dh-go { font-size: 14px; font-weight: 900; color: #C99B7D; line-height: 1; }
+  .deal-src { margin: 0 0 10px; font-size: 11px; font-weight: 800; color: #A98A79; line-height: 1.5; }
+  .deal-src[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -363,7 +461,7 @@
   <p class="plead" style="margin:0 2px 2px;"><a href="/" style="color:#C1390F; font-weight:900; text-decoration:none;">홈</a> › 냉털 레시피</p>
   <h1 class="ptitle">🧊 냉털 레시피<br>냉장고 털어 한 끼</h1>
   <p class="plead">냉장고에 남은 재료를 눌러 보세요. <b>지금 바로 만들 수 있는 음식</b>과 <b>하나·둘만 더 사면 되는 음식</b>, <b>고른 재료가 들어가는 요리</b>까지 알려 드리고, 부족한 재료는 오늘 편의점 <b>1+1·2+1 행사 상품</b>으로 바로 연결해 드려요. <b>요리를 누르면 사진과 함께 조리시간·계량 재료·단계별 만드는 법</b>이 펼쳐집니다.</p>
-  <p class="pmeta">재료 300가지 · 레시피 <span id="rcCount">285</span>개 · 음식 사진 285장 · 최종 확인 2026년 12월 17일</p>
+  <p class="pmeta">재료 300가지 · 레시피 <span id="rcCount">285</span>개 · 음식 사진 285장 · 최종 확인 2026년 12월 18일</p>
   <div class="share-top" aria-label="이 페이지 공유하기">
     <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
     <button type="button" data-share="copy">🔗 링크 복사</button>
@@ -379,18 +477,29 @@
   <section class="card" aria-labelledby="pick-h">
     <h2 id="pick-h">1. 냉장고에 있는 재료를 눌러 주세요</h2>
     <p class="card-sub" style="margin:-4px 0 10px; font-size:12.5px; font-weight:800; color:var(--sub); line-height:1.55;">
-      여러 개 고를수록 좋아요. 고른 재료는 이 브라우저에 기억해 두었다가 다음에 다시 열면 그대로 나옵니다.
+      여러 개 고를수록 좋아요. 고른 재료는 창을 닫으면 비워져요 — 자주 있는 재료 조합은 <b>💾 내 냉장고 저장</b>으로 남겨 두면 다음에 한 번에 불러와요.
     </p>
     <input class="ing-search" id="ingSearch" type="search" inputmode="search" autocomplete="off" placeholder="🔎 재료 이름으로 찾기 (예: 김치, 계란, 두부)" aria-label="재료 이름으로 찾기">
+    <div class="fridge-save">
+      <button type="button" class="fs-btn" id="btnSaveFridge">💾 내 냉장고 저장</button>
+      <button type="button" class="fs-btn" id="btnLoadFridge">📂 내 냉장고 불러오기</button>
+      <span class="fs-info" id="fsInfo"></span>
+    </div>
     <div id="selSum" class="sel-sum" hidden></div>
     <div id="cats"></div>
+    <button type="button" class="all-toggle" id="btnAllCats" aria-expanded="false">전체 재료 펼치기 ▾</button>
   </section>
 
   <!-- ── 결과 ─────────────────────────────── -->
   <section class="card" id="result" aria-labelledby="res-h" aria-live="polite">
     <h2 id="res-h">2. 오늘 만들 수 있는 음식</h2>
+    <div class="sit-row" role="group" aria-label="상황 태그로 골라 보기">
+      <span class="sit-cap">🏷 상황 태그로 골라 보기 — 누를수록 조건이 더해져요 (다시 누르면 해제)</span>
+      <div class="sit-chips" id="sitChips"></div>
+    </div>
+    <p class="deal-src" id="dealSrc" hidden></p>
     <div class="res-wrap" id="resWrap">
-      <p class="empty" id="resEmpty">위에서 재료를 하나라도 고르면 여기에 음식이 나와요.<br>예: <b>김치 · 밥 · 계란</b>을 고르면 김치볶음밥·계란볶음밥이 바로 나옵니다.</p>
+      <p class="empty" id="resEmpty">위에서 재료를 하나라도 고르면 여기에 음식이 나와요.<br>예: <b>김치 · 밥 · 계란</b>을 고르면 김치볶음밥·계란볶음밥이 바로 나옵니다.<br>또는 위의 <b>상황 태그</b>(🍚 자취생 1인분 · ⚡ 10분 이내 …)만 눌러도 그 상황에 맞는 레시피를 골라 볼 수 있어요.</p>
     </div>
     <div class="bar">
       <button type="button" id="btnClear">전체 초기화</button>
@@ -398,7 +507,7 @@
     </div>
   </section>
 
-  <p class="note">🛒 <b>부족한 재료 링크는 꿀딜의 오늘 편의점 행사 목록으로 연결</b>됩니다. 행사 목록은 상품 이름으로 찾기 때문에 <b>같은 이름이 들어간 과자·음료 같은 가공식품도 함께 나올 수 있어요</b>. 편의점 행사에 아예 없는 재료는 쿠팡 검색으로 안내합니다.</p>
+  <p class="note">🛒 <b>부족한 재료에 붙은 가격표는 꿀딜의 오늘 편의점 행사 데이터(deals.json)에서 실제로 찾은 1+1·2+1 상품</b>이에요. 그 재료 이름이 들어간 상품 중 <b>개당 가격이 가장 싼 것</b>의 브랜드·행사·가격을 보여 주고, 누르면 꿀딜 검색(<b>/?q=</b>)으로 그 재료 행사를 전부 보여 줍니다. 상품 이름으로 찾기 때문에 <b>같은 이름이 들어간 과자·음료 같은 가공식품도 함께 나올 수 있어요</b>. 편의점 행사에 아예 없는 재료는 쿠팡 검색으로 안내합니다.</p>
   <p class="note">📷 <b>음식 사진은 위키미디어 공용(Wikimedia Commons)의 자유 이용 사진</b>(CC0·퍼블릭도메인·CC BY·CC BY-SA)입니다. AI로 만든 이미지가 아니라 실제 요리 사진이고, 각 레시피 아래에 사진 출처와 라이선스를 적어 두었습니다.</p>
 
   <!-- ── 쓰는 법 ─────────────────────────── -->
@@ -411,6 +520,7 @@
       <li><span class="no" aria-hidden="true">3</span><span><b>‘조금만 더 있으면’에서 1~2가지만 사 오세요.</b> 부족한 재료 이름이 카드에 다 적혀 있고, 버튼을 누르면 오늘 그 재료가 들어간 편의점 행사 상품이 나옵니다. 1+1이면 두 개를 받으니 다음 냉털에도 쓸 수 있어요.</span></li>
       <li><span class="no" aria-hidden="true">4</span><span><b>맨 아래 ‘고른 재료가 들어가는 요리’도 보세요.</b> 재료가 두세 개 모자라도 고른 재료가 들어가면 여기에 나옵니다. 몇 개가 겹치는지 함께 적혀 있어요.</span></li>
       <li><span class="no" aria-hidden="true">5</span><span><b>결과 복사하기</b>로 장보기 메모를 만들어 두면 마트에서 헤매지 않아요. 친구에게 붙여넣어 공유해도 됩니다.</span></li>
+      <li><span class="no" aria-hidden="true">!</span><span><b>상황 태그 · ⏰ 임박 · 💾 내 냉장고.</b> 결과 위의 <b>상황 태그</b>(🍚 자취생 1인분 · 🧸 아이 반찬 · 🍻 술안주 · 🥗 다이어트 · ⚡ 10분 이내 · ♨️ 전자레인지로만)를 누르면 그 상황에 맞는 요리만 골라 볼 수 있어요. 고른 재료 칩의 <b>재료 이름을 누르면 ⏰ 임박 재료</b>로 표시되어 임박 재료가 들어간 요리가 맨 위로 올라오고, 자주 있는 재료 조합은 <b>💾 내 냉장고 저장</b>으로 남겨 두었다가 <b>📂 불러오기</b>로 한 번에 꺼내 쓸 수 있어요.</span></li>
     </ul>
   </section>
 
@@ -477,14 +587,31 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/plus/fridge/recipes.js?v=5"></script>
+<script src="/plus/fridge/recipes.js?v=6"></script>
 <script>
 // ── 재료 카테고리 ───────────────────────────────
 const CATS = {"기본":["계란","밥","김치","라면","식빵","우유","치즈","떡","국수","파스타면","또띠아","시리얼","오트밀","모닝빵","크루아상","베이글","현미","잡곡","누룽지","수제비","떡국떡","우동면","쌀국수면","라이스페이퍼","쌀","찹쌀","쫄면","소면","칼국수면","라자냐면","감자전분","옥수수전분","튀김가루","핫케이크가루","타피오카펄","크래커"],"고기·가공":["햄","소시지","베이컨","닭가슴살","참치캔","스팸","돼지고기","소고기","닭고기","어묵","맛살","골뱅이캔","순대","족발","곱창","닭발","오리고기","양고기","사골","갈비","차돌박이","삼겹살","대패삼겹살","다짐육","닭다리살","훈제오리","쭈꾸미","명란젓","진미채","불고기감","닭날개","돼지껍데기","비엔나소시지","런천미트","미트볼","동그랑땡"],"해산물":["새우","오징어","멸치","김","미역","굴","조개","고등어","연어","낙지","문어","게","전복","홍합","바지락","꽁치","삼치","갈치","명태","어란","꼬막","꽃게","가리비","키조개","대합","도미","대구","아귀","가자미","우럭","냉동새우","새우살","날치알","해파리","미더덕"],"채소":["파","양파","감자","고구마","콩나물","숙주","버섯","당근","애호박","오이","토마토","상추","깻잎","마늘","고추","피망","브로콜리","양배추","무","배추","시금치","가지","옥수수","완두콩","청경채","미나리","부추","쪽파","생강","연근","우엉","도라지","더덕","취나물","고사리","콩","두릅","아스파라거스","셀러리","비트","알배추","파프리카","청양고추","표고버섯","팽이버섯","새송이버섯","단호박","양상추","로메인","케일","방울토마토","방울양배추","꽈리고추","열무","시래기"],"과일":["사과","바나나","딸기","포도","레몬","아보카도","배","귤","수박","복숭아","망고","파인애플","키위","체리","블루베리","자몽","오렌지","라임","석류","무화과","감","참외","멜론","자두","살구"],"냉동·기타":["만두","두부","고추장","된장","간장","마요네즈","케첩","카레가루","짜장가루","밀가루","부침가루","설탕","식초","참기름","버터","잼","꿀","요거트","아이스크림","냉동피자","떡갈비","돈까스","치킨너겟","핫도그","김말이","굴소스","당면","유부","크래미","청국장","쌈장","초고추장","머스타드","올리브유","들기름","고춧가루","후추","카레","짜장","미숫가루","선식","프로틴","콜라","사이다","주스","커피","녹차","홍차","맥주","소주","막걸리","와인","식혜","수정과","두유","아몬드우유","코코넛밀크","연유","생크림","크림치즈","모짜렐라","체다치즈","파마산","햄버거빵","핫도그빵","바게트","사워도우","베이컨칩","육포","쥐포","오징어채","멸치볶음","김자반","단무지","피클","할라피뇨","올리브","케이퍼","트러플오일","바질","로즈마리","파슬리","오레가노","시나몬","바닐라","떡볶이떡","순두부","연두부","도토리묵","감자튀김","가라아게","토마토소스","땅콩버터","크림스프","깍두기","열무김치","파김치","오이지","양념치킨","참깨","아몬드","호두","땅콩","대추","크랜베리","스위트콘","타르타르소스","스리라차","바비큐소스","치즈소스","건포도","카스텔라","마시멜로"]};
 
 // ── 레시피 데이터 (recipes.js) — need=필수 재료, tip=한 줄 팁,
-//    time=조리시간, serv=기준 인분, ing=계량 재료, steps=만드는 법, img=사진
+//    time=조리시간, serv=기준 인분, ing=계량 재료, steps=만드는 법, img=사진, tags=상황 태그
 const RECIPES = (window.FRIDGE_RECIPES || []);
+
+// 상황 태그 6종 — recipes.js 의 tags 와 같은 이름
+const SIT_TAGS = [
+  ["자취생 1인분", "🍚"],
+  ["아이 반찬", "🧸"],
+  ["술안주", "🍻"],
+  ["다이어트", "🥗"],
+  ["10분 이내", "⚡"],
+  ["전자레인지로만", "♨️"]
+];
+
+// ⭐ 자주 쓰는 재료 30 — [재료 이름, 화면에 보여 줄 이름(다를 때만)]
+const FREQ = [
+  ["계란"], ["밥"], ["김치"], ["라면"], ["스팸"], ["참치캔"], ["두부"], ["양파"], ["파", "대파"], ["마늘"],
+  ["베이컨"], ["햄"], ["소시지"], ["치즈"], ["우유"], ["버터"], ["감자"], ["애호박"], ["당근"], ["콩나물"],
+  ["버섯"], ["식빵"], ["어묵"], ["닭가슴살"], ["돼지고기"], ["만두"], ["간장"], ["고추장"], ["마요네즈"], ["참기름"]
+];
 
 // 재료 이름 → 검색어 (재료 이름이 상품 이름에 그대로 없어서 다른 말로 찾아야 하는 것)
 const ALIAS = {
@@ -617,16 +744,72 @@ const NOHIT = new Set([
   "건포도"
 ]);
 
+// ── 오늘 편의점 1+1·2+1 행사 가격 (deals.json) ────────────────
+// 홈(index.html)이 deals.json 을 받아 둔 캐시를 그대로 쓰고, 없으면 /deals.json 을 읽는다.
+// 하루 한 번 새벽 자동 수집으로 deals.json 이 바뀌면 여기도 그대로 따라 바뀐다.
+const DEAL_CACHE_KEY = "today-food-deals:deals:v8";
+const DEAL_CACHE_MS = 3 * 60 * 60 * 1000;
+const DEAL_BRAND = {
+  CU: ["CU", "b-cu"], GS25: ["GS25", "b-gs"],
+  "7-Eleven": ["세븐일레븐", "b-se"], "7E": ["세븐일레븐", "b-se"],
+  emart24: ["이마트24", "b-e24"], E24: ["이마트24", "b-e24"]
+};
+// 반려동물 간식·사료는 사람 요리 재료 검색에서 뺀다
+const DEAL_PET = /고양이|위스카스|위카|애묘|쉬바참치|쉬바멜티|쉬바 참치|쉬바 멜티|템테이션|세나개|하림펫|밥이보약|강아지|댕댕|캣츠|미야오캣|츄르|개껌|반려|펫샵|펫밀크|멍뭉|사료|뉴트리플랜|마즈 위/;
+// 이름이 그대로 맞지 않거나 짧아서 오검색이 나는 재료만 따로 정해 둔 규칙
+// q = 꿀딜 검색(/?q=)에 넘길 말, inc = 상품 이름에 있어야 할 말, exc = 있으면 빼는 말 (inc: [] 면 행사 가격표를 붙이지 않음)
+const DEAL_OV = {
+  "파": { q: "대파", inc: ["대파", "쪽파", "실파"] },
+  "밥": { q: "컵밥", inc: ["컵밥", "볶음밥", "국밥", "덮밥", "햇반", "비빔밥", "오므라이스"], exc: ["고래밥", "밥이보약", "양갱", "차"] },
+  "김": { q: "양반김", inc: ["맛김", "양반김", "도시락김", "전장김", "재래김", "들기름김", "조미김"], exc: ["김부각", "김치", "쌀로칩"] },
+  "무": { q: "무", inc: [] },
+  "배": { q: "배", inc: ["갈아만든배", "배도라지", "배즙", "배주스"] },
+  "감": { q: "감", inc: [] },
+  "게": { q: "게살", inc: ["게살", "꽃게"] },
+  "굴": { q: "굴", inc: [] },
+  "떡": { q: "떡", inc: ["떡국떡", "쌀떡", "가래떡", "떡볶이떡", "찹쌀떡", "호떡", "약밥"], exc: ["스낵", "누룽지", "도나스"] },
+  "쌀": { q: "쌀", inc: [] },
+  "콩": { q: "콩", inc: [] },
+  "잼": { q: "잼", inc: [] },
+  "꿀": { q: "꿀", inc: ["꿀"], exc: ["꿀꽈배기"] },
+  "귤": { q: "귤", inc: ["감귤", "귤"] },
+  "고추": { q: "고추", inc: ["고추"], exc: ["고추장"] },
+  "치킨너겟": { q: "치킨", inc: ["치킨"], exc: ["치킨맛", "땅콩", "스낵"] },
+  "양념치킨": { q: "치킨", inc: ["치킨"], exc: ["치킨맛", "땅콩", "스낵"] },
+  "떡볶이떡": { q: "떡볶이", inc: ["떡볶이"], exc: ["스낵"] },
+  "떡국떡": { q: "떡국떡", inc: ["떡국떡"] },
+  "갈치": { q: "갈치", inc: ["갈치"], exc: ["자갈치"] },
+  "가지": { q: "가지", inc: ["가지"], exc: ["세가지", "한가지"] },
+  "곱창": { q: "곱창", inc: ["곱창"], exc: ["곱창김", "돌김"] },
+  "사이다": { q: "사이다", inc: ["사이다"], exc: ["비니거", "식초"] },
+  "우유": { q: "우유", inc: ["우유"], exc: ["딸기바", "초코바", "커피바", "우유바", "요거트", "아이스"] },
+  "파스타면": { q: "파스타", inc: ["파스타"], exc: ["팝콘"] },
+  "도토리묵": { q: "도토리묵", inc: [] },
+  "살구": { q: "살구", inc: ["살구"], exc: ["통살"] },
+  "양고기": { q: "양고기", inc: ["양고기"], exc: ["청양고기"] },
+  "연어": { q: "연어", inc: [] }
+};
+let DEALS = null;          // null = 아직 안 읽음, [] = 읽었지만 쓸 행사가 없음
+let DEALS_AT = "";
+let dealLoading = false;
+const dealCache = new Map();
+
 const KEY = "fridge-sel";
+const SOON_KEY = "fridge-soon";
+const SAVE_KEY = "fridge-saved-v1";
 const SITE = "https://gguldeal.kr/plus/fridge/";
 const ALMOST_PAGE = 8;      // '조금만 더' 목록 한 번에 보여 줄 개수
 const RELATED_MAX = 12;     // '고른 재료가 들어가는 요리' 최대 개수
+const TAG_PAGE = 12;        // 상황 태그만 골랐을 때 한 번에 보여 줄 레시피 수
 
 let sel = new Set();
+let soon = new Set();       // ⏰ 임박 재료
+let sitSel = new Set();     // 고른 상황 태그
 try {
   localStorage.removeItem(KEY);
   sel = new Set(JSON.parse(sessionStorage.getItem(KEY) || "[]"));
-} catch (e) { sel = new Set(); }
+  soon = new Set(JSON.parse(sessionStorage.getItem(SOON_KEY) || "[]").filter(n => sel.has(n)));
+} catch (e) { sel = new Set(); soon = new Set(); }
 
 const catsEl = document.getElementById("cats");
 const selSum = document.getElementById("selSum");
@@ -635,15 +818,26 @@ const fbar = document.getElementById("fbar");
 const fbInfo = document.getElementById("fbInfo");
 const toastEl = document.getElementById("toast");
 const searchEl = document.getElementById("ingSearch");
+const sitChipsEl = document.getElementById("sitChips");
+const dealSrcEl = document.getElementById("dealSrc");
+const fsInfoEl = document.getElementById("fsInfo");
+const allCatsBtn = document.getElementById("btnAllCats");
 document.getElementById("rcCount").textContent = RECIPES.length;
 
+const ALL_ING = new Set();
+Object.keys(CATS).forEach(c => (CATS[c] || []).forEach(n => ALL_ING.add(n)));
+
 let almostLimit = ALMOST_PAGE;
-let openCats = new Set(["기본"]);
-let openSet = new Set();     // 레시피가 펼쳐진 음식 이름
-let userToggled = false;     // 사용자가 직접 카드를 열고 닫았는지
+let tagLimit = TAG_PAGE;
+let openCats = new Set();   // 전체 6개 카테고리는 기본 접힘 (⭐ 자주 쓰는 재료 30만 항상 펼침)
+let openSet = new Set();    // 레시피가 펼쳐진 음식 이름
+let userToggled = false;    // 사용자가 직접 카드를 열고 닫았는지
 
 function save() {
-  try { sessionStorage.setItem(KEY, JSON.stringify([...sel])); } catch (e) {}
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify([...sel]));
+    sessionStorage.setItem(SOON_KEY, JSON.stringify([...soon]));
+  } catch (e) {}
 }
 
 function toast(msg) {
@@ -653,13 +847,46 @@ function toast(msg) {
   toast._t = setTimeout(() => toastEl.classList.remove("on"), 2000);
 }
 
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 // ── 카테고리 그리기 ──────────────────────────────
 const catMeta = [
   ["기본", "🍚"], ["고기·가공", "🥓"], ["해산물", "🐟"], ["채소", "🥬"], ["과일", "🍎"], ["냉동·기타", "🧊"]
 ];
 
+function ingBtn(name, label) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "ing" + (sel.has(name) ? " on" : "");
+  b.dataset.ing = name;
+  b.setAttribute("aria-pressed", sel.has(name) ? "true" : "false");
+  b.innerHTML = '<span class="ck" aria-hidden="true">✓</span>' + esc(label || name);
+  b.addEventListener("click", () => toggle(name));
+  return b;
+}
+
 function buildCats() {
   catsEl.innerHTML = "";
+  // ⭐ 자주 쓰는 재료 30 — 맨 위에 항상 펼쳐 둔다
+  const fav = document.createElement("div");
+  fav.className = "catbox favbox";
+  fav.dataset.cat = "⭐ 자주 쓰는 재료 30";
+  fav.dataset.open = "1";
+  const fh = document.createElement("div");
+  fh.className = "cat-h";
+  fh.innerHTML = '<span class="cat-e" aria-hidden="true">⭐</span>' +
+    '<span class="cat-n">자주 쓰는 재료 30</span>' +
+    '<span class="cat-c" data-count="⭐ 자주 쓰는 재료 30">0/' + FREQ.length + '</span>';
+  const fw = document.createElement("div");
+  fw.className = "ings";
+  fw.dataset.ings = "⭐ 자주 쓰는 재료 30";
+  FREQ.forEach(pair => fw.appendChild(ingBtn(pair[0], pair[1] || "")));
+  fav.append(fh, fw);
+  catsEl.appendChild(fav);
+
+  // 나머지 전체 6개 카테고리 — 기본 접힘
   catMeta.forEach(([cat, emoji]) => {
     const ings = CATS[cat] || [];
     const box = document.createElement("div");
@@ -679,6 +906,7 @@ function buildCats() {
       box.dataset.open = open ? "0" : "1";
       head.setAttribute("aria-expanded", open ? "false" : "true");
       if (open) openCats.delete(cat); else openCats.add(cat);
+      paintAllToggle();
     });
     const wrap = document.createElement("div");
     wrap.className = "ings";
@@ -688,33 +916,50 @@ function buildCats() {
     catsEl.appendChild(box);
   });
   paintCatCounts();
+  paintAllToggle();
 }
 
-function ingBtn(name) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "ing" + (sel.has(name) ? " on" : "");
-  b.dataset.ing = name;
-  b.setAttribute("aria-pressed", sel.has(name) ? "true" : "false");
-  b.innerHTML = '<span class="ck" aria-hidden="true">✓</span>' + name;
-  b.addEventListener("click", () => toggle(name));
-  return b;
+function paintAllToggle() {
+  if (!allCatsBtn) return;
+  const allOpen = catMeta.every(([c]) => openCats.has(c));
+  allCatsBtn.textContent = allOpen ? "전체 재료 접기 ▴" : "전체 재료 펼치기 ▾";
+  allCatsBtn.setAttribute("aria-expanded", allOpen ? "true" : "false");
+}
+
+function syncIngButtons() {
+  document.querySelectorAll(".ing").forEach(b => {
+    const on = sel.has(b.dataset.ing);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
 }
 
 function toggle(name) {
-  if (sel.has(name)) sel.delete(name); else sel.add(name);
-  document.querySelectorAll('.ing[data-ing="' + CSS.escape(name) + '"]').forEach(b => {
-    b.classList.toggle("on", sel.has(name));
-    b.setAttribute("aria-pressed", sel.has(name) ? "true" : "false");
-  });
+  if (sel.has(name)) { sel.delete(name); soon.delete(name); }
+  else sel.add(name);
+  syncIngButtons();
   save();
   almostLimit = ALMOST_PAGE;
+  tagLimit = TAG_PAGE;
   paintCatCounts();
+  if (sel.size) ensureDeals();
   render();
+}
+
+function toggleSoon(name) {
+  if (!sel.has(name)) return;
+  if (soon.has(name)) soon.delete(name); else soon.add(name);
+  save();
+  almostLimit = ALMOST_PAGE;
+  render();
+  toast(soon.has(name) ? "⏰ " + name + " — 임박 재료로 표시했어요 (들어간 요리를 맨 위로)" : name + " — 임박 표시를 풀었어요");
 }
 
 function paintCatCounts() {
   if (searchEl.value.trim()) return;   // 검색 중에는 'N개 찾음' 표기를 그대로 둔다
+  const favPicked = FREQ.filter(p => sel.has(p[0])).length;
+  const fel = document.querySelector('[data-count="⭐ 자주 쓰는 재료 30"]');
+  if (fel) fel.textContent = favPicked + "/" + FREQ.length;
   catMeta.forEach(([cat]) => {
     const all = CATS[cat] || [];
     const picked = all.filter(n => sel.has(n)).length;
@@ -723,42 +968,218 @@ function paintCatCounts() {
   });
 }
 
+// ── 전체 재료 펼치기 / 접기 ─────────────────────
+if (allCatsBtn) {
+  allCatsBtn.addEventListener("click", () => {
+    const allOpen = catMeta.every(([c]) => openCats.has(c));
+    openCats = allOpen ? new Set() : new Set(catMeta.map(([c]) => c));
+    document.querySelectorAll(".catbox").forEach(box => {
+      if (box.classList.contains("favbox")) return;
+      const h = box.querySelector(".cat-h");
+      if (h && h.tagName !== "BUTTON") return;
+      const open = openCats.has(box.dataset.cat);
+      box.dataset.open = open ? "1" : "0";
+      if (h) h.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    paintAllToggle();
+  });
+}
+
 // ── 재료 검색 ────────────────────────────────
 searchEl.addEventListener("input", () => {
   const q = searchEl.value.trim().toLowerCase();
   document.querySelectorAll(".catbox").forEach(box => {
+    const isFav = box.classList.contains("favbox");
     const cat = box.dataset.cat;
     let shown = 0;
     box.querySelectorAll(".ing").forEach(b => {
-      const hit = !q || b.dataset.ing.toLowerCase().includes(q);
+      const hay = (b.dataset.ing + " " + (b.textContent || "")).toLowerCase();
+      const hit = !q || hay.indexOf(q) >= 0;
       b.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
-    const countEl = box.querySelector('[data-count="' + CSS.escape(cat) + '"]');
+    const countEl = box.querySelector("[data-count]");
     if (q) {
       box.style.display = shown ? "" : "none";
       box.dataset.open = "1";
-      box.querySelector(".cat-h").setAttribute("aria-expanded", "true");
+      const h = box.querySelector(".cat-h");
+      if (h) h.setAttribute("aria-expanded", "true");
       if (countEl) countEl.textContent = shown + "개 찾음";
     } else {
       box.style.display = "";
-      box.dataset.open = openCats.has(cat) ? "1" : "0";
-      box.querySelector(".cat-h").setAttribute("aria-expanded", box.dataset.open === "1" ? "true" : "false");
+      if (isFav) {
+        box.dataset.open = "1";
+      } else {
+        box.dataset.open = openCats.has(cat) ? "1" : "0";
+        const h = box.querySelector(".cat-h");
+        if (h) h.setAttribute("aria-expanded", box.dataset.open === "1" ? "true" : "false");
+      }
     }
   });
   if (!q) paintCatCounts();
 });
 
+// ── 오늘 행사 데이터(deals.json) 불러오기 ─────────────
+function dealUnit(price, promo) {
+  const p = Number(price) || 0;
+  if (!p) return 0;
+  if (promo === "1+1") return Math.round(p * 0.5);
+  if (promo === "2+1") return Math.round(p * 2 / 3);
+  return 0;
+}
+
+function buildDealIndex(doc) {
+  const out = [];
+  const items = Array.isArray(doc && doc.items) ? doc.items : [];
+  items.forEach(it => {
+    if (!it || !it.name) return;
+    const promo = it.promo || "";
+    if (promo !== "1+1" && promo !== "2+1") return;
+    const price = Number(it.price) || 0;
+    if (price <= 0) return;
+    const nm = String(it.name);
+    if (DEAL_PET.test(nm)) return;
+    const b = DEAL_BRAND[it.brand_code || it.brand] || [String(it.brand || ""), ""];
+    out.push({ n: nm, b: b[0], bc: b[1], p: promo, price: price, u: dealUnit(price, promo) });
+  });
+  return out;
+}
+
+function paintDealSrc() {
+  if (!dealSrcEl) return;
+  if (!DEALS || !DEALS.length) { dealSrcEl.hidden = true; dealSrcEl.innerHTML = ""; return; }
+  let when = "";
+  if (DEALS_AT) {
+    const d = new Date(DEALS_AT);
+    if (!isNaN(d.getTime())) {
+      when = " (" + (d.getMonth() + 1) + "/" + d.getDate() + " " +
+        String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + " 수집 기준)";
+    }
+  }
+  dealSrcEl.hidden = false;
+  dealSrcEl.innerHTML = "🏪 <b>재료 옆 가격표</b>는 오늘 편의점 4사 1+1·2+1 행사 " + DEALS.length.toLocaleString() +
+    "개 중 그 재료 이름이 들어간 상품의 <b>가장 싼 개당 가격</b>이에요" + esc(when) + " · 누르면 꿀딜에서 그 재료 행사를 전부 보여 줘요.";
+}
+
+function applyDealsDoc(doc) {
+  DEALS = buildDealIndex(doc);
+  DEALS_AT = (doc && doc.updated_at) ? String(doc.updated_at) : "";
+  dealCache.clear();
+  paintDealSrc();
+  render();
+}
+
+function loadDeals() {
+  if (DEALS || dealLoading) return;
+  dealLoading = true;
+  try {
+    const raw = localStorage.getItem(DEAL_CACHE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && saved.doc && saved.t && Date.now() - saved.t <= DEAL_CACHE_MS) {
+        const idx = buildDealIndex(saved.doc);
+        if (idx.length) {
+          DEALS = idx;
+          DEALS_AT = (saved.doc.updated_at) ? String(saved.doc.updated_at) : "";
+          paintDealSrc();
+          render();
+          dealLoading = false;
+          return;
+        }
+      }
+    }
+  } catch (e) { /* 캐시가 깨졌으면 새로 받는다 */ }
+  fetch("/deals.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(doc => {
+      if (!doc) return;
+      try { localStorage.setItem(DEAL_CACHE_KEY, JSON.stringify({ t: Date.now(), doc: doc })); } catch (e) {}
+      applyDealsDoc(doc);
+    })
+    .catch(() => { /* 행사 데이터를 못 받아도 레시피는 그대로 보여 준다 */ })
+    .finally(() => { dealLoading = false; });
+}
+
+function ensureDeals() { if (!DEALS && !dealLoading) loadDeals(); }
+
+function dealQ(ing) {
+  const ov = DEAL_OV[ing];
+  return ov ? ov.q : (ALIAS[ing] || ing);
+}
+
+function dealFor(ing) {
+  if (!DEALS || !DEALS.length) return null;
+  if (dealCache.has(ing)) return dealCache.get(ing);
+  const ov = DEAL_OV[ing];
+  let q, inc, exc;
+  if (ov) {
+    q = ov.q; inc = ov.inc || []; exc = ov.exc || [];
+  } else {
+    q = ALIAS[ing] || ing;
+    if (q.length < 2) { dealCache.set(ing, null); return null; }
+    inc = [q]; exc = [];
+  }
+  let best = null;
+  if (inc.length) {
+    for (let i = 0; i < DEALS.length; i++) {
+      const d = DEALS[i];
+      let ok = false;
+      for (let k = 0; k < inc.length; k++) if (d.n.indexOf(inc[k]) >= 0) { ok = true; break; }
+      if (!ok) continue;
+      let bad = false;
+      for (let k = 0; k < exc.length; k++) if (d.n.indexOf(exc[k]) >= 0) { bad = true; break; }
+      if (bad) continue;
+      if (!best || d.u < best.u || (d.u === best.u && d.price < best.price)) best = d;
+    }
+  }
+  const res = best ? { n: best.n, b: best.b, bc: best.bc, p: best.p, price: best.price, u: best.u, q: q } : null;
+  dealCache.set(ing, res);
+  return res;
+}
+
+function dealHitsHtml(miss) {
+  if (!DEALS || !miss || !miss.length) return "";
+  const rows = [];
+  for (let i = 0; i < miss.length && rows.length < 3; i++) {
+    const ing = miss[i];
+    const d = dealFor(ing);
+    if (!d) continue;
+    rows.push('<a class="deal-hit" href="/?q=' + encodeURIComponent(d.q) + '" aria-label="' + esc(ing) + ' 오늘 행사 보기">' +
+      '<span class="dh-ing">' + esc(ing) + '</span>' +
+      '<span class="dh-deal"><b class="dh-brand ' + d.bc + '">' + esc(d.b) + '</b>' +
+        '<em class="dh-promo">' + esc(d.p) + '</em>' +
+        '<span class="dh-price">' + d.price.toLocaleString() + '원</span>' +
+        '<small>개당 ' + d.u.toLocaleString() + '원</small></span>' +
+      '<span class="dh-prod">' + esc(d.n) + '</span></a>');
+  }
+  return rows.length ? '<div class="deal-hits">' + rows.join("") + '</div>' : "";
+}
+
 // ── 결과 그리기 ──────────────────────────────
 function buyLink(ing) {
   const cHref = "https://www.coupang.com/np/search?q=" + encodeURIComponent(ing);
+  const q = dealQ(ing);
+  const cvs = '<a class="buy" href="/?q=' + encodeURIComponent(q) + '">🏪 꿀딜 ' + esc(ing) + ' 행사 →</a>';
+  const coup = '<a class="buy-alt" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 보기 →</a>';
+  if (DEALS && dealFor(ing)) return cvs + coup;
   if (NOHIT.has(ing)) {
-    return '<a class="buy-alt" href="/?q=' + encodeURIComponent(ing) + '">🏪 꿀딜 검색</a>' +
+    return '<a class="buy-alt" href="/?q=' + encodeURIComponent(q) + '">🏪 꿀딜 검색</a>' +
       '<a class="buy" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 ' + esc(ing) + ' 보기 →</a>';
   }
-  const q = ALIAS[ing] || ing;
-  return '<a class="buy" href="/?q=' + encodeURIComponent(q) + '">🏪 꿀딜 ' + esc(ing) + ' 행사 →</a>' +
-    '<a class="buy-alt" href="' + cHref + '" target="_blank" rel="noopener noreferrer">🛒 쿠팡에서 보기 →</a>';
+  return cvs + coup;
+}
+
+function passSit(r) {
+  if (!sitSel.size) return true;
+  const tags = r.tags || [];
+  for (const t of sitSel) if (tags.indexOf(t) < 0) return false;
+  return true;
+}
+
+function soonHit(r) {
+  if (!soon.size) return false;
+  for (let i = 0; i < r.need.length; i++) if (soon.has(r.need[i])) return true;
+  return false;
 }
 
 // ── 매칭 ─────────────────────────────────────⟂
@@ -768,24 +1189,44 @@ function buyLink(ing) {
 function matchAll() {
   const can = [], almost = [], related = [];
   RECIPES.forEach(r => {
+    if (!passSit(r)) return;
     const have = r.need.filter(n => sel.has(n));
     const miss = r.need.filter(n => !sel.has(n));
     if (!miss.length) can.push(r);
     else if (have.length && miss.length <= 2) almost.push({ r: r, have: have, miss: miss });
     else if (have.length) related.push({ r: r, have: have, miss: miss });
   });
-  can.sort((a, b) => a.need.length - b.need.length || a.name.localeCompare(b.name, "ko"));
+  const soonFirst = (a, b) => (soonHit(b) ? 1 : 0) - (soonHit(a) ? 1 : 0);
+  can.sort((a, b) => soonFirst(a, b) || a.need.length - b.need.length || a.name.localeCompare(b.name, "ko"));
   almost.sort((a, b) =>
+    soonFirst(a.r, b.r) ||
     a.miss.length - b.miss.length ||
     b.have.length - a.have.length ||
     a.r.need.length - b.r.need.length ||
     a.r.name.localeCompare(b.r.name, "ko"));
   related.sort((a, b) =>
+    soonFirst(a.r, b.r) ||
     b.have.length - a.have.length ||
     (b.have.length / b.r.need.length) - (a.have.length / a.r.need.length) ||
     a.r.need.length - b.r.need.length ||
     a.r.name.localeCompare(b.r.name, "ko"));
   return { can: can, almost: almost, related: related };
+}
+
+function selSumHtml(picked) {
+  const soonN = picked.filter(n => soon.has(n)).length;
+  const chips = picked.map(n => {
+    const u = soon.has(n);
+    return '<span class="sel-chip' + (u ? ' urg' : '') + '">' +
+      '<button type="button" class="sc-urg" data-urg="' + esc(n) + '" aria-pressed="' + (u ? 'true' : 'false') + '" title="누르면 임박 재료로 표시">' +
+        (u ? '⏰ ' : '') + esc(n) + '</button>' +
+      '<button type="button" class="sc-x" data-rm="' + esc(n) + '" aria-label="' + esc(n) + ' 빼기">×</button></span>';
+  }).join("");
+  return '<div style="display:flex;align-items:center;width:100%;gap:6px;margin-bottom:2px;">' +
+      '<span>고른 재료 <b>' + picked.length + '개</b>' + (soonN ? ' · <b>⏰ 임박 ' + soonN + '개</b>' : '') + '</span>' +
+      '<button type="button" class="sel-clear" id="selClearBtn">전체 초기화</button></div>' +
+    chips +
+    '<div class="sel-hint">재료 이름을 누르면 ⏰ 임박 재료로 표시돼요 — 임박 재료가 들어간 요리를 맨 위로 올려 드려요.</div>';
 }
 
 function render() {
@@ -801,9 +1242,8 @@ function render() {
   // 고른 재료 줄
   if (picked.length) {
     selSum.hidden = false;
-    selSum.innerHTML = '<div style="display:flex;align-items:center;width:100%;gap:6px;margin-bottom:2px;"><span>고른 재료 <b>' + picked.length + '개</b></span><button type="button" class="sel-clear" id="selClearBtn">전체 초기화</button></div>' + picked.map(n =>
-      '<button type="button" class="sel-chip" data-rm="' + n.replace(/"/g, "&quot;") + '">' + n +
-      ' <span class="x" aria-hidden="true">×</span></button>').join("");
+    selSum.innerHTML = selSumHtml(picked);
+    selSum.querySelectorAll("[data-urg]").forEach(b => b.addEventListener("click", () => toggleSoon(b.dataset.urg)));
     selSum.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => toggle(b.dataset.rm)));
     const sc = document.getElementById("selClearBtn");
     if (sc) sc.addEventListener("click", clearAll);
@@ -817,38 +1257,74 @@ function render() {
   document.body.classList.toggle("has-fbar", picked.length > 0);
   fbInfo.innerHTML = "고른 재료 <b>" + picked.length + "</b>개 · 바로 <b>" + can.length + "</b> · 조금만 더 <b>" + almost.length + "</b>";
 
-  // 결과
-  if (!picked.length) {
-    resWrap.innerHTML = '<p class="empty">위에서 재료를 하나라도 고르면 여기에 음식이 나와요.<br>예: <b>김치 · 밥 · 계란</b>을 고르면 김치볶음밥·계란볶음밥이 바로 나옵니다.</p>';
+  const sitNames = sitSel.size ? esc([...sitSel].join(" + ")) : "";
+  const sitTxt = sitSel.size ? "🏷 " + sitNames : "";
+
+  // 결과 — 아무것도 안 골랐을 때
+  if (!picked.length && !sitSel.size) {
+    resWrap.innerHTML = '<p class="empty">위에서 재료를 하나라도 고르면 여기에 음식이 나와요.<br>예: <b>김치 · 밥 · 계란</b>을 고르면 김치볶음밥·계란볶음밥이 바로 나옵니다.<br>또는 위의 <b>상황 태그</b>(🍚 자취생 1인분 · ⚡ 10분 이내 …)만 눌러도 그 상황에 맞는 레시피를 골라 볼 수 있어요.</p>';
+    return;
+  }
+
+  // 결과 — 상황 태그만 골랐을 때: 그 태그에 맞는 레시피 전체
+  if (!picked.length && sitSel.size) {
+    const list = RECIPES.filter(passSit)
+      .sort((a, b) => a.need.length - b.need.length || a.name.localeCompare(b.name, "ko"));
+    if (!list.length) {
+      resWrap.innerHTML = '<p class="empty">고른 상황 태그 조합(' + sitNames + ')에 맞는 레시피가 없어요. 태그를 하나 풀어 보세요.</p>';
+      return;
+    }
+    const shown = list.slice(0, tagLimit);
+    const rest = list.length - shown.length;
+    resWrap.innerHTML = '<div class="res-group"><p class="res-h"><span class="n">🏷 ' + list.length + '개</span> ' +
+      sitNames + ' 레시피 <span class="cap">재료를 같이 고르면 내 냉장고 기준으로 골라 드려요</span></p>' +
+      shown.map(r => dishCard(r, null)).join("") +
+      (rest > 0 ? '<button type="button" class="more-btn" id="moreTag">' + rest + '개 더 보기 ▾</button>' : '') +
+      '</div>';
+    resWrap.querySelectorAll('.dish[data-open="1"]').forEach(openPanel);
+    const mt = document.getElementById("moreTag");
+    if (mt) mt.addEventListener("click", () => { tagLimit += TAG_PAGE; render(); });
     return;
   }
 
   // 첫 결과는 레시피를 펼친 채로 보여 준다 (사용자가 직접 열고 닫기 전까지)
   if (!userToggled && can.length) { openSet = new Set([can[0].name]); }
 
+  const capBits = [];
+  if (sitTxt) capBits.push(sitTxt);
+  if (soon.size) capBits.push('⏰ 임박 재료 먼저');
+  const capSit = capBits.length ? '<span class="cap">' + capBits.join(' · ') + '</span> ' : '';
   let h = "";
   if (can.length) {
-    h += '<div class="res-group"><p class="res-h"><span class="n">🍳 ' + can.length + '개</span> 지금 바로 만들 수 있어요 <span class="cap">재료가 다 있어요 · 눌러서 레시피 보기</span></p>' +
+    h += '<div class="res-group"><p class="res-h"><span class="n">🍳 ' + can.length + '개</span> 지금 바로 만들 수 있어요 ' +
+      '<span class="cap">' + (capBits.concat(['재료가 다 있어요 · 눌러서 레시피 보기']).join(' · ')) + '</span></p>' +
       can.map(r => dishCard(r, null)).join("") + '</div>';
   }
   if (almost.length) {
     const shown = almost.slice(0, almostLimit);
     const rest = almost.length - shown.length;
-    h += '<div class="res-group"><p class="res-h"><span class="n">🛒 ' + almost.length + '개</span> 조금만 더 있으면 <span class="cap">재료 1~2개만 사 오면 완성</span></p>' +
+    h += '<div class="res-group"><p class="res-h"><span class="n">🛒 ' + almost.length + '개</span> 조금만 더 있으면 ' +
+      '<span class="cap">' + (capBits.concat(['재료 1~2개만 사 오면 완성']).join(' · ')) + '</span></p>' +
       shown.map(x => dishCard(x.r, x.miss, "almost")).join("") +
       (rest > 0 ? '<button type="button" class="more-btn" id="moreAlmost">' + rest + '개 더 보기 ▾</button>' : '') +
       '</div>';
   }
   if (!can.length && !almost.length && related.length) {
-    h += '<p class="empty">지금은 재료가 다 있는 요리가 없어요. 아래는 <b>고른 재료가 들어가는 요리</b>입니다 — 두세 개만 더 사면 만들 수 있어요.</p>';
+    h += '<p class="empty">' + (sitSel.size
+      ? '고른 재료와 상황 태그(' + sitNames + ')에 맞는 요리가 바로 만들기·조금만 더에는 없어요. 아래는 <b>고른 재료가 들어가는 요리</b>입니다.'
+      : '지금은 재료가 다 있는 요리가 없어요. 아래는 <b>고른 재료가 들어가는 요리</b>입니다 — 두세 개만 더 사면 만들 수 있어요.') + '</p>';
   }
   if (related.length) {
-    h += '<div class="res-group"><p class="res-h"><span class="n">✨ ' + related.length + '개</span> 고른 재료가 들어가는 요리 <span class="cap">' +
-      (m.related.length > related.length ? '고른 재료와 많이 겹치는 순 · ' + m.related.length + '개 중 ' + related.length + '개' : '고른 재료가 일부 들어가요') + '</span></p>' +
+    h += '<div class="res-group"><p class="res-h"><span class="n">✨ ' + related.length + '개</span> 고른 재료가 들어가는 요리 ' +
+      '<span class="cap">' + capBits.concat([
+        (m.related.length > related.length ? '고른 재료와 많이 겹치는 순 · ' + m.related.length + '개 중 ' + related.length + '개' : '고른 재료가 일부 들어가요')
+      ]).join(' · ') + '</span></p>' +
       related.map(x => dishCard(x.r, x.miss, "related", x.have.length)).join("") + '</div>';
   }
   if (!can.length && !almost.length && !related.length) {
-    h = '<p class="empty">고른 재료가 들어가는 요리를 아직 찾지 못했어요. 재료를 두세 개만 더 골라 보세요.<br>양념(간장·소금·식용유·설탕·참기름)은 기본으로 있다고 보고 레시피를 짰습니다.</p>';
+    h = '<p class="empty">' + (sitSel.size
+      ? '고른 재료와 상황 태그(' + sitNames + ')에 맞는 요리를 찾지 못했어요. 태그를 하나 빼거나 재료를 두세 개만 더 골라 보세요.'
+      : '고른 재료가 들어가는 요리를 아직 찾지 못했어요. 재료를 두세 개만 더 골라 보세요.<br>양념(간장·소금·식용유·설탕·참기름)은 기본으로 있다고 보고 레시피를 짰습니다.') + '</p>';
   }
   resWrap.innerHTML = h;
   resWrap.querySelectorAll('.dish[data-open="1"]').forEach(openPanel);
@@ -857,10 +1333,6 @@ function render() {
 }
 
 // ── 음식 카드: 사진 + 레시피 펼침 ────────────────
-function esc(t) {
-  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
 // 사진 로드 실패 시 음식 이모지 썸네일로 대체
 function dishImgFail(img) {
   const box = img.closest(".dthumb, .dp-photo");
@@ -889,13 +1361,18 @@ function dishCard(r, miss, kind, haveN) {
 
   let extra = "";
   if (miss && miss.length && kind === "related") {
-    extra = '<div class="dish-extra"><div class="miss miss-rel">고른 재료 ' + (haveN || 0) + '개 포함 · 더 필요한 재료: ' + esc(miss.join(", ")) + '</div></div>';
+    extra = '<div class="dish-extra"><div class="miss miss-rel">고른 재료 ' + (haveN || 0) + '개 포함 · 더 필요한 재료: ' + esc(miss.join(", ")) + '</div>' +
+      dealHitsHtml(miss) + '</div>';
   } else if (miss && miss.length) {
-    extra = '<div class="dish-extra"><div class="miss">' + esc(miss.join(" · ")) + '만 있으면 돼요</div>' + buyLink(miss[0]) + '</div>';
+    extra = '<div class="dish-extra"><div class="miss">' + esc(miss.join(" · ")) + '만 있으면 돼요</div>' +
+      dealHitsHtml(miss) + buyLink(miss[0]) + '</div>';
   }
 
+  const soonChip = soonHit(r) ? '<span class="urg">⏰ 임박 재료</span>' : '';
+  const tagChips = (r.tags || []).slice(0, 2).map(t => '<span>' + esc(t) + '</span>').join("");
   const meta = '<div class="dp-meta"><span>⏱ ' + esc(r.time) + '</span><span>🍚 ' + esc(r.serv) +
-    '</span><span>재료 ' + (r.ing || []).length + '가지</span></div>';
+    '</span><span>재료 ' + (r.ing || []).length + '가지</span>' +
+    (r.tags || []).map(t => '<span>🏷 ' + esc(t) + '</span>').join("") + '</div>';
   const ing = '<ul class="dp-ing">' + (r.ing || []).map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>';
   const steps = '<ol class="dp-steps">' + (r.steps || []).map((x, i) =>
     '<li><span class="no" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(x) + '</span></li>').join("") + '</ol>';
@@ -914,7 +1391,7 @@ function dishCard(r, miss, kind, haveN) {
       thumb +
       '<span class="dh-main"><b class="dh-name">' + esc(r.name) + '</b>' +
         '<span class="dh-sub">' + esc(r.tip) + '</span>' +
-        '<span class="dh-chips"><span>⏱ ' + esc(r.time) + '</span><span>' + esc(r.serv) + '</span></span>' +
+        '<span class="dh-chips">' + soonChip + '<span>⏱ ' + esc(r.time) + '</span><span>' + esc(r.serv) + '</span>' + tagChips + '</span>' +
       '</span>' +
       '<span class="dh-right"><span class="dh-cta">' + (isOpen ? "접기 \u25b4" : "레시피 \u25be") + '</span></span>' +
     '</button>' + extra +
@@ -960,14 +1437,26 @@ resWrap.addEventListener("click", e => {
 });
 
 // ── 복사 / 초기화 ────────────────────────────
+function dealTxt(ing) {
+  if (!DEALS) return "";
+  const d = dealFor(ing);
+  return d ? (ing + " → " + d.b + " " + d.p + " " + d.price.toLocaleString() + "원(개당 " + d.u.toLocaleString() + "원)") : "";
+}
+
 function buildText() {
   const m = sel.size ? matchAll() : { can: [], almost: [], related: [] };
   const picked = [...sel];
   let t = "🧊 냉털 레시피 — 내 냉장고 재료\n";
-  t += "내 재료: " + (picked.join(", ") || "없음") + "\n";
+  t += "내 재료: " + (picked.join(", ") || "없음");
+  if (soon.size) t += " (⏰ 임박: " + [...soon].join(", ") + ")";
+  if (sitSel.size) t += "\n상황 태그: " + [...sitSel].join(" + ");
+  t += "\n";
   if (m.can.length) t += "\n🍳 지금 바로 만들 수 있어요 (" + m.can.length + ")\n· " + m.can.map(r => r.name).join("\n· ") + "\n";
   if (m.almost.length) {
-    const a = m.almost.slice(0, 12).map(x => x.r.name + " (" + x.miss.join("·") + "만 사면 됨)");
+    const a = m.almost.slice(0, 12).map(x => {
+      const dh = x.miss.map(dealTxt).filter(Boolean).join(" / ");
+      return x.r.name + " (" + x.miss.join("·") + "만 사면 됨" + (dh ? " · " + dh : "") + ")";
+    });
     t += "\n🛒 조금만 더 있으면 (" + m.almost.length + ")\n· " + a.join("\n· ") + "\n";
     if (m.almost.length > a.length) t += "…외 " + (m.almost.length - a.length) + "개\n";
   }
@@ -982,8 +1471,8 @@ function buildText() {
 }
 
 async function copyResult() {
+  if (!sel.size && !sitSel.size) { toast("먼저 재료를 골라 주세요"); return; }
   const text = buildText();
-  if (!sel.size) { toast("먼저 재료를 골라 주세요"); return; }
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
@@ -1005,12 +1494,11 @@ async function copyResult() {
 
 function clearAll() {
   sel.clear();
+  soon.clear();
   save();
-  document.querySelectorAll(".ing.on").forEach(b => {
-    b.classList.remove("on");
-    b.setAttribute("aria-pressed", "false");
-  });
+  syncIngButtons();
   almostLimit = ALMOST_PAGE;
+  tagLimit = TAG_PAGE;
   openSet.clear();
   userToggled = false;
   render();
@@ -1018,13 +1506,99 @@ function clearAll() {
   toast("냉장고를 비웠어요 — 처음부터 다시 골라 주세요");
 }
 
+// ── 💾 내 냉장고 저장 / 📂 불러오기 (localStorage) ─────────
+function savedObj() {
+  try {
+    const o = JSON.parse(localStorage.getItem(SAVE_KEY) || "null");
+    return (o && Array.isArray(o.sel)) ? o : null;
+  } catch (e) { return null; }
+}
+
+function fmtSavedAt(ts) {
+  const d = new Date(ts);
+  if (isNaN(d.getTime())) return "";
+  return (d.getMonth() + 1) + "/" + d.getDate() + " " +
+    String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+
+function paintSavedInfo() {
+  if (!fsInfoEl) return;
+  const o = savedObj();
+  if (o && o.sel.length) {
+    const valid = o.sel.filter(n => ALL_ING.has(n));
+    fsInfoEl.textContent = "저장된 내 냉장고: 재료 " + valid.length + "개" +
+      (o.soon && o.soon.length ? " (⏰ 임박 " + o.soon.length + "개)" : "") +
+      " · " + fmtSavedAt(o.at) + " 저장";
+  } else {
+    fsInfoEl.textContent = "아직 저장한 냉장고가 없어요. 자주 있는 재료를 골라 두고 💾 저장해 두면 다음에 한 번에 불러와요.";
+  }
+}
+
+function saveFridge() {
+  if (!sel.size) { toast("먼저 재료를 골라 주세요 — 고른 재료를 내 냉장고에 저장해요"); return; }
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ sel: [...sel], soon: [...soon], at: Date.now() }));
+    paintSavedInfo();
+    toast("💾 내 냉장고에 저장했어요 — 재료 " + sel.size + "개" + (soon.size ? " · ⏰ 임박 " + soon.size + "개" : ""));
+  } catch (e) {
+    toast("저장이 막혔어요 — 브라우저 저장 공간을 확인해 주세요");
+  }
+}
+
+function loadFridge() {
+  const o = savedObj();
+  if (!o || !o.sel.length) {
+    toast("저장된 냉장고가 없어요 — 재료를 고르고 💾 내 냉장고 저장을 눌러 주세요");
+    return;
+  }
+  sel = new Set(o.sel.filter(n => ALL_ING.has(n)));
+  soon = new Set((o.soon || []).filter(n => sel.has(n)));
+  save();
+  syncIngButtons();
+  paintCatCounts();
+  almostLimit = ALMOST_PAGE;
+  tagLimit = TAG_PAGE;
+  if (sel.size) ensureDeals();
+  render();
+  toast("📂 내 냉장고를 불러왔어요 — 재료 " + sel.size + "개" + (soon.size ? " · ⏰ 임박 " + soon.size + "개" : ""));
+}
+
+// ── 상황 태그 버튼 ───────────────────────────
+function buildSitChips() {
+  sitChipsEl.innerHTML = "";
+  SIT_TAGS.forEach(([tag, emoji]) => {
+    const cnt = RECIPES.filter(r => (r.tags || []).indexOf(tag) >= 0).length;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sit-chip" + (sitSel.has(tag) ? " on" : "");
+    b.dataset.sit = tag;
+    b.setAttribute("aria-pressed", sitSel.has(tag) ? "true" : "false");
+    b.innerHTML = '<span aria-hidden="true">' + emoji + '</span>' + esc(tag) + ' <span class="sit-n">' + cnt + '</span>';
+    b.addEventListener("click", () => {
+      if (sitSel.has(tag)) sitSel.delete(tag); else sitSel.add(tag);
+      b.classList.toggle("on", sitSel.has(tag));
+      b.setAttribute("aria-pressed", sitSel.has(tag) ? "true" : "false");
+      tagLimit = TAG_PAGE;
+      render();
+    });
+    sitChipsEl.appendChild(b);
+  });
+}
+
 document.getElementById("btnCopy").addEventListener("click", copyResult);
 document.getElementById("fbCopy").addEventListener("click", copyResult);
 document.getElementById("btnClear").addEventListener("click", clearAll);
 document.getElementById("fbClear").addEventListener("click", clearAll);
+const btnSaveFridge = document.getElementById("btnSaveFridge");
+const btnLoadFridge = document.getElementById("btnLoadFridge");
+if (btnSaveFridge) btnSaveFridge.addEventListener("click", saveFridge);
+if (btnLoadFridge) btnLoadFridge.addEventListener("click", loadFridge);
 
 buildCats();
+buildSitChips();
+paintSavedInfo();
 render();
+if (sel.size) ensureDeals();
 </script>
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
