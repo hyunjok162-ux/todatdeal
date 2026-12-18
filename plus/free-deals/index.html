@@ -317,6 +317,8 @@
   .wk-title em { font-style: normal; color: #C8261A; }
   .wk-sub { margin: 6px 4px 0; font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.55; letter-spacing: -0.2px; word-break: keep-all; }
   .wk-sub b { color: #B8400F; }
+  .wk-tip { margin: 0 0 9px; text-align: center; font-size: 11.5px; font-weight: 800; color: var(--sub); line-height: 1.45; letter-spacing: -0.2px; word-break: keep-all; }
+  .wk-tip b { color: #B8400F; }
   .wk-foot { margin: 11px 4px 0; font-size: 10.5px; font-weight: 700; color: var(--sub); line-height: 1.55; letter-spacing: -0.2px; text-align: center; word-break: keep-all; }
   .wk-foot b { color: #B8400F; }
   .wk-foot a { color: #B8400F; font-weight: 900; text-decoration: none; border-bottom: 1px solid #F6C6B2; }
@@ -381,7 +383,7 @@
     .wk-kicker { background: #33231A; border-color: #4A3128; color: #FFB68E; }
     .wk-title { color: #FFE7D6; }
     .wk-title em { color: #FF8B7E; }
-    .wk-sub b, .wk-foot b, .wk-foot a { color: #FFB68E; }
+    .wk-sub b, .wk-foot b, .wk-foot a, .wk-tip b { color: #FFB68E; }
     .wk-card { background: #241710; border-color: #4A3427; }
     .wk-combo, .wk-gc { background: #241710; border-color: #4A3427; }
     .wk-brand, .wk-combo-name, .wk-gc-name { color: #FFD9C2; }
@@ -420,9 +422,8 @@
   <nav class="series-nav" aria-label="같은 묶음 다른 페이지"><span class="on" aria-current="page">🎁 무료쿠폰·앱테크</span><a href="/plus/birthday-deals/">🎂 생일쿠폰</a><a href="/plus/cafe-delivery/">☕ 카페·배달</a><a href="/plus/mart-flyers/">🛒 마트전단</a><a href="/plus/hot-items/">🧴 다이소·올영</a></nav>
 
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#무료쿠폰·앱테크</a></p>
-  <h1 class="ptitle">이번 주말 할인 · 꿀조합 메뉴<br>무료쿠폰 · 포인트 앱테크</h1>
-  <p class="plead">맨 위 탭에는 <b>이번 주말(12/19~20) 놓치면 아까운 할인 12</b>와 <b>설빙·공차 꿀조합 메뉴</b>, 그리고 매일 새벽 자동으로 긁어온 <b>무료쿠폰·포인트 앱테크</b> 전체 목록이 들어 있습니다.</p>
-  <p class="pmeta">주말 할인 12는 2026년 12월 18일 공식 안내·보도자료 확인 기준 · 실시간 목록은 매일 새벽 자동 갱신 · 읽는 시간 약 10분</p>
+  <h1 class="ptitle">무료쿠폰 · 꿀조합 · 주말 할인</h1>
+  <p class="pmeta">매일 새벽 자동 갱신 · 읽는 시간 약 10분</p>
   <div class="share-top" aria-label="이 페이지 공유하기">
     <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
     <button type="button" data-share="copy">🔗 링크 복사</button>
@@ -437,18 +438,14 @@
 
   <div class="wk-panel" id="wk-weekend" role="tabpanel" aria-labelledby="wk-tab-weekend">
     <section class="wk-sec" aria-label="이번 주말 놓치면 아까운 할인 12">
-      <div class="wk-sec-head">
-        <p class="wk-kicker">12.19(토)~12.20(일) · 12월 18일 밤 공식 안내 확인</p>
-        <h2 class="wk-title">이번 주말 <em>놓치면 아까운 할인 12</em></h2>
-        <p class="wk-sub">공식 안내·보도자료로 확인한 것만 담았어요. <b>앱·카드 조건은 결제 전에 한 번 더</b> 확인하세요.</p>
-      </div>
+      <p class="wk-tip">결제 전 <b>앱·카드 조건</b> 한 번 더 확인</p>
       <div class="wk-grid">
         <article class="wk-card">
           <a class="wk-main" href="https://sapp.sulbing.com/event" target="_blank" rel="noopener noreferrer">
             <span class="wk-img"><img src="img/sulbing-strawberry.webp" alt="설빙 생딸기 빙수" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-20">~12.20</span></span>
             <span class="wk-brand">설빙</span>
             <strong class="wk-hi">50% 적립</strong>
-            <span class="wk-meta">~12.20 · Npay 포인트·머니로 9,900원↑ (최대 3만원)</span>
+            <span class="wk-meta">Npay 포인트·머니로 9,900원↑ (최대 3만원)</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
           <button type="button" class="wk-more" data-wk-go="combo" data-wk-target="wk-c-sulbing">🍧 설빙 꿀조합 4 보기</button>
@@ -458,7 +455,7 @@
             <span class="wk-img"><img src="img/deal-br-pint.webp" alt="배스킨라빈스 아이스크림 파인트" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-20">~12.20</span></span>
             <span class="wk-brand">배스킨라빈스</span>
             <strong class="wk-hi">파인트 5,600원</strong>
-            <span class="wk-meta">~12.20 · 배라앱 쿠폰, 이달의 맛 포함 50%</span>
+            <span class="wk-meta">배라앱 쿠폰, 이달의 맛 포함 50%</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -467,7 +464,7 @@
             <span class="wk-img"><img src="img/deal-burgerking-whopper.webp" alt="버거킹 와퍼" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-20">~12.20</span></span>
             <span class="wk-brand">버거킹</span>
             <strong class="wk-hi">와퍼 4,900원</strong>
-            <span class="wk-meta">~12.20 · 매장 단품, 1인 최대 5개</span>
+            <span class="wk-meta">매장 단품, 1인 최대 5개</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -476,7 +473,7 @@
             <span class="wk-img"><img src="img/deal-isaac-toast.webp" alt="이삭토스트" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-20">~12.20</span></span>
             <span class="wk-brand">이삭토스트</span>
             <strong class="wk-hi">전 상품 10% 할인</strong>
-            <span class="wk-meta">~12.20 · 카카오페이 굿딜 결제, 횟수 무제한</span>
+            <span class="wk-meta">카카오페이 굿딜 결제, 횟수 무제한</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -485,7 +482,7 @@
             <span class="wk-img"><img src="img/deal-kfc-zinger.webp" alt="KFC 징거버거" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-21">~12.21</span></span>
             <span class="wk-brand">KFC</span>
             <strong class="wk-hi">징거버거 3,900원</strong>
-            <span class="wk-meta">~12.21 · 매장·징거벨 앱, 1회 2개</span>
+            <span class="wk-meta">매장·징거벨 앱, 1회 2개</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -494,7 +491,7 @@
             <span class="wk-img"><img src="img/deal-emart-sashimi.webp" alt="이마트 제철 방어회" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-20">~12.20</span></span>
             <span class="wk-brand">이마트</span>
             <strong class="wk-hi">방어회 19,900원</strong>
-            <span class="wk-meta">~12.20 · 240g, 신세계포인트 적립 시 50%</span>
+            <span class="wk-meta">240g, 신세계포인트 적립 시 50%</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -503,7 +500,7 @@
             <span class="wk-img"><img src="img/deal-lotte-eggs.webp" alt="롯데마트 행복생생란 30구" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-19">12.19 하루</span></span>
             <span class="wk-brand">롯데마트</span>
             <strong class="wk-hi">계란 30구 4,990원</strong>
-            <span class="wk-meta">12.19 하루 · L.POINT 5,990원 + 행사카드 1,000원</span>
+            <span class="wk-meta">L.POINT 5,990원 + 행사카드 1,000원</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -512,7 +509,7 @@
             <span class="wk-img"><img src="img/deal-lotteria-snack.webp" alt="롯데리아 버거·아메리카노·치즈스틱" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-31">~12.31</span></span>
             <span class="wk-brand">롯데리아</span>
             <strong class="wk-hi">최대 38% 할인</strong>
-            <span class="wk-meta">~12.31 · 오후 2~6시, 아메리카노 1,600원</span>
+            <span class="wk-meta">오후 2~6시, 아메리카노 1,600원</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -521,7 +518,7 @@
             <span class="wk-img"><img src="img/deal-twosome.webp" alt="투썸플레이스 아메리카노와 수제 청 음료" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-31">~12.31</span></span>
             <span class="wk-brand">투썸플레이스</span>
             <strong class="wk-hi">음료 40% 할인</strong>
-            <span class="wk-meta">~12.31 · SKT VIP, 오전 9~11시</span>
+            <span class="wk-meta">SKT VIP, 오전 9~11시</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -530,7 +527,7 @@
             <span class="wk-img"><img src="img/deal-starbucks.webp" alt="스타벅스 아메리카노 두 잔" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-31">~12.31</span></span>
             <span class="wk-brand">스타벅스</span>
             <strong class="wk-hi">아메리카노 1+1</strong>
-            <span class="wk-meta">~12.31 · 신한카드 쿠폰 월 2회, 매장 POS</span>
+            <span class="wk-meta">신한카드 쿠폰 월 2회, 매장 POS</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
@@ -539,7 +536,7 @@
             <span class="wk-img"><img src="img/deal-gongcha.webp" alt="공차 블랙 밀크티" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2026-12-31">~12.31</span></span>
             <span class="wk-brand">공차</span>
             <strong class="wk-hi">음료 30% 할인</strong>
-            <span class="wk-meta">~12.31 · 신한카드 Top's Club, 17종</span>
+            <span class="wk-meta">신한카드 Top's Club, 17종</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
           <button type="button" class="wk-more" data-wk-go="combo" data-wk-target="wk-c-gongcha">🧋 공차 꿀조합 12 보기</button>
@@ -549,21 +546,16 @@
             <span class="wk-img"><img src="img/deal-kfc-hotwing.webp" alt="KFC 핫윙 6조각" width="512" height="512" loading="lazy" decoding="async"><span class="dday ok wk-end" data-end="2027-01-04">~1.4</span></span>
             <span class="wk-brand">KFC</span>
             <strong class="wk-hi">핫윙 6조각 5,900원</strong>
-            <span class="wk-meta">~1.4 · 매장·징거벨 (딜리버리 6,900원)</span>
+            <span class="wk-meta">매장·징거벨 (딜리버리 6,900원)</span>
             <span class="wk-go">공식 페이지 ↗</span>
           </a>
         </article>
       </div>
-      <p class="wk-foot">일부 매장 제외·조기 종료될 수 있고, 다른 쿠폰·할인과 중복되지 않는 경우가 있어요. <b>결제 전 공식 페이지에서 조건 확인</b></p>
+      <p class="wk-foot">일부 매장 제외·조기 종료되거나 다른 쿠폰과 중복되지 않는 경우가 있어요.</p>
     </section>
   </div>
 
   <div class="wk-panel" id="wk-combo" role="tabpanel" aria-labelledby="wk-tab-combo" hidden>
-    <nav class="wk-brandlinks" aria-label="브랜드별 꿀조합 전용 페이지 바로가기">
-      <a href="/plus/yoajung-combo/"><b>🍨 요아정<br>꿀조합 12</b><small>토핑 조합 12</small></a>
-      <a href="/plus/subway-combo/"><b>🥪 서브웨이<br>꿀조합 12</b><small>빵·치즈·소스</small></a>
-      <a href="/plus/isaac-combo/"><b>🍞 이삭토스트<br>꿀조합 8</b><small>추가·소스 포인트</small></a>
-    </nav>
     <section class="wk-sec" id="wk-c-sulbing" aria-label="설빙 올겨울 꿀조합 4">
       <div class="wk-sec-head">
         <p class="wk-kicker">설빙 생딸기 시즌 · 올겨울 신메뉴</p>
@@ -739,20 +731,18 @@
   </div>
 
   <div class="wk-panel wk-all" id="wk-all" role="tabpanel" aria-labelledby="wk-tab-all" hidden>
-    <div class="card wk-note">🎟️ <b>전체 브랜드 쿠폰·이벤트</b> — 꿀딜이 모아 둔 무료쿠폰·앱테크·앱쿠폰 전체 목록입니다. 위 탭의 주말 할인·꿀조합과 함께 보세요.</div>
 
   <!-- ── 🔥 오늘 실시간 무료쿠폰 (전 분야 자동 수집) ─────────── -->
   <section class="card live-card" id="live" aria-label="오늘 실시간 무료쿠폰">
     <h2><span class="num">🔥</span>오늘 실시간 무료쿠폰<small>매일 새벽 자동 수집</small></h2>
-    <p class="live-sub">맨 위는 <b>지금 바로 쿠폰을 받을 수 있는 공식 앱·이벤트 페이지</b>입니다. 그 아래는 편의점·카페·배달·쇼핑·앱까지 새로 올라온 <b>쿠폰·선착순 증정</b> 소식만 골라 담았고, <b>제목을 눌러도 뉴스가 아니라 쿠폰 받는 곳으로</b> 갑니다.</p>
     <!-- FREE-COUPONS:START -->
 <div class="hub" id="couponHub"><p class="hub-lead">🎟️ <b>클릭 한 번에 받는 쿠폰</b> — 전부 각 사 공식 앱·이벤트 페이지입니다</p><p class="hub-g">📶 통신사</p><div class="hub-grid"><a class="hub-a" href="https://sktmembership.tworld.co.kr/mps/pc-bff/program/tday.do" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>T 멤버십</b><i>받기 ↗</i></span><small>T day 쿠폰 받기</small></a><a class="hub-a" href="https://membership.kt.com/discount/benefit/DaldalBenefit.do" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>KT 멤버십</b><i>받기 ↗</i></span><small>달.달.혜택 커피 1+1</small></a><a class="hub-a" href="https://www.lguplus.com/benefit-event/ongoing" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>U+ 혜택</b><i>받기 ↗</i></span><small>PLUS WEEK·제휴 쿠폰</small></a></div><p class="hub-g">🏪 편의점</p><div class="hub-grid"><a class="hub-a" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" data-ios="https://apps.apple.com/kr/app/id573144133" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>포켓CU</b><i>받기 ↗</i></span><small>앱 쿠폰함 · 하단 쿠폰</small></a><a class="hub-a" href="https://play.google.com/store/apps/details?id=com.gsr.gs25" data-ios="https://apps.apple.com/kr/app/id426644449" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>우리동네GS</b><i>받기 ↗</i></span><small>앱 혜택 → 쿠폰함</small></a><a class="hub-a" href="https://play.google.com/store/apps/details?id=kr.co.kork7app" data-ios="https://apps.apple.com/kr/app/id1253773772" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>세븐일레븐</b><i>받기 ↗</i></span><small>앱 쿠폰 메뉴</small></a><a class="hub-a" href="https://play.google.com/store/apps/details?id=kr.co.emart24.everse" data-ios="https://apps.apple.com/kr/app/id1636816705" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>이마트24</b><i>받기 ↗</i></span><small>앱 쿠폰 메뉴</small></a></div><p class="hub-g">🍔 배달·외식</p><div class="hub-grid"><a class="hub-a" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>배달의민족</b><i>받기 ↗</i></span><small>앱 MY → 쿠폰함</small></a><a class="hub-a" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>쿠팡이츠</b><i>받기 ↗</i></span><small>앱 쿠폰·와우 무료배달</small></a><a class="hub-a" href="https://www.yogiyo.co.kr/" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>요기요</b><i>받기 ↗</i></span><small>앱 MY → 쿠폰·요기패스</small></a><a class="hub-a" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>bhc</b><i>받기 ↗</i></span><small>진행중 이벤트·쿠폰</small></a></div><p class="hub-g">☕ 카페·영화</p><div class="hub-grid"><a class="hub-a" href="https://www.starbucks.co.kr/whats_new/campaign_list.do" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>스타벅스</b><i>받기 ↗</i></span><small>이벤트·별 적립</small></a><a class="hub-a" href="https://www.mega-mgccoffee.com/bbs/?bbs_category=3" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>메가MGC커피</b><i>받기 ↗</i></span><small>MEGA EVENT·앱 쿠폰</small></a><a class="hub-a" href="https://cgv.co.kr/evt/discountInformation" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>CGV</b><i>받기 ↗</i></span><small>할인·쿠폰 정보</small></a></div><p class="hub-g">🛒 쇼핑·페이</p><div class="hub-grid"><a class="hub-a" href="https://www.oliveyoung.co.kr/store/main/getMembership.do" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>올리브영</b><i>받기 ↗</i></span><small>멤버십·쿠폰</small></a><a class="hub-a" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>카카오 이모티콘</b><i>받기 ↗</i></span><small>무료 이모티콘 이벤트</small></a><a class="hub-a" href="https://www.kakaopay.com/services/life/payment" target="_blank" rel="noopener noreferrer"><span class="hub-n"><b>카카오페이</b><i>받기 ↗</i></span><small>결제 혜택·쿠폰</small></a></div></div>
 <p class="hub-note">👇 아래는 오늘 새로 올라온 쿠폰 소식입니다. 제목을 누르면 <b>쿠폰 받는 곳</b>으로, 오른쪽 <b>소식 보기</b>를 누르면 기사로 갑니다.</p>
-<div class="lv-chips chips" id="liveChips" role="group" aria-label="분야별로 걸러 보기"><button type="button" class="chip on" data-c="all" aria-pressed="true">전체 <b>17</b></button><button type="button" class="chip" data-c="cafe" aria-pressed="false">☕ 카페·음료 <b>1</b></button><button type="button" class="chip" data-c="delivery" aria-pressed="false">🍔 배달·외식 <b>7</b></button><button type="button" class="chip" data-c="cvs" aria-pressed="false">🏪 편의점·마트 <b>3</b></button><button type="button" class="chip" data-c="culture" aria-pressed="false">🎬 영화·문화 <b>2</b></button><button type="button" class="chip" data-c="beauty" aria-pressed="false">🛍 쇼핑·뷰티 <b>2</b></button><button type="button" class="chip" data-c="point" aria-pressed="false">📱 앱·포인트 <b>2</b></button></div>
-<ul class="lv-list" id="liveList"><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" target="_blank" rel="noopener noreferrer"><span class="lv-t">CU·세븐일레븐, 삼립 김우동 2+1 행사…두 달 연속 할인</span></a><div class="lv-m"><a class="lv-go" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">포켓CU</span><time datetime="2026-12-18T14:44+09:00" title="12월 18일 14:44">13시간 전</time><a class="lv-news" href="https://theviewers.co.kr/View.aspx?No=4365280" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer"><span class="lv-t">롯데하이마트, 이달 말까지 난방가전 할인…중문 실측도 무료</span></a><div class="lv-m"><a class="lv-go" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">이마트</span><time datetime="2026-12-18T08:39+09:00" title="12월 18일 08:39">19시간 전</time><a class="lv-news" href="https://www.newspim.com/news/view/20261218000136" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer"><span class="lv-t">bhc, 앱 &#x27;연말 감사제&#x27; 진행…신메뉴 투표 참여 시 총 1만5000원 상당 쿠폰팩 받아</span></a><div class="lv-m"><a class="lv-go" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">bhc</span><time datetime="2026-12-17T12:57+09:00" title="12월 17일 12:57">1일 전</time><a class="lv-news" href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=515184" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="point"><div class="lv-card"><a class="lv-main" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer"><span class="lv-t">속초시립박물관 캐릭터 이모티콘 무료 배포…′모리·노리·어리′</span></a><div class="lv-m"><a class="lv-go" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">카카오 이모티콘</span><time datetime="2026-12-17T10:50+09:00" title="12월 17일 10:50">1일 전</time><a class="lv-news" href="https://korean-vibe.com/article/179546224236477" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer"><span class="lv-t">이마트, 장 볼 때마다 스탬프 모아요…할인쿠폰으로 바꾸고 분기마다 경품 추첨</span></a><div class="lv-m"><a class="lv-go" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">이마트</span><time datetime="2026-12-16T15:56+09:00" title="12월 16일 15:56">2일 전</time><a class="lv-news" href="https://www.hankyung.com/article/2026121627711" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer"><span class="lv-t">bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</span></a><div class="lv-m"><a class="lv-go" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">bhc</span><time datetime="2026-12-16T14:10+09:00" title="12월 16일 14:10">2일 전</time><a class="lv-news" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5095539" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="culture"><div class="lv-card"><a class="lv-main" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">쿠팡플레이, 김명민 &#x27;슬픈 열대&#x27; 0원 관람 혜택</span></a><div class="lv-m"><a class="lv-go" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">쿠팡플레이</span><time datetime="2026-12-16T09:44+09:00" title="12월 16일 09:44">2일 전</time><a class="lv-news" href="https://www.bntnews.co.kr/article/view/bnt202612160159" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="culture"><div class="lv-card"><a class="lv-main" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">이번 주말, 쿠팡플레이가 쏜다! ‘신세계·마녀’ 박훈정 감독 최신작 ‘슬픈 열대’, 단 3일간 0원에</span></a><div class="lv-m"><a class="lv-go" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">쿠팡플레이</span><time datetime="2026-12-16T09:25+09:00" title="12월 16일 09:25">2일 전</time><a class="lv-news" href="https://news.coupang.com/archives/69859/" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="point"><div class="lv-card"><a class="lv-main" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer"><span class="lv-t">부산교육청, 홍보캐릭터‘부션’카카오톡 이모티콘 무료 배포</span></a><div class="lv-m"><a class="lv-go" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">카카오 이모티콘</span><time datetime="2026-12-16T09:10+09:00" title="12월 16일 09:10">2일 전</time><a class="lv-news" href="https://nuriilbo.com/mobile/article.html?no=962139" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.hsd.co.kr/event/event_list" target="_blank" rel="noopener noreferrer"><span class="lv-t">한솥도시락, 배민 고객에 3000원 할인 쿠폰…내년 1월 3일까지</span></a><div class="lv-m"><a class="lv-go" href="https://www.hsd.co.kr/event/event_list" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">한솥도시락</span><time datetime="2026-12-16T09:10+09:00" title="12월 16일 09:10">2일 전</time><a class="lv-news" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5095277" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">쿠팡이츠, 3주간 ‘슈퍼이츠 페스티벌’…와우회원 무료배달에 최대 1만 원 할인 더해</span></a><div class="lv-m"><a class="lv-go" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">쿠팡이츠</span><time datetime="2026-12-14T23:12+09:00" title="12월 14일 23:12">4일 전</time><a class="lv-news" href="https://www.consumerwide.com/news/articleView.html?idxno=67617" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.kyochon.com/event/ing.asp" target="_blank" rel="noopener noreferrer"><span class="lv-t">교촌치킨 앱 ‘럭키박스 이벤트’… 참여자 전원 쿠폰 증정</span></a><div class="lv-m"><a class="lv-go" href="https://www.kyochon.com/event/ing.asp" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">교촌치킨</span><time datetime="2026-12-14T16:25+09:00" title="12월 14일 16:25">4일 전</time><a class="lv-news" href="https://www.nbntv.co.kr/news/articleView.html?idxno=4028927" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="beauty"><div class="lv-card"><a class="lv-main" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer"><span class="lv-t">무신사, 올리브영 고객 겨냥 ‘환승 쿠폰’…반나절 1만6천명</span></a><div class="lv-m"><a class="lv-go" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">무신사</span><time datetime="2026-12-14T16:24+09:00" title="12월 14일 16:24">4일 전</time><a class="lv-news" href="https://news.jkn.co.kr/post/1164935" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cafe"><div class="lv-card"><a class="lv-main" href="https://gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer"><span class="lv-t">공차, 연말 맞아 할인 행사…공차데이부터 제휴 쿠폰까지</span></a><div class="lv-m"><a class="lv-go" href="https://gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">공차</span><time datetime="2026-12-14T11:45+09:00" title="12월 14일 11:45">4일 전</time><a class="lv-news" href="https://www.joongangenews.com/news/articleView.html?idxno=570882" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">[유통단신] 배민, 다회용기 주문 시 7000원 할인 쿠폰 제공 外 스타벅스 코리아·bhc·여기어때·매일유업·대상웰라이프</span></a><div class="lv-m"><a class="lv-go" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">배달의민족</span><time datetime="2026-12-14T10:24+09:00" title="12월 14일 10:24">4일 전</time><a class="lv-news" href="https://www.getnews.co.kr/news/articleViewAmp.html?idxno=890573" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">배민 “27일까지 다회용기로 주문시 ‘7천원할인쿠폰 최대3장’ 드려요”</span></a><div class="lv-m"><a class="lv-go" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">배달의민족</span><time datetime="2026-12-14T09:51+09:00" title="12월 14일 09:51">4일 전</time><a class="lv-news" href="https://www.catchnews.kr/news/articleView.html?idxno=131627" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="beauty"><div class="lv-card"><a class="lv-main" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer"><span class="lv-t">무신사, 올영 고객 &#x27;환승&#x27; 넘어 재구매까지…내년 1월 쿠폰 승부수</span></a><div class="lv-m"><a class="lv-go" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">무신사</span><time datetime="2026-12-14T08:36+09:00" title="12월 14일 08:36">4일 전</time><a class="lv-news" href="https://www.news1.kr/industry/distribution/6385389" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li></ul>
+<div class="lv-chips chips" id="liveChips" role="group" aria-label="분야별로 걸러 보기"><button type="button" class="chip on" data-c="all" aria-pressed="true">전체 <b>14</b></button><button type="button" class="chip" data-c="cafe" aria-pressed="false">☕ 카페·음료 <b>1</b></button><button type="button" class="chip" data-c="delivery" aria-pressed="false">🍔 배달·외식 <b>6</b></button><button type="button" class="chip" data-c="cvs" aria-pressed="false">🏪 편의점·마트 <b>3</b></button><button type="button" class="chip" data-c="culture" aria-pressed="false">🎬 영화·문화 <b>1</b></button><button type="button" class="chip" data-c="beauty" aria-pressed="false">🛍 쇼핑·뷰티 <b>1</b></button><button type="button" class="chip" data-c="point" aria-pressed="false">📱 앱·포인트 <b>2</b></button></div>
+<ul class="lv-list" id="liveList"><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" target="_blank" rel="noopener noreferrer"><span class="lv-t">CU·세븐일레븐, 삼립 김우동 2+1 행사…두 달 연속 할인</span></a><div class="lv-m"><a class="lv-go" href="https://play.google.com/store/apps/details?id=com.bgfcu.membership" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">포켓CU</span><time datetime="2026-12-18T14:44+09:00" title="12월 18일 14:44">13시간 전</time><a class="lv-news" href="https://theviewers.co.kr/View.aspx?No=4365280" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer"><span class="lv-t">롯데하이마트, 이달 말까지 난방가전 할인…중문 실측도 무료</span></a><div class="lv-m"><a class="lv-go" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">이마트</span><time datetime="2026-12-18T08:39+09:00" title="12월 18일 08:39">19시간 전</time><a class="lv-news" href="https://www.newspim.com/news/view/20261218000136" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer"><span class="lv-t">bhc, 앱 &#x27;연말 감사제&#x27; 진행…신메뉴 투표 참여 시 총 1만5000원 상당 쿠폰팩 받아</span></a><div class="lv-m"><a class="lv-go" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">bhc</span><time datetime="2026-12-17T12:57+09:00" title="12월 17일 12:57">1일 전</time><a class="lv-news" href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=515184" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="point"><div class="lv-card"><a class="lv-main" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer"><span class="lv-t">속초시립박물관 캐릭터 이모티콘 무료 배포…′모리·노리·어리′</span></a><div class="lv-m"><a class="lv-go" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">카카오 이모티콘</span><time datetime="2026-12-17T10:50+09:00" title="12월 17일 10:50">1일 전</time><a class="lv-news" href="https://korean-vibe.com/article/179546224236477" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cvs"><div class="lv-card"><a class="lv-main" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer"><span class="lv-t">이마트, 장 볼 때마다 스탬프 모아요…할인쿠폰으로 바꾸고 분기마다 경품 추첨</span></a><div class="lv-m"><a class="lv-go" href="https://store.emart.com/news/event/progress_list.do" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">이마트</span><time datetime="2026-12-16T15:56+09:00" title="12월 16일 15:56">2일 전</time><a class="lv-news" href="https://www.hankyung.com/article/2026121627711" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer"><span class="lv-t">bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</span></a><div class="lv-m"><a class="lv-go" href="https://www.bhc.co.kr/event/currentEvent" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">bhc</span><time datetime="2026-12-16T14:10+09:00" title="12월 16일 14:10">2일 전</time><a class="lv-news" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5095539" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="culture"><div class="lv-card"><a class="lv-main" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">쿠팡플레이, 김명민 &#x27;슬픈 열대&#x27; 0원 관람 혜택</span></a><div class="lv-m"><a class="lv-go" href="https://www.coupangplay.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">쿠팡플레이</span><time datetime="2026-12-16T09:44+09:00" title="12월 16일 09:44">2일 전</time><a class="lv-news" href="https://www.bntnews.co.kr/article/view/bnt202612160159" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="point"><div class="lv-card"><a class="lv-main" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer"><span class="lv-t">부산교육청, 홍보캐릭터‘부션’카카오톡 이모티콘 무료 배포</span></a><div class="lv-m"><a class="lv-go" href="https://e.kakao.com/event" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">카카오 이모티콘</span><time datetime="2026-12-16T09:10+09:00" title="12월 16일 09:10">2일 전</time><a class="lv-news" href="https://nuriilbo.com/mobile/article.html?no=962139" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.hsd.co.kr/event/event_list" target="_blank" rel="noopener noreferrer"><span class="lv-t">한솥도시락, 배민 고객에 3000원 할인 쿠폰…내년 1월 3일까지</span></a><div class="lv-m"><a class="lv-go" href="https://www.hsd.co.kr/event/event_list" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">한솥도시락</span><time datetime="2026-12-16T09:10+09:00" title="12월 16일 09:10">2일 전</time><a class="lv-news" href="https://www.shinailbo.co.kr/news/articleView.html?idxno=5095277" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">쿠팡이츠, 3주간 ‘슈퍼이츠 페스티벌’…와우회원 무료배달에 최대 1만 원 할인 더해</span></a><div class="lv-m"><a class="lv-go" href="https://www.coupangeats.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">쿠팡이츠</span><time datetime="2026-12-14T23:12+09:00" title="12월 14일 23:12">4일 전</time><a class="lv-news" href="https://www.consumerwide.com/news/articleView.html?idxno=67617" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.kyochon.com/event/ing.asp" target="_blank" rel="noopener noreferrer"><span class="lv-t">교촌치킨 앱 ‘럭키박스 이벤트’… 참여자 전원 쿠폰 증정</span></a><div class="lv-m"><a class="lv-go" href="https://www.kyochon.com/event/ing.asp" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">교촌치킨</span><time datetime="2026-12-14T16:25+09:00" title="12월 14일 16:25">4일 전</time><a class="lv-news" href="https://www.nbntv.co.kr/news/articleView.html?idxno=4028927" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="beauty"><div class="lv-card"><a class="lv-main" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer"><span class="lv-t">무신사, 올리브영 고객 겨냥 ‘환승 쿠폰’…반나절 1만6천명</span></a><div class="lv-m"><a class="lv-go" href="https://www.musinsa.com/content/list?contentCategoryCode=013" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">무신사</span><time datetime="2026-12-14T16:24+09:00" title="12월 14일 16:24">4일 전</time><a class="lv-news" href="https://news.jkn.co.kr/post/1164935" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="cafe"><div class="lv-card"><a class="lv-main" href="https://gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer"><span class="lv-t">공차, 연말 맞아 할인 행사…공차데이부터 제휴 쿠폰까지</span></a><div class="lv-m"><a class="lv-go" href="https://gong-cha.co.kr/brand/content/eventlist" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">공차</span><time datetime="2026-12-14T11:45+09:00" title="12월 14일 11:45">4일 전</time><a class="lv-news" href="https://www.joongangenews.com/news/articleView.html?idxno=570882" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li><li class="lv" data-c="delivery"><div class="lv-card"><a class="lv-main" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer"><span class="lv-t">[유통단신] 배민, 다회용기 주문 시 7000원 할인 쿠폰 제공 外 스타벅스 코리아·bhc·여기어때·매일유업·대상웰라이프</span></a><div class="lv-m"><a class="lv-go" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">쿠폰 받으러 가기 ↗</a><span class="lv-src">배달의민족</span><time datetime="2026-12-14T10:24+09:00" title="12월 14일 10:24">4일 전</time><a class="lv-news" href="https://www.getnews.co.kr/news/articleViewAmp.html?idxno=890573" target="_blank" rel="noopener noreferrer">소식 보기</a></div></div></li></ul>
 <p class="lv-empty" id="liveEmpty" hidden>이 분야에 새로 올라온 소식이 없습니다. 다른 칸을 눌러 보세요.</p>
-<button type="button" class="lv-more" id="liveMore" data-fold="6">나머지 11건 더 보기</button>
-<p class="lv-meta" id="liveMeta">📡 12월 19일 04:25 자동 수집 · 17건 · Google 뉴스 검색 40개 키워드 · 제목을 누르면 공식 쿠폰 페이지로 갑니다</p>
+<button type="button" class="lv-more" id="liveMore" data-fold="6">나머지 8건 더 보기</button>
+<p class="lv-meta" id="liveMeta">📡 12월 19일 04:25 자동 수집 · 14건 · Google 뉴스 검색 40개 키워드 · 제목을 누르면 공식 쿠폰 페이지로 갑니다</p>
 <!-- FREE-COUPONS:END -->
   </section>
 

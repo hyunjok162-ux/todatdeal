@@ -340,6 +340,11 @@ STOP = {"오늘", "관련", "진행", "개최", "위한", "대한", "통해", "�
         "단독", "종합", "속보", "영상", "포토", "뉴스", "기자", "우리", "이번",
         "내년", "올해", "연말", "모두", "이벤트", "혜택", "신규", "최대"}
 
+# 같은 공식 쿠폰 페이지로 가는 두 번째 기사라도, 제목에 이 말들 말고 뚜렷한 단어가
+# 2개 이상 겹치면 같은 사건을 다룬 중복 기사로 본다(예: '쿠팡플레이 슬픈 열대 0원', '배민 다회용기').
+EVENT_GENERIC = {"쿠폰", "할인", "무료", "증정", "행사", "이벤트", "프로모션",
+                 "혜택", "고객", "최대", "신규", "런칭", "오픈", "배포", "진행"}
+
 
 JOSA = ("에서는", "에서도", "에게는", "으로는", "이라고", "라는", "이라는", "에서",
         "에게", "으로", "부터", "까지", "보다", "처럼", "라고", "들이", "들은",
@@ -649,6 +654,7 @@ def collect(days: int = 7, limit: int = 45, decode: bool = True,
         cat_n: dict[str, int] = {}
         brand_n: dict[str, int] = {}
         link_n: dict[str, int] = {}
+        link_tk: dict[str, list[set[str]]] = {}
         for it in pool:
             b = brand_of(it["title"])
             if cat_n.get(it["cat"], 0) >= cat_cap:
@@ -659,10 +665,15 @@ def collect(days: int = 7, limit: int = 45, decode: bool = True,
             cu = it.get("coupon_url") or ""
             if cu and link_n.get(cu, 0) >= link_cap:
                 continue
+            # 같은 공식 페이지여도 앞 항목과 같은 사건 기사(제목에 뚜렷한 단어 2개 이상 겹침)는 빼고 넣는다
+            tk = tokens(it["title"]) if cu else set()
+            if cu and any(len((tk & t) - EVENT_GENERIC) >= 2 for t in link_tk.get(cu, [])):
+                continue
             out.append(it)
             cat_n[it["cat"]] = cat_n.get(it["cat"], 0) + 1
             if cu:
                 link_n[cu] = link_n.get(cu, 0) + 1
+                link_tk.setdefault(cu, []).append(tk)
             if b:
                 brand_n[b] = brand_n.get(b, 0) + 1
             if len(out) >= max_n:

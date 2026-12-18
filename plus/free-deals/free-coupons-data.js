@@ -1,7 +1,7 @@
 /* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-19 04:25 KST) */
 window.GGUL_FREE_COUPONS = {
  "updated_at": "2026-12-19T04:25+09:00",
- "count": 17,
+ "count": 14,
  "queries": 40,
  "items": [
   {
@@ -68,15 +68,6 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-16T09:44+09:00"
   },
   {
-   "title": "이번 주말, 쿠팡플레이가 쏜다! ‘신세계·마녀’ 박훈정 감독 최신작 ‘슬픈 열대’, 단 3일간 0원에",
-   "url": "https://www.coupangplay.com/",
-   "article_url": "https://news.coupang.com/archives/69859/",
-   "coupon": "쿠팡플레이",
-   "source": "쿠팡 뉴스룸",
-   "category": "culture",
-   "published": "2026-12-16T09:25+09:00"
-  },
-  {
    "title": "부산교육청, 홍보캐릭터‘부션’카카오톡 이모티콘 무료 배포",
    "url": "https://e.kakao.com/event",
    "article_url": "https://nuriilbo.com/mobile/article.html?no=962139",
@@ -138,24 +129,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "글로벌경제신문",
    "category": "delivery",
    "published": "2026-12-14T10:24+09:00"
-  },
-  {
-   "title": "배민 “27일까지 다회용기로 주문시 ‘7천원할인쿠폰 최대3장’ 드려요”",
-   "url": "https://www.baemin.com/",
-   "article_url": "https://www.catchnews.kr/news/articleView.html?idxno=131627",
-   "coupon": "배달의민족",
-   "source": "CatchNews",
-   "category": "delivery",
-   "published": "2026-12-14T09:51+09:00"
-  },
-  {
-   "title": "무신사, 올영 고객 '환승' 넘어 재구매까지…내년 1월 쿠폰 승부수",
-   "url": "https://www.musinsa.com/content/list?contentCategoryCode=013",
-   "article_url": "https://www.news1.kr/industry/distribution/6385389",
-   "coupon": "무신사",
-   "source": "뉴스1",
-   "category": "beauty",
-   "published": "2026-12-14T08:36+09:00"
   }
  ]
 };
