@@ -1286,6 +1286,7 @@
 <div class="toast" id="toast"></div>
 
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 🔔 현재 페이지 공유하기 + #생활 볼거리 태그 이동 */
@@ -1334,12 +1335,7 @@
   kakaoReady();
   const TEXT = '편의점 4사 1+1·2+1 6,000여 개를 개당 가격으로 비교해 주는 꿀딜. 오늘 뭐 살지 3초 만에 확인!';
 
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacy(text));
-    }
-    return Promise.resolve(legacy(text));
-  }
+  function copy(text) { return GGShare.copy(text); }
   function legacy(text) {
     try {
       const ta = document.createElement('textarea');
@@ -1380,11 +1376,7 @@
       // 카톡 공유 — 카카오 SDK, SDK를 못 쓰면(로드 실패 등) Web Share API → 링크 복사
       ev.preventDefault();
       if (shareToKakao()) return;
-      if (navigator.share) {
-        navigator.share({ title: TITLE, text: TEXT, url }).catch(() => { /* 사용자가 닫은 경우 */ });
-      } else {
-        copy(url).then((ok) => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
-      }
+      GGShare.share({ title: TITLE, text: TEXT, url }, TITLE + '\n' + url);
     });
   });
 

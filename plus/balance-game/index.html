@@ -254,6 +254,7 @@
   <span class="fdisc">선택 기록은 서버로 전송되지 않고 이 브라우저에만 저장됩니다. 쿠키·광고에 대한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.</span>
 </footer>
 
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* ⚖️ 1초 밸런스게임 — 60개 질문 풀에서 매번 랜덤 10문제 */
@@ -485,14 +486,7 @@
     toast('🎲 새로운 10문제를 뽑았어요!');
   });
 
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-    try {
-      const ta = document.createElement('textarea'); ta.value = text;
-      ta.style.cssText = 'position:fixed;top:-1000px'; document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
+  function copy(text) { return GGShare.copy(text); }
 
   const TITLE = '1초 밸런스게임 — 당신의 선택은?';
   const KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
@@ -525,8 +519,7 @@
       const base = location.href.split('?')[0].split('#')[0];
       if (el.dataset.share === 'kakao') {
         if (shareKakao()) return;
-        if (navigator.share) navigator.share({ title: TITLE, text: SHARE_DESC, url: base }).catch(() => {});
-        else copy(SHARE_DESC + ' ' + base).then(ok => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기!' : '복사가 막혔어요'));
+        GGShare.share({ title: TITLE, text: SHARE_DESC, url: base }, SHARE_DESC + ' ' + base);
         return;
       }
       if (el.dataset.share === 'copy') {
@@ -542,11 +535,7 @@
       const text = answered
         ? '나는 10문제 중 왼쪽 ' + aCount + ' · 오른쪽 ' + bCount + ' — “' + typeName + '”. 너는?'
         : '1초 밸런스게임 — 붕어빵 팥 vs 슈크림, 너는?';
-      if (navigator.share) {
-        navigator.share({ title: '1초 밸런스게임 — 당신의 선택은?', text, url }).catch(() => {});
-      } else {
-        copy(text + ' ' + url).then(ok => toast(ok ? '🔗 결과 복사 완료 — 붙여넣기!' : '복사가 막혔어요'));
-      }
+      GGShare.share({ title: '1초 밸런스게임 — 당신의 선택은?', text, url }, text + ' ' + url);
     });
   });
 })();

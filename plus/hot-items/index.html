@@ -413,6 +413,7 @@
   <span class="fdisc">이 페이지는 다이소몰·올리브영이 공개한 판매·조회 순위와 상품 정보를 정리한 것이며, 해당 브랜드의 공식 서비스가 아닙니다. 상품 사진은 각 판매처·브랜드 공개 이미지를 썸네일로 사용했습니다. 가격·재고·기획 구성은 수시로 바뀌니 구매 전 판매처에서 확인해 주세요.</span>
 </footer>
 
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 상품 사진 로드 실패 시 깜끔한 아이콘 폴백 */
@@ -495,25 +496,16 @@ function hotImgFail(el) {
     } catch (e) { return false; }
   }
   kakaoReady();
-  function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-    try {
-      const ta = document.createElement('textarea'); ta.value = text;
-      ta.style.cssText = 'position:fixed;top:-1000px'; document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand('copy'); document.body.removeChild(ta); return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
+  function copy(text) { return GGShare.copy(text); }
   document.querySelectorAll('[data-share]').forEach(el => el.addEventListener('click', (ev) => {
     ev.preventDefault();
     if (el.dataset.share === 'kakao') {
       if (shareKakao()) return;
-      if (navigator.share) navigator.share({ title: TITLE, text: SHARE_DESC, url }).catch(() => {});
-      else copy(SHARE_DESC + ' ' + url).then(ok => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
+      GGShare.share({ title: TITLE, text: SHARE_DESC, url }, SHARE_DESC + ' ' + url);
       return;
     }
     if (el.dataset.share === 'copy') { copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료!' : '복사가 막혔어요')); return; }
-    if (navigator.share) navigator.share({ title: TITLE, url }).catch(() => {});
-    else copy(url).then(ok => toast(ok ? '🔗 링크 복사 완료 — 카톡에 붙여넣기!' : '공유를 지원하지 않는 브라우저예요'));
+    GGShare.share({ title: TITLE, url }, url);
   }));
 })();
 </script>

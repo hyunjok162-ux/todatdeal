@@ -408,6 +408,7 @@
 <div class="ft-toast" id="ftToast" role="status" aria-live="polite"></div>
 
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 🔮 오늘의 운세 — 12띠 · 날짜 시드 기반 */
@@ -859,12 +860,7 @@
            '오늘의 키워드는 ‘' + d.keyword + '’, 행운 간식은 ' + d.snack.n + ' ' + d.snack.e + '\n' + pageBase();
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
+  function copyText(text) { return GGShare.copy(text); }
   function legacyCopy(text) {
     try {
       const ta = document.createElement('textarea');
@@ -921,11 +917,7 @@
           // SDK가 없으면 공유 시트 → 복사 순으로
         }
         const text = shareText();
-        if (navigator.share) {
-          navigator.share({ title: '오늘의 운세 — 12띠', text: text, url: pageBase() }).catch(() => {});
-        } else {
-          copyText(text).then((ok) => toast(ok ? '📤 공유 문구를 복사했어요 — 붙여넣기!' : '복사가 막혔어요'));
-        }
+        GGShare.share({ title: '오늘의 운세 — 12띠', text: text, url: pageBase() }, text);
       });
     });
   }

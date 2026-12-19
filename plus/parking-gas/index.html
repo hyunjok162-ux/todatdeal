@@ -1395,6 +1395,7 @@
 </script>
 
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -1437,29 +1438,16 @@
       return true;
     } catch (e) { return false; }
   }
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
+  function copy(text) { return GGShare.copy(text); }
   function track(method, item) {
     try { gtag('event', 'share', { method: method, content_type: 'parking', item_id: item || 'page' }); } catch (e) {}
   }
   /* 카톡 공유 → 기기 공유창(navigator.share) → 공유 문구 복사 순으로 시도 */
   function shareOrFallback(o) {
     if (o.kakao && kakaoFeed(o.kakao)) { track('kakao', o.id); return; }
-    if (navigator.share) {
-      const res = navigator.share({ title: o.shareTitle, text: o.shareText, url: o.url });
-      if (res && typeof res.catch === 'function') res.catch(() => {});
-      track('native', o.id);
-      return;
-    }
-    copy(o.copyText || o.url).then((ok) => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
-    track('copy', o.id);
+    GGShare.share({ title: o.shareTitle, text: o.shareText, url: o.url }, o.copyText || o.url).then((how) => {
+      track(how === 'shared' ? 'native' : how === 'cancelled' ? 'cancel' : 'copy', o.id);
+    });
   }
   kakaoReady();
 
@@ -1477,19 +1465,14 @@
     ev.preventDefault();
     const kind = el.dataset.share;
     if (kind === 'copy') {
-      copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
+      copy(URL).then((ok) => toast(ok ? GGShare.COPY_OK : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
       track('copy', 'page');
       return;
     }
     if (kind === 'native') {
-      if (navigator.share) {
-        const res = navigator.share({ title: TITLE, text: DESC, url: URL });
-        if (res && typeof res.catch === 'function') res.catch(() => {});
-        track('native', 'page');
-      } else {
-        copy(URL).then((ok) => toast(ok ? '🔗 링크를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요 — 주소창의 링크를 복사해 주세요'));
-        track('copy', 'page');
-      }
+      GGShare.share({ title: TITLE, text: DESC, url: URL }, TITLE + '\n' + URL).then((how) => {
+        track(how === 'shared' ? 'native' : how === 'cancelled' ? 'cancel' : 'copy', 'page');
+      });
       return;
     }
     sharePage();

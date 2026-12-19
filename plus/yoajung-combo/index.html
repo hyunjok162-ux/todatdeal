@@ -343,6 +343,7 @@
 })();
 </script>
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 /* 페이지 공유 — 카카오 SDK → 기기 공유창(navigator.share) → 링크 복사 */
@@ -377,15 +378,7 @@
     } catch (e) { return false; }
   }
   kakaoReady();
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      const ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
+  function copy(text) { return GGShare.copy(text); }
   document.querySelectorAll('[data-share]').forEach((el) => el.addEventListener('click', (ev) => {
     ev.preventDefault();
     const kind = el.dataset.share;
@@ -394,8 +387,7 @@
       return;
     }
     if (kind === 'kakao' && shareKakao()) return;
-    if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(() => {});
-    else copy(TITLE + ' ' + URL).then((ok) => toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요'));
+    GGShare.share({ title: TITLE, text: DESC, url: URL }, TITLE + '\n' + URL);
   }));
 })();
 </script>

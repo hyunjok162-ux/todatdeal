@@ -1644,6 +1644,7 @@
 </script>
 
 <!-- 카카오톡 공유 — 카카오 JavaScript SDK v2 (도메인 https://gguldeal.kr 등록됨) -->
+<script src="/share-kit.js?v=2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -1678,15 +1679,7 @@
   }
   kakaoReady();
 
-  function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-      document.body.appendChild(ta); ta.select();
-      var ok = document.execCommand('copy'); ta.remove(); return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
+  function copy(text) { return GGShare.copy(text); }
   document.querySelectorAll('[data-share]').forEach(function (el) {
     el.addEventListener('click', function (ev) {
       ev.preventDefault();
@@ -1696,8 +1689,7 @@
         return;
       }
       if (kind === 'kakao' && shareKakao()) return;
-      if (navigator.share) navigator.share({ title: TITLE, text: DESC, url: URL }).catch(function () {});
-      else copy(TITLE + ' ' + URL).then(function (ok) { toast(ok ? '🔗 공유 문구를 복사했어요 — 카톡에 붙여넣기 하세요' : '복사가 막혔어요'); });
+      GGShare.share({ title: TITLE, text: DESC, url: URL }, TITLE + '\n' + URL);
     });
   });
 })();
