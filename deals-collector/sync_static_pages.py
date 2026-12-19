@@ -293,11 +293,12 @@ def detail_page(group: dict, slug: str, deals: dict, head_tpl: str) -> str:
             f'<table><thead><tr><th>브랜드</th><th>행사</th><th>정가</th><th>개당</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table>'
             f'<h2>브랜드별 행사 전체 보기</h2>{"".join(links)}'
+            f'{compare_detail_guide(group, deals)}'
             f'<script type="application/ld+json">{ld}</script>\n'
             f'<footer><p>{deals["date"]} 기준 · 각 편의점 공개 행사 목록 정리. 매장·시기별로 다를 수 있습니다.</p>\n'
             f'<p><a href="/">꿀딜 전체 보기</a> · <a href="/compare/">교차 비교 전체</a></p></footer>\n'
             f'</main></body></html>')
-    return (head + '<body>\n<header class="top"><div class="wrap"><a class="logo" href="/">꿀딜</a>\n'
+    return (add_guide_css(head) + '<body>\n<header class="top"><div class="wrap"><a class="logo" href="/">꿀딜</a>\n'
             f'<span class="crumb"><a href="/compare/">브랜드 교차 비교</a></span></div></header>\n'
             f'<main class="wrap">{body}')
 
@@ -338,6 +339,8 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
         sys.exit("compare/index.html 에서 tbody 를 찾지 못했습니다.")
     s = s[:i] + "<tbody>" + "".join(rows) + "</tbody>" + s[j:]
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f'{deals["date"]} 기준', s)
+    s = add_guide_css(s)
+    s = put_guide(s, GUIDE_COMPARE_INDEX, "<h2>브랜드별 전체 목록</h2>", "compare/index.html")
     if s != before:
         logs.append(f"compare/index.html: 비교 표 {len(groups)}개 상품으로 다시 그림 · 기준 날짜 {deals['date']}")
         if not dry:
@@ -470,6 +473,173 @@ def photo_src(it: dict) -> str | None:
 PROMOS = ["1+1", "2+1"]
 
 
+# ── 읽을거리 해설 (목록·비교 페이지 아래 붙는 안내 상자)
+#    목록 카드와 표만 있는 페이지에 검색자·애드센스 봇이 읽을 설명을 붙인다. 문장은 매일 도는
+#    동기화에서도 남도록, 페이지마다 스크립트가 <section class="guide"> 를 직접 채운다.
+GUIDE_CSS = (
+    "<style id=\"guide-css\">"
+    ".guide{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:26px 0 18px;"
+    "font-size:14px;line-height:1.7;color:#333;word-break:keep-all}"
+    ".guide h2{font-size:16px;margin:0 0 10px;letter-spacing:-.3px;line-height:1.4}"
+    ".guide p{margin:0 0 10px}.guide p:last-child{margin-bottom:0}"
+    ".guide b{font-weight:800}"
+    "@media(max-width:420px){.guide{padding:14px;font-size:13.5px;line-height:1.65}}"
+    "</style>"
+)
+
+_GUIDE_RX = re.compile(r'<section class="guide"[^>]*>.*?</section>', re.S)
+
+
+def add_guide_css(s: str) -> str:
+    """해설 상자(.guide) 스타일을 <head> 끝에 한 번만 넣는다."""
+    s = re.sub(r'<style id="guide-css">.*?</style>\n?', "", s, flags=re.S)
+    if "</head>" not in s:
+        sys.exit("해설 스타일을 넣을 </head> 를 찾지 못했습니다.")
+    return s.replace("</head>", GUIDE_CSS + "\n</head>", 1)
+
+
+def guide_html(title: str, paras: list[str]) -> str:
+    return ('<section class="guide" aria-label="읽을거리">'
+            f"<h2>{title}</h2>" + "".join(f"<p>{p}</p>" for p in paras) + "</section>")
+
+
+def put_guide(s: str, guide: str, anchor: str, what: str) -> str:
+    """해설 상자를 anchor 바로 앞에 넣는다. 이미 있으면 그 상자만 새 내용으로 바꾼다."""
+    if _GUIDE_RX.search(s):
+        return _GUIDE_RX.sub(lambda m: guide, s, count=1)
+    i = s.find(anchor)
+    if i == -1:
+        sys.exit(f"{what}: 해설 상자를 넣을 자리({anchor})를 찾지 못했습니다.")
+    return s[:i] + guide + s[i:]
+
+
+BRAND_APP = {"CU": "포켓CU", "GS25": "우리동네GS", "7E": "세븐일레븐", "E24": "이마트24"}
+BRAND_GUIDE_TIP = {
+    "CU": "포켓CU의 '키핑' 보관함에 1+1·2+1로 산 상품(구매 후 93일)과 증정품(30일)을 나눠 맡겨 두면, 당장 다 못 먹는 상품도 기한 안에 매장에서 찾을 수 있어요.",
+    "GS25": "GS25는 1+1·2+1과 별도로 '덤증정'이나 골라담기 행사도 함께 열리니, 이 목록에 없는 상품은 매대의 행사 표지를 확인해 보세요.",
+    "7E": "1+1·2+1 외에 기간을 정해 특가로 푸는 상품도 있으니, 매대에 붙은 행사 기간을 함께 확인하면 좋아요.",
+    "E24": "이마트24는 3+1이나 '골라담기'처럼 여러 개를 묶어 파는 행사도 따로 운영하니, 이 목록의 1+1·2+1과 견줘 보세요.",
+}
+
+
+def brand_guide(code: str, promo: str, date: str) -> str:
+    label = BRAND_LABEL[code]
+    if promo == "1+1":
+        mech = ("1+1은 같은 상품 2개를 한 번에 계산해야 하나 값이 빠집니다. 다른 맛을 섞으려면 행사 표지에 '교차증정'이나 "
+                "'교차가능'이라고 적혀 있어야 하고, 가격이 다른 상품끼리 섞으면 보통 싼 쪽이 증정으로 처리돼요. 1+1은 개당 "
+                "가격이 정가의 절반이라, 같은 상품을 다른 브랜드가 2+1(개당 정가의 3분의 2)으로 팔고 있으면 1+1 쪽이 더 쌉니다.")
+    else:
+        mech = ("2+1은 같은 상품 3개를 한 번에 계산해야 하나 값이 빠집니다. 두 개만 집어 계산대에 올리면 할인이 붙지 않으니 "
+                "세 개를 다 쓸 상황인지 먼저 보세요. 개당 가격은 정가의 3분의 2 수준이라 1+1의 절반에는 못 미치지만, 같은 "
+                "상품을 다른 브랜드가 1+1로 팔고 있으면 그쪽이 더 쌉니다.")
+    p1 = (f"{label} 행사는 보통 매월 1일에 한꺼번에 새로 바뀝니다. 달이 바뀐 첫 며칠에는 인기 상품 재고가 빨리 빠지고, 월 "
+          f"중순에도 일부 상품이 추가되거나 일찍 끝나곤 해요. 이 페이지는 {date} 기준 공개 행사 목록이고 매일 새벽에 다시 "
+          f"맞추니, 목록 위의 기준일을 확인하고 보시면 됩니다.")
+    p3 = (f"{label} 공식 앱({BRAND_APP[code]})에서 상품명을 검색하면 가까운 매장 재고를 볼 수 있어요. 통신사 멤버십 할인이나 "
+          f"카드 추가 할인은 1+1·2+1 행사 할인가와 겹치지 않는 경우가 많으니, 계산대에서 어느 쪽이 더 유리한지 한 번 확인해 "
+          f"보세요. {BRAND_GUIDE_TIP[code]}")
+    return guide_html(f"{label} {promo} 행사, 알뜰하게 고르는 법", [p1, mech, p3])
+
+
+GUIDE_COMPARE_INDEX = guide_html("교차 비교표, 이렇게 읽으면 됩니다", [
+    "같은 상품이 편의점마다 1+1과 2+1 중 다른 행사로 걸리는 경우가 많아, 정가가 같아도 개당 가격은 브랜드마다 달라집니다. "
+    "이 표는 4사 가운데 두 곳 이상에서 행사 중인 상품만 추려 브랜드별 개당 가격을 나란히 놓은 것입니다.",
+    "개당 가격은 1+1이면 정가의 절반, 2+1이면 정가의 3분의 2로 계산했습니다(원 아래는 버림). 실제로는 같은 상품을 1+1은 2개, "
+    "2+1은 3개 한 번에 담아야 행사가 적용되고, 다른 맛을 섞으려면 행사 표지에 '교차증정' 표시가 있어야 합니다.",
+    "행사는 보통 매월 1일에 새로 바뀌고 월 중에도 일부 조정되니, 표의 기준일과 상품명을 확인하세요. 방문 전에는 각 브랜드 공식 "
+    "앱에서 가까운 매장 재고를 조회해 보는 게 정확하고, 통신사 멤버십·카드 할인은 행사 할인가와 중복되지 않는 경우가 많습니다.",
+])
+
+
+def compare_detail_guide(group: dict, deals: dict) -> str:
+    name = html.escape(group["rep"]["name"])
+    rows = []
+    for code in BRAND_ORDER:
+        m = group["by_brand"].get(code)
+        if m:
+            rows.append((BRAND_LABEL[code], m.get("promo") or "",
+                         unit_price(m["price"], m.get("promo") or "")))
+    best = min(r[2] for r in rows)
+    cheapest = [r for r in rows if r[2] == best]
+    if len(rows) == 1:
+        price_line = f"행사 중인 브랜드는 {cheapest[0][0]} 한 곳이고, 개당 가격은 {won(best)}입니다."
+    elif len(cheapest) == len(rows):
+        price_line = f"개당 가격은 행사 중인 {len(rows)}개 브랜드가 모두 {won(best)}으로 같습니다."
+    elif len(cheapest) == 1:
+        c = cheapest[0]
+        o = min((r for r in rows if r is not c), key=lambda r: r[2])
+        price_line = (f"개당 가격이 가장 낮은 곳은 {c[0]}({c[1]}, {won(c[2])})이고, "
+                      f"{o[0]}({o[1]}, {won(o[2])})보다 {won(o[2] - c[2])} 더 쌉니다.")
+    else:
+        who = ", ".join(f"{r[0]}({r[1]})" for r in cheapest)
+        other = min(r[2] for r in rows if r[2] != best)
+        price_line = (f"개당 가격이 가장 낮은 곳은 {who}로 {won(best)}이고, "
+                      f"나머지 행사 브랜드보다 {won(other - best)} 이상 더 쌉니다.")
+    brands = html.escape("·".join(f"{r[0]} {r[1]}" for r in rows))
+    promos = {r[1] for r in rows}
+    p1 = f"{deals['date']} 기준 {name}이(가) {len(rows)}개 브랜드({brands})에서 행사 중입니다. {price_line}"
+    if promos == {"1+1"}:
+        p2 = ("1+1은 같은 상품 2개를 한 번에 계산해야 하나 값이 빠집니다. 행사 표지에 '교차증정' 표시가 없으면 "
+              "다른 맛·다른 용량을 섞지 말고 같은 상품끼리 골라야 합니다.")
+    elif promos == {"2+1"}:
+        p2 = ("2+1은 같은 상품 3개를 한 번에 계산해야 하나 값이 빠집니다. 두 개만 올리면 할인이 붙지 않습니다. "
+              "행사 표지에 '교차증정' 표시가 없으면 다른 맛·다른 용량을 섞지 말고 같은 상품끼리 골라야 합니다.")
+    else:
+        p2 = ("1+1은 같은 상품 2개를, 2+1은 3개를 한 번에 계산해야 행사가 붙습니다. 브랜드마다 행사 종류가 1+1과 "
+              "2+1로 갈리면 개당 가격이 낮은 쪽이 결제금액도 유리합니다. 행사 표지에 '교차증정' 표시가 없으면 "
+              "다른 맛·다른 용량을 섞지 말고 같은 상품끼리 골라야 합니다.")
+    p3 = (f"행사는 보통 매월 1일 전후로 새로 바뀌니 표 위의 기준일({deals['date']})을 확인하세요. 방문 전에는 공식 앱에서 "
+          f"상품명을 검색해 가까운 매장 재고를 확인해 보는 게 정확하고, 통신사 멤버십·카드 할인은 행사 할인가와 중복되지 "
+          f"않는 경우가 많습니다.")
+    return guide_html(f"{name} 어디가 가장 싼가", [p1, p2, p3])
+
+
+GUIDE_NEW = guide_html("가성비 TOP 20과 행사 캘린더, 이렇게 봅니다", [
+    "가성비 TOP 20은 1+1 상품을 '아끼는 금액'이 큰 순서로 줄 세운 것입니다. 1+1은 정가의 절반을 아끼는 셈이라, 비싼 "
+    "상품일수록 한 개를 아끼는 금액이 커집니다.",
+    "위쪽 표는 브랜드별 1+1·2+1 상품 수이고, 그 아래는 브랜드마다 아끼는 금액이 큰 먹거리를 5개씩 고른 것입니다. 생활용품·"
+    "화장품은 빼고 개당 8,000원 이하인 상품만 골라 실제로 자주 사는 것 위주로 남겼습니다.",
+    "편의점 행사는 보통 매월 1일에 교체되고 월 중에도 일부 상품이 추가되거나 일찍 끝납니다. 1+1은 2개, 2+1은 3개를 한 번에 "
+    "계산해야 할인이 붙고, 통신사 멤버십·카드 할인은 행사 할인가와 중복되지 않는 경우가 많으니 계산대에서 한 번 확인해 보세요.",
+])
+
+GUIDE_NIGHT = guide_html("5천 원 이하 야식 조합, 이렇게 골랐습니다", [
+    "같은 편의점 안에서 1+1·2+1 행사 중인 야식 상품을 메인(라면·김밥·떡볶이·만두 등)과 곁들임(과자·육포·어묵·맥주 등)으로 "
+    "나눠 짝지은 뒤, 개당 가격을 더해 3,500~5,000원 사이가 되는 조합만 담았습니다.",
+    "합계는 행사가 기준입니다. 1+1은 같은 상품 2개, 2+1은 3개를 한 번에 올려야 가격이 빠지고, 다른 편의점 상품끼리는 묶이지 "
+    "않습니다. 각 상품의 개당 가격은 정가의 절반(1+1) 또는 3분의 2(2+1)로 계산했어요.",
+    "행사는 보통 매월 1일에 바뀌니 기준일을 확인하고, 방문 전에는 공식 앱에서 상품명을 검색해 재고를 확인해 보세요. 마음에 드는 "
+    "상품이 품절이면 같은 계열의 다른 상품으로 바꿔도 가격대는 비슷합니다.",
+])
+
+ITEM_GUIDES = {
+    "drink": guide_html("편의점 음료 1+1·2+1, 사기 전에 보면 좋은 것", [
+        "음료는 편의점 행사에서 가장 자주 1+1·2+1로 풀리는 품목입니다. 생수·탄산수·두유·커피·이온음료처럼 매일 마시는 것부터 "
+        "계절 음료까지 폭이 넓어, 같은 이름의 음료라도 브랜드마다 행사 종류가 다르게 걸리곤 합니다.",
+        "1+1은 같은 상품 2개를 집어야 하나 값이 빠지고, 2+1은 3개를 집어야 개당 정가의 3분의 2가 됩니다. 커피·두유처럼 여러 "
+        "개입으로 파는 상품은 한 봉 정가로 계산했으니, 낱개 음료와 비교할 때는 한 잔당 가격으로 나눠 보세요.",
+        "행사는 보통 매월 1일에 새로 바뀌고 월 중에도 일부 조정됩니다. 생수처럼 무거운 품목은 공식 앱에서 가까운 매장 재고를 "
+        "먼저 확인하는 게 좋고, 통신사 멤버십·카드 할인은 1+1·2+1 행사 할인가와 중복되지 않는 경우가 많습니다.",
+    ]),
+    "ramen": guide_html("편의점 라면 1+1·2+1, 뭘 고르면 이득인지", [
+        "라면은 용기면·컵라면과 봉지라면, 멀티팩이 섞여 있어 용량과 개수가 제각각입니다. 이 표는 정가와 함께 1+1·2+1 기준 "
+        "개당 가격과 아끼는 금액을 나란히 적었습니다.",
+        "1+1은 2개, 2+1은 3개를 한 번에 계산해야 적용됩니다. 컵라면처럼 한 개 가격이 낮은 상품도 2+1로 세 개를 사면 개당 3분의 "
+        "2 값이 되니, 자주 먹는 제품이면 개당 가격이 낮은 쪽을 고르면 됩니다.",
+        "라면은 편의점마다 행사가 갈리는 품목이라 같은 제품이 다른 브랜드에서 더 싼 경우도 많습니다. 교차 비교에서 같은 상품을 한 "
+        "번 더 확인해 보세요. 행사는 보통 매월 1일에 바뀌고, 매장 재고는 공식 앱에서 상품명으로 조회할 수 있습니다.",
+    ]),
+    "snack": guide_html("편의점 과자 1+1·2+1, 뭘 고르면 이득인지", [
+        "과자·스낵은 이름이 비슷해도 용량이 다르면 정가가 달라지므로, 봉지에 적힌 g 수를 같이 봐야 값이 맞는지 가늠이 됩니다. "
+        "이 표에는 정가와 개당 가격, 아끼는 금액을 함께 적었습니다.",
+        "1+1은 같은 상품 2개, 2+1은 3개를 한 번에 계산해야 할인이 붙습니다. 행사 표지에 교차증정 표시가 있으면 다른 맛끼리 섞어도 "
+        "되고, 가격이 다른 맛을 섞으면 보통 싼 쪽이 증정으로 처리됩니다.",
+        "과자는 유통기한이 길어 1+1·2+1로 사두기 좋은 품목이지만, 달이 바뀌면 행사가 크게 바뀝니다. 기준 날짜를 확인하고, 매장 "
+        "재고는 공식 앱에서 상품명으로 조회해 보세요.",
+    ]),
+}
+
+
 # ── 4. 브랜드별 행사 페이지
 def sync_brand_pages(deals: dict, dry: bool) -> list[str]:
     logs: list[str] = []
@@ -536,6 +706,9 @@ def sync_brand_pages(deals: dict, dry: bool) -> list[str]:
                       '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>",
                       f"{path.parent.name} 구조화 데이터")
             s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+            s = add_guide_css(s)
+            s = put_guide(s, brand_guide(code, promo, date), '<script type="application/ld+json">',
+                          f"{path.parent.parent.name}/{path.parent.name}")
 
             _apply(path, before, s, dry, logs, f"{path.parent.parent.name}/{path.parent.name}/: "
                                                    f"{n:,}개 · {date} 기준으로 다시 그림")
@@ -647,6 +820,8 @@ def sync_new(deals: dict, dry: bool) -> list[str]:
                         f'<a href="/{slug}/2plus1/">{label} 2+1 전체</a></div>')
     s = s[:start] + "".join(sections) + s[end:]
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+    s = add_guide_css(s)
+    s = put_guide(s, GUIDE_NEW, '<div class="links"><a href="/compare/">브랜드 교차 비교</a>', "new/index.html")
 
     logs: list[str] = []
     _apply(path, before, s, dry, logs, "new/index.html: 브랜드 요약·주목할 행사·기준 날짜 갱신")
@@ -727,6 +902,8 @@ def sync_night(deals: dict, dry: bool) -> list[str]:
                      f'{won(m["price"] + sd["price"] - cost)} 절약)</span></div></div>')
     s = s[:ad_end] + "".join(cards) + s[links:]
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+    s = add_guide_css(s)
+    s = put_guide(s, GUIDE_NIGHT, "<footer>", "night/index.html")
 
     logs = []
     _apply(path, before, s, dry, logs, f"night/index.html: 조합 {len(picked)}가지 · {date} 기준으로 다시 그림")
@@ -881,6 +1058,8 @@ def sync_item_pages(deals: dict, dry: bool) -> list[str]:
                   '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>",
                   f"item/{slug} 구조화 데이터")
         s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
+        s = add_guide_css(s)
+        s = put_guide(s, ITEM_GUIDES[slug], "<h2>다른 품목</h2>", f"item/{slug}")
         _apply(path, before, s, dry, logs,
                f"item/{slug}/: {n:,}개(2+1 {n21:,}·1+1 {n11:,}) · {date} 기준으로 다시 그림")
     return logs
