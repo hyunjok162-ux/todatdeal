@@ -93,6 +93,47 @@ def promo_path(promo: str) -> str:
 
 
 # ──────────────────────────────────────────────── 1. 홈 화면
+def prune_weekend_deals(s: str, today: str) -> tuple[str, int]:
+    """index.html 의 WEEKEND-DEALS 섹션에서 마감일(data-end)이 오늘(KST)보다 이전인 카드를 걷어 낸다.
+
+    살아 있는 카드가 6개를 넘으면 앞 6개만 첫화면에 두고 나머지는 wk-extra(‘더 보기’)로 접으며,
+    제목의 ‘할인 N’·버튼의 ‘나머지 N개 더 보기’ 문구도 남은 카드 수로 다시 맞춘다.
+    (브라우저 쪽에서도 index.html 의 WEEKEND-DEALS JS가 같은 기준으로 만료 카드를 숨긴다.)
+    """
+    m = re.search(r"<!-- WEEKEND-DEALS:START -->.*?<!-- WEEKEND-DEALS:END -->", s, re.S)
+    if not m:
+        return s, 0
+    block = m.group(0)
+    card_pat = re.compile(r'[ \t]*<article class="wk-card[^"]*">.*?</article>\n', re.S)
+    cards = card_pat.findall(block)
+    if not cards:
+        return s, 0
+    keep = []
+    for c in cards:
+        dm = re.search(r'data-end="(\d{4}-\d{2}-\d{2})"', c)
+        if dm and dm.group(1) < today:
+            continue
+        keep.append(c)
+    removed = len(cards) - len(keep)
+    if not removed:
+        return s, 0
+    rebuilt = []
+    for i, c in enumerate(keep):
+        cls = "wk-card wk-extra" if i >= 6 else "wk-card"
+        rebuilt.append(re.sub(r'<article class="wk-card[^"]*">', f'<article class="{cls}">', c, count=1))
+    start = block.find(cards[0])
+    end = block.rfind(cards[-1]) + len(cards[-1])
+    block = block[:start] + "".join(rebuilt) + block[end:]
+    block = re.sub(r'(<em[^>]*>)할인 \d+(</em>)', lambda mm: f"{mm.group(1)}할인 {len(keep)}{mm.group(2)}", block, count=1)
+    extra = max(0, len(keep) - 6)
+    block = re.sub(r"나머지 \d+개 더 보기", f"나머지 {extra}개 더 보기", block, count=1)
+    block = re.sub(r'(<button type="button" class="wk-more" id="wkMoreBtn")[^>]*>',
+                   lambda mm: mm.group(1) + ('' if extra else ' hidden') + f' aria-expanded="false" aria-controls="wkGrid">',
+                   block, count=1)
+    s = s[:m.start()] + block + s[m.end():]
+    return s, removed
+
+
 def sync_home(deals: dict, dry: bool) -> list[str]:
     path = ROOT / "index.html"
     before = path.read_text(encoding="utf-8")
@@ -145,6 +186,12 @@ def sync_home(deals: dict, dry: bool) -> list[str]:
                "        : `총 <b>${num(filtered.length)}</b>개`);\n")
         s = s[:m.start()] + new + s[m.end():]
         logs.append("index.html: 개수 표시에 '· 편의점 N + 쿠폰·프랜차이즈 M' 구성 표기 추가")
+
+    # 3) 주말 할인 섹션 — 마감일(data-end)이 지난 카드는 매일 이 자리에서 정리한다
+    s3, wk_removed = prune_weekend_deals(s, deals["date"])
+    if wk_removed:
+        s = s3
+        logs.append(f"index.html: 주말 할인 만료 카드 {wk_removed}개 제거 · 남은 카드 기준으로 개수 표기 정리")
 
     if not dry and s != before:
         path.write_text(s, encoding="utf-8")

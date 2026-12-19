@@ -802,7 +802,7 @@
     .plus-tile.new { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; }
     .plus-tile.new b { color: #FFB68E; }
   }
-  /* ── 🔥 이번 주말 놓치면 아까운 할인 12 (메인 첫화면 전용 — 2026-12-19 /plus/free-deals/ 중복 카드·탭 제거) ── */
+  /* ── 🔥 이번 주말 놓치면 아까운 할인 11 (메인 첫화면 전용 — 2026-12-19 /plus/free-deals/ 중복 카드·탭 제거 · 12-20 12.19 하루 만료 롯데마트 계란 카드 제거) ── */
   /* WEEKEND-DEALS:START */
   .wksec {
     background: #fff; border: 1px solid #F3E2D5; border-radius: 20px; padding: 12px 10px 11px;
@@ -834,9 +834,12 @@
   .wk-cta { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 9px 12px; border-radius: 13px; background: linear-gradient(135deg, #FF7A3D, #FF4F3A); color: #fff !important; font-size: 13px; font-weight: 900; letter-spacing: -0.3px; text-decoration: none !important; box-shadow: 0 3px 10px rgba(255, 94, 58, 0.22); }
   .wk-cta:active { transform: translateY(1px); }
   .wk-main:active { transform: scale(0.995); }
-  /* 첫화면은 대표 6개만 — 나머지 6개는 '더 보기' 토글로 펼친다 (DOM에는 12개 모두 남아 있다) */
+  /* 첫화면은 대표 6개만 — 나머지는 '더 보기' 토글로 펼친다 (살아 있는 카드 기준, 만료 카드는 JS가 숨긴다) */
   .wk-card.wk-extra { display: none; }
   .wksec.wk-open .wk-card.wk-extra { display: block; }
+  /* data-end가 오늘(KST)보다 이전인 만료 카드는 펼친 뒤에도 숨긴다 */
+  .wk-card.wk-dead { display: none !important; }
+  .wksec[hidden], .wk-more[hidden] { display: none !important; }
   .wk-more {
     appearance: none; -webkit-appearance: none; font-family: inherit; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%;
@@ -906,10 +909,10 @@
   <div id="view-cvs" style="display:flex; flex-direction:column; gap:12px;">
 
     <!-- WEEKEND-DEALS:START -->
-    <!-- 🔥 이번 주말 놓치면 아까운 할인 12 — 메인 첫화면 전용 섹션(2026-12-18 추가 · 12-19 /plus/free-deals/ 주말 탭·카드 제거). 사진은 /plus/free-deals/img/ 경로를 그대로 쓴다 -->
+    <!-- 🔥 이번 주말 놓치면 아까운 할인 11 — 메인 첫화면 전용 섹션(2026-12-18 추가 · 12-19 /plus/free-deals/ 주말 탭·카드 제거 · 12-20 12.19 하루 만료 롯데마트 계란 30구 카드 제거). 사진은 /plus/free-deals/img/ 경로를 그대로 쓴다 -->
     <section class="wksec" id="wk-home" aria-labelledby="wkHomeTitle">
       <div class="wk-head">
-        <h2 class="wk-title" id="wkHomeTitle">🔥 이번 주말 놓치면 아까운 <span class="wk-nw"><em>할인 12</em> <span class="wk-date">(12.19~12.20)</span></span></h2>
+        <h2 class="wk-title" id="wkHomeTitle">🔥 이번 주말 놓치면 아까운 <span class="wk-nw"><em>할인 11</em> <span class="wk-date">(12.19~12.20)</span></span></h2>
         <div class="wk-subrow">
           <p class="wk-sub">공식 안내 확인 · 결제 전 조건 한 번 더</p>
         </div>
@@ -964,14 +967,6 @@
         </a>
       </article>
       <article class="wk-card wk-extra">
-        <a class="wk-main" href="https://www.lottemart.com/" target="_blank" rel="noopener noreferrer">
-          <span class="wk-img"><img src="/plus/free-deals/img/deal-lotte-eggs.webp" alt="롯데마트 행복생생란 30구" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-19">12.19 하루</span></span>
-          <span class="wk-brand">롯데마트</span>
-          <strong class="wk-hi">계란 30구 4,990원</strong>
-          <span class="wk-meta">L.POINT 5,990원 + 카드 1,000원</span>
-        </a>
-      </article>
-      <article class="wk-card wk-extra">
         <a class="wk-main" href="https://www.lotteeatz.com/" target="_blank" rel="noopener noreferrer">
           <span class="wk-img"><img src="/plus/free-deals/img/deal-lotteria-snack.webp" alt="롯데리아 버거·아메리카노·치즈스틱" width="512" height="512" loading="lazy" decoding="async"><span class="wk-end" data-end="2026-12-31">~12.31</span></span>
           <span class="wk-brand">롯데리아</span>
@@ -1012,7 +1007,7 @@
         </a>
       </article>
       </div>
-      <button type="button" class="wk-more" id="wkMoreBtn" aria-expanded="false" aria-controls="wkGrid">나머지 6개 더 보기 <span class="wk-caret" aria-hidden="true">▾</span></button>
+      <button type="button" class="wk-more" id="wkMoreBtn" aria-expanded="false" aria-controls="wkGrid">나머지 5개 더 보기 <span class="wk-caret" aria-hidden="true">▾</span></button>
       <a class="wk-cta" href="/plus/free-deals/">🍯 꿀조합 메뉴 · 전체 쿠폰 보기 <span aria-hidden="true">→</span></a>
     </section>
     <!-- WEEKEND-DEALS:END -->
@@ -1391,35 +1386,66 @@
     });
   });
 
-  /* 🔥 이번 주말 할인 12 — 마감 D-day (한국 시간 기준) */
+  /* 🔥 이번 주말 할인 — 마감 D-day·만료 카드 자동 숨김 (한국 시간 기준) */
   /* WEEKEND-DEALS:JS:START */
   (function () {
+    /* data-end가 오늘(KST)보다 이전인 카드는 숨기고, 살아 있는 카드만 다시 세어
+       제목 개수('할인 N')와 '나머지 N개 더 보기' 문구를 맞춘다. */
     const KST = 9 * 3600 * 1000;
     const dayNum = (d) => { const k = new Date(d.getTime() + KST); return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); };
-    document.querySelectorAll('.wk-end[data-end]').forEach((el) => {
-      const p = el.dataset.end.split('-').map(Number);
-      const n = Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - dayNum(new Date())) / 86400000);
-      el.classList.remove('ok', 'd1', 'd3', 'over');
-      el.classList.add(n < 0 ? 'over' : n === 0 ? 'd1' : n <= 3 ? 'd3' : 'ok');
-      const base = el.textContent.replace(/\s·\s.*$/, '');
-      el.textContent = n < 0 ? base + ' · 마감' : n === 0 ? base + ' · 오늘 마감' : base + ' · D-' + n;
+    const daysLeft = (iso) => {
+      const p = String(iso || '').split('-').map(Number);
+      if (p.length !== 3 || !p[0]) return null;
+      return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - dayNum(new Date())) / 86400000);
+    };
+    const wkSec = document.getElementById('wk-home');
+    const wkGrid = document.getElementById('wkGrid');
+    const wkBtn = document.getElementById('wkMoreBtn');
+    const wkCards = wkGrid ? Array.from(wkGrid.querySelectorAll('.wk-card')) : [];
+    const alive = [];
+
+    /* 1) 마감 배지(D-day) 갱신 + 만료(data-end < 오늘 KST) 카드 숨김 */
+    wkCards.forEach((card) => {
+      const el = card.querySelector('.wk-end[data-end]');
+      const n = el ? daysLeft(el.dataset.end) : null;
+      if (el && n !== null) {
+        el.classList.remove('ok', 'd1', 'd3', 'over');
+        el.classList.add(n < 0 ? 'over' : n === 0 ? 'd1' : n <= 3 ? 'd3' : 'ok');
+        const base = el.textContent.replace(/\s·\s.*$/, '');
+        el.textContent = n < 0 ? base + ' · 마감' : n === 0 ? base + ' · 오늘 마감' : base + ' · D-' + n;
+      }
+      if (n !== null && n < 0) {
+        card.hidden = true;
+        card.classList.add('wk-dead');
+      } else {
+        alive.push(card);
+      }
     });
 
-    /* 첫화면은 대표 6개만 — '나머지 6개 더 보기' 토글로 나머지 카드를 펼치고 접는다 (DOM에는 12개 모두 남아 있다) */
-    const wkSec = document.getElementById('wk-home');
-    const wkBtn = document.getElementById('wkMoreBtn');
-    if (wkSec && wkBtn) {
-      const MORE = '나머지 6개 더 보기 <span class="wk-caret" aria-hidden="true">▾</span>';
-      const LESS = '나머지 6개 접기 <span class="wk-caret" aria-hidden="true">▾</span>';
-      wkBtn.addEventListener('click', () => {
-        const open = wkSec.classList.toggle('wk-open');
-        wkBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        wkBtn.innerHTML = open ? LESS : MORE;
-      });
+    /* 2) 살아 있는 카드 기준으로 첫화면 대표 6개만 두고 나머지는 '더 보기'로 접는다 */
+    alive.forEach((card, i) => card.classList.toggle('wk-extra', i >= 6));
+    const extraCount = Math.max(0, alive.length - 6);
+
+    /* 3) 제목의 개수('할인 N')와 '더 보기' 문구도 실제 카드 수에 맞춘다 */
+    const wkCount = document.querySelector('#wkHomeTitle em');
+    if (wkCount) wkCount.textContent = '할인 ' + alive.length;
+    if (wkSec && !alive.length) { wkSec.hidden = true; return; }
+    if (wkBtn) {
+      if (!extraCount) {
+        wkBtn.hidden = true;
+      } else {
+        const MORE = '나머지 ' + extraCount + '개 더 보기 <span class="wk-caret" aria-hidden="true">▾</span>';
+        const LESS = '나머지 ' + extraCount + '개 접기 <span class="wk-caret" aria-hidden="true">▾</span>';
+        wkBtn.innerHTML = MORE;
+        wkBtn.addEventListener('click', () => {
+          const open = wkSec.classList.toggle('wk-open');
+          wkBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          wkBtn.innerHTML = open ? LESS : MORE;
+        });
+      }
     }
   })();
-  /* WEEKEND-DEALS:JS:END */
-})();
+  /* WEEKEND-DEALS:JS:END */})();
 </script>
 
 <script>
