@@ -1,7 +1,7 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-19 04:25 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-20 04:23 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-19T04:25+09:00",
- "count": 14,
+ "updated_at": "2026-12-20T04:23+09:00",
+ "count": 13,
  "queries": 40,
  "items": [
   {
@@ -23,22 +23,22 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-18T08:39+09:00"
   },
   {
-   "title": "bhc, 앱 '연말 감사제' 진행…신메뉴 투표 참여 시 총 1만5000원 상당 쿠폰팩 받아",
-   "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=515184",
-   "coupon": "bhc",
-   "source": "핀포인트뉴스",
-   "category": "delivery",
-   "published": "2026-12-17T12:57+09:00"
-  },
-  {
-   "title": "속초시립박물관 캐릭터 이모티콘 무료 배포…′모리·노리·어리′",
+   "title": "속초시립박물관 캐릭터 이모티콘 무료 배포…'모리·노리·어리'",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://korean-vibe.com/article/179546224236477",
+   "article_url": "https://www.yna.co.kr/view/AKR20261217076100062",
    "coupon": "카카오 이모티콘",
-   "source": "K-VIBE",
+   "source": "연합뉴스",
    "category": "point",
    "published": "2026-12-17T10:50+09:00"
+  },
+  {
+   "title": "bhc, 31일까지 ‘연말 감사제’ 진행…1만5000원 상당 쿠폰 제공",
+   "url": "https://www.bhc.co.kr/event/currentEvent",
+   "article_url": "https://m.swtvnews.com/news/amp.html?ncode=1065573616869919",
+   "coupon": "bhc",
+   "source": "SWTV",
+   "category": "delivery",
+   "published": "2026-12-17T09:40+09:00"
   },
   {
    "title": "이마트, 장 볼 때마다 스탬프 모아요…할인쿠폰으로 바꾸고 분기마다 경품 추첨",
@@ -59,13 +59,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-16T14:10+09:00"
   },
   {
-   "title": "쿠팡플레이, 김명민 '슬픈 열대' 0원 관람 혜택",
+   "title": "쿠팡플레이, 박훈정 감독 ‘슬픈 열대’ 3일간 0원 제공",
    "url": "https://www.coupangplay.com/",
-   "article_url": "https://www.bntnews.co.kr/article/view/bnt202612160159",
+   "article_url": "https://www.topstarnews.net/news/articleView.html?idxno=16301966",
    "coupon": "쿠팡플레이",
-   "source": "bnt뉴스",
+   "source": "톱스타뉴스",
    "category": "culture",
-   "published": "2026-12-16T09:44+09:00"
+   "published": "2026-12-16T09:15+09:00"
   },
   {
    "title": "부산교육청, 홍보캐릭터‘부션’카카오톡 이모티콘 무료 배포",
@@ -86,24 +86,6 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-16T09:10+09:00"
   },
   {
-   "title": "쿠팡이츠, 3주간 ‘슈퍼이츠 페스티벌’…와우회원 무료배달에 최대 1만 원 할인 더해",
-   "url": "https://www.coupangeats.com/",
-   "article_url": "https://www.consumerwide.com/news/articleView.html?idxno=67617",
-   "coupon": "쿠팡이츠",
-   "source": "가치소비뉴스 컨슈머와이드",
-   "category": "delivery",
-   "published": "2026-12-14T23:12+09:00"
-  },
-  {
-   "title": "교촌치킨 앱 ‘럭키박스 이벤트’… 참여자 전원 쿠폰 증정",
-   "url": "https://www.kyochon.com/event/ing.asp",
-   "article_url": "https://www.nbntv.co.kr/news/articleView.html?idxno=4028927",
-   "coupon": "교촌치킨",
-   "source": "내외경제TV",
-   "category": "delivery",
-   "published": "2026-12-14T16:25+09:00"
-  },
-  {
    "title": "무신사, 올리브영 고객 겨냥 ‘환승 쿠폰’…반나절 1만6천명",
    "url": "https://www.musinsa.com/content/list?contentCategoryCode=013",
    "article_url": "https://news.jkn.co.kr/post/1164935",
@@ -111,6 +93,15 @@ window.GGUL_FREE_COUPONS = {
    "source": "재경일보",
    "category": "beauty",
    "published": "2026-12-14T16:24+09:00"
+  },
+  {
+   "title": "무신사, 뷰티 프로모션 진행…최대 4만8000원 쿠폰팩 제공",
+   "url": "https://www.musinsa.com/content/list?contentCategoryCode=013",
+   "article_url": "https://news.jkn.co.kr/post/1164374",
+   "coupon": "무신사",
+   "source": "재경일보",
+   "category": "beauty",
+   "published": "2026-12-14T12:19+09:00"
   },
   {
    "title": "공차, 연말 맞아 할인 행사…공차데이부터 제휴 쿠폰까지",
