@@ -760,6 +760,14 @@ const NOHIT = new Set([
 // 하루 한 번 새벽 자동 수집으로 deals.json 이 바뀌면 여기도 그대로 따라 바뀐다.
 const DEAL_CACHE_KEY = "today-food-deals:deals:v8";
 const DEAL_CACHE_MS = 3 * 60 * 60 * 1000;
+// KST 달력 날짜(YYYY-MM-DD) — 수집이 매일 04:15에 돌기 때문에 04:30 전에는 어제 자료가 오늘 자료다.
+function dealDataDay(value) {
+  const t = typeof value === "number" ? value : Date.parse(String(value || ""));
+  if (!t) return "";
+  const d = new Date(t + 9 * 3600 * 1000);
+  return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+}
+function dealToday() { return dealDataDay(Date.now() - (4 * 60 + 30) * 60 * 1000); }
 const DEAL_BRAND = {
   CU: ["CU", "b-cu"], GS25: ["GS25", "b-gs"],
   "7-Eleven": ["세븐일레븐", "b-se"], "7E": ["세븐일레븐", "b-se"],
@@ -1083,27 +1091,36 @@ function applyDealsDoc(doc) {
 function loadDeals() {
   if (DEALS || dealLoading) return;
   dealLoading = true;
+  let cachedShown = false;
   try {
     const raw = localStorage.getItem(DEAL_CACHE_KEY);
     if (raw) {
       const saved = JSON.parse(raw);
-      if (saved && saved.doc && saved.t && Date.now() - saved.t <= DEAL_CACHE_MS) {
+      const cachedIso = (saved && saved.doc && saved.doc.updated_at) ? String(saved.doc.updated_at) : "";
+      // 어제 캐시(기준일이 오늘 KST 04:30 기준과 다른 것)는 쓰지 않는다
+      const sameDay = cachedIso && dealDataDay(cachedIso) === dealToday();
+      if (saved && saved.doc && saved.t && Date.now() - saved.t <= DEAL_CACHE_MS && sameDay) {
         const idx = buildDealIndex(saved.doc);
         if (idx.length) {
           DEALS = idx;
-          DEALS_AT = (saved.doc.updated_at) ? String(saved.doc.updated_at) : "";
+          DEALS_AT = cachedIso;
           paintDealSrc();
           render();
-          dealLoading = false;
-          return;
+          cachedShown = true;
         }
       }
     }
   } catch (e) { /* 캐시가 깨졌으면 새로 받는다 */ }
+  // 캐시를 먼저 그렸어도 서버 deals.json 을 항상 다시 확인해 더 새 자료면 바꿔 끼운다
   fetch("/deals.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(doc => {
       if (!doc) return;
+      const docAt = (doc && doc.updated_at) ? String(doc.updated_at) : "";
+      if (cachedShown && docAt && docAt === DEALS_AT) {
+        try { localStorage.setItem(DEAL_CACHE_KEY, JSON.stringify({ t: Date.now(), doc: doc })); } catch (e) {}
+        return; // 이미 같은 자료를 보여 주고 있다
+      }
       try { localStorage.setItem(DEAL_CACHE_KEY, JSON.stringify({ t: Date.now(), doc: doc })); } catch (e) {}
       applyDealsDoc(doc);
     })
