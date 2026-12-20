@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-20T04:23:47+09:00",
+ "updated_at": "2026-12-21T03:39:20+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.19 15:42",
+ "source_checked": "12.20 15:42",
  "counts": {
   "CU": 1568,
-  "GS25": 1317,
+  "GS25": 1318,
   "7E": 286,
   "E24": 0
  },
@@ -21073,6 +21073,14 @@
     "price": 3900,
     "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261210_479100.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "롯데 펩시프리바이오틱스 355ml": {
+    "src_name": "롯데)펩시프리바이오틱스355ml",
+    "price": 2500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261214_479935.jpg",
     "match": "exact",
     "source": "dongnemart"
    }
