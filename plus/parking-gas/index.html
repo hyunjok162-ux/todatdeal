@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
 <title>내 위치로 무료주차 찾기 · 구매금액 무료시간 계산기 · 아낀 주차비 기록 | 꿀딜</title>
-<meta name="description" content="내 위치에서 가까운 공영·무료주차장을 거리순으로 찾고, 백화점·마트 구매금액별 무료 주차 시간을 바로 계산하고, 아낀 주차비를 기록으로 남깁니다. 서울·경기·인천·부산·대구·대전·광주 공영주차장 8,533곳 자료. 백화점·마트 기준표와 주유 할인은 아래 참고에 그대로 정리했습니다.">
+<meta name="description" content="내 위치나 역·동네 이름(예: 수서역)으로 가까운 공영·무료주차장을 거리순으로 찾고, 백화점·마트 구매금액별 무료 주차 시간을 바로 계산하고, 아낀 주차비를 기록으로 남깁니다. 서울·경기·인천·부산·대구·대전·광주 공영주차장 8,533곳 자료. 백화점·마트 기준표와 주유 할인은 아래 참고에 그대로 정리했습니다.">
 <meta name="keywords" content="무료 주차, 무료주차장 찾기, 내 주변 공영주차장, 주차비 계산기, 백화점 무료주차, 롯데백화점 주차, 신세계백화점 주차, 현대백화점 주차, 갤러리아 주차, AK플라자 주차, 이마트 주차, 홈플러스 주차, 롯데마트 주차, 트레이더스 주차, 스타필드 주차, 마트 무료주차 시간, 앱 무료주차권, 주차비 아낀 기록, 공영주차장 감면, 경차 주차 할인, 전기차 주차 할인, 주유 할인카드, 오피넷, 꿀딜">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/parking-gas/">
@@ -77,6 +77,37 @@
   .chips button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
   .status { margin: 11px 1px 0; font-size: 12px; font-weight: 800; color: var(--sub); line-height: 1.6; }
   .status b { color: #B8400F; }
+
+  /* ── 장소 검색 ───────────────────────────── */
+  .psearch { margin: 2px 0 2px; }
+  .ps-row { display: flex; gap: 6px; }
+  .ps-row input {
+    flex: 1 1 auto; min-width: 0; padding: 12px 13px; border-radius: 13px; border: 1.5px solid var(--line);
+    background: #FFFDF9; font-family: inherit; font-size: 14px; font-weight: 800; color: var(--ink);
+    -webkit-appearance: none; appearance: none;
+  }
+  .ps-row input::placeholder { color: #A88774; font-weight: 700; font-size: 12.4px; letter-spacing: -0.2px; opacity: 1; }
+  .ps-row input:focus { outline: none; border-color: #FF9A6B; box-shadow: 0 0 0 3px rgba(255, 122, 61, 0.14); }
+  .ps-row .ps-go {
+    flex: 0 0 auto; min-width: 62px; padding: 0 15px; border: 0; border-radius: 13px; cursor: pointer;
+    background: linear-gradient(135deg, #FF7A3D, #FF5E3A); color: #fff; font-family: inherit;
+    font-size: 14px; font-weight: 900; letter-spacing: -0.2px;
+  }
+  .ps-row .ps-go:active { transform: scale(0.97); }
+  .ps-chips, .ps-cands { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .ps-chips button, .ps-cands button {
+    padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; color: #7A4520; cursor: pointer; letter-spacing: -0.2px;
+  }
+  .ps-chips button.on, .ps-cands button.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6A8; color: #B8400F; }
+  .ps-cands[hidden] { display: none; }
+  .ps-foot { display: flex; align-items: flex-start; gap: 8px; margin-top: 7px; }
+  .ps-note { flex: 1; margin: 0; font-size: 11.5px; font-weight: 700; color: var(--sub); line-height: 1.55; }
+  .ps-clear {
+    flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; color: #7A4520; cursor: pointer; white-space: nowrap;
+  }
+  .ps-clear[hidden] { display: none; }
 
   /* ── 주차장 카드 ─────────────────────────── */
   .plist { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
@@ -247,6 +278,10 @@
 
   @media (prefers-color-scheme: dark) {
     .big-btn { box-shadow: none; }
+    .ps-row input { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
+    .ps-row input::placeholder { color: #B3917C; }
+    .ps-chips button, .ps-cands button, .ps-clear { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
+    .ps-chips button.on, .ps-cands button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
     .sel-row select, .calc input, .calc select, .svin input { background: #2E1F17; border-color: #4A3427; color: #FFF2E9; }
     .chips button, .calc .quick button, .svin .quick button, .more-wrap button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
     .chips button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
@@ -283,11 +318,11 @@
   }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"내 위치로 무료주차 찾기 · 구매금액 무료시간 계산기 · 아낀 주차비 기록","url":"https://gguldeal.kr/plus/parking-gas/","inLanguage":"ko","dateModified":"2026-12-18","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"내 위치로 무료주차 찾기 · 구매금액 무료시간 계산기 · 아낀 주차비 기록","url":"https://gguldeal.kr/plus/parking-gas/","inLanguage":"ko","dateModified":"2026-12-20","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"집 근처 공영주차장이 무료인지 어떻게 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"이 페이지 위쪽의 '내 위치로 무료주차 찾기'를 누르면 위치를 한 번 받아 가까운 공영주차장을 거리순으로 보여 줍니다. '지금 무료'·'주말·공휴일 무료'·'야간 무료'로 걸러 볼 수 있고, 위치를 주지 않아도 시·구를 골라 조회할 수 있습니다. 자료는 서울특별시 공영주차장 안내 정보와 행정안전부 전국주차장정보표준데이터이며, 무료 여부와 운영시간은 지자체가 신고한 값이라 현장 안내판이 최종입니다."}},
+{"@type":"Question","name":"집 근처 공영주차장이 무료인지 어떻게 알 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"이 페이지 위쪽의 '내 위치로 무료주차 찾기'를 누르면 위치를 한 번 받아 가까운 공영주차장을 거리순으로 보여 줍니다. 역·동네 이름 검색창에 '수서역'처럼 넣어도 그곳 기준 가까운 순으로 찾아 줍니다. '지금 무료'·'주말·공휴일 무료'·'야간 무료'로 걸러 볼 수 있고, 위치를 주지 않아도 시·구를 골라 조회할 수 있습니다. 자료는 서울특별시 공영주차장 안내 정보와 행정안전부 전국주차장정보표준데이터이며, 무료 여부와 운영시간은 지자체가 신고한 값이라 현장 안내판이 최종입니다."}},
 {"@type":"Question","name":"구매금액별 무료 주차 시간은 얼마를 사야 몇 시간인가요?","acceptedAnswer":{"@type":"Answer","text":"롯데·신세계·현대의 도심 점포는 대체로 당일 5만 원 1시간, 10만 원 2시간, 15만 원 3시간이고 하루 최대 3시간입니다. 현대 판교점만 20만 원 5시간 칸이 더 있고, 이마트는 1만 원 2시간, 3만 원 3시간, 5만 원 4시간, 10만 원 5시간입니다. 갤러리아 압구정점은 5·10·15만 원에 1·2·3시간, AK플라자 광명점은 2만 원 2시간부터 10만 원 5시간까지입니다. 영수증끼리 또는 다른 무료 주차권과 합산되지 않는 곳이 많고, 무료 시간이 끝나면 10분당 1,000~2,000원이 붙습니다."}},
 {"@type":"Question","name":"아낀 주차비 기록은 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"이 브라우저(휴대폰) 안에만 저장됩니다(localStorage). 서버로 보내지 않아서 로그인도 필요 없고 다른 사람이 볼 수 없습니다. 브라우저 기록·사이트 데이터를 지우거나 다른 기기로 바꾸면 기록도 함께 사라집니다."}},
 {"@type":"Question","name":"신세계백화점 앱 무료주차권은 아직 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"일반 회원에게 주던 앱 무료주차권(월 2매·3시간)은 신세계 본점에서 2026년 9월 8일로 끝났고, 강남점은 2023년 5월에 없앴습니다. 지금은 제휴카드 무료주차권(2시간)을 신세계백화점 앱에서 내려받아 쓰는 방식이고, 2026년 11월 1일부터 바뀌었습니다. 차량번호 등록이 필수이고 다른 주차권·구매 영수증과 중복되지 않습니다."}},
@@ -324,6 +359,30 @@
   <!-- ══════ 1. 무료주차 찾기 ══════ -->
   <section class="card tool" id="findCard">
     <h2><span class="num">📍</span>내 주변 무료주차 찾기</h2>
+
+    <div class="psearch" id="pSearch">
+      <div class="ps-row">
+        <input type="search" id="pQ" placeholder="역·동네·주차장 이름 검색 (예: 수서역, 수서동, 판교)" autocomplete="off" enterkeyhint="search" aria-label="역·동네·주차장 이름 검색">
+        <button type="button" class="ps-go" id="pQGo">검색</button>
+      </div>
+      <div class="ps-chips" id="pQChips" aria-label="자주 찾는 곳">
+        <button type="button" data-q="수서역">수서역</button>
+        <button type="button" data-q="강남역">강남역</button>
+        <button type="button" data-q="판교역">판교역</button>
+        <button type="button" data-q="수내역">수내역</button>
+        <button type="button" data-q="홍대입구역">홍대입구역</button>
+        <button type="button" data-q="잠실역">잠실역</button>
+        <button type="button" data-q="서울역">서울역</button>
+        <button type="button" data-q="서면역">서면역</button>
+      </div>
+      <div class="ps-cands" id="pQCands" hidden></div>
+      <div class="ps-foot">
+        <p class="ps-note" id="pQNote">역·터미널·랜드마크·동네 이름으로 가까운 무료주차를 찾아요. 검색한 곳은 화면에서만 거리 계산에 씁니다.</p>
+        <button type="button" class="ps-clear" id="pQClear" hidden>✕ 지우기</button>
+      </div>
+    </div>
+
+    <div class="or">또는 내 위치로</div>
     <button type="button" class="big-btn" id="geoBtn">📍 내 위치로 무료주차 찾기</button>
     <p class="micro" id="geoHint">위치는 이 순간 한 번만 받습니다. 어디에도 저장하거나 보내지 않아요.</p>
 
@@ -778,7 +837,7 @@
   const geoBtn = $('geoBtn'), geoHint = $('geoHint');
   const PAGE = 10;
 
-  const S = { filter: 'all', lat: null, lng: null, region: null, gu: '', shown: PAGE, place: '' };
+  const S = { filter: 'all', lat: null, lng: null, region: null, gu: '', shown: PAGE, place: '', qLabel: '', mode: '', textRows: null };
   let IDX = null;
   const CACHE = {};
 
@@ -917,6 +976,7 @@
   }
 
   function render() {
+    if (S.mode === 'text') { renderText(); return; }
     const d = CACHE[S.region];
     if (!d) return;
     const now = new Date();
@@ -953,6 +1013,9 @@
     if (S.lat != null) line += ' · 가까운 순';
     else if (S.gu) line += ' · 구 중심에서 가까운 순';
     if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
+    if (S.lat != null && rows.length && rows[0].m > 20000) {
+      line += '<br><span style="color:#B42318;font-weight:900;">가장 가까운 수록 주차장도 ' + Math.round(rows[0].m / 1000).toLocaleString('ko-KR') + 'km 떨어져 있어요. 지금 자료는 서울·경기·인천·부산·대구·대전·광주만 담고 있습니다.</span>';
+    }
     statusEl.innerHTML = line;
 
     if (!matched.length) {
@@ -967,12 +1030,432 @@
     if (mapRow) mapRow.hidden = false;
   }
 
+  /* ── 글자 검색 결과(여러 지역 주차장 이름·주소에서 찾은 경우) ── */
+  function renderText() {
+    const now = new Date();
+    const dowTxt = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+    const hh = String(now.getHours()).padStart(2, '0'), mi = String(now.getMinutes()).padStart(2, '0');
+    const rows = (S.textRows || []).map((r) => ({ r: r, m: null }));
+    const st = new Map(rows.map((x) => [x.r, state(x.r)]));
+    const matched = rows.filter((x) => pass(x.r, st.get(x.r)));
+    const freeNow = rows.filter((x) => st.get(x.r).freeToday && st.get(x.r).openNow !== false).length;
+    const show = matched.slice(0, S.shown);
+    const M = now.getMonth() + 1;
+    let line = '<b>‘' + esc(S.qLabel) + '’</b>이 이름·주소에 들어간 주차장 · ' + M + '월 ' + now.getDate() + '일(' + dowTxt + ') ' + hh + ':' + mi
+      + ' · ' + (S.filter === 'all' ? '' : FILTER_LABEL[S.filter] + ' ') + '<b>' + matched.length.toLocaleString('ko-KR') + '곳</b>';
+    if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
+    statusEl.innerHTML = line;
+    if (!matched.length) {
+      listEl.innerHTML = '<div class="empty">이 조건에 맞는 곳이 없어요. 위에서 <b>전체</b>로 바꿔 보거나 다른 이름으로 검색해 보세요.</div>';
+    } else {
+      listEl.innerHTML = show.map((x) => card(x.r, null)).join('');
+    }
+    moreEl.hidden = matched.length <= S.shown;
+    moreEl.textContent = '10곳 더 보기 (' + (matched.length - S.shown).toLocaleString('ko-KR') + '곳 남음)';
+    const mapRow = document.getElementById('pMapRow');
+    if (mapRow) mapRow.hidden = false;
+  }
+
   function setFilter(f) {
     S.filter = f;
     S.shown = PAGE;
     document.querySelectorAll('#pFilters button').forEach((b) => b.classList.toggle('on', b.dataset.f === f));
-    if (S.region) render();
+    if (S.mode === 'text' || S.region) render();
   }
+
+  /* ── 장소·역 검색 ─────────────────────── */
+  const REGION_KEYS = ['seoul', 'gyeonggi', 'incheon', 'busan', 'daegu', 'daejeon', 'gwangju'];
+  const REGION_KO = ['서울', '경기', '인천', '부산', '대구', '대전', '광주'];
+  const PV = '1';
+  const qEl = $('pQ'), qGo = $('pQGo'), qChips = $('pQChips'), qCands = $('pQCands'), qNote = $('pQNote'), qClear = $('pQClear');
+  const NOTE_DEFAULT = qNote ? qNote.textContent : '';
+  const NOTE_SEARCHING = '찾는 중…';
+  let PMAP = null, PLACES_LOADED = false, CANDS = [], SEARCH_SEQ = 0;
+
+  const normQ = (s) => String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+  const keyQ = (s) => normQ(s).replace(/\s+/g, '');
+  const isHangul = (s) => /[가-힣]/.test(s);
+
+  function addKey(map, k, it) {
+    const kk = keyQ(k);
+    if (!kk) return;
+    if (!map.has(kk)) map.set(kk, []);
+    const arr = map.get(kk);
+    if (arr.indexOf(it) < 0) arr.push(it);
+  }
+
+  function initPlaces(d) {
+    PMAP = new Map();
+    (d.items || []).forEach((it) => {
+      const nm = it[0];
+      addKey(PMAP, nm, it);
+      if (nm.endsWith('역')) addKey(PMAP, nm.slice(0, -1), it);
+      if (it[6]) it[6].split('|').forEach((a) => {
+        addKey(PMAP, a, it);
+        if (a.endsWith('역')) addKey(PMAP, a.slice(0, -1), it);
+      });
+    });
+    PLACES_LOADED = true;
+  }
+
+  async function ensurePlaces() {
+    if (PLACES_LOADED) return PMAP;
+    try {
+      const res = await fetch(BASE + 'places.json?v=' + PV);
+      if (!res.ok) throw new Error('places ' + res.status);
+      initPlaces(await res.json());
+    } catch (e) { PMAP = new Map(); PLACES_LOADED = true; }
+    return PMAP;
+  }
+
+  const TAIL_OK = /^(역|역앞|역입구|주차장|공영주차장|공영|터미널|버스터미널|환승|환승주차장|근처|주변|앞|입구|사거리|교차로)$/;
+  function scoreCandidate(k, key) {
+    if (key === k) return 0;
+    if (key.startsWith(k)) return 10 + Math.min(60, key.length - k.length);
+    if (k.startsWith(key)) {
+      const tail = k.slice(key.length);
+      if (TAIL_OK.test(tail)) return 100 + Math.min(60, tail.length);
+      return -1;
+    }
+    if (k.length >= 2 && key.indexOf(k) > -1) return 200 + Math.min(60, key.length - k.length);
+    return -1;
+  }
+
+  function placeScore(it) {
+    const cur = sidoEl.value ? REGION_KEYS.indexOf(sidoEl.value) : -9;
+    let sc = it[3] < 0 ? 50 + it[3] : it[3];
+    if (cur >= 0 && it[3] === cur) sc -= 100;
+    return sc;
+  }
+
+  function uniqPlaces(arr) {
+    const seen = new Set(), out = [];
+    arr.forEach((it) => {
+      const id = it[0] + '|' + it[1] + '|' + it[2];
+      if (seen.has(id)) return;
+      seen.add(id); out.push(it);
+    });
+    out.sort((a, b) => placeScore(a) - placeScore(b));
+    return out;
+  }
+
+  function findPlaces(q) {
+    if (!PMAP || !PMAP.size) return [];
+    const k = keyQ(q);
+    if (!k) return [];
+    const exact = PMAP.get(k);
+    if (exact && exact.length) return uniqPlaces(exact.slice()).slice(0, 6);
+    if (k.length < 2) return [];
+    /* ‘수서동’, ‘역삼동’, ‘강남구’처럼 행정동·지명·도로로 끝나면 내장 목록을 억지로 묶지 않고
+       OpenStreetMap 지오코딩·주소 문자열 검색으로 넘긴다. */
+    if (/(동|읍|면|가|로|길|구|시|군|리)$/.test(k)) return [];
+    const scored = [];
+    PMAP.forEach((arr, key) => {
+      const s = scoreCandidate(k, key);
+      if (s >= 0) arr.forEach((it) => scored.push({ it: it, s: s, id: it[0] + '|' + it[1] + '|' + it[2] }));
+    });
+    scored.sort((a, b) => (a.s - b.s) || (placeScore(a.it) - placeScore(b.it)));
+    const seen = new Set(), out = [];
+    for (let i = 0; i < scored.length && out.length < 6; i++) {
+      if (seen.has(scored[i].id)) continue;
+      seen.add(scored[i].id); out.push(scored[i].it);
+    }
+    return out;
+  }
+
+  function candLabel(it) {
+    const reg = it[3] >= 0 ? REGION_KO[it[3]] + (it[4] ? ' ' + it[4] : '') : '자료 범위 밖';
+    return it[0] + ' · ' + reg;
+  }
+
+  function showCands(list, activeIdx) {
+    CANDS = list || [];
+    if (!qCands) return;
+    if (CANDS.length <= 1) { qCands.hidden = true; qCands.innerHTML = ''; return; }
+    qCands.innerHTML = CANDS.map((it, i) =>
+      '<button type="button" data-ci="' + i + '"' + (i === activeIdx ? ' class="on"' : '') + '>' + esc(candLabel(it)) + '</button>'
+    ).join('');
+    qCands.hidden = false;
+  }
+
+  function syncChips(activeQ) {
+    if (!qChips) return;
+    const k = activeQ ? keyQ(activeQ) : '';
+    qChips.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('on', !!k && keyQ(b.dataset.q) === k);
+    });
+  }
+
+  function setSearchActive(on, label) {
+    if (qClear) qClear.hidden = !on;
+    S.qLabel = on ? (label || '') : '';
+  }
+
+  function clearSearchUI() {
+    if (qEl) qEl.value = '';
+    showCands([], -1);
+    syncChips('');
+    if (qClear) qClear.hidden = true;
+    if (qNote) qNote.textContent = NOTE_DEFAULT;
+  }
+
+  function fillGu(d) {
+    guEl.innerHTML = '<option value="">구·시 전체</option>'
+      + d.gu.map((g) => '<option value="' + esc(g.n) + '">' + esc(g.n) + ' (' + g.c.toLocaleString('ko-KR') + ')</option>').join('');
+    guEl.value = '';
+  }
+
+  function showOutOfCoverage(nm) {
+    statusEl.innerHTML = '<b>' + esc(nm) + '</b> 주변 · 자료 범위 밖';
+    listEl.innerHTML = '<div class="empty"><b>' + esc(nm) + '</b> 주변 공영주차장은 아직 수록하지 않았어요. 지금 무료주차 자료는 <b>서울·경기·인천·부산·대구·대전·광주</b> 7개 시·도의 공영주차장 8,533곳만 담고 있습니다.</div>';
+    moreEl.hidden = true;
+    const mapRow = document.getElementById('pMapRow');
+    if (mapRow) mapRow.hidden = true;
+  }
+
+  async function setPlaceItem(it, typed) {
+    const nm = it[0], lat = it[1], lng = it[2], r = it[3];
+    const activeIdx = CANDS.findIndex((x) => x[0] === it[0] && x[1] === it[1] && x[2] === it[2]);
+    showCands(CANDS, activeIdx);
+    const multiNote = CANDS.length > 1 ? ('같은 이름이 ' + CANDS.length + '곳이에요. 다른 지역을 누르면 그곳 기준으로 바뀌어요.') : '';
+    if (r < 0) {
+      S.mode = ''; S.region = null; S.lat = null; S.lng = null; S.place = ''; S.gu = ''; S.textRows = null; S.shown = PAGE;
+      sidoEl.value = '';
+      fillGu({ gu: [] });
+      showOutOfCoverage(nm);
+      qNote.textContent = multiNote || ('‘' + nm + '’은(는) 지금 자료(서울·경기·인천·부산·대구·대전·광주) 범위 밖이에요.');
+      setSearchActive(true, nm);
+      try { gtag('event', 'parking_search', { q: typed || nm, hit: 'out' }); } catch (e) {}
+      return;
+    }
+    const key = REGION_KEYS[r];
+    statusEl.textContent = '자료를 불러오는 중…';
+    let d;
+    try { d = await loadRegion(key); } catch (e) {
+      statusEl.textContent = '주차장 자료를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      return;
+    }
+    S.mode = 'place'; S.region = key; S.gu = ''; S.shown = PAGE;
+    S.lat = lat; S.lng = lng; S.place = nm + ' 주변'; S.textRows = null;
+    sidoEl.value = key;
+    fillGu(d);
+    setSearchActive(true, nm);
+    render();
+    qNote.textContent = multiNote || ('‘' + nm + '’(' + REGION_KO[r] + ') 기준 가까운 순으로 보여 드려요.');
+    try { gtag('event', 'parking_search', { q: typed || nm, hit: 'place' }); } catch (e) {}
+  }
+
+  async function geocodePlace(q) {
+    const ctrl = new AbortController();
+    const tm = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 7000);
+    try {
+      const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=kr&accept-language=ko&q=' + encodeURIComponent(q);
+      const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: 'application/json' } });
+      if (!res.ok) return null;
+      const arr = await res.json();
+      if (!arr || !arr.length) return null;
+      const lat = parseFloat(arr[0].lat), lng = parseFloat(arr[0].lon);
+      if (!isFinite(lat) || !isFinite(lng)) return null;
+      return { lat: lat, lng: lng, display: arr[0].display_name || '' };
+    } catch (e) { return null; }
+    finally { clearTimeout(tm); }
+  }
+
+  function regionFromDisplay(disp) {
+    const s = String(disp || '');
+    if (/서울특별시|서울시/.test(s)) return 'seoul';
+    if (/인천광역시/.test(s)) return 'incheon';
+    if (/부산광역시/.test(s)) return 'busan';
+    if (/대구광역시/.test(s)) return 'daegu';
+    if (/대전광역시/.test(s)) return 'daejeon';
+    if (/광주광역시|전남광주통합특별시/.test(s)) return 'gwangju';
+    if (/경기도/.test(s)) return 'gyeonggi';
+    if (/강원|충청|충남|충북|전라|전남|전북|경상|경남|경북|제주|울산|세종/.test(s)) return '';
+    return null;
+  }
+
+  function nearestLotIn(d, lat, lng) {
+    let best = Infinity;
+    const rows = (d && d.rows) || [];
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (r[2] == null || r[3] == null) continue;
+      if (Math.abs(r[2] - lat) > 0.6 || Math.abs(r[3] - lng) > 0.7) continue;
+      const dd = dist(lat, lng, r[2], r[3]);
+      if (dd < best) best = dd;
+    }
+    return best;
+  }
+
+  /* 점의 실제 주차장 자료가 가장 가까운 지역을 고른다.
+     지역 중심만 비교하면 서울 남부가 경기로 잘못 잡히므로, 가까운 두 지역의 실제 주차장을 비교한다. */
+  async function pickRegionForPoint(lat, lng) {
+    const idx = await loadIndex();
+    const keys = Object.keys(idx.regions);
+    const order = keys.map((k) => {
+      const c = idx.regions[k].center;
+      return { k: k, d: c ? dist(lat, lng, c[0], c[1]) : Infinity };
+    }).sort((a, b) => a.d - b.d);
+    const first = order[0].k;
+    let d1;
+    try { d1 = await loadRegion(first); } catch (e) { return first; }
+    const n1 = nearestLotIn(d1, lat, lng);
+    if (order[1] && order[1].d < 25000) {
+      try {
+        const d2 = await loadRegion(order[1].k);
+        if (nearestLotIn(d2, lat, lng) < n1) return order[1].k;
+      } catch (e) {}
+    }
+    return first;
+  }
+
+  async function setGeocodeResult(g, label, typed) {
+    let best = regionFromDisplay(g.display);
+    if (best === null) {
+      const idx = await loadIndex();
+      let bd = Infinity, bk = null;
+      Object.keys(idx.regions).forEach((k) => {
+        const c = idx.regions[k].center;
+        if (!c) return;
+        const dd = dist(g.lat, g.lng, c[0], c[1]);
+        if (dd < bd) { bd = dd; bk = k; }
+      });
+      best = (bk && bd <= 65000) ? bk : '';
+    }
+    const lat = g.lat, lng = g.lng;
+    if (!best) {
+      S.mode = ''; S.region = null; S.lat = null; S.lng = null; S.place = ''; S.gu = ''; S.textRows = null; S.shown = PAGE;
+      sidoEl.value = '';
+      fillGu({ gu: [] });
+      showOutOfCoverage(label);
+      qNote.textContent = '목록에 없는 장소라 OpenStreetMap에서 좌표를 찾았는데, 지금 자료 범위 밖이에요.';
+      setSearchActive(true, label);
+      try { gtag('event', 'parking_search', { q: typed || label, hit: 'out' }); } catch (e) {}
+      return;
+    }
+    let d;
+    try { d = await loadRegion(best); } catch (e) {
+      statusEl.textContent = '주차장 자료를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      return;
+    }
+    S.mode = 'place'; S.region = best; S.gu = ''; S.shown = PAGE;
+    S.lat = lat; S.lng = lng; S.place = label + ' 주변'; S.textRows = null;
+    sidoEl.value = best;
+    fillGu(d);
+    setSearchActive(true, label);
+    render();
+    qNote.textContent = '‘' + label + '’ 위치를 OpenStreetMap에서 찾아 가까운 순으로 보여 드려요.';
+    try { gtag('event', 'parking_search', { q: typed || label, hit: 'geo' }); } catch (e) {}
+  }
+
+  async function searchParkingText(q) {
+    const k = keyQ(q);
+    if (k.length < 2) return [];
+    const idx = await loadIndex();
+    const keys = Object.keys(idx.regions);
+    const need = keys.filter((x) => !CACHE[x]);
+    if (need.length) await Promise.all(need.map((x) => loadRegion(x).catch(() => null)));
+    const out = [];
+    keys.forEach((reg) => {
+      const d = CACHE[reg]; if (!d) return;
+      d.rows.forEach((r) => {
+        const nm = keyQ(r[0] || ''), ad = keyQ(r[1] || '');
+        if (nm.indexOf(k) > -1 || ad.indexOf(k) > -1) out.push(r);
+      });
+    });
+    return out;
+  }
+
+  function showNotFound(q) {
+    S.mode = ''; S.region = null; S.lat = null; S.lng = null; S.place = ''; S.gu = ''; S.textRows = null; S.shown = PAGE;
+    sidoEl.value = '';
+    fillGu({ gu: [] });
+    setSearchActive(true, q);
+    statusEl.innerHTML = '<b>‘' + esc(q) + '’</b> 검색 결과 없음';
+    listEl.innerHTML = '<div class="empty">‘' + esc(q) + '’에 맞는 역·장소·주차장을 못 찾았어요. 역은 ‘수서역’처럼 ‘역’을 붙이거나, 동네 이름(예: 수서동)으로 바꿔 검색해 보세요.</div>';
+    moreEl.hidden = true;
+    const mapRow = document.getElementById('pMapRow');
+    if (mapRow) mapRow.hidden = true;
+    qNote.textContent = '‘' + q + '’에 맞는 곳을 못 찾았어요. ‘수서역’, ‘수서동’처럼 바꿔 보세요.';
+  }
+
+  async function runSearch(raw) {
+    const q = normQ(raw);
+    if (!q) { if (qEl) qEl.focus(); return; }
+    const seq = ++SEARCH_SEQ;
+    if (qEl && qEl.value !== q) qEl.value = q;
+    syncChips(q);
+    showCands([], -1);
+    qNote.textContent = NOTE_SEARCHING;
+    if (qClear) qClear.hidden = false;
+    await ensurePlaces();
+    let list = findPlaces(q);
+    if (seq !== SEARCH_SEQ) return;
+    if (list.length) {
+      CANDS = list;
+      await setPlaceItem(list[0], q);
+      return;
+    }
+    const g = await geocodePlace(q);
+    if (seq !== SEARCH_SEQ) return;
+    if (g) { await setGeocodeResult(g, q, q); return; }
+    qNote.textContent = '주차장 이름·주소에서 찾는 중…';
+    const rows = await searchParkingText(q);
+    if (seq !== SEARCH_SEQ) return;
+    if (rows.length) {
+      S.mode = 'text'; S.textRows = rows; S.shown = PAGE; S.gu = '';
+      S.lat = null; S.lng = null; S.place = '';
+      sidoEl.value = '';
+      fillGu({ gu: [] });
+      setSearchActive(true, q);
+      render();
+      qNote.textContent = '‘' + q + '’이 이름·주소에 들어간 주차장 ' + rows.length.toLocaleString('ko-KR') + '곳을 찾았어요.';
+      try { gtag('event', 'parking_search', { q: q, hit: 'text' }); } catch (e) {}
+      return;
+    }
+    showNotFound(q);
+    try { gtag('event', 'parking_search', { q: q, hit: 'none' }); } catch (e) {}
+  }
+
+  function resetSearch() {
+    S.filter = 'all';
+    document.querySelectorAll('#pFilters button').forEach((b) => b.classList.toggle('on', b.dataset.f === 'all'));
+    S.mode = ''; S.lat = null; S.lng = null; S.place = ''; S.gu = ''; S.textRows = null; S.qLabel = ''; S.shown = PAGE;
+    clearSearchUI();
+    if (sidoEl.value) {
+      pickRegion(sidoEl.value);
+    } else {
+      S.region = null;
+      fillGu({ gu: [] });
+      listEl.innerHTML = '';
+      moreEl.hidden = true;
+      const mapRow = document.getElementById('pMapRow');
+      if (mapRow) mapRow.hidden = true;
+      statusEl.textContent = '위치를 받거나 시·도를 고르면 가까운 순서로 보여 드립니다.';
+    }
+  }
+
+  if (qGo) qGo.addEventListener('click', () => runSearch(qEl.value));
+  if (qEl) {
+    qEl.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') { ev.preventDefault(); runSearch(qEl.value); }
+    });
+    qEl.addEventListener('focus', () => { ensurePlaces(); });
+    qEl.addEventListener('search', () => { if (!qEl.value && S.qLabel) resetSearch(); });
+  }
+  if (qChips) qChips.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-q]');
+    if (!b) return;
+    qEl.value = b.dataset.q;
+    runSearch(b.dataset.q);
+  });
+  if (qCands) qCands.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-ci]');
+    if (!b) return;
+    const it = CANDS[Number(b.dataset.ci)];
+    if (it) setPlaceItem(it, qEl ? qEl.value : it[0]);
+  });
+  if (qClear) qClear.addEventListener('click', resetSearch);
 
   /* ── 지역 선택 ────────────────────────── */
   async function initRegions() {
@@ -984,6 +1467,7 @@
         opt.textContent = idx.regions[k].name + ' (' + idx.regions[k].count.toLocaleString('ko-KR') + ')';
         sidoEl.appendChild(opt);
       });
+      ensurePlaces();
     } catch (e) {
       statusEl.textContent = '주차장 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
     }
@@ -991,6 +1475,8 @@
 
   async function pickRegion(key) {
     if (!key) return;
+    clearSearchUI();
+    S.mode = ''; S.textRows = null; S.qLabel = '';
     statusEl.textContent = '자료를 불러오는 중…';
     try {
       const d = await loadRegion(key);
@@ -1023,6 +1509,7 @@
     });
     return best;
   }
+  window.__nearestRegion = nearestRegion;
 
   geoBtn.addEventListener('click', () => {
     if (!navigator.geolocation) {
@@ -1033,12 +1520,13 @@
     geoBtn.textContent = '📍 위치 확인 중…';
     navigator.geolocation.getCurrentPosition(async (pos) => {
       try {
-        const idx = await loadIndex();
-        const key = nearestRegion(idx, pos.coords.latitude, pos.coords.longitude);
+        const key = await pickRegionForPoint(pos.coords.latitude, pos.coords.longitude);
         const d = await loadRegion(key);
         S.region = key; S.gu = ''; S.shown = PAGE;
         S.lat = pos.coords.latitude; S.lng = pos.coords.longitude;
         S.place = '내 위치 근처';
+        S.mode = ''; S.textRows = null;
+        clearSearchUI();
         sidoEl.value = key;
         guEl.innerHTML = '<option value="">구·시 전체</option>'
           + d.gu.map((g) => '<option value="' + esc(g.n) + '">' + esc(g.n) + ' (' + g.c.toLocaleString('ko-KR') + ')</option>').join('');
@@ -1062,7 +1550,7 @@
   });
 
   initRegions();
-  window.__parkingFind = { S: S, state: state, dist: dist, loadRegion: loadRegion };
+  window.__parkingFind = { S: S, state: state, dist: dist, loadRegion: loadRegion, runSearch: runSearch, findPlaces: findPlaces, resetSearch: resetSearch, pickRegionForPoint: pickRegionForPoint };
 })();
 </script>
 
