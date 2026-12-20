@@ -1,13 +1,13 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-21 03:40 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-21 04:24 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-21T03:40+09:00",
+ "updated_at": "2026-12-21T04:24+09:00",
  "count": 15,
  "queries": 40,
  "items": [
   {
    "title": "bhc, 앱에서 3회 주문하면 쿠폰 1만2000원…알싹킹 구매 시 추가 혜택",
    "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5EYjd2SkFPSWJMRzV1VDBDdFRrQ2R4NEJGQ1NSbXBhWmVRbGppczRPbEpPSVBlTWRXRnllTDJqOGJ2WmRyTmpMZDJnYjVNTkFMdUtLbUcwdmlvczVTc1NWa2FadnlsWmpUbXZMQ0k4ZlE?oc=5",
+   "article_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5096956",
    "coupon": "bhc",
    "source": "신아일보",
    "category": "delivery",
@@ -16,7 +16,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "bhc, '2026 연말 감사제' 진행... 신메뉴 투표하면 쿠폰 준다",
    "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBaZG5ldS1EdXc5SE5Nc01aWUo1cXBDTGVzdktZdjczZDQzbC1qV2NVT2pQemc0YWc3aUo2a3NVaklnTDNWWnF1THVpRGM1ZlVncmcwX1NfOWVOYnZRTWdaQzJ5Zjdjbmt4emc?oc=5",
+   "article_url": "https://www.ggilbo.com/news/articleView.html?idxno=1200258",
    "coupon": "bhc",
    "source": "금강일보",
    "category": "delivery",
@@ -52,7 +52,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "부산시교육청, 홍보캐릭터 '부션' 이모티콘 무료 배포",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9OcGlKRmdhOTJQYWZiRnhqMjJTa1ZyNDB2R19ZRWYzcTVrWUMzSndSbmsxYzFMT1RIRzQzV1ZLbF8yMTlrV19DR1hLT24xZW1Fanh2b2YyUjhkemRmSmZjUm9VOGhDa3l5Sm1NVDFKbVBfQdIBdkFVX3lxTE82MExVMFUxaHFWbkJXdGZDSzhuWmh4OW9sNERyVkV2Umh3Vi1iZnNQNUstcm55eWlVMTZSZkRndXltTVMtbTVwRHFrb255RDZuRVFGTk9qNFJXT05jcGluaGFJN1R0MDFwUTMzYXFyY0ppaUlLb3c?oc=5",
+   "article_url": "http://news.lghellovision.net/news/articleView.html?idxno=566280",
    "coupon": "카카오 이모티콘",
    "source": "LG헬로비전",
    "category": "point",
