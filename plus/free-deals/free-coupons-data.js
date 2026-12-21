@@ -1,13 +1,13 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-22 03:37 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-22 04:24 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-22T03:37+09:00",
+ "updated_at": "2026-12-22T04:24+09:00",
  "count": 12,
  "queries": 40,
  "items": [
   {
    "title": "버거킹 연말 할인 총정리, 2+1 묶음·앱쿠폰·카카오톡 혜택 비교하세요 > 뉴스",
    "url": "https://www.burgerking.co.kr/event/ongoing",
-   "article_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBKaGppUWlLTWhqdDVtbnlDTjF4LWY2QXZoWG0wM19TdTVWeGRaYS1HR0s0OFRWNjJtTkszdWpFcGNHNTBpTDBBcE82ZzhmN2xnd01CU3RaWFQ0eUNNUk1JTnM5QnNXVlhQckFQM2ktTVNyUV9CeUxoNWh5NVQ?oc=5",
+   "article_url": "https://www.xn--z92b13lg5f73m.com/bbs/board.php?bo_table=news&wr_id=3495",
    "coupon": "버거킹",
    "source": "진해신문",
    "category": "delivery",
@@ -16,7 +16,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "'0원 특가'부터 장보기 쿠폰까지…대상·쿠팡이츠, 연말 할인전 돌입",
    "url": "https://www.coupangeats.com/",
-   "article_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1XLUJZdWNzSk1IZTdfN0duU3l3M2lZdDlvWVJ3R2FqVGxUY2JPazE0TEVlcjg3M3lKeGtzbk5rTDA2R3E3U3owWWlfM3E2dGs2RGc1a0RUZm1pX09xVXl3?oc=5",
+   "article_url": "https://m.joseilbo.com/news/view.htm?newsid=582276",
    "coupon": "쿠팡이츠",
    "source": "조세일보",
    "category": "delivery",
@@ -25,7 +25,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "'부캉이' 이모티콘도 인기…부산시 5만명에게 무료 배포",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xczJ3UjlzcERrTnlXeDRtOERVRWFsYkNRRGFiVl9sY19TY1c4UTR4dzBIZThzOGZ2V3N0STRZMDhqSnZnRnZqUmVGSlNMalZTdm42aXU0ZlBwQkVnTlZfTw?oc=5",
+   "article_url": "https://www.newstomato.com/ReadNews.aspx?no=1324883",
    "coupon": "카카오 이모티콘",
    "source": "뉴스토마토",
    "category": "point",
@@ -34,7 +34,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "요거트월드, 배민 주문 최대 6000원 할인…크리스마스엔 전체 고객 쿠폰",
    "url": "https://www.baemin.com/",
-   "article_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9qSnR5Uk11eHVMOVlPWWtkNl9BLTBTRTF2ODVnaUNrZzlyZjJNQjktcU1SalI4b0FWMlY1RmoweXNNalYtUmxTa2lNcExzY0s5Tm53Vnh0U3lmc3QyYXUxUDNBa2FCeTlhYk4zaw?oc=5",
+   "article_url": "https://www.newstap.co.kr/news/articleView.html?idxno=340716",
    "coupon": "배달의민족",
    "source": "뉴스탭",
    "category": "delivery",
@@ -43,7 +43,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "LG유플러스·쑥쑥찰칵, 1월 10일까지 20% 할인·무료 요금제 이벤트",
    "url": "https://www.lguplus.com/benefit-event/ongoing",
-   "article_url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1UTUdOa0hUNjdNVGxuckRiNmpTRWkybjhnSllKTlp3WXU2ZFVmZnJjV2NrZHAzODk4aFN0dDBVUi1PdjBpakt6U3FZZ0VhdGZTVmlVSklDNkZVM2Z2WF92cVlpNmQzWWpfUDR0bkp0TThCS2s?oc=5",
+   "article_url": "https://www.specialtimes.co.kr/news/articleView.html?idxno=500647",
    "coupon": "U+ 혜택",
    "source": "스페셜타임스",
    "category": "point",
@@ -52,7 +52,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "롯데마트, 올 마지막 ‘월간제타’ 진행…7만원 이상 구매 시 10% 쿠폰",
    "url": "https://www.lottemart.com/promotions",
-   "article_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOXpIOF9pdjNjV2hGVFZOUzRxd0c5UjFhVVFHcnB1dmJiM01zY0RCc1BFV24xTng5WlBtVnVxOXk5ZU9ocU9qaFhLNDhBeFVwOGptZXFtRTFaV1MwVHg0M2tCdFVJLU9wQnpFTDA5OUJPaTVFckNDYXJuMHhsN2xiblpGLUtQNmRxaG1F?oc=5",
+   "article_url": "https://www.g-enews.com/article/Life-Culture/2026/12/202612210958145325056c162803_1",
    "coupon": "롯데마트",
    "source": "글로벌이코노믹",
    "category": "cvs",
@@ -61,7 +61,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "'부캉이랑 올해도 따숩데이!' 무료 이모티콘 선착순 배포",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0tVW1VS0tvR2JTNXY0bDBSdHJFemtVdVZYRlhrMzgyS1AzQklEQ2JWczF1bEhuS01pN0dLVEs0MXZRTUpMaWd4XzlrcnNuT3pkanc?oc=5",
+   "article_url": "https://www.nocutnews.co.kr/news/6624576",
    "coupon": "카카오 이모티콘",
    "source": "노컷뉴스",
    "category": "point",
