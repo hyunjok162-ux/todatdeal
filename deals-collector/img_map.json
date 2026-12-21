@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-21T04:24:15+09:00",
+ "updated_at": "2026-12-22T03:37:30+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.20 15:42",
+ "source_checked": "12.21 15:43",
  "counts": {
-  "CU": 1568,
-  "GS25": 1318,
+  "CU": 1569,
+  "GS25": 1327,
   "7E": 286,
   "E24": 0
  },
@@ -11234,6 +11234,14 @@
     "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8800387752163.jpg",
     "match": "exact",
     "source": "dongnemart"
+   },
+   "프링글스 스윗어니언48G": {
+    "src_name": "프링글스)스윗어니언48G",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://tqklhszfkvzk6518638.edge.naverncp.com/product/8886467130076.jpg",
+    "match": "exact",
+    "source": "dongnemart"
    }
   },
   "GS25": {
@@ -21081,6 +21089,78 @@
     "price": 2500,
     "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261214_479935.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "세아 킹오쨩32G": {
+    "src_name": "세아)킹오쨩32G",
+    "price": 6900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/9544ad888c4fbff9a3036942a641dfa1.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "세아 킹오쨩103G": {
+    "src_name": "세아)킹오쨩103G",
+    "price": 15900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/8070a714142e62163edd3fc77b35d88c.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "배스킨라빈스 메롱멜론우유 190ml": {
+    "src_name": "배스킨라빈스)메롱멜론우유190ML",
+    "price": 1500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/6f00580a1a58e2880ba9e920adf89ea4.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "서주 레모넬로43G": {
+    "src_name": "서주)레모넬로43G",
+    "price": 2000,
+    "promo": "",
+    "img": "https://cvsprice.com/images/20fdc0f164dac2dde88a761b62b2a938.jpg",
+    "match": "exact",
+    "source": "cvsprice"
+   },
+   "서주 칸탈로프메론젤리42G": {
+    "src_name": "서주)칸탈로프메론젤리42g",
+    "price": 2000,
+    "promo": "2+1",
+    "img": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8809592642474.JPG",
+    "match": "cross_brand",
+    "source": "dongnemart"
+   },
+   "프링글스 스윗어니언48G": {
+    "src_name": "프링글스)스윗어니언48G",
+    "price": 2100,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260202_373428.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "서주 폼폼푸린젤리42G": {
+    "src_name": "서주)폼폼푸린젤리42g",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://www.7-eleven.co.kr/front/img/product/product_list_01.jpg",
+    "match": "cross_brand",
+    "source": "dongnemart"
+   },
+   "경남 상큼한비타민레모나산10포": {
+    "src_name": "경남)상큼한비타민레모나산10포",
+    "price": 3500,
+    "promo": "2+1",
+    "img": "https://msave.emart24.co.kr/cmsbo/upload/nHq/plu_image/500x500/8806102878101.JPG",
+    "match": "cross_brand",
+    "source": "dongnemart"
+   },
+   "페레로 로쉐오리진T-2": {
+    "src_name": "페레로)로쉐오리진T-2",
+    "price": 3500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260831_442395.jpg",
     "match": "exact",
     "source": "dongnemart"
    }
