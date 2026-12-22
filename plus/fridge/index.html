@@ -810,6 +810,7 @@ const DEAL_OV = {
 };
 let DEALS = null;          // null = 아직 안 읽음, [] = 읽었지만 쓸 행사가 없음
 let DEALS_AT = "";
+let DEALS_TOTAL = 0;        // deals.json 전체 행사 수(메인·날씨 옷차림과 같은 스냅샷 기준)
 let dealLoading = false;
 const dealCache = new Map();
 
@@ -1047,6 +1048,12 @@ function dealUnit(price, promo) {
   return 0;
 }
 
+function dealTotalOf(doc) {
+  const n = Number(doc && doc.count);
+  if (n > 0) return n;
+  return Array.isArray(doc && doc.items) ? doc.items.length : 0;
+}
+
 function buildDealIndex(doc) {
   const out = [];
   const items = Array.isArray(doc && doc.items) ? doc.items : [];
@@ -1076,13 +1083,14 @@ function paintDealSrc() {
     }
   }
   dealSrcEl.hidden = false;
-  dealSrcEl.innerHTML = "🏪 <b>재료 옆 가격표</b>는 오늘 편의점 4사 1+1·2+1 행사 " + DEALS.length.toLocaleString() +
+  dealSrcEl.innerHTML = "🏪 <b>재료 옆 가격표</b>는 오늘 편의점 4사 1+1·2+1 행사 " + (DEALS_TOTAL || DEALS.length).toLocaleString() +
     "개 중 그 재료 이름이 들어간 상품의 <b>가장 싼 개당 가격</b>이에요" + esc(when) + " · 누르면 꿀딜에서 그 재료 행사를 전부 보여 줘요.";
 }
 
 function applyDealsDoc(doc) {
   DEALS = buildDealIndex(doc);
   DEALS_AT = (doc && doc.updated_at) ? String(doc.updated_at) : "";
+  DEALS_TOTAL = dealTotalOf(doc);
   dealCache.clear();
   paintDealSrc();
   render();
@@ -1104,6 +1112,7 @@ function loadDeals() {
         if (idx.length) {
           DEALS = idx;
           DEALS_AT = cachedIso;
+          DEALS_TOTAL = dealTotalOf(saved.doc);
           paintDealSrc();
           render();
           cachedShown = true;

@@ -303,6 +303,7 @@
   .wk-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; padding: 9px 4px 8px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .wk-tabs button b { font-size: 12px; font-weight: 900; color: #6B4426; letter-spacing: -0.4px; line-height: 1.25; white-space: nowrap; }
   .wk-tabs button small { font-size: 9.5px; font-weight: 800; color: var(--sub); letter-spacing: -0.3px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .wk-tabs button small.wk-tab-all { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.32; }
   .wk-tabs button.on { background: linear-gradient(135deg, #FF7A3D, #FF4F3A); border-color: #FF5E3A; box-shadow: 0 3px 10px rgba(255, 94, 58, .22); }
   .wk-tabs button.on b, .wk-tabs button.on small { color: #fff; }
   .wk-tabs button:active { transform: translateY(1px); }
@@ -358,6 +359,19 @@
   .wk-brandlinks a b { font-size: 10.8px; font-weight: 900; color: #6B4426; letter-spacing: -0.3px; line-height: 1.35; word-break: keep-all; }
   .wk-brandlinks a small { font-size: 9.2px; font-weight: 800; color: var(--sub); letter-spacing: -0.2px; line-height: 1.4; word-break: keep-all; }
   .wk-brandlinks a:active { transform: scale(.98); }
+  .wk-brandlinks a.on { background: linear-gradient(135deg, #FFEADD, #FFF3E4); border-color: #F6C6B2 !important; }
+  .wk-brandlinks-t { grid-column: 1 / -1; margin: 0 2px 1px; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 13.5px; font-weight: 900; color: #2A1A12; letter-spacing: -0.3px; line-height: 1.4; word-break: keep-all; }
+
+  /* 꿀조합 브랜드 필터 · 전용 페이지 안내 (2026-12-23) */
+  .wk-chips { margin: 0; }
+  .wk-chips .chip b { margin-left: 2px; font-variant-numeric: tabular-nums; }
+  .wk-spot { background: #fff; border: 1px solid #F3E2D5; border-radius: 20px; padding: 12px; box-shadow: 0 3px 14px rgba(190, 116, 74, .08); }
+  .wk-spot[hidden] { display: none !important; }
+  .wk-spot a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 12px; border-radius: 14px; border: 1.5px solid #F6C6A8 !important; background: #FFFDF9; text-decoration: none !important; text-align: center; }
+  .wk-spot a:active { transform: scale(.99); }
+  .wk-spot b { font-size: 15px; font-weight: 900; color: #2A1A12; letter-spacing: -0.4px; line-height: 1.35; }
+  .wk-spot small { font-size: 11px; font-weight: 800; color: var(--sub); line-height: 1.45; }
+  .wk-spot .wk-spot-go { margin-top: 4px; padding: 4px 11px; border-radius: 999px; background: #FFF1E6; border: 1px solid #F6D8C2; color: #B8400F; font-size: 11px; font-weight: 900; line-height: 1.4; }
 
   @media (prefers-color-scheme: dark) {
     .wk-tabs button { background: #2E1F17; border-color: #4A3427; }
@@ -381,6 +395,12 @@
     .wk-note b { color: #FFB68E; }
     .wk-brandlinks a { background: #241710; border-color: #4A3427 !important; }
     .wk-brandlinks a b { color: #FFD9C2; }
+    .wk-brandlinks a.on { background: linear-gradient(135deg, #3A2419, #33231A); border-color: #6A4630 !important; }
+    .wk-brandlinks-t { color: #FFE7D6; }
+    .wk-spot { background: #2E1F17; border-color: #4A3427; }
+    .wk-spot a { background: #241710; border-color: #6A4630 !important; }
+    .wk-spot b { color: #FFD9C2; }
+    .wk-spot .wk-spot-go { background: #33231A; border-color: #4A3128; color: #FFB68E; }
   }
   @media (max-width: 360px) {
     .wk-title { font-size: 18.5px; }
@@ -412,16 +432,31 @@
 
   <!-- ── 🍯 꿀조합 · 전체 쿠폰 탭 (@recipe_ing 스타일) ─────────── -->
   <nav class="wk-tabs" role="tablist" aria-label="꿀딜 무료쿠폰·꿀조합 탭">
-    <button type="button" role="tab" id="wk-tab-combo" aria-selected="false" aria-controls="wk-combo" data-wk="combo" tabindex="-1"><b>🍯 꿀조합 메뉴</b><small>설빙 4 · 공차 12</small></button>
+    <button type="button" role="tab" id="wk-tab-combo" aria-selected="false" aria-controls="wk-combo" data-wk="combo" tabindex="-1"><b>🍯 꿀조합 메뉴</b><small class="wk-tab-all">설빙 4 · 공차 12 · 요아정 12<br>서브웨이 12 · 이삭토스트 8</small></button>
     <button type="button" class="on" role="tab" id="wk-tab-all" aria-selected="true" aria-controls="wk-all" data-wk="all"><b>🎟️ 전체 쿠폰</b><small>브랜드 쿠폰·앱테크</small></button>
   </nav>
 
   <div class="wk-panel" id="wk-combo" role="tabpanel" aria-labelledby="wk-tab-combo" hidden>
+    <div class="chips wk-chips" id="wkChips" role="group" aria-label="꿀조합 브랜드로 걸러 보기">
+      <button type="button" class="chip on" data-wkf="all" aria-pressed="true">전체 <b>48</b></button>
+      <button type="button" class="chip" data-wkf="sulbing" aria-pressed="false">🍧 설빙 <b>4</b></button>
+      <button type="button" class="chip" data-wkf="gongcha" aria-pressed="false">🧋 공차 <b>12</b></button>
+      <button type="button" class="chip" data-wkf="yoajung" aria-pressed="false">🍨 요아정 <b>12</b></button>
+      <button type="button" class="chip" data-wkf="subway" aria-pressed="false">🥪 서브웨이 <b>12</b></button>
+      <button type="button" class="chip" data-wkf="isaac" aria-pressed="false">🍞 이삭토스트 <b>8</b></button>
+    </div>
+    <div class="wk-spot" id="wkSpot" hidden>
+      <a id="wkSpotLink" href="/plus/yoajung-combo/">
+        <b id="wkSpotTitle">🍨 요아정 꿀조합 12</b>
+        <small id="wkSpotDesc">벌집꿀·초코쉘·망고 토핑 12가지</small>
+        <span class="wk-spot-go" id="wkSpotGo">요아정 꿀조합 12 전용 페이지에서 보기 →</span>
+      </a>
+    </div>
     <section class="wk-sec" id="wk-c-sulbing" aria-label="설빙 올겨울 꿀조합 4">
       <div class="wk-sec-head">
         <p class="wk-kicker">설빙 생딸기 시즌 · 올겨울 신메뉴</p>
         <h2 class="wk-title">🍧 올겨울 설빙 <em>꿀조합 4</em></h2>
-        <p class="wk-sub">생딸기설빙에 사이드를 붙인 조합. <b>설빙 Npay 50% 적립(~12.20)</b>과 같이 누리세요.</p>
+        <p class="wk-sub">생딸기설빙에 사이드를 붙인 조합. 상큼달콤한 겨울 시즌 메뉴를 골라 보세요.</p>
       </div>
       <div class="wk-combo-grid">
         <article class="wk-combo">
@@ -461,7 +496,7 @@
           </a>
         </article>
       </div>
-      <p class="wk-foot">Npay 50% 적립은 <b>매장 현장 결제</b>(포인트·머니)만 · 앱 주문·Npay 카드 제외 · <a href="https://sulbing.com/" target="_blank" rel="noopener noreferrer">설빙 공식 메뉴 ↗</a></p>
+      <p class="wk-foot">생딸기 시즌 한정 메뉴 · 매장별 판매 메뉴·가격이 달라질 수 있어요 · <a href="https://sulbing.com/" target="_blank" rel="noopener noreferrer">설빙 공식 메뉴 ↗</a></p>
     </section>
 
     <section class="wk-sec" id="wk-c-gongcha" aria-label="공차 음료별 토핑 꿀조합 12">
@@ -585,9 +620,10 @@
     </section>
 
     <nav class="wk-brandlinks" aria-label="브랜드별 꿀조합 전용 페이지 바로가기">
-      <a href="/plus/yoajung-combo/"><b>🍨 요아정<br>꿀조합 12</b><small>토핑 조합 12</small></a>
-      <a href="/plus/subway-combo/"><b>🥪 서브웨이<br>꿀조합 12</b><small>빵·치즈·소스</small></a>
-      <a href="/plus/isaac-combo/"><b>🍞 이삭토스트<br>꿀조합 8</b><small>추가·소스 포인트</small></a>
+      <p class="wk-brandlinks-t">🍯 브랜드별 꿀조합 전용 페이지 — 요아정 12 · 서브웨이 12 · 이삭토스트 8</p>
+      <a href="/plus/yoajung-combo/" data-wkf-link="yoajung"><b>🍨 요아정<br>꿀조합 12</b><small>토핑 조합 12</small></a>
+      <a href="/plus/subway-combo/" data-wkf-link="subway"><b>🥪 서브웨이<br>꿀조합 12</b><small>빵·치즈·소스</small></a>
+      <a href="/plus/isaac-combo/" data-wkf-link="isaac"><b>🍞 이삭토스트<br>꿀조합 8</b><small>추가·소스 포인트</small></a>
     </nav>
   </div>
 
@@ -1752,6 +1788,43 @@
     }
   }
   tabs.forEach((t) => t.addEventListener('click', () => openTab(t.dataset.wk, false)));
+
+  /* ── 꿀조합 브랜드 필터 — 설빙·공차는 이 화면에서, 요아정·서브웨이·이삭토스트는 전용 페이지로 ── */
+  const chips = Array.from(document.querySelectorAll('#wkChips .chip'));
+  const secS = document.getElementById('wk-c-sulbing');
+  const secG = document.getElementById('wk-c-gongcha');
+  const spot = document.getElementById('wkSpot');
+  const BRAND_PAGES = {
+    yoajung: { href: '/plus/yoajung-combo/', title: '🍨 요아정 꿀조합 12', desc: '벌집꿀·초코쉘·망고 토핑 12가지', go: '요아정 꿀조합 12 전용 페이지에서 보기 →' },
+    subway: { href: '/plus/subway-combo/', title: '🥪 서브웨이 꿀조합 12', desc: '빵·치즈·소스 조합 12가지', go: '서브웨이 꿀조합 12 전용 페이지에서 보기 →' },
+    isaac: { href: '/plus/isaac-combo/', title: '🍞 이삭토스트 꿀조합 8', desc: '치즈 추가·소스 포인트 8가지', go: '이삭토스트 꿀조합 8 전용 페이지에서 보기 →' }
+  };
+  function filterCombo(brand) {
+    chips.forEach((c) => {
+      const on = c.dataset.wkf === brand;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (secS) secS.hidden = !(brand === 'all' || brand === 'sulbing');
+    if (secG) secG.hidden = !(brand === 'all' || brand === 'gongcha');
+    const page = BRAND_PAGES[brand];
+    if (spot) {
+      if (page) {
+        const link = document.getElementById('wkSpotLink');
+        if (link) link.href = page.href;
+        const t = document.getElementById('wkSpotTitle'); if (t) t.textContent = page.title;
+        const d = document.getElementById('wkSpotDesc'); if (d) d.textContent = page.desc;
+        const g = document.getElementById('wkSpotGo'); if (g) g.textContent = page.go;
+        spot.hidden = false;
+      } else {
+        spot.hidden = true;
+      }
+    }
+    document.querySelectorAll('.wk-brandlinks a[data-wkf-link]').forEach((a) => {
+      a.classList.toggle('on', !!page && a.dataset.wkfLink === brand);
+    });
+  }
+  chips.forEach((c) => c.addEventListener('click', () => filterCombo(c.dataset.wkf)));
 
   /* #wk-combo(#combo)로 들어오면 '꿀조합 메뉴' 탭, 그 밖의 해시(#cvs·#live·#now 등)와 기본은 '전체 쿠폰' 탭 */
   const h = (location.hash || '').replace('#', '');

@@ -76,6 +76,7 @@ def load_deals(path: Path) -> dict:
     date = str(d.get("updated_at", ""))[:10]
     y, m = str(d.get("month", "")).split("-")[:2]
     return {"raw": d, "items": d["items"],  # 홈 화면 심는 목록은 0원(미확인 가격)도 그대로 심는다
+            "count": int(d.get("count") or len(d["items"])),  # 페이지 전체가 같은 스냅샷 개수(deals.json count)를 쓴다
             "priced": [it for it in d["items"] if it.get("price")],
             "date": date, "kor_ym": f"{y}년 {int(m)}월",
             "month": str(d.get("month", "")), "meta": d.get("meta") or {}}
@@ -187,11 +188,11 @@ def sync_home(deals: dict, dry: bool) -> list[str]:
         s = s[:m.start()] + new + s[m.end():]
         logs.append("index.html: 개수 표시에 '· 편의점 N + 쿠폰·프랜차이즈 M' 구성 표기 추가")
 
-    # 3) 주말 할인 섹션 — 마감일(data-end)이 지난 카드는 매일 이 자리에서 정리한다
+    # 3) 이번 주 할인 섹션 — 마감일(data-end)이 지난 카드는 매일 이 자리에서 정리한다
     s3, wk_removed = prune_weekend_deals(s, deals["date"])
     if wk_removed:
         s = s3
-        logs.append(f"index.html: 주말 할인 만료 카드 {wk_removed}개 제거 · 남은 카드 기준으로 개수 표기 정리")
+        logs.append(f"index.html: 이번 주 할인 만료 카드 {wk_removed}개 제거 · 남은 카드 기준으로 개수 표기 정리")
 
     if not dry and s != before:
         path.write_text(s, encoding="utf-8")
@@ -1831,7 +1832,7 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
         _apply(page, before, s, dry, logs, f"plus/weather-outfit/: 방한용품 {winter_n}건만 다시 그림")
         return logs + [f"plus/weather-outfit/: 날씨 관련 행사 상품이 {total}개뿐이라 날씨 묶음은 그대로 둡니다(분류 낱말 확인)"]
 
-    meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b>{len(deals["priced"]):,}개</b> 중 날씨 관련 '
+    meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b id="wxTotal">{deals["count"]:,}개</b> 중 날씨 관련 '
             f'<b>{total}개</b> · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
 
     s = _replace_marker(s, "WX_META", meta, "plus/weather-outfit 기준 줄")
