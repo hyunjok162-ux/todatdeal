@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-23T03:41:33+09:00",
+ "updated_at": "2026-12-24T03:44:49+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
  "source_checked": "12.22 15:36",
  "counts": {
   "CU": 1569,
-  "GS25": 1328,
+  "GS25": 1329,
   "7E": 286,
   "E24": 0
  },
@@ -21169,6 +21169,14 @@
     "price": 9900,
     "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261105_467227.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "광천 명란맛도시락김(12봉)": {
+    "src_name": "광천)명란맛도시락김(12봉)",
+    "price": 10500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260810_435089.jpg",
     "match": "exact",
     "source": "dongnemart"
    }

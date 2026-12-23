@@ -1,7 +1,7 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-23 03:42 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-24 03:45 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-23T03:42+09:00",
- "count": 13,
+ "updated_at": "2026-12-24T03:45+09:00",
+ "count": 11,
  "queries": 40,
  "items": [
   {
@@ -41,15 +41,6 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-21T11:15+09:00"
   },
   {
-   "title": "'부캉이' 이모티콘도 인기…부산시 5만명에게 무료 배포",
-   "url": "https://e.kakao.com/event",
-   "article_url": "https://www.newstomato.com/ReadNews.aspx?no=1324883",
-   "coupon": "카카오 이모티콘",
-   "source": "뉴스토마토",
-   "category": "point",
-   "published": "2026-12-21T10:43+09:00"
-  },
-  {
    "title": "요거트월드, 배민 주문 최대 6000원 할인…크리스마스엔 전체 고객 쿠폰",
    "url": "https://www.baemin.com/",
    "article_url": "https://www.newstap.co.kr/news/articleView.html?idxno=340716",
@@ -77,6 +68,15 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-21T10:00+09:00"
   },
   {
+   "title": "부산시, '부캉이' 이모티콘 5만명에게 무료 배포",
+   "url": "https://e.kakao.com/event",
+   "article_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fNVA0b0RJbFRtZ3AtbVVGaEx1UlZrTUlieWpBa281aXQ4Mk9BR3REZ0wxVkFfRmJaOHpiQnBJTFdpRGptajdCUjVvcmJqampqam4wOVZzZ3gwNmPSAWBBVV95cUxQR0ZWRFhBZFFKSk5UNVdCNldoZlBmQUc2eE43WlhiamdacV92OS1PMFYyTGlZV1AyandXYWJCc1dDeF8xWEh3YVU3ektDRFdwZUp6VmI0ckJidml3TFpJSi0?oc=5",
+   "coupon": "카카오 이모티콘",
+   "source": "연합뉴스",
+   "category": "point",
+   "published": "2026-12-21T08:02+09:00"
+  },
+  {
    "title": "bhc, 앱에서 3회 주문하면 쿠폰 1만2000원…알싹킹 구매 시 추가 혜택",
    "url": "https://www.bhc.co.kr/event/currentEvent",
    "article_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5096956",
@@ -102,24 +102,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "뉴스핌",
    "category": "cvs",
    "published": "2026-12-18T08:39+09:00"
-  },
-  {
-   "title": "이마트, 장 볼 때마다 스탬프 모아요…할인쿠폰으로 바꾸고 분기마다 경품 추첨",
-   "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://www.hankyung.com/article/2026121627711",
-   "coupon": "이마트",
-   "source": "한국경제",
-   "category": "cvs",
-   "published": "2026-12-16T15:56+09:00"
-  },
-  {
-   "title": "bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행",
-   "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5095539",
-   "coupon": "bhc",
-   "source": "신아일보",
-   "category": "delivery",
-   "published": "2026-12-16T14:10+09:00"
   }
  ]
 };
