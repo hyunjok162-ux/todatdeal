@@ -9,13 +9,16 @@
                          구성까지 보이게 고친다(편의점 목록과 큐레이션 목록이 섞여 있어서).
   2. new/index.html    — 가성비 TOP 20(1+1 절약액 큰 순, <!--TOP20--> 자리)과 '기준' 날짜를 deals.json 기준으로 다시 그린다.
                          (2026-12-18: /top/ 은 /new/#top20 으로 넘기는 안내 페이지만 남기고 목록은 이 페이지 두 번째 섹션으로 합쳤다)
-  3. compare/index.html— 브랜드 교차 비교 표(같은 상품이 2사 이상에서 행사 중)를 다시 그린다.
+  3. compare/index.html— 브랜드 교차 비교 표(같은 상품이 2사 이상에서 행사 중)를 다시 그린다(허브 — index, follow 유지).
   4. compare/<상품>/   — 교차 비교 상세 페이지를 현재 상품군에 맞춰 만들고, 없어진 상품 페이지는 치운다.
+                         얇은 자동 생성 반복 페이지라 모두 <meta name="robots" content="noindex, follow"> 를 넣는다
+                         (2026-12-25 애드센스 '가치가 별로 없는 콘텐츠' 반려 뒤 검색 색인에서 뺌 — 링크 따라오기는 허용).
   5. <브랜드>/<행사>/index.html — CU·GS25·세븐일레븐·이마트24 의 1+1·2+1 전체 카드 목록을 다시 그린다.
   6. new/index.html    — 이번 달 행사 캘린더(첫 섹션): 브랜드 요약 표·주목할 행사 5개씩·기준 날짜.
   7. night/index.html  — 5천 원 이하 야식 조합 15가지.
   8. item/<품목>/index.html — 음료·라면·과자 품목별 모음(브랜드 표·절약 큰 순 60개 표·기준 날짜).
-  9. sitemap.xml       — compare 상세 URL 과 위 일일 페이지들의 lastmod 를 deals.json 날짜로 맞춘다.
+  9. sitemap.xml       — compare 상세 URL 은 싣지 않고(허브 /compare/ 한 개만 유지) 위 일일 페이지들의
+                         lastmod 를 deals.json 날짜로 맞춘다.
  10. plus/weather-outfit/ — 오늘 날씨에 맞는 1+1·2+1 행사 상품(핫팩·따뜻한 차·생수·아이스티·립밤·마스크)을
                          네 묶음으로 나눠 다시 그린다. 날씨 자체는 페이지가 Open-Meteo 에서 바로 받아 온다.
 
@@ -42,6 +45,19 @@ BRAND_ORDER = ["GS25", "CU", "7E", "E24"]
 BRAND_LABEL = {"CU": "CU", "GS25": "GS25", "7E": "세븐일레븐", "E24": "이마트24"}
 BRAND_PATH = {"CU": "cu", "GS25": "gs25", "7E": "7eleven", "E24": "emart24"}
 BRAND_CLS = {"CU": "cu", "GS25": "gs", "7E": "se", "E24": "e24"}
+
+# 2026-12-25 애드센스 '가치가 별로 없는 콘텐츠' 반려 대응 — 얇은 compare 상세 페이지만 색인에서 뺀다.
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex, follow">'
+ROBOTS_INDEX = '<meta name="robots" content="index, follow">'
+
+
+def ensure_robots(s: str, tag: str) -> str:
+    """<head> 의 robots 줄을 tag 하나로 맞춘다 — 없으면 canonical 바로 뒤에 넣는다."""
+    if re.search(r'<meta[^>]+name="robots"[^>]*>', s):
+        return re.sub(r'<meta[^>]+name="robots"[^>]*>', lambda m: tag, s, count=1)
+    if '<link rel="canonical"' in s:
+        return re.sub(r'(<link rel="canonical"[^>]*>\n?)', lambda m: m.group(1) + tag + "\n", s, count=1)
+    return s.replace("</head>", tag + "\n</head>", 1)
 
 
 def jdump(obj) -> str:
@@ -194,6 +210,7 @@ def sync_home(deals: dict, dry: bool) -> list[str]:
         s = s3
         logs.append(f"index.html: 이번 주 할인 만료 카드 {wk_removed}개 제거 · 남은 카드 기준으로 개수 표기 정리")
 
+    s = ensure_robots(s, ROBOTS_INDEX)  # 메인은 핵심 페이지 — index, follow 유지
     if not dry and s != before:
         path.write_text(s, encoding="utf-8")
     return logs
@@ -286,6 +303,8 @@ def detail_head_template(compare_dir: Path, existing: set[str]) -> str:
         if p.is_file():
             h = p.read_text(encoding="utf-8")
             h = h[:h.find("<body>")]
+            # 템플릿에 이미 붙어 있는 robots 줄은 빼고 detail_page 가 noindex 한 줄만 다시 넣는다
+            h = re.sub(r'[ \t]*<meta name="robots"[^>]*>\n?', "", h)
             h = re.sub(r"<title>.*?</title>", "<title>__TITLE__</title>", h, flags=re.S)
             h = re.sub(r'(name="description" content=")[^"]*(")', r"\1__DESC__\2", h)
             h = re.sub(r'(rel="canonical" href=")[^"]*(")', r"\1__CANON__\2", h)
@@ -330,6 +349,8 @@ def detail_page(group: dict, slug: str, deals: dict, head_tpl: str) -> str:
             .replace("__TITLE__", f"{name_h} 가격 비교 — GS25·CU·세븐일레븐·이마트24 행사 | 꿀딜")
             .replace("__DESC__", f'{name_h}이(가) 편의점 4사 중 어디가 가장 싼지 한 화면에서 비교합니다. {deals["month"]} 기준.')
             .replace("__CANON__", f"https://gguldeal.kr/compare/{slug}/"))
+    # 얇은 자동 생성 페이지(같은 상품 가격만 비교) — 검색 색인에서 빼되 안의 링크는 따라오게 둔다.
+    head = ensure_robots(head, ROBOTS_NOINDEX)
     body = (f'<h1>{name_h} 브랜드별 가격 비교</h1>'
             f'<div class="meta">{deals["kor_ym"]} 기준 · {nb}개 브랜드 행사</div>'
             f'<div class="stock-tip"><span class="ico">📱</span><span><b>매장 재고 확인 팁</b> — <b>상품명 복사</b> 후 '
@@ -389,6 +410,7 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f'{deals["date"]} 기준', s)
     s = add_guide_css(s)
     s = put_guide(s, GUIDE_COMPARE_INDEX, "<h2>브랜드별 전체 목록</h2>", "compare/index.html")
+    s = ensure_robots(s, ROBOTS_INDEX)  # 허브는 핵심 페이지 — index, follow 유지
     if s != before:
         logs.append(f"compare/index.html: 비교 표 {len(groups)}개 상품으로 다시 그림 · 기준 날짜 {deals['date']}")
         if not dry:
@@ -418,31 +440,29 @@ def sync_compare(deals: dict, dry: bool) -> list[str]:
         logs.append(f"compare/<상품>/: 새 페이지 {created}개 · 갱신 {updated}개 · 없어진 상품 페이지 삭제 {len(stale)}개"
                     + (" [미리보기]" if dry else ""))
 
-    # ── sitemap.xml: compare 상세 URL 을 현재 상품군으로, / · /top/ · /compare/ lastmod 를 오늘로
+    # ── sitemap.xml: compare 상세 URL 은 싣지 않는다(허브 /compare/ 한 개만 유지).
+    #    상세 페이지는 2026-12-25 부터 noindex, follow — 사이트맵에는 색인할 페이지인
+    #    / · /compare/ 와 일일 페이지만 남긴다. / · /compare/ lastmod 는 오늘로.
     sm_path = ROOT / "sitemap.xml"
     sm_before = sm_path.read_text(encoding="utf-8")
     blocks = re.findall(r"  <url>\n.*?\n  </url>\n", sm_before, flags=re.S)
-    compare_urls = sorted({slug_of[g["key"]] for g in groups})
-    new_detail = [f"  <url>\n    <loc>https://gguldeal.kr/compare/{slug}/</loc>\n"
-                  f"    <lastmod>{deals['date']}</lastmod>\n    <changefreq>daily</changefreq>\n"
-                  f"    <priority>0.9</priority>\n  </url>\n" for slug in compare_urls]
     out = []
+    dropped_detail = 0
     for b in blocks:
         loc = re.search(r"<loc>([^<]+)</loc>", b).group(1)
         if re.match(r"https://gguldeal\.kr/compare/.+/$", loc):
-            continue  # 상세 URL 은 /compare/ 항목 뒤에서 새로 채운다
+            dropped_detail += 1
+            continue  # 개별 상품 비교 페이지는 얇은 자동 생성 페이지라 사이트맵에서 뺀다
         if loc in ("https://gguldeal.kr/", "https://gguldeal.kr/compare/"):
             b = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{deals['date']}</lastmod>", b)
         out.append(b)
-        if loc == "https://gguldeal.kr/compare/":
-            out.extend(new_detail)
+    if not any(re.search(r"<loc>https://gguldeal\.kr/compare/</loc>", b) for b in out):
+        sys.exit("sitemap.xml 에 /compare/ 허브 URL 이 없습니다 — 확인하세요.")
     new_sm = _close_sitemap(sm_before[:sm_before.find("  <url>")] + "".join(out))
-    old_detail = sum(1 for b in blocks if re.match(r"https://gguldeal\.kr/compare/.+/$",
-                                                   re.search(r"<loc>([^<]+)</loc>", b).group(1)))
     if new_sm.count("  <url>") != len(out):
         sys.exit("sitemap.xml 재구성에 실패했습니다 — 항목 수가 맞지 않습니다.")
     if new_sm != sm_before:
-        logs.append(f"sitemap.xml: compare 상세 {len(slug_of)}개 URL · 기준 날짜 갱신")
+        logs.append(f"sitemap.xml: compare 상세 {dropped_detail}개 URL 제외(허브 /compare/ 유지) · 기준 날짜 갱신")
         if not dry:
             sm_path.write_text(new_sm, encoding="utf-8")
     return logs
@@ -757,6 +777,7 @@ def sync_brand_pages(deals: dict, dry: bool) -> list[str]:
             s = add_guide_css(s)
             s = put_guide(s, brand_guide(code, promo, date), '<script type="application/ld+json">',
                           f"{path.parent.parent.name}/{path.parent.name}")
+            s = ensure_robots(s, ROBOTS_INDEX)  # 브랜드 8쪽은 핵심 페이지 — index, follow 유지
 
             _apply(path, before, s, dry, logs, f"{path.parent.parent.name}/{path.parent.name}/: "
                                                    f"{n:,}개 · {date} 기준으로 다시 그림")
@@ -870,6 +891,7 @@ def sync_new(deals: dict, dry: bool) -> list[str]:
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
     s = add_guide_css(s)
     s = put_guide(s, GUIDE_NEW, '<div class="links"><a href="/compare/">브랜드 교차 비교</a>', "new/index.html")
+    s = ensure_robots(s, ROBOTS_INDEX)
 
     logs: list[str] = []
     _apply(path, before, s, dry, logs, "new/index.html: 브랜드 요약·주목할 행사·기준 날짜 갱신")
@@ -952,6 +974,7 @@ def sync_night(deals: dict, dry: bool) -> list[str]:
     s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
     s = add_guide_css(s)
     s = put_guide(s, GUIDE_NIGHT, "<footer>", "night/index.html")
+    s = ensure_robots(s, ROBOTS_INDEX)
 
     logs = []
     _apply(path, before, s, dry, logs, f"night/index.html: 조합 {len(picked)}가지 · {date} 기준으로 다시 그림")
@@ -1108,6 +1131,7 @@ def sync_item_pages(deals: dict, dry: bool) -> list[str]:
         s = re.sub(r"\d{4}-\d{2}-\d{2} 기준", f"{date} 기준", s)
         s = add_guide_css(s)
         s = put_guide(s, ITEM_GUIDES[slug], "<h2>다른 품목</h2>", f"item/{slug}")
+        s = ensure_robots(s, ROBOTS_INDEX)
         _apply(path, before, s, dry, logs,
                f"item/{slug}/: {n:,}개(2+1 {n21:,}·1+1 {n11:,}) · {date} 기준으로 다시 그림")
     return logs
