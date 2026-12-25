@@ -1,0 +1,85 @@
+/* ─────────────────────────────────────────────────────────────
+   꿀딜 실전 가이드 (/guides/) 전용 — 목록 카드·목차·체크리스트
+   pages.css 의 색·카드·타이포를 그대로 이어받아 덧붙이기만 한다.
+   ───────────────────────────────────────────────────────────── */
+
+/* 위치 줄 (홈 › 실전 가이드 › 글 제목) */
+.gbc {
+  margin: 0 2px 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 800; color: var(--sub); line-height: 1.5;
+}
+.gbc a { color: #C1390F; text-decoration: none; border-bottom: 0 !important; }
+.gbc .sep { opacity: 0.55; }
+.gbc b { color: var(--sub); font-weight: 900; }
+
+/* 목차 */
+.gtoc {
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 14px 13px;
+}
+.gtoc b {
+  display: block; margin: 0 0 6px; font-size: 12px; font-weight: 900;
+  letter-spacing: 0.2px; color: var(--sub);
+}
+.gtoc ol {
+  margin: 0; padding-left: 19px; display: grid; gap: 5px;
+  font-size: 13px; font-weight: 800; line-height: 1.5; color: var(--ink);
+}
+.gtoc a { color: #B8400F; text-decoration: none; border-bottom: 1px solid #F6C6B2; }
+.gtoc a:hover { border-bottom-color: var(--coral); }
+
+/* 본문 체크리스트 (✓) */
+.gchk { list-style: none; margin: 0 0 10px; padding: 0; }
+.gchk li { position: relative; padding-left: 25px; margin: 0 0 8px; }
+.gchk li:last-child { margin-bottom: 0; }
+.gchk li::before {
+  content: "✓"; position: absolute; left: 0; top: 3px;
+  width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #fff; line-height: 1;
+  background: linear-gradient(136deg, #FF5E3A, #FF9500); border-radius: 6px;
+}
+/* 체크리스트를 카드 안 일반 목록으로 쓸 때 여백 보정 */
+.card ul.gchk { padding-left: 0; margin-bottom: 0; }
+.card ul.gchk li { margin-bottom: 8px; }
+
+/* 가이드 목록 카드 (허브 + 글 아래 '이어서 읽기') */
+.glist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gitem {
+  display: block; text-decoration: none !important; color: inherit;
+  background: #FFFDF9; border: 1px solid var(--line) !important; border-radius: 16px;
+  padding: 13px 14px 12px;
+  box-shadow: 0 3px 12px rgba(190, 116, 74, 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+.gitem:active { transform: scale(0.99); }
+.gitem .gtop { display: flex; align-items: flex-start; gap: 9px; }
+.gitem .gnum {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 24px; margin-top: 1px; padding: 0 6px;
+  font-family: 'Pretendard', sans-serif; font-size: 11.5px; font-weight: 900; color: #fff;
+  background: linear-gradient(136deg, #FF5E3A, #FF9500); border-radius: 999px;
+}
+.gitem h3 {
+  margin: 0; font-family: 'Jua', 'Pretendard', sans-serif;
+  font-size: 15.5px; line-height: 1.4; letter-spacing: -0.2px; color: var(--ink);
+  word-break: keep-all;
+}
+.gitem p { margin: 6px 0 0; font-size: 12.8px; font-weight: 700; color: var(--sub); line-height: 1.6; }
+.gitem .gmeta { display: block; margin-top: 7px; font-size: 11.5px; font-weight: 800; color: #A9705A; }
+
+/* 글 아래 관련 링크 묶음 (카드 안) */
+.card .glist { margin-top: 2px; }
+.card a.gitem { font-weight: inherit; color: inherit; }
+.card a.gitem h3 { color: var(--ink); }
+.card a.gitem p { color: var(--sub); font-weight: 700; }
+
+/* '한 줄 정리' 카드처럼 강조 */
+.card.gsum { background: linear-gradient(160deg, #FFF9F2, #FFF3E6); }
+
+@media (prefers-color-scheme: dark) {
+  .gbc a { color: #FFB68E; }
+  .gtoc, .gitem { background: #2A1D15; border-color: #463229; }
+  .gtoc a { color: #FFB68E; border-bottom-color: #5A3A2A; }
+  .gitem .gmeta { color: #C7A392; }
+  .card.gsum { background: linear-gradient(160deg, #2A1D15, #33221A); }
+}
