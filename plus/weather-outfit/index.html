@@ -1164,6 +1164,10 @@
     if (sayTimer) clearTimeout(sayTimer);
     sayTimer = setTimeout(function () { el.randMsg.classList.remove('on'); }, 6000);
   }
+  function clearSay() {
+    if (sayTimer) clearTimeout(sayTimer);
+    if (el.randMsg) el.randMsg.classList.remove('on');
+  }
 
   function setGender(g, quiet) {
     gender = (g === 'm') ? 'm' : 'w';
@@ -1186,7 +1190,10 @@
   }
 
   function setLook(sit) {
-    look = (SITUATIONS.indexOf(sit) >= 0) ? sit : 'office';
+    var next = (SITUATIONS.indexOf(sit) >= 0) ? sit : 'office';
+    // 상황 탭을 바꾸면 지금은 다른 상황을 가리키는 랜덤 안내 배너를 지운다
+    if (next !== look) clearSay();
+    look = next;
     if (!el.ootdTabs) return;
     var btns = el.ootdTabs.querySelectorAll('button[data-look]');
     for (var i = 0; i < btns.length; i++) {
