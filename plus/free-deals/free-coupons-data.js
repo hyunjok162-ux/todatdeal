@@ -1,9 +1,18 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-25 03:44 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-26 03:44 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-25T03:44+09:00",
- "count": 11,
+ "updated_at": "2026-12-26T03:44+09:00",
+ "count": 12,
  "queries": 40,
  "items": [
+  {
+   "title": "세븐일레븐, ‘연말 홈파티 치킨’ 행사로 8천 원대 혜택…앱 주문·콜라 증정 이벤트도",
+   "url": "https://play.google.com/store/apps/details?id=kr.co.kork7app",
+   "article_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1BOVVzOWczSGVzRk1iNE4zQzVtd0RaMTVKQjQ0RDhHdlZJdDF1dTg4WUhub3lmZ0NOVlE0dWE1UHZtd291SHlnT1ltNTdfVnRhWlQyLXh4WkpoZkgzNGR6RXN6N1FfaWVYVmtF?oc=5",
+   "coupon": "세븐일레븐",
+   "source": "비즈월드",
+   "category": "cvs",
+   "published": "2026-12-25T13:27+09:00"
+  },
   {
    "title": "피자헛 반값, 15000원 할인, 1+1까지 '싹 다 받는 법' 총정리",
    "url": "https://www.pizzahut.co.kr/",
@@ -23,13 +32,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-24T13:10+09:00"
   },
   {
-   "title": "교촌치킨, 앱 주문하면 럭키박스 추가 응모…30일까지 쿠폰 제공",
-   "url": "https://www.kyochon.com/event/ing.asp",
-   "article_url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sel85dzFoSTJ1bVNuaU5WYWtUQmNQMGpDbmNPOVRmbG1yOEExRGNGTXcyalBzQnQxSXB4a1ZjWG5sMjE3S1NkZXZ4Y2N6OXRRaXVNQkEtbnMzalJvaVNaMFBVZXlpX1Y0V0pRbzVoSTY?oc=5",
-   "coupon": "교촌치킨",
-   "source": "신아일보",
-   "category": "delivery",
-   "published": "2026-12-22T16:10+09:00"
+   "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
+   "url": "https://e.kakao.com/event",
+   "article_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRjdrbHVtV3ZEUUtrTElpOVJBOVlYVzBYOHR5cTdaVjlSS1g3Zm5RVF93ZVZxTDlFN2JDN2RHZjBIS052bkU0ZDJJVlR3YU9fMlZZUktrY084V0NGTUVfUjBhQnAwdkdIVExtRXdyZ2czTElMSDRvWkFVVVRVeXJkQkl4Ql9UQzNVUUtLU1F4cm9ZX0pWcS0xcGxuTDdYTXpHS2tiMGRJT0Y2bUtwWlNqWlJOdDVnUUFKS09TNXpMaHpJaXZ5Wkw5aVZpMmhUUFlzV3c?oc=5",
+   "coupon": "카카오 이모티콘",
+   "source": "소방방재신문",
+   "category": "point",
+   "published": "2026-12-23T14:45+09:00"
   },
   {
    "title": "버거킹 연말 할인 총정리, 2+1 묶음·앱쿠폰·카카오톡 혜택 비교하세요 > 뉴스",
@@ -39,15 +48,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "진해신문",
    "category": "delivery",
    "published": "2026-12-22T02:10+09:00"
-  },
-  {
-   "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
-   "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPX3VTTlFtanZJVVEyQ1hSRUhHMGZyTUxlV3ZwZDRFNk9QM0FBOHZmczRzRk1DdG5wUmtvMlFjcE5MUl8wNWx0LWxfdHhtbFlxbVNKTC0xc3FfMjVTRDVVQVFMY2ZPcFVPQmNPX01mSVFvcXA2a3d2dHJZbV9SaGEzRk9qYkJjUGlWMkxnc055TkJPc21wWG9ZRWMzV1lWY1VoeEM0NjVXaEVuQkY5d2JVQ2JULUtkX05vYzZrRmszSllpTDVyWlBhRVh3YVFPb3R2UThBeTJ5b2s2d01h?oc=5",
-   "coupon": "카카오 이모티콘",
-   "source": "FPN-소방방재신문",
-   "category": "point",
-   "published": "2026-12-21T11:17+09:00"
   },
   {
    "title": "'0원 특가'부터 장보기 쿠폰까지…대상·쿠팡이츠, 연말 할인전 돌입",
@@ -61,7 +61,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "`부캉이 이모티콘` 시민 5만 명에 선착순 무료로",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://mobile.busan.com/view/busan/view.php?code=2026122108460364623",
+   "article_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5nSXN3M3ZGTUJRdUFsMWdEbmVLZDZ0SFhuckt4YkFRc25xVVFZT0g1T01RTTI1aHdYYTZmVHIzMzE4VVNfZVlxWUF4ZF9vSjctZUs4SFdTekFuUnFSTUFSdVBLRGFrWVFvOV9DQmF0dHhJQnl6NktZd0Rnd3o?oc=5",
    "coupon": "카카오 이모티콘",
    "source": "부산일보",
    "category": "point",
@@ -86,6 +86,15 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-21T10:09+09:00"
   },
   {
+   "title": "롯데마트, 올 마지막 ‘월간제타’ 진행…7만원 이상 구매 시 10% 쿠폰",
+   "url": "https://www.lottemart.com/promotions",
+   "article_url": "https://www.g-enews.com/article/Life-Culture/2026/12/202612210958145325056c162803_1",
+   "coupon": "롯데마트",
+   "source": "글로벌이코노믹",
+   "category": "cvs",
+   "published": "2026-12-21T10:00+09:00"
+  },
+  {
    "title": "스타벅스 첫 신년 홀케이크 예약하려면… 23일 마감 일정과 베어리스타 캔들 증정",
    "url": "https://www.starbucks.co.kr/whats_new/campaign_list.do",
    "article_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoSm4weEw5cTBqTzNrRWpUSjBnWDNGVDdZNG90eW1ubl9qSlA5VG1pdVJhTXFWT2dRLWxabXpDajlRWDFnNFdBd05rUVlTQlI1dnRMQ184cmtWU1BPeE1WRTA3cVgwc0Nqcm9v?oc=5",
@@ -95,13 +104,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-20T20:23+09:00"
   },
   {
-   "title": "CU·세븐일레븐, 삼립 김우동 2+1 행사…두 달 연속 할인",
-   "url": "https://play.google.com/store/apps/details?id=com.bgfcu.membership",
-   "article_url": "https://theviewers.co.kr/View.aspx?No=4365280",
-   "coupon": "포켓CU",
-   "source": "뷰어스",
-   "category": "cvs",
-   "published": "2026-12-18T14:44+09:00"
+   "title": "bhc, 앱에서 3회 주문하면 쿠폰 1만2000원…알싹킹 구매 시 추가 혜택",
+   "url": "https://www.bhc.co.kr/event/currentEvent",
+   "article_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5096956",
+   "coupon": "bhc",
+   "source": "신아일보",
+   "category": "delivery",
+   "published": "2026-12-20T12:10+09:00"
   }
  ]
 };
