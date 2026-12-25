@@ -263,15 +263,8 @@
   .deal-side { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; align-self: center; }
   .side-btns { display: flex; align-items: center; gap: 1px; }
   .deal-side .fav-btn { margin: 0; padding: 1px 2px; }
-  .acts-btn {
-    appearance: none; -webkit-appearance: none; font-family: inherit;
-    font-size: 11px; font-weight: 900; line-height: 1; padding: 4px 5px;
-    border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--sub); cursor: pointer;
-  }
-  .acts-btn[aria-expanded="true"] { background: var(--amber-soft); border-color: #F4DBAE; color: #8A5200; }
-  /* 재고찾기·가까운 매장·쿠팡 검색·이름 복사는 🔗 를 누를 때만 펼친다 */
-  .deal-acts { display: none; flex-wrap: wrap; align-items: center; gap: 4px; }
-  .deal-row.open .deal-acts { display: flex; }
+  /* 재고찾기·가까운 매장·쿠팡 검색·이름 복사는 모든 카드에 상시 노출 */
+  .deal-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
   .deal-acts .act, .deal-acts .btn-stock { font-size: 10px; padding: 5px 6px; border-radius: 8px; gap: 3px; }
   .deal-acts .copy-chip { font-size: 10px; padding: 5px 6px; }
 
@@ -787,8 +780,6 @@
     .fresh-bar { background: rgba(39,26,19,0.85); color: #D7B7A4; }
     .fresh-bar.warn { background: #35250F; border-color: #5C451C; color: #F3CC85; }
     .unit { color: #FFC49B; }
-    .acts-btn { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
-    .acts-btn[aria-expanded="true"] { background: #352512; border-color: #5A421C; color: #F3CB84; }
     .sort-sel { background: #2E1F17; }
     .fav-btn { color: #6B5245; }
     .fav-btn.on { color: #FFC44D; }
@@ -2108,7 +2099,7 @@
       </div>
       <div class="deal-side">
         <span class="promo-pill ${promoClass(d.pr)}">${ESC(d.pr)}</span>
-        <div class="side-btns">${star}<button class="acts-btn" type="button" aria-expanded="false" aria-label="재고찾기·가까운 매장·쿠팡 검색·이름 복사 펼치기" title="재고·매장·쿠팡·복사">🔗</button></div>
+        <div class="side-btns">${star}</div>
       </div>
     </div>`;
   }
@@ -2574,16 +2565,6 @@
   applyFilter();
   // 결과가 0개일 때 안내에 달린 '전체 상품 보기' — 검색어를 비우고 다시 그린다
   document.getElementById('dealList').addEventListener('click', e => {
-    // 🔗 버튼 — 카드마다 재고찾기·가까운 매장·쿠팡 검색·이름 복사를 펼치고 접는다
-    const ab = e.target.closest ? e.target.closest('.acts-btn') : null;
-    if (ab) {
-      const row = ab.closest('.deal-row');
-      if (row) {
-        const open = row.classList.toggle('open');
-        ab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-      return;
-    }
     if (!e.target.closest('[data-clear-q]')) return;
     q = '';
     const qBox = document.getElementById('cvsSearch');
