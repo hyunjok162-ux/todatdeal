@@ -8,4 +8,34 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
+# 네이버 검색 크롤러
+User-agent: Yeti
+Allow: /
+
+# AI 검색·어시스턴트 크롤러 (ChatGPT·Google Gemini·Perplexity·Claude)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# 검색엔진·AI 크롤러 (Bing·Apple)
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://gguldeal.kr/sitemap.xml

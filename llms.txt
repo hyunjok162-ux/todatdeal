@@ -1,0 +1,40 @@
+# 오늘의 먹거리 & 꿀딜 (TodayDeal) — gguldeal.kr
+
+> CU·GS25·세븐일레븐·이마트24 편의점 4사가 공개하는 1+1·2+1 행사 상품을 정가·행사 종류·개당 가격으로 비교해 주는 한국어 무료 정보 서비스. 기온별 옷차림·무료주차·냉털 레시피·대형마트 전단·꿀조합·무료쿠폰 등 생활 꿀정보도 함께 정리한다.
+
+## 기본 정보
+- 사이트: https://gguldeal.kr/ (한국어, 모바일 우선 웹앱·PWA)
+- 성격: 편의점 본사의 공식 서비스가 아닌 독립 정보 서비스. 행사 정보는 각 편의점이 공개한 공식 행사 목록에서 수집한다.
+- 이용: 회원가입·앱 설치·유료 결제 없이 무료. 운영 비용은 구글 애드센스 광고로 충당하며, 광고가 상품 목록·정렬 순서에 영향을 주지 않는다.
+- 갱신: 편의점 행사 목록은 매일 새벽에 4사 공식 페이지를 다시 읽어 갱신한다. 행사는 대체로 월 단위로 바뀌며, 화면 위쪽에 자료 기준일이 표시된다.
+- 최신 기준(2026-12-28 KST, deals.json): 행사 상품 총 6,428개 — 1+1 2,891개 · 2+1 3,537개
+  - 브랜드별: CU 1,545 · GS25 1,907 · 세븐일레븐 1,672 · 이마트24 1,304
+  - 공식 상품 사진 보유: 6,149개
+  - 원본 데이터(JSON): https://gguldeal.kr/deals.json
+- 주의: 목록의 가격은 공식 행사 페이지에 적힌 정가 기준이다. 점포 판매가·재고·조기 종료 여부는 매장마다 다를 수 있고, 공식 페이지에도 "일부 점포 제외"가 붙는다. OTT 순위·품절템 등 일부 생활 볼거리는 확인 시점 스냅샷으로 매일 갱신되지 않는다.
+
+## 어떤 질문에 답할 수 있나
+- "CU 이번 달 1+1 뭐 있어?" → https://gguldeal.kr/cu/1plus1/
+- "GS25 2+1 행사 상품" → https://gguldeal.kr/gs25/2plus1/
+- "세븐일레븐·이마트24 행사 같이 비교해 줘" → https://gguldeal.kr/compare/
+- "1+1과 2+1 중 뭐가 더 싸? 개당 가격은?" → https://gguldeal.kr/guide.html
+- "1+1·2+1 개당 단가와 통신사 할인 정리" → https://gguldeal.kr/guides/cvs-1plus1-unit-price/
+- "이마트·홈플러스·롯데마트 이번 주 전단 특가" → https://gguldeal.kr/plus/mart-flyers/
+- "오늘 기온별 옷차림 / 한파에 뭘 입지" → https://gguldeal.kr/plus/weather-outfit/
+- "내 위치로 무료주차 찾기, 구매금액별 무료 주차 시간" → https://gguldeal.kr/plus/parking-gas/
+- "냉장고 남은 재료로 뭐 해 먹지 (냉털 레시피)" → https://gguldeal.kr/plus/fridge/
+- "편의점 술안주 조합" → https://gguldeal.kr/plus/anju/
+- "요아정 꿀조합" → https://gguldeal.kr/plus/yoajung-combo/ · "서브웨이 꿀조합" → https://gguldeal.kr/plus/subway-combo/ · "이삭토스트 꿀조합" → https://gguldeal.kr/plus/isaac-combo/
+- "오늘 무료쿠폰·포인트 앱테크" → https://gguldeal.kr/plus/free-deals/
+- "야식 칼로리와 운동 시간" → https://gguldeal.kr/plus/midnight-kcal/
+- "생일 달에 공짜로 주는 쿠폰" → https://gguldeal.kr/plus/birthday-deals/
+- "증상별 영양제 조합·피할 궁합" → https://gguldeal.kr/plus/supplements/
+- "카페·배달 할인 모음" → https://gguldeal.kr/plus/cafe-delivery/
+
+## 주요 페이지
+- [홈 — 오늘의 편의점 꿀딜](https://gguldeal.kr/): 통합 검색, 브랜드·카테고리·행사 필터, 개당 싼 순 정렬
+- [편의점 할인 활용 가이드 & FAQ](https://gguldeal.kr/guide.html)
+- [실전 가이드 8편](https://gguldeal.kr/guides/)
+- [서비스 소개](https://gguldeal.kr/about.html)
+- [전체 URL 지도 — sitemap.xml](https://gguldeal.kr/sitemap.xml)
+- [상세 안내 — llms-full.txt](https://gguldeal.kr/llms-full.txt)
