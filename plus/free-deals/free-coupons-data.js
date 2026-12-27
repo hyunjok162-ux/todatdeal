@@ -1,7 +1,7 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-27 04:32 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-28 04:21 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-27T04:32+09:00",
- "count": 10,
+ "updated_at": "2026-12-28T04:21+09:00",
+ "count": 11,
  "queries": 40,
  "items": [
   {
@@ -12,6 +12,15 @@ window.GGUL_FREE_COUPONS = {
    "source": "비즈월드",
    "category": "cvs",
    "published": "2026-12-25T13:27+09:00"
+  },
+  {
+   "title": "\"쭉쭉 올라가자!\" 현대차증권·KIA타이거즈, 콜라보 이모티콘 무료 배포",
+   "url": "https://e.kakao.com/event",
+   "article_url": "https://www.catchnews.kr/news/articleView.html?idxno=124425",
+   "coupon": "카카오 이모티콘",
+   "source": "https://www.catchnews.kr/",
+   "category": "point",
+   "published": "2026-12-24T17:00+09:00"
   },
   {
    "title": "피자헛 반값, 15000원 할인, 1+1까지 '싹 다 받는 법' 총정리",
@@ -59,13 +68,22 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-22T02:10+09:00"
   },
   {
-   "title": "'0원 특가'부터 장보기 쿠폰까지…대상·쿠팡이츠, 연말 할인전 돌입",
+   "title": "쿠팡이츠, 연말 장보기 할인 행사…최대 1만원 쿠폰 지급",
    "url": "https://www.coupangeats.com/",
-   "article_url": "https://m.joseilbo.com/news/view.htm?newsid=582276&class2=&class=3",
+   "article_url": "https://zdnet.co.kr/view/?no=20261221103218",
    "coupon": "쿠팡이츠",
-   "source": "조세일보",
+   "source": "지디넷코리아",
    "category": "delivery",
-   "published": "2026-12-21T11:15+09:00"
+   "published": "2026-12-21T10:40+09:00"
+  },
+  {
+   "title": "요거트월드, 배민 주문 최대 6000원 할인…크리스마스엔 전체 고객 쿠폰",
+   "url": "https://www.baemin.com/",
+   "article_url": "https://www.newstap.co.kr/news/articleView.html?idxno=340716",
+   "coupon": "배달의민족",
+   "source": "뉴스탭",
+   "category": "delivery",
+   "published": "2026-12-21T10:36+09:00"
   },
   {
    "title": "LG유플러스·쑥쑥찰칵, 1월 10일까지 20% 할인·무료 요금제 이벤트",
@@ -84,15 +102,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "글로벌이코노믹",
    "category": "cvs",
    "published": "2026-12-21T10:00+09:00"
-  },
-  {
-   "title": "부산시, '부캉이' 이모티콘 5만명에게 무료 배포",
-   "url": "https://e.kakao.com/event",
-   "article_url": "https://www.yna.co.kr/view/AKR20261221013800051",
-   "coupon": "카카오 이모티콘",
-   "source": "연합뉴스",
-   "category": "point",
-   "published": "2026-12-21T08:02+09:00"
   }
  ]
 };
