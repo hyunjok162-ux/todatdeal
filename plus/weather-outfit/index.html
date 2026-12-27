@@ -1823,17 +1823,18 @@
   var ootdPreloaded = {};
 
   // 같은 기온 구간의 세 상황 사진을 미리 받아 둔다(탭을 눌렀을 때 바로 바뀌게)
+  // 한파(-5°C 이하) 구간은 코디가 18벌씩 있어 전부(54장·약 8MB)를 미리 받으면 모바일 데이터가 낭비되므로
+  // 지금 보이는 코디(variant)의 세 상황만 미리 받는다.
   function preloadBand(k) {
-    var gk = gender + k;
+    var gk = gender + k + '|' + Math.abs(Math.round(variant || 0));
     if (ootdPreloaded[gk]) return;
     ootdPreloaded[gk] = 1;
     for (var i = 0; i < SITUATIONS.length; i++) {
       var n = Math.max(lookList(k, SITUATIONS[i]).length, 1);
-      for (var v = 0; v < n; v++) {
-        var im = new Image();
-        im.decoding = 'async';
-        im.src = ootdPath(k, SITUATIONS[i], v);
-      }
+      var v = Math.abs(Math.round(variant || 0)) % n;
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = ootdPath(k, SITUATIONS[i], v);
     }
   }
 
@@ -1847,7 +1848,11 @@
   function wxOotdPath(wxf, sit) {
     return OOTD_PATH + 'wx-' + wxf + '-' + gender + '-' + sit + '.jpg' + OOTD_VER;
   }
+  var wxPreloaded = {};
   function preloadWx(wxf) {
+    var gk = wxf + gender;
+    if (wxPreloaded[gk]) return;
+    wxPreloaded[gk] = 1;
     for (var i = 0; i < SITUATIONS.length; i++) {
       var im = new Image();
       im.decoding = 'async';
