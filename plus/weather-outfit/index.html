@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="꿀딜">
-<title>오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 276착장·한파룩·방한용품 1+1 (2026년 12월) | 꿀딜</title>
-<meta name="description" content="지금 있는 곳의 기온·체감온도·강수확률을 바로 불러와 오늘 뭘 입을지 알려 드립니다. -5°C 이하부터 31°C 이상까지 기온 12단계별 겉옷·상의·하의·준비물과, 기온 12구간 × 상황 3개로 만든 여성·남성 착장 사진 276장(OOTD)으로 출근·캐주얼·데이트 코디를, 추울 때 핫팩·장갑·목도리 같은 방한용품과 따뜻한 차, 더울 때 생수·아이스티처럼 오늘 편의점 1+1·2+1 행사 상품까지 한 화면에 모았습니다.">
+<title>오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 288착장(비·눈 포함)·한파룩·방한용품 1+1 (2026년 12월) | 꿀딜</title>
+<meta name="description" content="지금 있는 곳의 기온·체감온도·강수확률을 바로 불러와 오늘 뭘 입을지 알려 드립니다. -5°C 이하부터 31°C 이상까지 기온 12단계별 겉옷·상의·하의·준비물과, 기온 12구간 × 상황 3개로 만든 여성·남성 착장 사진 288장(OOTD · 비·눈 전용 12장 포함)으로 출근·캐주얼·데이트 코디를, 추울 때 핫팩·장갑·목도리 같은 방한용품과 따뜻한 차, 더울 때 생수·아이스티처럼 오늘 편의점 1+1·2+1 행사 상품까지 한 화면에 모았습니다.">
 <meta name="keywords" content="오늘 옷차림, 기온별 옷차림, 날씨별 옷차림, 오늘 날씨, OOTD, 오늘의 착장, 출근룩, 꾸안꾸, 체감온도, 강수확률, 일교차, 핫팩 1+1, 방한용품 1+1, 장갑 1+1, 목도리, 편의점 1+1, 우산, 미세먼지 마스크, 립밤, 꿀딜, 생활 꿀팁">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gguldeal.kr/plus/weather-outfit/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 276착장·한파룩·방한용품 1+1">
-<meta property="og:description" content="지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 12구간 × 상황 3개 착장 사진(OOTD)을 여성·남성 276장으로, 출근·캐주얼·데이트 코디와 기온 12단계별 겉옷·준비물, 오늘 편의점 방한용품 1+1까지 한 화면에.">
+<meta property="og:title" content="오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 288착장(비·눈 포함)·한파룩·방한용품 1+1">
+<meta property="og:description" content="지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 12구간 × 상황 3개 착장 사진(OOTD)을 여성·남성 288장(비·눈 포함)으로, 출근·캐주얼·데이트 코디와 기온 12단계별 겉옷·준비물, 오늘 편의점 방한용품 1+1까지 한 화면에.">
 <meta property="og:url" content="https://gguldeal.kr/plus/weather-outfit/">
 <meta property="og:image" content="https://gguldeal.kr/og-image.png?v=6">
 <meta property="og:locale" content="ko_KR">
@@ -221,6 +221,28 @@
   .winter-note { margin: 8px 2px 0; padding: 8px 12px; border-radius: 12px; background: #EAF4FF; border: 1px solid #BFD9FF; font-size: 12.5px; font-weight: 800; color: #1B4F86; line-height: 1.5; letter-spacing: -0.2px; }
   .winter-note[hidden] { display: none; }
 
+  /* ── 체감온도 기준 안내 · 날씨별 착장 칩 ─────────── */
+  .wx-basis { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 10px; border-radius: 12px; background: #EFF6FF; border: 1px solid #CFE6FF; font-size: 11.6px; font-weight: 800; color: #1B4F86; line-height: 1.5; }
+  .wx-basis[hidden] { display: none; }
+  .wx-basis.manual { background: #FFF6EC; border-color: #F6E0C4; color: #7A4520; }
+  .wx-basis .wb-tag { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #fff; background: #2E7BD6; border-radius: 999px; padding: 2px 8px; letter-spacing: -0.2px; }
+  .wx-basis.manual .wb-tag { background: #E07A2E; }
+  .wx-basis .wb-main { flex: 1 1 180px; min-width: 0; }
+  .wx-basis .wb-main b { color: #0B5BAF; font-variant-numeric: tabular-nums; }
+  .wx-basis.manual .wb-main b { color: #B8400F; }
+  .wx-basis .wb-btn { flex: 0 0 auto; border: 1px solid #A9CFF7; background: #fff; color: #0B5BAF; font-family: inherit; font-size: 11px; font-weight: 900; border-radius: 999px; padding: 5px 9px; cursor: pointer; line-height: 1.2; white-space: nowrap; }
+  .wx-basis.manual .wb-btn { border-color: #F6C6A8; color: #B8400F; }
+  .wx-basis .wb-btn:active { transform: scale(0.98); }
+
+  .ootd-wxbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+  .ootd-wxchips { display: inline-flex; padding: 3px; border-radius: 999px; background: #EEF4FB; border: 1.5px solid #D6E4F5; }
+  .ootd-wxchips button { border: 0; background: transparent; font-family: inherit; font-size: 12px; font-weight: 900; letter-spacing: -0.4px; color: #4A6790; padding: 6px 11px; border-radius: 999px; cursor: pointer; line-height: 1.2; white-space: nowrap; }
+  .ootd-wxchips button.on { background: #fff; color: #0B5BAF; box-shadow: 0 1px 3px rgba(40, 80, 130, 0.18); }
+  .ootd-wxchips button:active { transform: scale(0.98); }
+  .wx-focus-note { margin: 0 0 8px !important; padding: 8px 11px; border-radius: 11px; background: #EFF6FF; border: 1px solid #CFE6FF; font-size: 11.8px; font-weight: 800; color: #1B4F86; line-height: 1.55; letter-spacing: -0.2px; }
+  .wx-focus-note[hidden] { display: none; }
+  .ootd-badge { max-width: calc(100% - 18px); white-space: normal; line-height: 1.3; }
+
   @media (max-width: 360px) {
     .cities { grid-template-columns: repeat(3, 1fr); }
     .wx-temp { font-size: 27px; }
@@ -276,20 +298,31 @@
     .ootd-rand { background: #35251A; border-color: #7A4B33; color: #FFB68E; }
     .ootd-randmsg { background: #35251A; border-color: #5A3E28; color: #FFC9A3; }
     .winter-note { background: #16283D; border-color: #2B4C6E; color: #B9D7F5; }
+    .wx-basis { background: #13293D; border-color: #24425F; color: #B9D7F5; }
+    .wx-basis.manual { background: #35251A; border-color: #5A3E28; color: #FFC9A3; }
+    .wx-basis .wb-main b { color: #8FC2FF; }
+    .wx-basis.manual .wb-main b { color: #FFB68E; }
+    .wx-basis .wb-btn { background: #1D3A55; border-color: #35608A; color: #8FC2FF; }
+    .wx-basis.manual .wb-btn { background: #3F2A1D; border-color: #7A4B33; color: #FFB68E; }
+    .ootd-wxchips { background: #1B2B3C; border-color: #2B4C6E; }
+    .ootd-wxchips button { color: #9DBAD9; }
+    .ootd-wxchips button.on { background: #27425C; color: #B9D7F5; box-shadow: none; }
+    .wx-focus-note { background: #16283D; border-color: #2B4C6E; color: #B9D7F5; }
   }
 </style>
 <script type="application/ld+json" id="wxPageLd">
-{"@context":"https://schema.org","@type":"WebPage","name":"오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 276착장·한파룩·방한용품 1+1","url":"https://gguldeal.kr/plus/weather-outfit/","inLanguage":"ko","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
+{"@context":"https://schema.org","@type":"WebPage","name":"오늘 옷차림 — 기온별 옷차림 12단계·여성·남성 OOTD 288착장(비·눈 포함)·한파룩·방한용품 1+1","url":"https://gguldeal.kr/plus/weather-outfit/","inLanguage":"ko","dateModified":"2026-12-28","isPartOf":{"@type":"WebSite","name":"꿀딜","url":"https://gguldeal.kr/"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"기온별 옷차림은 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"기온을 -5°C 이하부터 31°C 이상까지 열두 구간으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 하루 평균이 아니라 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었습니다. 같은 기온이라도 바람·습도·실내 난방에 따라 다르게 느껴지니 체감온도를 참고하세요."}},
-{"@type":"Question","name":"날씨 정보는 어디서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"키 없이 쓸 수 있는 공개 날씨 API인 Open-Meteo에서 기온·체감온도·습도·강수확률·최저·최고 기온을 바로 받아 옵니다. 미세먼지는 같은 곳의 대기질 자료(CAMS)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요."}},
+{"@type":"Question","name":"기온별 옷차림은 어떤 기준인가요?","acceptedAnswer":{"@type":"Answer","text":"기온을 -5°C 이하부터 31°C 이상까지 열두 구간으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 하루 평균이 아니라 지금 실제 기온과 체감온도를 함께 받아, 체감온도를 기준으로 구간을 자동으로 고릅니다(실제 0°C여도 체감이 -3°C면 한 단계 더 따뜻하게). 실제 기온 기준으로 바꾸거나 슬라이더로 직접 고를 수도 있습니다."}},
+{"@type":"Question","name":"날씨 정보는 어디서 가져오나요?","acceptedAnswer":{"@type":"Answer","text":"키 없이 쓸 수 있는 공개 날씨 API인 Open-Meteo에서 실제 기온·체감온도(apparent_temperature)·습도·풍속·강수확률·날씨 코드·최저·최고 기온을 바로 받아 옵니다. 옷차림 추천은 체감온도를 기본 기준으로 쓰고 화면에는 실제 기온과 체감온도를 함께 적어 둡니다. 미세먼지는 같은 곳의 대기질 자료(CAMS)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요."}},
 {"@type":"Question","name":"도시 목록에 우리 동네가 없어요.","acceptedAnswer":{"@type":"Answer","text":"서울·성남·분당·부산·인천·대구·대전·광주·제주 여덟 곳은 버튼으로 바로 볼 수 있고, 목록에 없는 곳은 '현재 위치로 보기'를 눌러 지금 있는 곳의 날씨를 받아 오면 됩니다. 브라우저 위치 권한을 허용해야 하며, 권한을 거부했거나 위치를 못 받으면 가까운 도시 버튼을 눌러 주세요."}},
 {"@type":"Question","name":"날씨를 불러오지 못하면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"전파가 약하거나 광고 차단 앱이 요청을 막으면 날씨가 비어 있을 수 있습니다. 그때는 아래 '기온으로 직접 보기' 슬라이더를 움직여 지금 기온을 맞추면 같은 옷차림 안내가 바로 나옵니다. 12단계 표와 편의점 1+1 목록은 날씨와 상관없이 그대로 볼 수 있습니다."}},
 {"@type":"Question","name":"핫팩·우산 1+1은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"화면의 1+1 목록은 편의점 4사(CU·GS25·세븐일레븐·이마트24)가 공개한 오늘의 행사 상품 중 날씨와 관련된 것만 골라 정리한 것입니다. 매일 새벽 새 목록으로 바뀌고, 매장 재고와는 다를 수 있습니다. 우산은 행사 목록에 거의 올라오지 않아 비 예보가 있으면 매장에서 바로 사는 편이 빠릅니다."}},
 {"@type":"Question","name":"일교차가 큰 날은 어떻게 입나요?","acceptedAnswer":{"@type":"Answer","text":"하루 최저 기온에 맞춰 겉옷을 고르고, 안에는 얇은 니트나 셔츠를 입어 벗고 입기 쉽게 겹쳐 입는 것이 좋습니다. 오늘 최고와 최저의 차이가 8도 이상이면 아침·저녁용 겉옷을 꼭 챙기세요."}},
-{"@type":"Question","name":"옷차림 사진은 실제 상품인가요?","acceptedAnswer":{"@type":"Answer","text":"화면의 옷차림 사진은 AI로 제작한 한국형 데일리 착장 참고 이미지이며 특정 브랜드나 판매 상품이 아닙니다. 지금 기온 구간에 어울리는 차림을 눈으로 보여 드리려고 붙였고, 기온 12구간마다 그리고 같은 기온에서도 출근·캐주얼·데이트 세 상황마다 착장 사진이 각각 따로 있습니다(여성·남성 합쳐 276착장). 그래서 기온을 바꾸거나 상황 탭을 누르면 사진과 아래 코디 목록, 맨 위 한 줄 요약이 함께 바뀝니다. 겨울 다섯 구간(-5°C 이하·-4~0°C·1~4°C·5~8°C·9~11°C)은 같은 기온·같은 상황의 다른 코디가 더 있어 -5°C 이하(한파)는 여·남 3상황 모두 열여덟 벌, -4~0°C·1~4°C 두 구간은 여덟 벌, 5~8°C는 세 벌, 9~11°C는 두 벌입니다(모두 276착장). 🎲 다른 착장 랜덤 보기를 누르면 지금 고른 상황(탭) 안의 코디만 겹치지 않게 한 바퀴 랜덤으로 볼 수 있습니다(예: -5°C 이하 여성 출근·오피스룩 18벌). 상황 탭을 바꾸면 그 상황의 착장으로 새로 섞어 보여 드립니다."}}
+{"@type":"Question","name":"옷차림 사진은 실제 상품인가요?","acceptedAnswer":{"@type":"Answer","text":"화면의 옷차림 사진은 AI로 제작한 한국형 데일리 착장 참고 이미지이며 특정 브랜드나 판매 상품이 아닙니다. 지금 기온 구간에 어울리는 차림을 눈으로 보여 드리려고 붙였고, 기온 12구간마다 그리고 같은 기온에서도 출근·캐주얼·데이트 세 상황마다 착장 사진이 각각 따로 있습니다(여성·남성 합쳐 288착장). 비·눈이 오는 날은 비 6벌(여·남 각 3상황)·눈 6벌의 전용 착장이 따로 있어, 날씨 코드가 비·눈이면 자동으로 먼저 보여 주고 OOTD 위의 ☀️·☁️ 맑음·흐림 / 🌧️ 비 / ❄️ 눈 칩으로 언제든 바꿔 볼 수 있습니다. 그래서 기온을 바꾸거나 상황 탭을 누르면 사진과 아래 코디 목록, 맨 위 한 줄 요약이 함께 바뀝니다. 겨울 다섯 구간(-5°C 이하·-4~0°C·1~4°C·5~8°C·9~11°C)은 같은 기온·같은 상황의 다른 코디가 더 있어 -5°C 이하(한파)는 여·남 3상황 모두 열여덟 벌, -4~0°C·1~4°C 두 구간은 여덟 벌, 5~8°C는 세 벌, 9~11°C는 두 벌입니다(기온별 276착장 + 비·눈 전용 12착장 = 288착장). 🎲 다른 착장 랜덤 보기를 누르면 지금 고른 상황(탭) 안의 코디만 겹치지 않게 한 바퀴 랜덤으로 볼 수 있습니다(예: -5°C 이하 여성 출근·오피스룩 18벌). 상황 탭을 바꾸면 그 상황의 착장으로 새로 섞어 보여 드립니다."}},
+{"@type":"Question","name":"비 오거나 눈 오는 날 옷차림도 따로 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 비·눈 전용 착장 12벌(비 6벌·눈 6벌, 여성·남성 각 출근·캐주얼·데이트)이 있습니다. 날씨 코드가 비·눈이면 그 전용 착장을 자동으로 먼저 보여 주고, OOTD 위의 맑음·흐림 / 비 / 눈 칩으로 언제든 바꿔 볼 수 있습니다. 비 오는 날은 발수 트렌치·바람막이·방수 신발·우산, 눈 오는 날은 발수 패딩·방수 방한 부츠·장갑·머플러로 짰습니다."}}
 ]}
 </script>
 </head>
@@ -306,7 +339,7 @@
 <main class="pwrap">
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#오늘날씨옷차림</a></p>
   <h1 class="ptitle">오늘 날씨별<br>옷차림</h1>
-  <p class="plead">지금 있는 곳의 <b>기온·체감온도·강수확률</b>을 바로 불러와 오늘 뭘 입을지 알려 드립니다. -5°C 이하부터 31°C 이상까지 <b>기온 12단계</b>로 겉옷·상의·하의·준비물을 정리했고, 기온 12구간 × 상황 3개로 만든 <b>착장 사진 276장</b>으로 출근·캐주얼·데이트 코디까지 눈으로 고를 수 있고, 겨울 구간은 🎲 버튼으로 같은 기온·같은 상황의 다른 코디를 뽑아 볼 수 있어요. 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 <b>오늘 편의점 1+1·2+1</b> 행사 상품도 같이 모았습니다.</p>
+  <p class="plead">지금 있는 곳의 <b>기온·체감온도·강수확률</b>을 불러와 <b>체감온도 기준</b>으로 오늘 뭘 입을지 알려 드립니다. -5°C 이하부터 31°C 이상까지 <b>기온 12단계</b>로 겉옷·상의·하의·준비물을 정리했고, 기온 12구간 × 상황 3개로 만든 <b>착장 사진 276장</b>에 비·눈 전용 12장을 더한 <b>288착장</b>으로 출근·캐주얼·데이트 코디까지 눈으로 고를 수 있고, 겨울 구간은 🎲 버튼으로 같은 기온·같은 상황의 다른 코디를 뽑아 볼 수 있어요. 추울 때 핫팩·따뜻한 차, 더울 때 생수·아이스티처럼 <b>오늘 편의점 1+1·2+1</b> 행사 상품도 같이 모았습니다.</p>
   <p class="pmeta" id="wxMeta"><!--WX_META-->2026-12-28 기준 · 편의점 1+1·2+1 행사 <b id="wxTotal">6,428개</b> 중 날씨 관련 <b>19개</b> · <span class="ago" data-ago="2026-12-28"></span> · 매일 새벽 갱신<!--/WX_META--></p>
   <div class="share-top" aria-label="이 페이지 공유하기">
     <button type="button" class="st-kakao" data-share="kakao">💬 카톡·링크 공유하기</button>
@@ -336,29 +369,34 @@
         <span class="wx-txt"><b id="wxSky">날씨를 불러오는 중…</b><small id="wxSub">서울 · 잠시만 기다려 주세요</small></span>
       </div>
       <div class="wx-grid">
-        <div><span>체감</span><b id="wxFeel">-</b></div>
+        <div><span>체감온도</span><b id="wxFeel">-</b></div>
         <div><span>오늘 최저</span><b id="wxMin">-</b></div>
         <div><span>오늘 최고</span><b id="wxMax">-</b></div>
         <div><span>강수확률</span><b id="wxPop">-</b></div>
       </div>
-      <p class="wx-outfit" id="wxOutfit">기온을 불러오면 오늘 입을 옷을 알려 드려요.</p>
+      <div class="wx-basis" id="wxBasis" hidden>
+        <span class="wb-tag" id="wxBasisTag">체감온도 기준</span>
+        <span class="wb-main" id="wxBasisMain"></span>
+        <button type="button" class="wb-btn" id="wxBasisToggle"></button>
+      </div>
+      <p class="wx-outfit" id="wxOutfit">지금 날씨를 불러오는 중이에요. 잠시만 기다려 주세요.</p>
       <p class="wx-extra" id="wxExtra"></p>
     </div>
 
     <div class="slider-wrap">
-      <div class="slider-head"><span>기온으로 직접 보기 (날씨가 안 뜰 때도 OK)</span><b id="wxSliderVal">4°C</b></div>
-      <input type="range" id="wxSlider" min="-15" max="35" step="1" value="4" aria-label="기온 슬라이더">
+      <div class="slider-head"><span>기온으로 직접 보기 (날씨가 안 뜰 때도 OK)</span><b id="wxSliderVal">—</b></div>
+      <input type="range" id="wxSlider" min="-15" max="35" step="1" value="2" aria-label="기온 슬라이더">
       <div class="slider-scale"><span>-15°</span><span>35°</span></div>
-      <div class="band" id="wxSliderBand"></div>
+      <div class="band" id="wxSliderBand"><div class="bh"><span class="bt">날씨를 불러오는 중…</span></div><p class="btip">💡 지금 기온과 체감온도를 받아오면 오늘 기온에 맞는 옷차림이 여기에 바로 나옵니다.</p></div>
       <p class="winter-note" id="wxWinterNote" hidden>❄️ 12~2월 겨울 기준 — 같은 기온이라도 한 단계 따뜻하게 추천해요</p>
-      <button class="redo ghost" type="button" id="wxUseNow">🌡️ 지금 기온으로 맞추기</button>
+      <button class="redo ghost" type="button" id="wxUseNow">🌡️ 실시간 체감온도 기준으로 맞추기</button>
     </div>
   </section>
 
   <!-- ── 오늘의 OOTD — 실제 착장 사진 ───────────── -->
   <section class="card" id="wxOotd">
-    <h2><span class="num" id="wxOotdIcon">👗</span>오늘의 OOTD · 기온별 착장</h2>
-    <p class="p-sub">기온 12단계 × 여성·남성 × 3상황(출근·캐주얼·데이트)으로 모은 스트릿 스냅 착장 <b>276착장</b>입니다. 출근은 오피스 거리, 캐주얼은 쇼핑 거리, 데이트는 저녁 조명 아래 겨울 거리에서 실제 배경으로 찍었어요. 지금 고른 기온과 상황 탭 안에서 겹치지 않게 랜덤으로 넘겨 보실 수 있습니다.</p>
+    <h2><span class="num" id="wxOotdIcon">👗</span>오늘의 OOTD · 기온별·비·눈 착장</h2>
+    <p class="p-sub">기온 12단계 × 여성·남성 × 3상황(출근·캐주얼·데이트)으로 모은 스트릿 스냅 착장 <b>276착장</b>에 비·눈 전용 <b>12착장</b>을 더해 모두 <b>288착장</b>입니다. 출근은 오피스 거리, 캐주얼은 쇼핑 거리, 데이트는 저녁 조명 아래 겨울 거리에서 실제 배경으로 찍었어요. 지금 고른 기온과 상황 탭 안에서 겹치지 않게 랜덤으로 넘겨 보실 수 있고, 날씨가 비·눈이면 🌧️ 비·❄️ 눈 칩이 자동으로 켜집니다.</p>
     <div class="ootd-bar">
       <div class="ootd-seg" id="wxGender" role="group" aria-label="성별 고르기">
         <button type="button" data-g="w" class="on" aria-pressed="true">👩 여성</button>
@@ -366,6 +404,14 @@
       </div>
       <button type="button" class="ootd-rand" id="wxRandom">🎲 랜덤 코디</button>
     </div>
+    <div class="ootd-wxbar">
+      <div class="ootd-wxchips" id="wxOotdWx" role="group" aria-label="날씨별 착장 고르기">
+        <button type="button" data-wx="normal" class="on" aria-pressed="true">☀️·☁️ 맑음·흐림</button>
+        <button type="button" data-wx="rain" aria-pressed="false">🌧️ 비</button>
+        <button type="button" data-wx="snow" aria-pressed="false">❄️ 눈</button>
+      </div>
+    </div>
+    <p class="wx-focus-note" id="wxFocusNote" hidden></p>
     <p class="ootd-randmsg" id="wxRandMsg" role="status" aria-live="polite"></p>
     <div class="ootd-tabs" id="wxOotdTabs" role="tablist" aria-label="상황 고르기">
       <button type="button" role="tab" data-look="office" class="on" aria-selected="true">💼 출근·오피스</button>
@@ -373,16 +419,16 @@
       <button type="button" role="tab" data-look="date" aria-selected="false">✨ 꾸안꾸·데이트</button>
     </div>
     <div class="ootd-photo" id="wxOotdPhoto">
-      <img class="ootd-bg" id="wxOotdBg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=11" alt="" aria-hidden="true" width="40" height="40" decoding="async">
-      <img id="wxOotdImg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=11" alt="여의도 오피스 거리 출근길 — 차콜 헤링본 핸드메이드 롱코트를 입고 화이트 옥스퍼드 셔츠에 크림 브이넥 니트, 네이비 와이드 울 슬랙스, 화이트 양말을 살짝 보이게 신은 블랙 로퍼, 그레이 캐시미어 머플러·블랙 레더 토트백" width="720" height="960" decoding="async">
-      <span class="ootd-badge" id="wxOotdBadge">2°C · 1~4°C</span>
-      <p class="ootd-cap" id="wxOotdCap"><b>차콜 헤링본 핸드메이드 롱코트 + 화이트 셔츠·크림 브이넥 니트 + 네이비 와이드 울 슬랙스</b> — 1~4°C · 출근·오피스룩 · 코디 1/3</p>
+      <img class="ootd-bg" id="wxOotdBg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=22" alt="" aria-hidden="true" width="40" height="40" decoding="async">
+      <img id="wxOotdImg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=22" alt="여의도 오피스 거리 출근길 — 차콜 헤링본 핸드메이드 롱코트를 입고 화이트 옥스퍼드 셔츠에 크림 브이넥 니트, 네이비 와이드 울 슬랙스, 화이트 양말을 살짝 보이게 신은 블랙 로퍼, 그레이 캐시미어 머플러·블랙 레더 토트백" width="720" height="960" decoding="async">
+      <span class="ootd-badge" id="wxOotdBadge">기온 확인 중</span>
+      <p class="ootd-cap" id="wxOotdCap"><b>오늘 기온에 맞는 착장</b> — 실시간 기온과 체감온도를 불러오면 맞춰서 보여 드려요</p>
     </div>
     <p class="winter-note" id="wxWinterNoteOotd" hidden>❄️ 12~2월 겨울 기준 — 같은 기온이라도 한 단계 따뜻하게 추천해요</p>
     <button type="button" class="ootd-pick" id="wxPick">🎲 다른 착장 랜덤으로 보기</button>
-    <p class="ootd-picknote">누를 때마다 지금 고른 상황(탭) 안에서만 겹치지 않게 한 바퀴 랜덤으로 보여 드립니다(예: -5°C 이하 여성 출근·오피스룩 18벌 → 1/18 → 2/18 …, 꾸안꾸·데이트 18벌 → 1/18 → 2/18 …, 한 바퀴 다 보면 다시 섞어요). 다른 상황 탭의 착장은 섞이지 않고, 사진·문구·아래 목록·맨 위 요약이 한 세트로 함께 바뀌어요. 기온이나 성별, 상황을 바꾸면 그 조합으로 새로 섞습니다.</p>
-    <dl class="ootd-dl" id="wxOotdDl"><dt>아우터</dt><dd>네이비 핸드메이드 롱코트</dd><dt>상의</dt><dd>크림 크루넥 니트</dd><dt>하의</dt><dd>차콜 와이드 울 슬랙스</dd><dt>신발</dt><dd>블랙 로퍼</dd><dt>포인트</dt><dd>그레이 울 머플러·블랙 레더 토트백</dd></dl>
-    <p class="ootd-tip" id="wxOotdTip">💡 핸드메이드 코트는 어깨가 떨어지는 오버핏으로. 로퍼에 흰 양말을 살짝 보이면 훨씬 요즘 같아요.</p>
+    <p class="ootd-picknote">누를 때마다 지금 고른 상황(탭) 안에서만 겹치지 않게 한 바퀴 랜덤으로 보여 드립니다(예: -5°C 이하 여성 출근·오피스룩 18벌 → 1/18 → 2/18 …, 꾸안꾸·데이트 18벌 → 1/18 → 2/18 …, 한 바퀴 다 보면 다시 섞어요). 다른 상황 탭의 착장은 섞이지 않고, 사진·문구·아래 목록·맨 위 요약이 한 세트로 함께 바뀌어요. 기온이나 성별, 상황을 바꾸면 그 조합으로 새로 섞습니다. 🌧️ 비·❄️ 눈 칩은 성별·상황마다 전용 착장 6벌씩(여·남 × 3상황)이며, 상황마다 한 벌이라 랜덤 대신 상황 탭으로 골라 보세요.</p>
+    <dl class="ootd-dl" id="wxOotdDl"><dt>안내</dt><dd>실시간 기온을 불러오면 오늘 기온에 맞는 옷차림으로 바뀝니다.</dd></dl>
+    <p class="ootd-tip" id="wxOotdTip">💡 비·눈 소식이 있으면 비·눈 전용 착장으로 자동으로 바꿔 드려요.</p>
     <p class="ootd-credit">사진은 전부 AI로 새로 만든 착장 참고 이미지이며 특정 브랜드·상품이 아닙니다. 기온과 성별, 상황마다 다른 코디를 보여 드리고, 겨울 구간은 같은 기온·상황에서도 여러 벌을 🎲 버튼으로 돌려 볼 수 있어요. 사고 싶은 옷은 가지고 계신 옷이나 쇼핑몰에서 비슷한 것으로 맞추시면 됩니다.</p>
   </section>
 
@@ -449,11 +495,11 @@
     <h2><span class="num">❓</span>자주 묻는 질문</h2>
     <details class="faq" open>
       <summary>기온별 옷차림은 어떤 기준인가요?</summary>
-      <div class="ans">기온을 <b>-5°C 이하부터 31°C 이상까지 열두 구간</b>으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 지금 기온을 기준으로 보여 주고, 오늘 최저·최고 기온과 체감온도를 함께 적어 두었어요. 같은 기온이라도 <b>바람·습도·실내 난방</b>에 따라 다르게 느껴지니 체감온도를 참고하세요.</div>
+      <div class="ans">기온을 <b>-5°C 이하부터 31°C 이상까지 열두 구간</b>으로 나누고, 구간마다 겉옷·상의·하의·준비물을 정리했습니다. 지금 실제 기온과 체감온도를 함께 받아 <b>체감온도 기준</b>으로 구간을 자동으로 고릅니다(실제 0°C여도 체감이 -3°C면 한 단계 더 따뜻하게). 실제 기온 기준으로 바꾸거나 슬라이더로 직접 고를 수도 있어요.</div>
     </details>
     <details class="faq">
       <summary>날씨 정보는 어디서 가져오나요?</summary>
-      <div class="ans">키 없이 쓸 수 있는 공개 날씨 API인 <b>Open-Meteo</b>에서 기온·체감온도·습도·강수확률·최저·최고 기온을 바로 받아 옵니다. 미세먼지는 같은 곳의 대기질 자료(<b>CAMS</b>)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요.</div>
+      <div class="ans">키 없이 쓸 수 있는 공개 날씨 API인 <b>Open-Meteo</b>에서 실제 기온·체감온도(apparent_temperature)·습도·풍속·강수확률·날씨 코드·최저·최고 기온을 바로 받아 옵니다. 옷차림 추천은 체감온도를 기본 기준으로 쓰고, 화면에는 실제 기온과 체감온도를 함께 적어 둡니다. 미세먼지는 같은 곳의 대기질 자료(<b>CAMS</b>)를 함께 보여 줍니다. 기상청 발표나 에어코리아 측정값과는 조금 다를 수 있으니 참고용으로 봐 주세요.</div>
     </details>
     <details class="faq">
       <summary>도시 목록에 우리 동네가 없어요.</summary>
@@ -473,7 +519,11 @@
     </details>
     <details class="faq">
       <summary>옷차림 사진은 실제 상품인가요?</summary>
-      <div class="ans">사진은 <b>AI로 제작한 한국형 데일리 착장 참고 이미지</b>이며 특정 브랜드나 판매 상품이 아닙니다. 기온 12구간마다, 같은 기온에서도 출근·캐주얼·데이트 세 상황마다 다른 착장 사진이 있고, 겨울 구간은 같은 기온·상황의 코디를 여러 벌 돌려 볼 수 있습니다. 사고 싶은 옷은 가지고 계신 옷이나 쇼핑몰에서 비슷한 것으로 맞추시면 됩니다.</div>
+      <div class="ans">사진은 <b>AI로 제작한 한국형 데일리 착장 참고 이미지</b>이며 특정 브랜드나 판매 상품이 아닙니다. 기온 12구간마다, 같은 기온에서도 출근·캐주얼·데이트 세 상황마다 다른 착장 사진(276착장)이 있고, 겨울 구간은 같은 기온·상황의 코디를 여러 벌 돌려 볼 수 있습니다. 비·눈 전용 12착장을 더해 모두 288착장입니다. 사고 싶은 옷은 가지고 계신 옷이나 쇼핑몰에서 비슷한 것으로 맞추시면 됩니다.</div>
+    </details>
+    <details class="faq">
+      <summary>비 오거나 눈 오는 날 옷차림도 따로 있나요?</summary>
+      <div class="ans">네. <b>비·눈 전용 착장 12벌</b>(비 6벌·눈 6벌, 여성·남성 각 출근·캐주얼·데이트)이 있습니다. 날씨 코드가 비·눈이면 그 전용 착장을 자동으로 먼저 보여 주고, OOTD 위의 <b>☀️·☁️ 맑음·흐림 / 🌧️ 비 / ❄️ 눈</b> 칩으로 언제든 바꿔 볼 수 있어요. 비 오는 날은 발수 트렌치·바람막이·방수 신발·우산, 눈 오는 날은 발수 패딩·방수 방한 부츠·장갑·머플러로 짰습니다.</div>
     </details>
   </section>
 
@@ -642,10 +692,10 @@
       tip: '지퍼를 턱까지 올리고 후드·비니·머플러·가죽 장갑·방한 부츠로 귀·목·머리·손·발목을 다 막으세요. 발열 내의·기모 팬츠·핫팩을 더하고, 빙판길 미끄럼 조심 — 굽 넓은 방한 부츠가 안전해요.' }
   };
 
-  /* ── 오늘의 OOTD — 기온 12구간 × 상황 3개 = 72착장 (+겨울 변형 204착장 = 276착장; m5·m4·1은 -e~-h 24장씩 추가로 8벌, m5 여·남 3상황은 -i~-r 10장씩 더해 18벌) ──
+  /* ── 오늘의 OOTD — 기온 12구간 × 상황 3개 = 72착장 (+겨울 변형 204착장 = 276착장; m5·m4·1은 -e~-h 24장씩 추가로 8벌, m5 여·남 3상황은 -i~-r 10장씩 더해 18벌) + 비·눈 전용 12착장(WX_LOOKS) = 288착장 ──
      사진 파일: img/ootd/band-{구간}-{상황}.jpg  (36장 모두 따로 있음) */
   var OOTD_PATH = '/plus/weather-outfit/img/ootd/';
-  var OOTD_VER = '?v=21';   // 2026-12-26 -13°C 한파(m5) 18벌 확장 6/6 완료 — 남성 꾸안꾸·데이트 -i~-r 10장 추가(276착장)
+  var OOTD_VER = '?v=22';   // 2026-12-28 체감온도 단일 기준 + 비·눈 전용 12착장 추가(288착장)
   var SITUATIONS = ['office', 'casual', 'date'];
   var LOOK_LABEL = { office: '출근·오피스룩', casual: '편한 캐주얼', date: '꾸안꾸·데이트' };
   var LOOKS = {
@@ -1125,6 +1175,36 @@
   };
 
   /* ── 하늘 상태(WMO 코드) ──────────────────────── */
+  /* ── 🌧️ 비 · ❄️ 눈 전용 착장 12벌 ─────────────────────
+     비 6벌(여 3·남 3) + 눈 6벌(여 3·남 3), 각 성별 출근·오피스 / 편한 캐주얼 / 꾸안꾸·데이트.
+     파일: img/ootd/wx-{rain|snow}-{w|m}-{office|casual|date}.jpg */
+  var WX_LOOKS = {
+    rain: {
+      w: {
+        office: [{cap:'블랙 발수 벨티드 트렌치코트 + 차콜 캐시미어 터틀넥 + 블랙 기모 와이드 슬랙스', alt:'여의도 오피스 거리 비 오는 날 — 블랙 발수 벨티드 트렌치코트를 허리끈으로 묶어 입고 차콜 캐시미어 터틀넥, 블랙 기모 와이드 슬랙스, 블랙 레더 방수 첼시 레인부츠, 블랙 레더 토트백, 블랙 접이식 우산', outer:'블랙 발수 벨티드 트렌치코트', top:'차콜 캐시미어 터틀넥', bottom:'블랙 기모 와이드 슬랙스', shoes:'블랙 레더 방수 첼시 레인부츠', acc:'블랙 접이식 우산·블랙 레더 토트백', tip:'비 오는 출근길엔 발수 트렌치코트를 허리끈으로 묶어 입고, 기모 슬랙스·방수 첼시부츠로 발목까지 막으세요. 우산과 가방을 블랙으로 통일하면 단정해 보여요.', sum:'블랙 발수 벨티드 트렌치코트에 차콜 캐시미어 터틀넥, 블랙 기모 와이드 슬랙스', need:'블랙 우산·방수 첼시부츠·여분 양말'}],
+        casual: [{cap:'카키 발수 후드 바람막이 + 그레이 후디 + 다크 인디고 기모 와이드 데님', alt:'성수동 골목 비 오는 날 — 카키 발수 후드 바람막이를 반쯤 잠근 채 입고 그레이 후디, 다크 인디고 기모 와이드 데님, 블랙 방수 첼시 레인부츠, 블랙 나일론 크로스백, 투명 우산', outer:'카키 발수 후드 바람막이', top:'그레이 후디', bottom:'다크 인디고 기모 와이드 데님', shoes:'블랙 방수 첼시 레인부츠', acc:'투명 우산·블랙 나일론 크로스백', tip:'비 오는 날 캐주얼은 발수 바람막이에 후디·기모 와이드 데님. 젖어도 되는 방수 첼시부츠와 투명 우산이면 성수 골목 산책도 끄떡없어요.', sum:'카키 발수 후드 바람막이에 그레이 후디, 다크 인디고 기모 와이드 데님', need:'투명 우산·방수 첼시부츠'}],
+        date: [{cap:'더스티 로즈 발수 트렌치 재킷 + 크림 니트 + 블랙 미디스커트·기모 타이츠', alt:'연남동 저녁 카페 거리 비 오는 날 — 더스티 로즈 발수 벨티드 트렌치 재킷을 허리끈으로 묶어 입고 크림 니트, 블랙 미디스커트+기모 타이츠, 블랙 레더 방수 앵클부츠, 블랙 레더 미니 숄더백, 투명 우산', outer:'더스티 로즈 발수 트렌치 재킷', top:'크림 니트', bottom:'블랙 미디스커트+기모 타이츠', shoes:'블랙 레더 방수 앵클부츠', acc:'투명 우산·블랙 레더 미니 숄더백', tip:'비 오는 데이트엔 더스티 로즈 발수 트렌치가 포인트예요. 기모 타이츠와 방수 앵클부츠로 발이 젖지 않게 하고, 투명 우산으로 스타일을 살리세요.', sum:'더스티 로즈 발수 트렌치 재킷에 크림 니트, 블랙 미디스커트·기모 타이츠', need:'투명 우산·방수 앵클부츠'}],
+      },
+      m: {
+        office: [{cap:'네이비 발수 맥코트 + 화이트 셔츠·그레이 메리노 니트 + 차콜 기모 와이드 슬랙스', alt:'광화문 오피스 거리 비 오는 날 — 네이비 발수 싱글 맥코트를 열어 입고 화이트 옥스퍼드 셔츠에 그레이 메리노 브이넥 니트, 차콜 기모 와이드 슬랙스, 블랙 레더 방수 첼시부츠, 블랙 레더 브리프케이스, 블랙 우산', outer:'네이비 발수 맥코트', top:'화이트 옥스퍼드 셔츠·그레이 메리노 브이넥 니트', bottom:'차콜 기모 와이드 슬랙스', shoes:'블랙 레더 방수 첼시부츠', acc:'블랙 우산·블랙 레더 브리프케이스', tip:'비 오는 출근길엔 발수 맥코트 안에 셔츠·메리노 니트를 단정하게. 기모 슬랙스와 방수 첼시부츠, 블랙 우산이면 하루 종일 산뜻해요.', sum:'네이비 발수 맥코트에 화이트 셔츠·그레이 메리노 니트, 차콜 기모 와이드 슬랙스', need:'블랙 우산·방수 첼시부츠'}],
+        casual: [{cap:'블랙 발수 테크 후드 바람막이 + 그레이 맨투맨 + 블랙 기모 와이드 카고 팬츠', alt:'성수동 거리 비 오는 날 — 블랙 발수 테크 후드 바람막이를 지퍼까지 올려 입고 그레이 맨투맨, 블랙 기모 와이드 카고 팬츠, 블랙 방수 트레일 부츠, 블랙 나일론 크로스백, 블랙 접이식 우산', outer:'블랙 발수 테크 후드 바람막이', top:'그레이 맨투맨', bottom:'블랙 기모 와이드 카고 팬츠', shoes:'블랙 방수 트레일 부츠', acc:'블랙 우산·블랙 나일론 크로스백', tip:'비 오는 날 남성 캐주얼은 발수 테크 바람막이에 맨투맨·기모 카고 팬츠. 방수 트레일 부츠면 웅덩이도 걱정 없어요.', sum:'블랙 발수 테크 후드 바람막이에 그레이 맨투맨, 블랙 기모 와이드 카고 팬츠', need:'접이식 우산·방수 트레일 부츠'}],
+        date: [{cap:'올리브 발수 필드 재킷 + 크림 케이블 니트 + 다크 인디고 기모 와이드 데님', alt:'한남동 저녁 카페 골목 비 오는 날 — 올리브 발수 필드 재킷을 열어 입고 크림 케이블 니트, 다크 인디고 기모 와이드 데님, 블랙 레더 방수 첼시부츠, 다크 브라운 레더 크로스백, 블랙 우산', outer:'올리브 발수 필드 재킷', top:'크림 케이블 니트', bottom:'다크 인디고 기모 와이드 데님', shoes:'블랙 레더 방수 첼시부츠', acc:'블랙 우산·다크 브라운 레더 크로스백', tip:'비 오는 저녁 데이트엔 올리브 발수 필드 재킷에 크림 케이블 니트. 기모 와이드 데님과 방수 첼시부츠로 따뜻하고 깔끔하게.', sum:'올리브 발수 필드 재킷에 크림 케이블 니트, 다크 인디고 기모 와이드 데님', need:'블랙 우산·방수 첼시부츠'}],
+      }
+    },
+    snow: {
+      w: {
+        office: [{cap:'아이보리 발수 헤비 구스다운 롱패딩 + 크림 캐시미어 터틀넥 + 차콜 기모 와이드 슬랙스', alt:'여의도 오피스 광장 눈 오는 날 — 아이보리 발수 헤비 구스다운 롱패딩을 지퍼까지 올려 입고 크림 캐시미어 터틀넥, 차콜 기모 와이드 슬랙스, 블랙 방수 방한 부츠, 그레이 청키 울 머플러, 블랙 레더 장갑, 블랙 레더 토트백', outer:'아이보리 발수 헤비 구스다운 롱패딩', top:'크림 캐시미어 터틀넥', bottom:'차콜 기모 와이드 슬랙스', shoes:'블랙 방수 방한 부츠', acc:'그레이 청키 울 머플러·블랙 레더 장갑·블랙 레더 토트백', tip:'눈 오는 출근길엔 발수 헤비 구스다운 롱패딩에 크림 터틀넥. 방수 방한 부츠와 두꺼운 머플러·가죽 장갑으로 발·목·손을 막으세요.', sum:'아이보리 발수 헤비 구스다운 롱패딩에 크림 캐시미어 터틀넥, 차콜 기모 와이드 슬랙스', need:'방수 방한 부츠·두꺼운 머플러·가죽 장갑'}],
+        casual: [{cap:'블랙 발수 오버사이즈 헤비 숏푸퍼 + 그레이 후디 + 블랙 기모 와이드 카고 팬츠', alt:'성수동 골목 눈 오는 날 — 블랙 발수 오버사이즈 헤비 숏푸퍼를 지퍼까지 올려 입고 그레이 후디, 블랙 기모 와이드 카고 팬츠, 블랙 방수 방한 부츠, 블랙 니트 비니, 블랙 방한 장갑, 다크 그레이 나일론 크로스백', outer:'블랙 발수 오버사이즈 헤비 숏푸퍼', top:'그레이 후디', bottom:'블랙 기모 와이드 카고 팬츠', shoes:'블랙 방수 방한 부츠', acc:'블랙 니트 비니·블랙 방한 장갑·다크 그레이 나일론 크로스백', tip:'눈 오는 날 캐주얼은 발수 숏푸퍼에 후디·기모 카고 팬츠. 니트 비니와 방한 장갑, 방수 방한 부츠면 눈길도 따뜻해요.', sum:'블랙 발수 오버사이즈 헤비 숏푸퍼에 그레이 후디, 블랙 기모 와이드 카고 팬츠', need:'방수 방한 부츠·니트 비니·방한 장갑'}],
+        date: [{cap:'코코아 브라운 발수 벨티드 헤비 구스다운 롱패딩 + 아이보리 케이블 니트 + 블랙 미디스커트·기모 타이츠', alt:'가로수길 저녁 눈 오는 날 — 코코아 브라운 발수 벨티드 헤비 구스다운 롱패딩을 허리끈으로 묶어 입고 아이보리 케이블 니트, 블랙 미디스커트+기모 타이츠, 블랙 레더 방수 방한 앵클부츠, 크림 니트 머플러, 브라운 레더 장갑, 블랙 레더 미니 숄더백', outer:'코코아 브라운 발수 벨티드 헤비 구스다운 롱패딩', top:'아이보리 케이블 니트', bottom:'블랙 미디스커트+기모 타이츠', shoes:'블랙 레더 방수 방한 앵클부츠', acc:'크림 니트 머플러·브라운 레더 장갑·블랙 레더 미니 숄더백', tip:'눈 오는 데이트엔 코코아 브라운 벨티드 롱패딩에 아이보리 케이블 니트. 기모 타이츠·방수 방한 앵클부츠로 발이 젖지 않게 하고 크림 머플러로 얼굴을 밝히세요.', sum:'코코아 브라운 발수 벨티드 헤비 구스다운 롱패딩에 아이보리 케이블 니트, 블랙 미디스커트·기모 타이츠', need:'방수 방한 앵클부츠·크림 머플러·가죽 장갑'}],
+      },
+      m: {
+        office: [{cap:'차콜 그레이 발수 헤비 구스다운 롱패딩 + 네이비 캐시미어 터틀넥 + 블랙 기모 와이드 슬랙스', alt:'광화문 오피스 거리 눈 오는 날 — 차콜 그레이 발수 헤비 구스다운 롱패딩을 지퍼까지 올려 입고 네이비 캐시미어 터틀넥, 블랙 기모 와이드 슬랙스, 블랙 레더 방수 방한 첼시부츠, 그레이 체크 울 머플러, 블랙 레더 장갑, 블랙 레더 브리프케이스', outer:'차콜 그레이 발수 헤비 구스다운 롱패딩', top:'네이비 캐시미어 터틀넥', bottom:'블랙 기모 와이드 슬랙스', shoes:'블랙 레더 방수 방한 첼시부츠', acc:'그레이 체크 울 머플러·블랙 레더 장갑·블랙 레더 브리프케이스', tip:'눈 오는 출근길엔 발수 헤비 구스다운 롱패딩에 네이비 캐시미어 터틀넥. 방수 방한 첼시부츠와 체크 머플러·가죽 장갑으로 단정하게.', sum:'차콜 그레이 발수 헤비 구스다운 롱패딩에 네이비 캐시미어 터틀넥, 블랙 기모 와이드 슬랙스', need:'방수 방한 첼시부츠·체크 머플러·가죽 장갑'}],
+        casual: [{cap:'블랙 발수 볼륨 숏푸퍼 + 그레이 후디 + 다크 인디고 기모 와이드 데님', alt:'성수동 거리 눈 오는 날 — 블랙 발수 볼륨 헤비 구스다운 숏푸퍼를 지퍼까지 올려 입고 그레이 후디, 다크 인디고 기모 와이드 데님, 블랙 방수 방한 부츠, 블랙 니트 비니, 블랙 방한 장갑, 블랙 나일론 크로스백', outer:'블랙 발수 볼륨 숏푸퍼', top:'그레이 후디', bottom:'다크 인디고 기모 와이드 데님', shoes:'블랙 방수 방한 부츠', acc:'블랙 니트 비니·블랙 방한 장갑·블랙 나일론 크로스백', tip:'눈 오는 날 캐주얼은 발수 볼륨 숏푸퍼에 후디·기모 와이드 데님. 니트 비니와 방한 장갑, 방수 방한 부츠로 머리·손·발을 막으세요.', sum:'블랙 발수 볼륨 숏푸퍼에 그레이 후디, 다크 인디고 기모 와이드 데님', need:'방수 방한 부츠·니트 비니·방한 장갑'}],
+        date: [{cap:'딥 올리브 발수 테크 후드 롱 다운 파카 + 크림 케이블 니트 + 블랙 기모 와이드 슬랙스', alt:'연남동 저녁 카페 거리 눈 오는 날 — 딥 올리브 발수 테크 후드 롱 다운 파카를 지퍼까지 올려 입고 크림 케이블 니트, 블랙 기모 와이드 슬랙스, 블랙 레더 방수 방한 부츠, 버건디 체크 울 머플러, 블랙 레더 장갑, 다크 브라운 레더 크로스백', outer:'딥 올리브 발수 테크 후드 롱 다운 파카', top:'크림 케이블 니트', bottom:'블랙 기모 와이드 슬랙스', shoes:'블랙 레더 방수 방한 부츠', acc:'버건디 체크 울 머플러·블랙 레더 장갑·다크 브라운 레더 크로스백', tip:'눈 오는 저녁 데이트엔 딥 올리브 테크 롱 다운 파카에 크림 케이블 니트. 버건디 체크 머플러로 포인트를 주고 방수 방한 부츠로 눈길을 걸으세요.', sum:'딥 올리브 발수 테크 후드 롱 다운 파카에 크림 케이블 니트, 블랙 기모 와이드 슬랙스', need:'방수 방한 부츠·버건디 체크 머플러·가죽 장갑'}],
+      }
+    }
+  };
+
   var SKY = {
     0: ['☀️', '맑음'], 1: ['🌤️', '대체로 맑음'], 2: ['⛅', '구름 조금'], 3: ['☁️', '흐림'],
     45: ['🌫️', '안개'], 48: ['🌫️', '안개'],
@@ -1138,23 +1218,77 @@
     95: ['⛈️', '뇌우'], 96: ['⛈️', '뇌우·우박'], 99: ['⛈️', '뇌우·우박']
   };
   var RAIN_CODES = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99];
+  var SNOW_CODES = [71, 73, 75, 77, 85, 86];
 
   var el = {
     cities: $('wxCities'), geo: $('wxGeo'), box: $('wxBox'),
     ico: $('wxIco'), temp: $('wxTemp'), sky: $('wxSky'), sub: $('wxSub'),
     feel: $('wxFeel'), min: $('wxMin'), max: $('wxMax'), pop: $('wxPop'),
     outfit: $('wxOutfit'), extra: $('wxExtra'),
+    basis: $('wxBasis'), basisTag: $('wxBasisTag'), basisMain: $('wxBasisMain'), basisToggle: $('wxBasisToggle'),
     slider: $('wxSlider'), sliderVal: $('wxSliderVal'), sliderBand: $('wxSliderBand'), useNow: $('wxUseNow'),
     table: $('wxTable'), deals: $('wxDeals'), hint: $('wxDealsHint'), meta: $('wxMeta'),
     ootdTabs: $('wxOotdTabs'), ootdImg: $('wxOotdImg'), ootdBg: $('wxOotdBg'), ootdPhoto: $('wxOotdPhoto'), ootdBadge: $('wxOotdBadge'),
     ootdCap: $('wxOotdCap'), ootdDl: $('wxOotdDl'), ootdTip: $('wxOotdTip'), ootdIcon: $('wxOotdIcon'),
     gender: $('wxGender'), rand: $('wxRandom'), randMsg: $('wxRandMsg'), pick: $('wxPick'),
+    ootdWx: $('wxOotdWx'), focusNote: $('wxFocusNote'),
     winter: $('wxWinter'), winterHint: $('wxWinterHint')
   };
 
+  /* ── 기온의 단일 출처(state) ─────────────────────────
+     화면의 모든 기온 표시(상단 큰 기온·체감온도·기준 안내·기온 구간·OOTD 배지·상단 한 줄 요약·1+1 안내)는
+     state.temp·state.feel·state.basis·state.sliderT 에서 파생한 activeTemp() 하나만 보고 그린다.
+     fetch 완료·도시 변경·슬라이더·칩·성별·상황 변경 모두 renderAll() 한 곳으로 모여
+     상단과 본문이 서로 다른 기온을 보여 주는 일이 없다. */
   var state = { city: 'seoul', label: '서울', temp: null, feel: null, min: null, max: null,
-                pop: null, code: null, rh: null, pm10: null, pm25: null, at: '', fromGeo: false };
+                pop: null, code: null, rh: null, wind: null, pm10: null, pm25: null, at: '', fromGeo: false,
+                basis: 'feel', sliderT: null, fallback: false };
   function setStateLabel(label, fromGeo) { state.label = label; state.fromGeo = !!fromGeo; }
+  var weatherFocus = 'normal';   // 'normal' | 'rain' | 'snow'
+  var wxManual = false;          // 날씨 칩을 손으로 골랐는지 (도시를 바꿔도 유지)
+  var livePicked = false;        // 실시간 기온을 처음 받았을 때 한 번만 랜덤 착장을 고른다
+
+  function round1(v) { return Math.round(v); }
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function clampTemp(t) { return clamp(Math.round(t), -15, 35); }
+
+  function seasonalT() {
+    var m = new Date().getMonth() + 1;
+    var seasonal = { 1: -2, 2: 1, 3: 7, 4: 13, 5: 18, 6: 23, 7: 27, 8: 27, 9: 22, 10: 15, 11: 9, 12: 2 }[m];
+    return seasonal == null ? 15 : seasonal;
+  }
+
+  /* Open-Meteo가 apparent_temperature를 주지 않을 때를 위한 보정식 (호주 기상청 BOM)
+     AT = Ta + 0.33·e − 0.70·ws − 4.00,  e = (RH/100)·6.105·exp(17.27·Ta/(237.7+Ta)),  ws는 m/s */
+  function bomFeelsLike(t, rh, wsKmh) {
+    if (t == null) return null;
+    var r = (rh == null ? 50 : rh) / 100, w = (wsKmh == null ? 0 : wsKmh) / 3.6;
+    var e = r * 6.105 * Math.exp(17.27 * t / (237.7 + t));
+    return t + 0.33 * e - 0.70 * w - 4.00;
+  }
+
+  /* 추천에 쓰는 기온 — 이 값 하나로 기온 구간·OOTD·요약·1+1 강조를 전부 그린다.
+     basis 'feel'   : 체감온도 우선(없으면 실제 기온)
+     basis 'actual' : 사용자가 '실제 기온' 기준을 고른 경우
+     basis 'manual' : 슬라이더를 직접 움직인 경우(그 기온 기준)
+     아직 날씨를 못 받아 왔으면 null → 화면은 '불러오는 중' 상태를 보여 준다. */
+  function activeTemp() {
+    if (state.basis === 'manual') return state.sliderT;
+    if (state.basis === 'actual' && state.temp != null) return state.temp;
+    if (state.feel != null) return state.feel;
+    if (state.temp != null) return state.temp;
+    return null;
+  }
+  function detectWx() {
+    if (state.code != null && SNOW_CODES.indexOf(state.code) >= 0) return 'snow';
+    if (state.code != null && RAIN_CODES.indexOf(state.code) >= 0) return 'rain';
+    if (state.pop != null && state.pop >= 50) return 'rain';
+    return 'normal';
+  }
+  function activeWx() {
+    return (weatherFocus === 'rain' || weatherFocus === 'snow') ? weatherFocus : 'normal';
+  }
 
   function bandOf(t) {
     var i = 0, n = BANDS.length;
@@ -1164,21 +1298,56 @@
     if (WINTER_SHIFT && i < n - 1) i += 1;
     return BANDS[i];
   }
-  function round1(v) { return Math.round(v); }
-  function fmt(n) { return n.toLocaleString('ko-KR'); }
-  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-
   /* ── 상단 한 줄 요약 ──
      슬라이더·12단계 목록으로 고른 기온에도 그대로 반영한다(사진·캡션·5줄 목록과 같은 옷). */
+  function basisPhrase(t) {
+    var r = round1(t);
+    if (state.basis === 'manual') {
+      if (state.fallback) return '날씨를 못 불러와 12월 예시 <b>' + r + '°C</b> 기준 — ';
+      return '슬라이더로 고른 <b>' + r + '°C</b> 기준 — ';
+    }
+    if (state.temp == null) return '';
+    if (state.basis === 'actual') {
+      return '지금 실제 <b>' + round1(state.temp) + '°C</b>' + (state.feel != null ? ' (체감 <b>' + round1(state.feel) + '°C</b>)' : '') + ' 기준 → ';
+    }
+    if (state.feel != null && round1(state.feel) !== round1(state.temp)) {
+      return '지금 실제 <b>' + round1(state.temp) + '°C</b> · 체감 <b>' + round1(state.feel) + '°C</b> 기준 → ';
+    }
+    return '지금 <b>' + round1(state.temp) + '°C</b> 기준 → ';
+  }
+  /* 짧은 기준 표시 — OOTD 배지·1+1 안내에서 쓴다 */
+  function basisShort() {
+    if (state.basis === 'manual') return (state.fallback ? '예시 ' : '직접 ') + round1(state.sliderT) + '°C';
+    if (state.temp == null) return '';
+    if (state.basis === 'actual') return '실제 ' + round1(state.temp) + '°C';
+    if (state.feel != null && round1(state.feel) !== round1(state.temp)) return '실제 ' + round1(state.temp) + '°C·체감 ' + round1(state.feel) + '°C';
+    return '실제 ' + round1(state.temp) + '°C';
+  }
+  function tempWord(t) {
+    if (state.basis === 'manual') return (state.fallback ? '예시 ' : '직접 고른 ') + round1(t) + '°C';
+    if (state.basis === 'actual' || state.feel == null) return '실제 ' + round1(t) + '°C';
+    if (round1(state.feel) !== round1(state.temp)) return '체감 ' + round1(t) + '°C';
+    return '실제 ' + round1(t) + '°C';
+  }
+
   function paintOutfitLine(t) {
     if (!el.outfit) return;
     var b = bandView(bandOf(t));
+    var wxf = activeWx();
+    var dressed;
+    if (wxf !== 'normal') {
+      var W = wxLook(wxf, look);
+      if (W) {
+        dressed = W.sum || W.cap;
+        el.outfit.innerHTML = basisPhrase(t) + '<b>' + (wxf === 'snow' ? '❄️ 눈 오는 날' : '🌧️ 비 오는 날') + ' 착장</b> — ' +
+          dressed + '. ' + (W.need || b.need) + '까지 챙기면 좋아요.';
+        return;
+      }
+    }
     // 지금 사진에 보이는 코디(L.sum)를 먼저 쓰고, 없으면 구간 summary·겉옷으로 만든다
     var pick = pickLook(b.k, look, variant);
-    var dressed = (pick && pick.L.sum) ? pick.L.sum : (b.summary ? b.summary : b.outer);
-    var live = state.temp != null && round1(t) === round1(state.temp);
-    el.outfit.innerHTML = (live ? '지금 ' : '') + '<b>' + round1(t) + '°C</b>면 <b>' + b.label + '</b> — ' +
-      dressed + ', ' + b.need + '까지 챙기면 좋아요.';
+    dressed = (pick && pick.L.sum) ? pick.L.sum : (b.summary ? b.summary : b.outer);
+    el.outfit.innerHTML = basisPhrase(t) + '<b>' + b.label + '</b> — ' + dressed + ', ' + b.need + '까지 챙기면 좋아요.';
   }
 
   /* ── 기온 구간 안내 렌더 ──────────────────────── */
@@ -1196,7 +1365,10 @@
   function paintBand(t) {
     var b = bandView(bandOf(t));
     if (el.sliderBand) el.sliderBand.innerHTML = bandHTML(b);
-    if (el.sliderVal) el.sliderVal.textContent = round1(t) + '°C';
+    if (el.sliderVal) {
+      var suf = state.basis === 'manual' ? (state.fallback ? ' · 예시' : ' · 직접 선택') : (state.basis === 'actual' ? ' · 실제 기온' : ' · 체감온도');
+      el.sliderVal.textContent = round1(t) + '°C' + suf;
+    }
     if (el.table) {
       var rows = el.table.querySelectorAll('[data-band]');
       var want = b.k;
@@ -1313,10 +1485,7 @@
     }
     if (el.ootdIcon) el.ootdIcon.textContent = gender === 'm' ? '👔' : '👗';
     paintTable();
-    var t = Number(el.slider.value);
-    paintBand(t);
-    paintOotd(t);
-    paintOutfitLine(t);
+    renderAll();
     if (!quiet) say(gender === 'm' ? '👨 남성 룩북으로 바꿨어요. 지금 고른 기온·상황의 남성 착장입니다.' : '👩 여성 룩북으로 바꿨어요. 지금 고른 기온·상황의 여성 착장입니다.');
     try { localStorage.setItem('gguldeal_wx_gender', gender); } catch (e) {}
   }
@@ -1342,22 +1511,21 @@
     for (var i = 0; i < BANDS.length; i++) {
       for (var j = 0; j < SITUATIONS.length; j++) pool.push({ k: BANDS[i].k, sit: SITUATIONS[j] });
     }
-    var cur = bandOf(Number(el.slider.value)).k;
+    var baseT = activeTemp() == null ? seasonalT() : activeTemp();
+    var cur = bandOf(clampTemp(baseT)).k;
     var pick = pool[Math.floor(Math.random() * pool.length)], guard = 0;
     while (pick.k === cur && pick.sit === look && guard++ < 10) {
       pick = pool[Math.floor(Math.random() * pool.length)];
     }
     var t = BAND_T[pick.k];
-    if (typeof t !== 'number') t = Number(el.slider.value);
-    el.slider.value = String(t);
+    if (typeof t !== 'number') t = clampTemp(baseT);
     pick.k = bandOf(t).k;   // 겨울철 한 단계 보정 뒤 실제로 보여 줄 구간
     setLook(pick.sit);
+    weatherFocus = 'normal'; wxManual = true;   // 랜덤 코디는 기온별 착장에서 뽑는다
+    state.basis = 'manual'; state.fallback = false; state.sliderT = clampTemp(t);
     var nVar = lookList(pick.k, pick.sit).length;
     variant = nVar > 1 ? Math.floor(Math.random() * nVar) : 0;
-    paintBand(t);
-    paintDeals(t);
-    paintOotd(t);
-    paintOutfitLine(t);
+    renderAll();
     var b = bandView(bandOf(t));
     say('🎲 ' + (gender === 'm' ? '남성' : '여성') + ' ' + b.label + ' · ' + LOOK_LABEL[pick.sit] + ' 조합을 뽑았어요. 다른 조합은 한 번 더 누르면 나옵니다.');
   }
@@ -1387,6 +1555,11 @@
   }
   function paintPickBtn() {
     if (!el.pick) return;
+    var wxf = activeWx();
+    if (wxf !== 'normal') {
+      el.pick.textContent = '🎲 ' + (wxf === 'snow' ? '❄️ 눈' : '🌧️ 비') + ' 전용 착장은 성별·상황마다 1벌 — 다른 상황 탭으로 골라 보세요';
+      return;
+    }
     var b = bandView(bandOf(Number(el.slider.value)));
     var n = lookList(b.k, look).length;
     var lab = SIT_SHORT[look] || LOOK_LABEL[look];
@@ -1399,6 +1572,12 @@
     var t = Number(el.slider.value);
     var b = bandView(bandOf(t));
     var sit = look, lab = SIT_SHORT[sit] || LOOK_LABEL[sit];
+    var wxf = activeWx();
+    if (wxf !== 'normal') {
+      paintPickBtn();
+      say((wxf === 'snow' ? '❄️ 눈' : '🌧️ 비') + ' 전용 착장은 성별·상황마다 한 벌씩이에요. 다른 상황 탭을 누르거나 ☀️·☁️ 맑음·흐림을 누르면 기온별 착장 276벌로 돌아갑니다.');
+      return;
+    }
     var n = lookList(b.k, sit).length;
     if (n < 2) {
       paintPickBtn();
@@ -1414,8 +1593,7 @@
     }
     if (!pick) { bagRefill(b.k, sit); pick = pickBag.left.pop(); }
     variant = pick.v;
-    paintOotd(t);
-    paintOutfitLine(t);
+    renderAll();
     var p = pickLook(b.k, sit, variant);
     var left = pickBag.left.length, seen = pickBag.total - left;
     if (!quiet) {
@@ -1430,8 +1608,7 @@
     var b = bandView(bandOf(t));
     var n = lookList(b.k, look).length;
     variant = n > 1 ? Math.floor(Math.random() * n) : 0;
-    paintOotd(t);
-    paintOutfitLine(t);
+    renderAll();
   }
 
   /* ── 날씨에 맞는 1+1 묶음 강조 ────────────────── */
@@ -1472,10 +1649,10 @@
       if (t >= 23) parts.push('더위');
       if (conds.indexOf('dry') >= 0) parts.push('건조·미세먼지');
       if (conds.length) {
-        el.hint.innerHTML = '지금 <b>' + round1(t) + '°C</b>' + (state.pop != null ? ' · 강수확률 <b>' + state.pop + '%</b>' : '') +
+        el.hint.innerHTML = '지금 <b>' + tempWord(t) + '</b>' + (state.pop != null ? ' · 강수확률 <b>' + state.pop + '%</b>' : '') +
           ' — <b>' + parts.join('·') + '</b>에 맞는 1+1 묶음을 맨 위로 올렸어요.';
       } else {
-        el.hint.innerHTML = '지금 <b>' + round1(t) + '°C</b>' +
+        el.hint.innerHTML = '지금 <b>' + tempWord(t) + '</b>' +
           (state.pop != null ? ' · 강수확률 <b>' + state.pop + '%</b>' : '') +
           ' — 오늘은 1+1 행사보다 <b>얇은 겉옷</b>이 더 중요해요. 아래는 날씨별로 챙길 만한 1+1 상품입니다.';
       }
@@ -1492,12 +1669,12 @@
     if (!el.winterHint) return;
     var n = el.winter.getAttribute('data-count') || '0';
     if (n === '0') {
-      el.winterHint.innerHTML = '지금 <b>' + round1(t) + '°C</b> — 오늘 편의점 4사 행사 목록에는 방한용품(핫팩·장갑·목도리 등)이 <b>0건</b>이에요. ' +
+      el.winterHint.innerHTML = '지금 <b>' + tempWord(t) + '</b> — 오늘 편의점 4사 행사 목록에는 방한용품(핫팩·장갑·목도리 등)이 <b>0건</b>이에요. ' +
         '행사는 매일 새벽 새로 받으니 내일 다시 확인해 주세요.';
     } else if (cold) {
-      el.winterHint.innerHTML = '지금 <b>' + round1(t) + '°C</b> — 착장에 하나 더 챙길 때예요. 오늘 1+1·2+1 행사 중 방한용품 <b>' + n + '개</b>를 모았습니다.';
+      el.winterHint.innerHTML = '지금 <b>' + tempWord(t) + '</b> — 착장에 하나 더 챙길 때예요. 오늘 1+1·2+1 행사 중 방한용품 <b>' + n + '개</b>를 모았습니다.';
     } else {
-      el.winterHint.innerHTML = '지금 <b>' + round1(t) + '°C</b> — 오늘은 방한용품 없이도 괜찮은 기온이에요. 그래도 오늘 행사 중 방한용품 <b>' + n + '개</b>는 아래에 두었습니다.';
+      el.winterHint.innerHTML = '지금 <b>' + tempWord(t) + '</b> — 오늘은 방한용품 없이도 괜찮은 기온이에요. 그래도 오늘 행사 중 방한용품 <b>' + n + '개</b>는 아래에 두었습니다.';
     }
   }
 
@@ -1514,8 +1691,6 @@
     el.max.textContent = state.max == null ? '-' : round1(state.max) + '°';
     el.pop.textContent = state.pop == null ? '-' : state.pop + '%';
 
-    paintOutfitLine(state.temp);
-
     var notes = [];
     if (state.min != null && state.max != null) {
       var diff = Math.round(state.max - state.min);
@@ -1524,6 +1699,8 @@
     }
     if (state.feel != null && state.temp - state.feel >= 2) {
       notes.push('바람 때문에 체감은 ' + Math.abs(Math.round(state.temp - state.feel)) + '도 더 낮아요');
+    } else if (state.feel != null && state.feel - state.temp >= 2) {
+      notes.push('습도 때문에 체감은 ' + Math.abs(Math.round(state.feel - state.temp)) + '도 더 높아요');
     }
     if (state.pop != null && state.pop >= 50) notes.push('우산 챙기세요(강수확률 ' + state.pop + '%)');
     if (state.pm10 != null) {
@@ -1534,14 +1711,109 @@
     el.extra.innerHTML = notes.join(' · ');
   }
 
-  function setSlider(t, quiet) {
-    t = clamp(Math.round(t), -15, 35);
-    el.slider.value = String(t);
-    paintBand(t);
-    paintDeals(t);
-    paintWinter(t);
-    paintOotd(t);
-    if (!quiet) paintOutfitLine(t);
+  /* ── 추천 기준(체감온도/실제 기온/직접 선택) 안내 ── */
+  function paintBasis(t) {
+    if (!el.basis) return;
+    var manual = state.basis === 'manual';
+    el.basis.hidden = false;
+    el.basis.classList.toggle('manual', manual);
+    var tempTxt = state.temp == null ? '—' : round1(state.temp) + '°C';
+    var feelTxt = state.feel == null ? '—' : round1(state.feel) + '°C';
+    var windTxt = state.wind == null ? '' : ' · 바람 ' + Math.round(state.wind) + 'km/h';
+    var rhTxt = state.rh == null ? '' : ' · 습도 ' + state.rh + '%';
+    var tag, main, btn;
+    if (manual) {
+      tag = state.fallback ? '예시 기온' : '직접 선택';
+      if (state.fallback) {
+        main = '<b>' + round1(t) + '°C</b> — 날씨를 못 불러와 12월 예시 기온으로 보여 드려요. 슬라이더로 지금 기온을 맞춰 보세요.';
+      } else {
+        main = '<b>' + round1(t) + '°C</b> 기준 — 슬라이더로 고른 기온이에요' +
+          (state.temp != null ? ' (실제 ' + tempTxt + ' · 체감 ' + feelTxt + ')' : '') + '. 체감온도 자동 반영이 꺼져 있어요.';
+      }
+      btn = state.temp == null ? '🌡️ 날씨 다시 불러오기' : '🌡️ 실시간·체감 기준으로 돌아가기';
+    } else if (state.basis === 'actual') {
+      tag = '실제 기온 기준';
+      main = '실제 기온 <b>' + tempTxt + '</b> 기준으로 추천 중' + (state.feel != null ? ' — 체감온도는 ' + feelTxt : '') + '.';
+      btn = '체감온도 기준으로 보기';
+    } else {
+      tag = '체감온도 기준';
+      main = '체감온도 <b>' + feelTxt + '</b> 기준으로 추천 중' + (state.temp != null ? ' — 실제 기온 ' + tempTxt : '') + windTxt + rhTxt;
+      btn = '실제 기온 기준으로 보기';
+    }
+    if (el.basisTag) el.basisTag.textContent = tag;
+    if (el.basisMain) el.basisMain.innerHTML = main;
+    if (el.basisToggle) el.basisToggle.textContent = btn;
+  }
+
+  /* ── 🌧️ 비 · ❄️ 눈 칩 상태와 안내 ── */
+  function paintFocusNote() {
+    var wxf = activeWx();
+    if (el.ootdWx) {
+      var bs = el.ootdWx.querySelectorAll('button[data-wx]');
+      for (var i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute('data-wx') === wxf;
+        bs[i].classList.toggle('on', on);
+        bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    if (!el.focusNote) return;
+    if (wxf === 'normal') { el.focusNote.hidden = true; el.focusNote.innerHTML = ''; return; }
+    var sky = SKY[state.code] || ['', ''];
+    var why = wxManual
+      ? '직접 고른'
+      : '지금 날씨(' + sky[1] + (state.pop != null ? ' · 강수확률 ' + state.pop + '%' : '') + ')에 맞춰 자동으로 고른';
+    el.focusNote.hidden = false;
+    el.focusNote.innerHTML = (wxf === 'snow' ? '❄️ 눈 오는 날' : '🌧️ 비 오는 날') + ' 전용 착장 — ' + why + ' 거예요. ' +
+      (wxf === 'snow' ? '발수 패딩·방수 방한 부츠·장갑·머플러로' : '발수 트렌치·방수 신발·우산으로') +
+      ' 짰고, 여성·남성 × 3상황 6벌씩 있어요. ☀️·☁️를 누르면 기온별 착장 276벌로 돌아갑니다.';
+  }
+
+  /* ── 날씨를 아직 못 받았을 때: 기온을 단정하지 않는 '불러오는 중' 화면 ── */
+  function paintLoading() {
+    if (el.sliderVal) el.sliderVal.textContent = '—';
+    if (el.sliderBand) el.sliderBand.innerHTML = '<div class="bh"><span class="bt">날씨를 불러오는 중…</span></div><p class="btip">💡 지금 기온과 체감온도를 받아오면 오늘 기온에 맞는 옷차림이 여기에 바로 나옵니다.</p>';
+    if (el.outfit) el.outfit.innerHTML = '지금 날씨를 불러오는 중이에요. 잠시만 기다려 주세요.';
+    if (el.basis) el.basis.hidden = true;
+    if (el.ootdBadge) el.ootdBadge.textContent = '기온 확인 중';
+    if (el.ootdCap) el.ootdCap.innerHTML = '<b>오늘 기온에 맞는 착장</b> — 실시간 기온과 체감온도를 불러오면 맞춰서 보여 드려요';
+    if (el.ootdDl) el.ootdDl.innerHTML = '<dt>안내</dt><dd>실시간 기온을 불러오면 오늘 기온에 맞는 옷차림으로 바뀝니다.</dd>';
+    if (el.ootdTip) el.ootdTip.innerHTML = '💡 비·눈 소식이 있으면 비·눈 전용 착장으로 자동으로 바꿔 드려요.';
+    if (el.hint) el.hint.innerHTML = '지금 날씨를 불러오는 중이에요.';
+    if (el.winterHint) el.winterHint.innerHTML = '지금 날씨를 불러오는 중이에요.';
+    if (el.deals) {
+      var cats = el.deals.querySelectorAll('.wx-cat');
+      for (var i = 0; i < cats.length; i++) {
+        cats[i].classList.remove('on');
+        var tag = cats[i].querySelector('.wx-now-tag');
+        if (tag) tag.hidden = true;
+      }
+    }
+    if (el.winter) el.winter.classList.remove('cold');
+    paintFocusNote();
+  }
+
+  /* ── 화면 전체를 단 하나의 기온(activeTemp)으로 그린다 ──
+     상단 큰 기온·체감온도·기준 안내·기온 구간·OOTD·요약·1+1 안내가 전부 같은 호출에서 함께 바뀐다. */
+  function renderAll() {
+    paintWeather();
+    var t = activeTemp();
+    if (t == null) { paintLoading(); return; }
+    var tr = clampTemp(t);
+    if (el.slider) el.slider.value = String(tr);
+    paintBasis(tr);
+    paintBand(tr);
+    paintDeals(tr);
+    paintWinter(tr);
+    paintOotd(tr);
+    paintOutfitLine(tr);
+    paintFocusNote();
+  }
+
+  function setManual(t) {
+    state.basis = 'manual';
+    state.fallback = false;
+    state.sliderT = clampTemp(t);
+    renderAll();
   }
 
   /* ── 오늘의 OOTD 그리기 ─────────────────────── */
@@ -1565,21 +1837,56 @@
     }
   }
 
+  function wxLook(wxf, sit) {
+    var set = WX_LOOKS[wxf];
+    if (!set) return null;
+    var g = set[gender] || set.w;
+    var a = g && (g[sit] || g.casual);
+    return (a && a.length) ? a[0] : null;
+  }
+  function wxOotdPath(wxf, sit) {
+    return OOTD_PATH + 'wx-' + wxf + '-' + gender + '-' + sit + '.jpg' + OOTD_VER;
+  }
+  function preloadWx(wxf) {
+    for (var i = 0; i < SITUATIONS.length; i++) {
+      var im = new Image();
+      im.decoding = 'async';
+      im.src = OOTD_PATH + 'wx-' + wxf + '-' + gender + '-' + SITUATIONS[i] + '.jpg' + OOTD_VER;
+    }
+  }
+  function shortBand(b) {
+    return String(b.label).replace(/ · .*$/, '');
+  }
+
   function paintOotd(t) {
     if (!el.ootdImg) return;
     var b = bandView(bandOf(t));
-    if (!lookSet(b.k)) return;
-    var sit = lookList(b.k, look).length ? look : 'casual';
-    // 뽑기로 고른 코디 번호(variant)를 그대로 쓴다 — 안 넘기면 늘 첫 번째 착장만 나온다
-    var pick = pickLook(b.k, sit, variant);
-    if (!pick) return;
-    var L = pick.L;
-    variant = pick.i;
-    if (el.ootdBadge) el.ootdBadge.textContent = round1(t) + '°C · ' + b.label;
+    var wxf = activeWx();
+    var W = (wxf !== 'normal') ? wxLook(wxf, look) : null;
+    var L, sit, key, src, badgeTxt, capTail;
+    if (W) {
+      L = W;
+      key = 'WX|' + wxf + '|' + gender + '|' + look;
+      src = wxOotdPath(wxf, look);
+      badgeTxt = (wxf === 'snow' ? '❄️ 눈' : '🌧️ 비') + ' 전용 · ' + basisShort() + ' → ' + shortBand(b);
+      capTail = (wxf === 'snow' ? '❄️ 눈 오는 날' : '🌧️ 비 오는 날') + ' 전용 · ' + LOOK_LABEL[look];
+    } else {
+      if (!lookSet(b.k)) return;
+      sit = lookList(b.k, look).length ? look : 'casual';
+      // 뽑기로 고른 코디 번호(variant)를 그대로 쓴다 — 안 넘기면 늘 첫 번째 착장만 나온다
+      var pick = pickLook(b.k, sit, variant);
+      if (!pick) return;
+      L = pick.L;
+      variant = pick.i;
+      key = gender + b.k + '-' + sit + '-' + pick.i;
+      src = ootdPath(b.k, sit, pick.i);
+      badgeTxt = basisShort() + ' → ' + shortBand(b);
+      capTail = b.label + ' · ' + LOOK_LABEL[sit] + (pick.n > 1 ? ' · 코디 ' + (pick.i + 1) + '/' + pick.n : '');
+    }
+    if (el.ootdBadge) el.ootdBadge.textContent = badgeTxt;
 
-    // 기온 구간 12개 × 상황 3개 × 성별 2개 = 72착장에 겨울 변형 204착장(72 + m5·m4·1 -e~-h 72장 + m5 -i~-r 60장)을 더해 276착장이 따로 있고,
-    // 겨울 다섯 구간은 같은 기온·같은 상황의 다른 코디를 한 벌씩 더 만들어 뽑기로 바뀐다.
-    var key = gender + b.k + '-' + sit + '-' + pick.i;
+    // 기온 구간 12개 × 상황 3개 × 성별 2개 = 72착장에 겨울 변형 204착장을 더한 276착장 +
+    // 비·눈 전용 12착장(비 6·눈 6, 여·남 각 3상황) = 모두 288착장.
     if (key !== ootdKey) {
       ootdKey = key;
       el.ootdImg.onload = function () {
@@ -1590,13 +1897,13 @@
           el.ootdPhoto.style.aspectRatio = String(Math.round(r * 1000) / 1000);
         }
       };
+      el.ootdImg.style.visibility = '';
       el.ootdImg.alt = L.alt;
-      el.ootdImg.src = ootdPath(b.k, sit, pick.i);
-      if (el.ootdBg) el.ootdBg.src = el.ootdImg.src;
-      preloadBand(b.k);
+      el.ootdImg.src = src;
+      if (el.ootdBg) el.ootdBg.src = src;
+      if (W) preloadWx(wxf); else preloadBand(b.k);
     }
-    if (el.ootdCap) el.ootdCap.innerHTML = '<b>' + L.cap + '</b> — ' + b.label + ' · ' + LOOK_LABEL[sit] +
-      (pick.n > 1 ? ' · 코디 ' + (pick.i + 1) + '/' + pick.n : '');
+    if (el.ootdCap) el.ootdCap.innerHTML = '<b>' + L.cap + '</b> — ' + capTail;
     if (el.ootdDl) {
       el.ootdDl.innerHTML =
         '<dt>아우터</dt><dd>' + L.outer + '</dd>' +
@@ -1639,8 +1946,10 @@
   }
 
   var seq = 0;
+  var lastReq = null;
   function load(lat, lon, label, fromGeo) {
     var my = ++seq;
+    lastReq = { lat: lat, lon: lon, label: label, fromGeo: fromGeo };
     setStateLabel(label, fromGeo);
     el.sky.textContent = label + ' 날씨 불러오는 중…';
     el.sub.textContent = '잠시만 기다려 주세요';
@@ -1648,25 +1957,35 @@
     withTimeout(forecastURL(lat, lon)).then(function (d) {
       if (my !== seq) return;
       var c = d.current || {}, dy = d.daily || {};
-      state.temp = c.temperature_2m;
-      state.feel = c.apparent_temperature;
+      state.temp = (typeof c.temperature_2m === 'number') ? c.temperature_2m : null;
+      state.rh = (typeof c.relative_humidity_2m === 'number') ? c.relative_humidity_2m : null;
+      state.wind = (typeof c.wind_speed_10m === 'number') ? c.wind_speed_10m : null;
+      // 체감온도는 Open-Meteo apparent_temperature를 그대로 쓰고, 비어 있으면 BOM 보정식으로 계산한다
+      state.feel = (typeof c.apparent_temperature === 'number') ? c.apparent_temperature : bomFeelsLike(state.temp, state.rh, state.wind);
       state.code = c.weather_code;
-      state.rh = c.relative_humidity_2m;
       state.min = (dy.temperature_2m_min || [])[0];
       state.max = (dy.temperature_2m_max || [])[0];
       state.pop = (dy.precipitation_probability_max || [])[0];
       state.at = (c.time || '').slice(11, 16);
       state.pm10 = null;
-      paintWeather();
-      setSlider(state.temp);
+      state.fallback = false;
+      // 새 도시의 실시간 날씨를 받았으면 체감온도 자동 기준으로 돌아간다('실제 기온' 기준을 골라 두었으면 유지)
+      if (state.basis !== 'actual') state.basis = 'feel';
+      if (!wxManual) weatherFocus = detectWx();
+      if (!livePicked) {
+        livePicked = true;
+        var L0 = bandView(bandOf(activeTemp()));
+        var n0 = lookList(L0.k, look).length;
+        variant = n0 > 1 ? Math.floor(Math.random() * n0) : 0;
+      }
+      renderAll();
 
       withTimeout(airURL(lat, lon)).then(function (a) {
         if (my !== seq) return;
         var ac = (a && a.current) || {};
         state.pm10 = typeof ac.pm10 === 'number' ? ac.pm10 : null;
         state.pm25 = typeof ac.pm2_5 === 'number' ? ac.pm2_5 : null;
-        paintWeather();
-        paintDeals(Number(el.slider.value));
+        renderAll();
       }).catch(function () { /* 대기질은 없어도 그대로 */ });
     }).catch(function () {
       if (my !== seq) return;
@@ -1675,10 +1994,10 @@
       el.sky.textContent = '날씨를 불러오지 못했어요';
       el.sub.textContent = '아래 기온 슬라이더로 지금 기온을 맞춰 주세요';
       el.feel.textContent = '-'; el.min.textContent = '-'; el.max.textContent = '-'; el.pop.textContent = '-';
-      el.outfit.innerHTML = '전파가 약하거나 광고 차단 앱이 요청을 막았을 수 있어요. 아래 <b>기온으로 직접 보기</b>를 움직이면 같은 옷차림 안내가 나옵니다.';
-      el.extra.textContent = '';
-      paintBand(Number(el.slider.value));
-      paintDeals(Number(el.slider.value));
+      el.extra.textContent = '전파가 약하거나 광고 차단 앱이 요청을 막았을 수 있어요.';
+      state.temp = null; state.feel = null; state.wind = null;
+      state.basis = 'manual'; state.fallback = true; state.sliderT = seasonalT();
+      renderAll();
     });
   }
 
@@ -1732,10 +2051,10 @@
   });
 
   el.slider.addEventListener('input', function () {
-    paintBand(Number(el.slider.value));
-    paintDeals(Number(el.slider.value));
-    paintOotd(Number(el.slider.value));
-    paintOutfitLine(Number(el.slider.value));
+    state.basis = 'manual';
+    state.fallback = false;
+    state.sliderT = Number(el.slider.value);
+    renderAll();
   });
 
   /* ── OOTD 상황 탭 ───────────────────────────────── */
@@ -1744,8 +2063,35 @@
       var b = ev.target.closest ? ev.target.closest('button[data-look]') : null;
       if (!b) return;
       setLook(b.getAttribute('data-look') || 'office');
-      paintOotd(Number(el.slider.value));
-      paintOutfitLine(Number(el.slider.value));
+      renderAll();
+    });
+  }
+
+  /* ── 🌧️ 비 · ❄️ 눈 착장 칩 · 추천 기준 전환 ───────── */
+  if (el.ootdWx) {
+    el.ootdWx.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-wx]') : null;
+      if (!b) return;
+      if (activeTemp() == null) return;
+      wxManual = true;
+      weatherFocus = b.getAttribute('data-wx') || 'normal';
+      clearSay();
+      renderAll();
+    });
+  }
+  if (el.basisToggle) {
+    el.basisToggle.addEventListener('click', function () {
+      if (state.basis === 'manual') {
+        if (state.temp == null) {
+          if (lastReq) load(lastReq.lat, lastReq.lon, lastReq.label, lastReq.fromGeo);
+          return;
+        }
+        state.basis = 'feel';
+      } else {
+        state.basis = (state.basis === 'feel') ? 'actual' : 'feel';
+      }
+      state.fallback = false;
+      renderAll();
     });
   }
 
@@ -1766,7 +2112,7 @@
       var li = ev.target.closest ? ev.target.closest('li[data-band]') : null;
       if (!li) return;
       var t = Number(li.getAttribute('data-t'));
-      if (!isNaN(t)) setSlider(t);
+      if (!isNaN(t)) setManual(t);
       var card = document.getElementById('wxOotd');
       if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
@@ -1774,10 +2120,11 @@
 
   el.useNow.addEventListener('click', function () {
     if (state.temp == null) {
-      el.outfit.innerHTML = '아직 기온을 못 받아 왔어요. 슬라이더를 움직여 지금 기온을 맞춰 주세요.';
+      if (lastReq) load(lastReq.lat, lastReq.lon, lastReq.label, lastReq.fromGeo);
       return;
     }
-    setSlider(state.temp);
+    state.basis = 'feel'; state.fallback = false;
+    renderAll();
     el.sliderBand.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 
@@ -1786,10 +2133,9 @@
   try { saved = localStorage.getItem('gguldeal_wx_city'); } catch (e) {}
   var start = cityByKey(saved || 'seoul');
   markCity(start.k);
-  // 날씨를 받기 전에도 계절에 맞는 기온으로 안내를 먼저 그려 둔다
-  var m = new Date().getMonth() + 1;
-  var seasonal = { 1: -2, 2: 1, 3: 7, 4: 13, 5: 18, 6: 23, 7: 27, 8: 27, 9: 22, 10: 15, 11: 9, 12: 2 }[m];
-  setSlider(seasonal == null ? 15 : seasonal, true);
+  // 날씨를 받기 전에는 기온을 단정하지 않는다 — '불러오는 중' 상태로 두고, 실시간 기온을 받은 뒤 한 번에 그린다
+  state.sliderT = seasonalT();
+  if (el.slider) el.slider.value = String(state.sliderT);
   // 지난번에 고른 성별을 기억해 둔다
   var savedG = null;
   try { savedG = localStorage.getItem('gguldeal_wx_gender'); } catch (e) {}
@@ -1798,11 +2144,11 @@
     var wn = document.querySelectorAll('.winter-note');
     for (var wi = 0; wi < wn.length; wi++) { wn[wi].hidden = false; wn[wi].textContent = WINTER_NOTE; }
   }
-  rollToday();
+  renderAll();
   load(start.lat, start.lon, start.n, false);
 
   // 배포 전 점검용 손잡이 — 화면에는 영향이 없다
-  window.__wx = { state: state, band: bandOf, load: load, paintDeals: paintDeals, setSlider: setSlider, paintOotd: paintOotd, looks: LOOKS, looksM: LOOKS_M, setGender: setGender, setLook: setLook, randomLook: randomLook, gender: function () { return gender; } };
+  window.__wx = { state: state, band: bandOf, activeTemp: activeTemp, renderAll: renderAll, setManual: setManual, load: load, paintDeals: paintDeals, paintOotd: paintOotd, looks: LOOKS, looksM: LOOKS_M, wxLooks: WX_LOOKS, setGender: setGender, setLook: setLook, randomLook: randomLook, gender: function () { return gender; }, focus: function () { return weatherFocus; }, setFocus: function (w) { wxManual = true; weatherFocus = w; renderAll(); }, detectWx: detectWx, bomFeelsLike: bomFeelsLike };
   if (el.ootdImg) el.ootdImg.addEventListener('error', function () { el.ootdImg.style.visibility = 'hidden'; });
 })();
 </script>
@@ -1814,8 +2160,8 @@
 (function () {
   var KAKAO_JS_KEY = '72cf5ac885325066be9043ef13df4e99';
   var URL = 'https://gguldeal.kr/plus/weather-outfit/';
-  var TITLE = '오늘 옷차림 — 날씨별 기온 12단계 · 여성·남성 OOTD 276착장 · 꿀딜';
-  var DESC = '지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 기온 12단계별 겉옷·준비물과 여성·남성 상황별 착장 276장, 오늘 편의점 방한용품 1+1까지.';
+  var TITLE = '오늘 옷차림 — 날씨별 기온 12단계 · 여성·남성 OOTD 288착장(비·눈 포함) · 꿀딜';
+  var DESC = '지금 내 동네 기온·체감온도·강수확률로 오늘 옷차림을 바로. 체감온도 기준 기온 12단계별 겉옷·준비물과 여성·남성 상황별 착장 288장(비·눈 전용 12장 포함), 오늘 편의점 방한용품 1+1까지.';
   var tbox = document.createElement('div');
   tbox.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(40,22,12,.95);color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99;max-width:88vw;text-align:center;line-height:1.45';
   document.body.appendChild(tbox);
