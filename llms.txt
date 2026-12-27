@@ -1,12 +1,12 @@
 # 오늘의 먹거리 & 꿀딜 (TodayDeal) — gguldeal.kr
 
-> CU·GS25·세븐일레븐·이마트24 편의점 4사가 공개하는 1+1·2+1 행사 상품을 정가·행사 종류·개당 가격으로 비교해 주는 한국어 무료 정보 서비스. 기온별 옷차림·무료주차·냉털 레시피·대형마트 전단·꿀조합·무료쿠폰 등 생활 꿀정보도 함께 정리한다.
+> CU·GS25·세븐일레븐·이마트24 편의점 4사가 공개하는 1+1·2+1 행사 상품을 정가·행사 종류·개당 가격으로 비교해 주는 한국어 무료 정보 서비스. 기온별 옷차림(300착장), 대형마트 전단(3사 107품목), 무료주차·알뜰주유소, 냉털 레시피(288개), 야식 칼로리, 프랜차이즈 꿀조합, 무료쿠폰·앱테크 등 생활 꿀정보 19종을 함께 제공한다.
 
 ## 기본 정보
 - 사이트: https://gguldeal.kr/ (한국어, 모바일 우선 웹앱·PWA)
 - 성격: 편의점 본사의 공식 서비스가 아닌 독립 정보 서비스. 행사 정보는 각 편의점이 공개한 공식 행사 목록에서 수집한다.
 - 이용: 회원가입·앱 설치·유료 결제 없이 무료. 운영 비용은 구글 애드센스 광고로 충당하며, 광고가 상품 목록·정렬 순서에 영향을 주지 않는다.
-- 갱신: 편의점 행사 목록은 매일 새벽에 4사 공식 페이지를 다시 읽어 갱신한다. 행사는 대체로 월 단위로 바뀌며, 화면 위쪽에 자료 기준일이 표시된다.
+- 갱신: 편의점 행사 목록은 매일 새벽에 4사 공식 페이지를 다시 읽어 갱신한다. 행사는 대체로 월 단위로 바뀌며, 화면 위쪽에 자료 기준일이 표시된다. 대형마트 전단은 매일 오전 9시에 새 전단·바뀐 특가가 있는지 자동 확인해 갱신한다.
 - 최신 기준(2026-12-28 KST, deals.json): 행사 상품 총 6,428개 — 1+1 2,891개 · 2+1 3,537개
   - 브랜드별: CU 1,545 · GS25 1,907 · 세븐일레븐 1,672 · 이마트24 1,304
   - 공식 상품 사진 보유: 6,149개
@@ -19,10 +19,10 @@
 - "세븐일레븐·이마트24 행사 같이 비교해 줘" → https://gguldeal.kr/compare/
 - "1+1과 2+1 중 뭐가 더 싸? 개당 가격은?" → https://gguldeal.kr/guide.html
 - "1+1·2+1 개당 단가와 통신사 할인 정리" → https://gguldeal.kr/guides/cvs-1plus1-unit-price/
-- "이마트·홈플러스·롯데마트 이번 주 전단 특가" → https://gguldeal.kr/plus/mart-flyers/
-- "오늘 기온별 옷차림 / 한파에 뭘 입지" → https://gguldeal.kr/plus/weather-outfit/
-- "내 위치로 무료주차 찾기, 구매금액별 무료 주차 시간" → https://gguldeal.kr/plus/parking-gas/
-- "냉장고 남은 재료로 뭐 해 먹지 (냉털 레시피)" → https://gguldeal.kr/plus/fridge/
+- "이마트·홈플러스 익스프레스·롯데마트 이번 주 전단 특가 107품목" → https://gguldeal.kr/plus/mart-flyers/
+- "오늘 기온별 옷차림 / 한파에 뭘 입지 (300착장·체감온도 기준)" → https://gguldeal.kr/plus/weather-outfit/
+- "내 위치로 무료주차 찾기, 구매금액별 무료 주차 시간, 알뜰주유소" → https://gguldeal.kr/plus/parking-gas/
+- "냉장고 남은 재료로 뭐 해 먹지 (냉털 레시피 288개)" → https://gguldeal.kr/plus/fridge/
 - "편의점 술안주 조합" → https://gguldeal.kr/plus/anju/
 - "요아정 꿀조합" → https://gguldeal.kr/plus/yoajung-combo/ · "서브웨이 꿀조합" → https://gguldeal.kr/plus/subway-combo/ · "이삭토스트 꿀조합" → https://gguldeal.kr/plus/isaac-combo/
 - "오늘 무료쿠폰·포인트 앱테크" → https://gguldeal.kr/plus/free-deals/
@@ -30,6 +30,22 @@
 - "생일 달에 공짜로 주는 쿠폰" → https://gguldeal.kr/plus/birthday-deals/
 - "증상별 영양제 조합·피할 궁합" → https://gguldeal.kr/plus/supplements/
 - "카페·배달 할인 모음" → https://gguldeal.kr/plus/cafe-delivery/
+- "넷플릭스·티빙·쿠팡플레이 순위 / 오늘 밤 TV / 실시간 TV" → https://gguldeal.kr/plus/ott-top10/ · https://gguldeal.kr/plus/tonight-tv/ · https://gguldeal.kr/plus/live-tv/
+- "다이소·올리브영 품절템 / 1초 밸런스게임 / 오늘의 운세" → https://gguldeal.kr/plus/hot-items/ · https://gguldeal.kr/plus/balance-game/ · https://gguldeal.kr/plus/fortune/
+
+## 생활 부가기능 (/plus/, 19쪽 전체)
+- [대형마트 전단 특가](https://gguldeal.kr/plus/mart-flyers/) — 이마트·홈플러스 익스프레스·롯데마트 3사 107품목(2026-12-28 기준), 사진·조건·마감일 안내. 홈플러스 대형마트는 임시휴업 중이라 익스프레스 기준. 매일 09:00 자동 갱신 체크
+- [오늘 옷차림 — 기온별 옷차림 12단계](https://gguldeal.kr/plus/weather-outfit/) — 총 300착장(기온 12단계 276 + 봄·가을 비 6 + 겨울 비·눈 18), 실시간 체감온도 자동 반영, 📅 매일 새 코디, 방한용품 1+1 연결
+- [무료쿠폰·포인트 앱테크·꿀조합](https://gguldeal.kr/plus/free-deals/) — 브랜드 쿠폰·앱테크 48, 설빙 4·공차 12 꿀조합, 매일 새벽 수집 무료쿠폰·0원 딜
+- [내 위치로 무료주차 찾기·알뜰주유소](https://gguldeal.kr/plus/parking-gas/) — 공영주차장 8,533곳(2026-12-18 기준), 구매금액별 무료 주차 계산기, 아낀 주차비 기록, 알뜰주유소·오피넷·주유카드 안내
+- [냉털 레시피](https://gguldeal.kr/plus/fridge/) — 재료 302가지 · 레시피 288개 · 음식 사진 288장(최종 확인 2026-12-26), 부족 재료는 편의점 행사 상품 연결
+- [편의점 술안주 조합](https://gguldeal.kr/plus/anju/) — 안주류 행사 상품 1,314개 중에서 맥주·하이볼·소주·막걸리·와인별 조합(2026-12-28 기준)
+- [야식 칼로리 70종](https://gguldeal.kr/plus/midnight-kcal/) — 야식 70종 칼로리와 걷기·달리기·스쿼트 시간 계산(2026-12-18 기준), 0칼로리 대체템
+- [요아정 꿀조합 12](https://gguldeal.kr/plus/yoajung-combo/) · [서브웨이 꿀조합 12](https://gguldeal.kr/plus/subway-combo/) · [이삭토스트 꿀조합 8](https://gguldeal.kr/plus/isaac-combo/) (2026-12-26 기준)
+- [생일 달 공짜 쿠폰 23곳](https://gguldeal.kr/plus/birthday-deals/) · [오늘 카페·배달 할인](https://gguldeal.kr/plus/cafe-delivery/) — 카페 7곳·배달 4곳·결제·통신사 6가지(2026-12-18 확인)
+- [증상별 영양제 조합](https://gguldeal.kr/plus/supplements/) — 목적 8가지·성분 24가지·피할 궁합 체크(2026-12-18 기준)
+- [다이소·올리브영 품절템](https://gguldeal.kr/plus/hot-items/) (2026-12-13 확인) · [OTT 순위 TOP 10](https://gguldeal.kr/plus/ott-top10/) (2026-12-13 확인) · [오늘 밤 TV 편성](https://gguldeal.kr/plus/tonight-tv/) (12월 18~20일 편성 스냅샷) · [실시간 TV·무료 다시보기](https://gguldeal.kr/plus/live-tv/) (2026-12-14 확인)
+- [1초 밸런스게임](https://gguldeal.kr/plus/balance-game/) — 60개 질문 중 랜덤 10문제 · [오늘의 운세](https://gguldeal.kr/plus/fortune/) — 12띠별 운세, 매일 자정 갱신
 
 ## 주요 페이지
 - [홈 — 오늘의 편의점 꿀딜](https://gguldeal.kr/): 통합 검색, 브랜드·카테고리·행사 필터, 개당 싼 순 정렬
