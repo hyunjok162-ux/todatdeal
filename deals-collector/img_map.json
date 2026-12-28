@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-28T04:20:58+09:00",
+ "updated_at": "2026-12-29T03:38:04+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.24 11:31",
+ "source_checked": "12.28 23:34",
  "counts": {
   "CU": 1569,
-  "GS25": 1329,
+  "GS25": 1347,
   "7E": 286,
   "E24": 0
  },
@@ -21177,6 +21177,150 @@
     "price": 10500,
     "promo": "1+1",
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260810_435089.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "덴마크 소화가잘되는딸기 190ml": {
+    "src_name": "덴마크)소화가잘되는딸기190ML",
+    "price": 1500,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20240923_278878.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "종근당 슬림제로슈거부스터샷": {
+    "src_name": "종근당)슬림제로슈거부스터샷",
+    "price": 3800,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261109_468406.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "삼진제약 마시는칼로컷(1입)": {
+    "src_name": "삼진제약)마시는칼로컷(1입)",
+    "price": 4000,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260807_434201.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "삼진제약 체지방컷팅슬림라인샷": {
+    "src_name": "삼진제약)체지방컷팅슬림라인샷",
+    "price": 4400,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260803_432760.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "CJ 소바바치킨소이허니210G": {
+    "src_name": "CJ)소바바치킨소이허니210G",
+    "price": 9900,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260831_442359.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "CJ 소바바치킨양념허니210G": {
+    "src_name": "CJ)소바바치킨양념허니210G",
+    "price": 9900,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260831_442361.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "CJ 소바바치킨황금홀릭210G": {
+    "src_name": "CJ)소바바치킨황금홀릭210G",
+    "price": 9900,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260818_437553.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "몬치치 과일젤리42G": {
+    "src_name": "몬치치)과일젤리42G",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260615_412646.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "잠바주스 애플캐럿데일리 330ml": {
+    "src_name": "잠바주스)애플캐럿데일리330ML",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261221_482116.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "잠바주스 오렌지파인애플데일리 330ml": {
+    "src_name": "잠바주스)오렌지파인애플데일리330ML",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261221_482112.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "잠바주스 퍼플캐럿데일리 330ml": {
+    "src_name": "잠바주스)퍼플캐럿데일리330ML",
+    "price": 2500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261221_482114.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "빙그레 아카페라사이즈연유": {
+    "src_name": "빙그레)아카페라사이즈연유",
+    "price": 2600,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260213_376563.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "서주 산리오자몽요거트모나카": {
+    "src_name": "서주)산리오자몽요거트모나카",
+    "price": 3000,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261221_482092.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "삼진 하루픽쉐이크(스위트콘)": {
+    "src_name": "삼진)하루픽쉐이크(스위트콘)",
+    "price": 3600,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260625_417166.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "가득담은 애견닭가슴살고구마80G": {
+    "src_name": "가득담은)애견닭가슴살고구마80G",
+    "price": 3900,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20251124_357208.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "알파독닭가슴살소프트100G": {
+    "src_name": "알파독닭가슴살소프트100G",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260827_441014.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "알파독닭가슴살하드100G": {
+    "src_name": "알파독닭가슴살하드100G",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260827_441016.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "프로티원 단백질쉐이크곡물": {
+    "src_name": "프로티원)단백질쉐이크곡물",
+    "price": 4500,
+    "promo": "2+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261116_470761.jpg",
     "match": "exact",
     "source": "dongnemart"
    }

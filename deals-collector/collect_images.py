@@ -39,7 +39,12 @@ from pathlib import Path
 KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
-PAGE = "https://dongnemart.com/cvs/cu"
+PAGES = (
+    ("cu", "https://dongnemart.com/cvs/cu"),
+    ("gs25", "https://dongnemart.com/cvs/gs25"),
+    ("7eleven", "https://dongnemart.com/cvs/7eleven"),
+    ("emart24", "https://dongnemart.com/cvs/emart24"),
+)
 REFERER = "https://dongnemart.com/cvs"
 BRAND_CODE = {"cu": "CU", "gs25": "GS25", "7eleven": "7E", "emart24": "E24"}
 BRAND_ORDER = ["CU", "GS25", "7E", "E24"]
@@ -78,18 +83,71 @@ def http_text(url: str, referer: str | None = None) -> str:
     raise RuntimeError(f"{url} 요청 실패: {last}")
 
 
+def _parse_compact(d: dict, slug: str) -> list[list]:
+    """새 형식(2026-12 말~): 페이지마다 한 브랜드의 r 배열만 담는다.
+
+    cvs.js 의 매핑 그대로 — b=P.b[r[0]], t=P.t[r[1]], n=r[2], p=r[3],
+    i=P.p[r[4]]+r[5], c=P.c[r[6]].  반환 행은 옛 형식 [brand, promo, name, price, img].
+    """
+    brand = str(d.get("brand") or slug)
+    bases = d.get("p") or []
+    types = d.get("t") or []
+    rows: list[list] = []
+    for r in d.get("r") or []:
+        if not isinstance(r, (list, tuple)) or len(r) < 6:
+            continue
+        name, price = str(r[2] or ""), r[3]
+        try:
+            base = str(bases[int(r[4])]) if r[4] is not None and int(r[4]) < len(bases) else ""
+        except (TypeError, ValueError, IndexError):
+            base = ""
+        path = str(r[5] or "")
+        img = (base + path) if path else ""
+        try:
+            promo = str(types[int(r[1])]) if r[1] is not None and int(r[1]) < len(types) else ""
+        except (TypeError, ValueError, IndexError):
+            promo = ""
+        rows.append([brand, promo, name, price, img])
+    return rows
+
+
 def fetch_source() -> tuple[list[list], str]:
-    """dongnemart.com/cvs/cu 페이지 안의 #cvs-data JSON(4사 전체 목록)을 읽는다."""
-    body = http_text(PAGE, REFERER)
-    m = re.search(r'<script type="application/json" id="cvs-data">(.*?)</script>', body, re.S)
-    if not m:
-        raise RuntimeError("dongnemart #cvs-data JSON 을 찾지 못했습니다")
-    data = json.loads(m.group(1))
-    items = data.get("items") or []
+    """dongnemart 4사 행사 목록의 상품 사진 주소를 읽는다.
+
+    옛 형식은 #cvs-data JSON 한 페이지(4사 전체 items)였고, 2026-12 말부터는
+    브랜드별 페이지의 #c-data JSON(r 압축 배열)으로 바뀌어 4페이지를 모두 읽는다.
+    """
+    items: list[list] = []
     checked = ""
-    k = re.search(r"\((\d{1,2}\.\d{1,2} \d{1,2}:\d{2}) 확인\)", body)
-    if k:
-        checked = k.group(1)
+    errors: list[str] = []
+    for slug, url in PAGES:
+        try:
+            body = http_text(url, REFERER)
+        except Exception as e:               # noqa: BLE001
+            errors.append(f"{slug}: {e}")
+            continue
+        m = re.search(r'<script type="application/json" id="(?:cvs-data|c-data)">(.*?)</script>',
+                      body, re.S)
+        if not m:
+            errors.append(f"{slug}: JSON 없음")
+            continue
+        data = json.loads(m.group(1))
+        if isinstance(data, dict) and isinstance(data.get("r"), list):
+            items.extend(_parse_compact(data, slug))
+        else:                                # 옛 형식: 한 페이지에 4사 전체 items
+            items.extend(data.get("items") or [])
+            if not checked:
+                k = re.search(r"\((\d{1,2}\.\d{1,2} \d{1,2}:\d{2}) 확인\)", body)
+                if k:
+                    checked = k.group(1)
+            break
+        if not checked:
+            k2 = re.search(r"(\d{1,2})월\s*(\d{1,2})일\s*(\d{1,2}:\d{2})\s*확인", body)
+            if k2:
+                checked = f"{k2.group(1)}.{k2.group(2)} {k2.group(3)}"
+        time.sleep(1.5)
+    if not items:
+        raise RuntimeError("dongnemart 행사 JSON 을 찾지 못했습니다: " + "; ".join(errors))
     return items, checked
 
 
