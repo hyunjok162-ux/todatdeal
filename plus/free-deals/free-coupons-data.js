@@ -1,17 +1,26 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-30 08:48 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-31 03:39 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-30T08:48+09:00",
- "count": 8,
+ "updated_at": "2026-12-31T03:39+09:00",
+ "count": 9,
  "queries": 40,
  "items": [
   {
-   "title": "롯데하이마트, 새해 첫 세일…가전 할인에 '0원 구독'·포인트 적립까지",
+   "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
+   "url": "https://e.kakao.com/event",
+   "article_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPUVRsUTlBMGFFaHJsNHp5YWdldnBnTGZUZnZFekVzRUdoT0ZZTGhuS1ZtbmtfOVBFN1B3TzNNN05SWDN5TTVZSVRMclhqTXdfR3c4Y0dUaU9CaklZSkFCQWh6eS0xOE1IekRpMWF1TFpzbGlvRU9oUHpueXJUbmVGbEp5MzF2N2NuSG1LSndWZWZyOEtXSFpWUzBXUzE2MXU0aUZOZ212ekRvd2J6MUNsWHUzbWFidXJKYzVzTzU5SWJVWnB5cEdfR0VzVUg?oc=5",
+   "coupon": "카카오 이모티콘",
+   "source": "소방방재신문",
+   "category": "point",
+   "published": "2026-12-30T13:20+09:00"
+  },
+  {
+   "title": "“갤Z폴드8 107만원, 다이슨 0원”…하이마트 새해 첫 세일",
    "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://www.etnews.com/20261229000415",
+   "article_url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5YRGtiN0JIU2sza3R3UHB1cWFibEhkVm1xYTROZjZncHZfVjF3bXRJM3FRN04yQ1JULXdTSWxjSmtxazF0R2c?oc=5",
    "coupon": "이마트",
-   "source": "전자신문",
+   "source": "매일경제",
    "category": "cvs",
-   "published": "2026-12-30T06:00+09:00"
+   "published": "2026-12-30T09:40+09:00"
   },
   {
    "title": "대구시, ‘도달쑤’ 연말연시 이모티콘 무료 배포",
@@ -32,13 +41,13 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-29T09:42+09:00"
   },
   {
-   "title": "고양시, ‘고양고양이’ 이모티콘 2만5000개 추가 무료 배포",
-   "url": "https://e.kakao.com/event",
-   "article_url": "https://www.viva100.com/article/20261228500648",
-   "coupon": "카카오 이모티콘",
-   "source": "브릿지경제",
-   "category": "point",
-   "published": "2026-12-28T13:37+09:00"
+   "title": "오늘의집 할인코드 7월 쿠폰·장바구니·추천코드·배송지명",
+   "url": "https://ohou.se/",
+   "article_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yWjhWMTgzdm9jY2JDRDhEMmVDXzREdVpuUlI3M0Y3UGVONmhNb1VMR216My1Cb2M3UDVvMVV2ZVdIXy1vaDEycTFPWVRVVEdfUnE4?oc=5",
+   "coupon": "오늘의집",
+   "source": "브런치",
+   "category": "beauty",
+   "published": "2026-12-27T17:00+09:00"
   },
   {
    "title": "세븐일레븐, ‘연말 홈파티 치킨’ 행사로 8천 원대 혜택…앱 주문·콜라 증정 이벤트도",
