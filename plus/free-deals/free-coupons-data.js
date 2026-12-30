@@ -1,13 +1,13 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-31 03:39 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-31 04:23 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-31T03:39+09:00",
+ "updated_at": "2026-12-31T04:23+09:00",
  "count": 9,
  "queries": 40,
  "items": [
   {
    "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPUVRsUTlBMGFFaHJsNHp5YWdldnBnTGZUZnZFekVzRUdoT0ZZTGhuS1ZtbmtfOVBFN1B3TzNNN05SWDN5TTVZSVRMclhqTXdfR3c4Y0dUaU9CaklZSkFCQWh6eS0xOE1IekRpMWF1TFpzbGlvRU9oUHpueXJUbmVGbEp5MzF2N2NuSG1LSndWZWZyOEtXSFpWUzBXUzE2MXU0aUZOZ212ekRvd2J6MUNsWHUzbWFidXJKYzVzTzU5SWJVWnB5cEdfR0VzVUg?oc=5",
+   "article_url": "https://www.fpn119.co.kr/m_g.php?uid=258932&ref=aHR0cHM6Ly9tLmZwbjExOS5jby5rci9hX3ZpZXcuaHRtbD91X2lwPTM0LjY0LjgyLjY1JnVpZD0yNTg5MzI=",
    "coupon": "카카오 이모티콘",
    "source": "소방방재신문",
    "category": "point",
@@ -16,11 +16,20 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "“갤Z폴드8 107만원, 다이슨 0원”…하이마트 새해 첫 세일",
    "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5YRGtiN0JIU2sza3R3UHB1cWFibEhkVm1xYTROZjZncHZfVjF3bXRJM3FRN04yQ1JULXdTSWxjSmtxazF0R2c?oc=5",
+   "article_url": "https://m.mk.co.kr/amp/12245800",
    "coupon": "이마트",
    "source": "매일경제",
    "category": "cvs",
    "published": "2026-12-30T09:40+09:00"
+  },
+  {
+   "title": "\"새해에도 하~이마트로 가요”…이번엔 다이슨 ‘0원 구독’",
+   "url": "https://forms.gle/Ze6XV6dkhr3vAsbk9",
+   "article_url": "https://www.edaily.co.kr/News/Read?newsId=02673206645683768&mediaCodeNo=257",
+   "coupon": "신청 폼 공식",
+   "source": "이데일리",
+   "category": "cvs",
+   "published": "2026-12-30T09:02+09:00"
   },
   {
    "title": "대구시, ‘도달쑤’ 연말연시 이모티콘 무료 배포",
@@ -75,15 +84,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "신아일보",
    "category": "delivery",
    "published": "2026-12-24T13:10+09:00"
-  },
-  {
-   "title": "작심스터디카페, 정관장 아이패스와 협업… ‘아이패스 에너지샷’ 증정",
-   "url": "https://forms.gle/Ze6XV6dkhr3vAsbk9",
-   "article_url": "https://www.edaily.co.kr/News/Read?newsId=04575606645681472&mediaCodeNo=257",
-   "coupon": "신청 폼 공식",
-   "source": "이데일리",
-   "category": "cafe",
-   "published": "2026-12-23T16:17+09:00"
   }
  ]
 };
