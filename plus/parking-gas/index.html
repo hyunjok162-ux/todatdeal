@@ -362,7 +362,7 @@
 
     <div class="psearch" id="pSearch">
       <div class="ps-row">
-        <input type="search" id="pQ" placeholder="역·동네·주차장 이름 검색 (예: 수서역, 수서동, 판교)" autocomplete="off" enterkeyhint="search" aria-label="역·동네·주차장 이름 검색">
+        <input type="search" id="pQ" placeholder="역·동네·주차장 이름 검색 (예: 수서역, 강남역, 수내동)" autocomplete="off" enterkeyhint="search" aria-label="역·동네·주차장 이름 검색">
         <button type="button" class="ps-go" id="pQGo">검색</button>
       </div>
       <div class="ps-chips" id="pQChips" aria-label="자주 찾는 곳">
@@ -1020,13 +1020,30 @@
     else if (S.gu) line += ' · 무료 먼저, 구 중심에서 가까운 순';
     else line += ' · 무료 먼저';
     if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
-    let nearestAny = null;
-    for (let i = 0; i < rows.length; i++) { if (rows[i].m != null && (nearestAny == null || rows[i].m < nearestAny)) nearestAny = rows[i].m; }
-    if (S.lat != null && nearestAny != null && nearestAny > 20000) {
+    let nearestAny = null, nearestAnyRow = null;
+    for (let i = 0; i < rows.length; i++) {
+      if (rows[i].m != null && (nearestAny == null || rows[i].m < nearestAny)) { nearestAny = rows[i].m; nearestAnyRow = rows[i].r; }
+    }
+    if (S.lat != null && S.filter === 'all' && rows.length) {
+      if (nearestAny != null) {
+        const nm = esc((nearestAnyRow[0] || '주차장').replace(/ 관광버스전용 주차장.*$/, ''));
+        const gu = esc((nearestAnyRow[1] || '').split(' ').filter((t) => t.endsWith('구') || t.endsWith('군') || t.endsWith('시')).slice(-2).join(' '));
+        line += '<br>가장 가까운 수록 주차장 — <b>' + nm + '</b>(' + gu + ', ' + (nearestAny >= 1000 ? (nearestAny / 1000).toFixed(1) + 'km' : Math.round(nearestAny) + 'm') + ')';
+      }
+      if (feeRank(rows[0].r) === 0 && rows[0].m > 2000) {
+        const nearPaid = matched.find((x) => feeRank(x.r) > 0 && x.m != null && x.m < 2000);
+        const freeN = rows.filter((x) => feeRank(x.r) === 0).length;
+        const busOnly = rows.some((x) => feeRank(x.r) === 0 && /관광버스/.test(x.r[0] || ''));
+        const frGu = esc((rows[0].r[1] || '').split(' ').filter((t) => t.endsWith('구') || t.endsWith('군') || t.endsWith('시')).slice(-2).join(' '));
+        const frNm = esc(rows[0].r[0] || '');
+        line += '<br><span style="color:#8A5A2B;font-weight:800;">무료로 신고된 <b>' + freeN.toLocaleString('ko-KR') + '곳</b>을 먼저 보여 드려요 — 가장 가까운 무료 곳은 <b>' + frNm + '</b>(' + frGu + ', ' + (rows[0].m / 1000).toFixed(1) + 'km)'
+          + (nearPaid ? '. 2km 안 가까운 곳은 전부 유료예요' : '')
+          + '. 가까운 유료 주차장은 무료 다음에 이어서 나옵니다.'
+          + (busOnly ? ' 이름에 <b>관광버스 전용</b>이 붙은 곳은 승용차 이용이 어려울 수 있어요.' : '')
+          + ' 무료 여부는 지자체가 신고한 값이라, 무료 주차장이 이 지역에 없다고 나올 수 있어요.</span>';
+      }
+    } else if (S.lat != null && nearestAny != null && nearestAny > 20000) {
       line += '<br><span style="color:#B42318;font-weight:900;">가장 가까운 수록 주차장도 ' + Math.round(nearestAny / 1000).toLocaleString('ko-KR') + 'km 떨어져 있어요. 지금 자료는 서울·경기·인천·부산·대구·대전·광주만 담고 있습니다.</span>';
-    } else if (S.lat != null && S.filter === 'all' && rows.length && feeRank(rows[0].r) === 0 && rows[0].m > 3000) {
-      const nearPaid = matched.find((x) => feeRank(x.r) > 0 && x.m != null && x.m < 2000);
-      line += '<br><span style="color:#8A5A2B;font-weight:800;">무료 주차장 ' + freeNow.toLocaleString('ko-KR') + '곳을 먼저 보여 드려요 — 가장 가까운 무료 곳은 ' + (rows[0].m / 1000).toFixed(1) + 'km' + (nearPaid ? ' (2km 안 가까운 곳은 유료예요)' : '') + '. 가까운 유료 주차장은 무료 다음에 이어서 나옵니다.</span>';
     }
     statusEl.innerHTML = line;
 
@@ -1545,8 +1562,13 @@
         guEl.innerHTML = '<option value="">구·시 전체</option>'
           + d.gu.map((g) => '<option value="' + esc(g.n) + '">' + esc(g.n) + ' (' + g.c.toLocaleString('ko-KR') + ')</option>').join('');
         render();
-        geoHint.textContent = '위치는 이 화면에서만 거리 계산에 썼고 저장하지 않았습니다.';
-        try { gtag('event', 'parking_geo_ok', { region: key }); } catch (e) {}
+        const acc = Math.round(pos.coords.accuracy || 0);
+        geoHint.innerHTML = '위치는 이 화면에서만 거리 계산에 썼고 저장하지 않았습니다.'
+          + ' 정확도 약 <b>±' + acc.toLocaleString('ko-KR') + 'm</b>'
+          + (acc > 500
+            ? ' — Wi-Fi·기지국 기반의 러프한 위치일 수 있어요. 위 검색창에 동네 이름(예: <b>수내동</b>)을 넣어 찾으면 더 정확해요.'
+            : '');
+        try { gtag('event', 'parking_geo_ok', { region: key, acc: acc }); } catch (e) {}
       } catch (e) {
         geoHint.textContent = '위치는 받았는데 주차장 자료를 못 불러왔어요. 아래에서 시·도를 골라 주세요.';
       } finally {
@@ -1560,7 +1582,7 @@
         ? '위치 권한을 꺼 두셨네요. 아래에서 시·도를 고르면 똑같이 볼 수 있어요.'
         : '위치를 못 잡았어요. 아래에서 시·도를 골라 주세요.';
       try { gtag('event', 'parking_geo_fail', { code: err && err.code }); } catch (e) {}
-    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
   });
 
   initRegions();
