@@ -222,13 +222,18 @@ def fmt_when(dt: datetime) -> str:
 
 
 def ago_text(dt: datetime, now: datetime) -> str:
+    """'N일 전'은 경과 시간을 24시간으로 나눈 값이 아니라 KST 날짜 차이로 센다.
+    (예: 12/25 13:27 → 12/28 04:21 은 2일 14시간이지만 '3일 전'이 맞다 — 예전엔 2일 전으로 1일 모자랐다.)"""
+    dt = dt.astimezone(KST)
+    now = now.astimezone(KST)
     gap = now - dt
     mins = int(gap.total_seconds() // 60)
     if mins < 60:
         return f"{max(mins, 1)}분 전"
-    if mins < 60 * 24:
+    days = (now.date() - dt.date()).days
+    if days <= 0:
         return f"{mins // 60}시간 전"
-    return f"{mins // (60 * 24)}일 전"
+    return f"{days}일 전"
 
 
 def http_get(url: str, timeout: int = 20, tries: int = 2) -> bytes:
@@ -694,6 +699,68 @@ def collect(days: int = 7, limit: int = 45, decode: bool = True,
     return picked, meta
 
 
+def load_existing_items(max_age_days: int = 10) -> list[dict]:
+    """어제 화면(free-coupons-data.js)에 남아 있는 항목 중 너무 오래되지 않은 것.
+    오늘 새로 긁은 소식이 적을 때 어제 목록을 통째로 버리지 않고 이어 쓰기 위한 것."""
+    if not DATA_JS.exists():
+        return []
+    try:
+        raw = DATA_JS.read_text(encoding="utf-8")
+        raw = raw[raw.find("{"): raw.rfind("}") + 1]
+        doc = json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return []
+    now = datetime.now(KST)
+    out = []
+    for it in doc.get("items") or []:
+        try:
+            pub = datetime.fromisoformat(it["published"]).astimezone(KST)
+        except Exception:  # noqa: BLE001
+            continue
+        if (now.date() - pub.date()).days > max_age_days:
+            continue
+        if not it.get("url") or not it.get("title"):
+            continue
+        out.append({"title": it["title"], "url": it.get("article_url") or it["url"],
+                    "coupon_url": it["url"], "coupon_label": it.get("coupon", ""),
+                    "article_url": it.get("article_url", ""), "source": it.get("source", ""),
+                    "published": pub, "cat": it.get("category") or "life"})
+    return out
+
+
+def merge_with_existing(items: list[dict], meta: dict, limit: int = 45) -> tuple[list[dict], dict]:
+    """새 소식이 적은 날: 새 항목 뒤에 기존 항목(중복 제외, 오래된 것 제외)을 붙여 화면을 새로 그린다.
+    타임스탬프와 'N일 전' 표시도 오늘 기준으로 다시 계산된다."""
+    seen = {norm(it["title"])[:70] for it in items}
+    seen_url = {it.get("coupon_url") for it in items}
+    merged = list(items)
+    for old in load_existing_items():
+        k = norm(old["title"])[:70]
+        if k in seen or (old.get("coupon_url") and old["coupon_url"] in seen_url):
+            continue
+        merged.append(old)
+        seen.add(k)
+        if len(merged) >= limit:
+            break
+    merged.sort(key=lambda x: x["published"], reverse=True)
+    meta = dict(meta)
+    meta["merged"] = len(merged) - len(items)
+    return merged, meta
+
+
+def refresh(dry: bool = False) -> tuple[bool, list[dict], dict]:
+    """수집 → (적으면 기존 항목과 합치기) → 페이지·데이터 파일 갱신. 갱신 여부, 항목, meta 를 돌려준다."""
+    items, meta = collect(days=7, limit=45, decode=True)
+    if len(items) < 8:
+        items, meta = merge_with_existing(items, meta)
+    if len(items) < 3:
+        return False, items, meta
+    if not dry:
+        inject(render(items, meta), dry=False)
+        write_data(items, meta)
+    return True, items, meta
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=7)
@@ -724,7 +791,10 @@ def main() -> int:
                 print(f"        소식 {it['article_url'][:100]}")
 
     if len(items) < 8:
-        print("  ! 담을 게 8건 미만입니다. 화면을 그대로 두고 끝냅니다(어제 화면 유지).")
+        items, meta = merge_with_existing(items, meta)
+        print(f"  · 새 소식이 8건 미만이라 기존 화면 항목 {meta.get('merged', 0)}건을 이어 붙였습니다")
+    if len(items) < 3:
+        print("  ! 담을 게 3건 미만입니다. 화면을 그대로 두고 끝냅니다.")
         return 2
 
     block = render(items, meta)

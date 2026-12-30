@@ -113,40 +113,74 @@ def promo_path(promo: str) -> str:
 def prune_weekend_deals(s: str, today: str) -> tuple[str, int]:
     """index.html 의 WEEKEND-DEALS 섹션에서 마감일(data-end)이 오늘(KST)보다 이전인 카드를 걷어 낸다.
 
-    살아 있는 카드가 6개를 넘으면 앞 6개만 첫화면에 두고 나머지는 wk-extra(‘더 보기’)로 접으며,
-    제목의 ‘할인 N’·버튼의 ‘나머지 N개 더 보기’ 문구도 남은 카드 수로 다시 맞춘다.
+    2026-12-30부터 섹션이 두 묶음이다:
+      · #wkGrid    — 이번 주(12.28~1.3)에 끝나는 할인: 앞 6개만 두고 나머지는 wk-extra('더 보기')로 접는다
+      · #wkGridJan — 1월까지 이어지거나 곧 시작(12/31·1/1)하는 할인: 전부 보이게 (접지 않는다)
+    만료 카드를 걷어 낸 뒤 묶음별로 다시 세어 제목의 '할인 N'·버튼의 '나머지 N개 더 보기' 문구를 맞춘다.
     (브라우저 쪽에서도 index.html 의 WEEKEND-DEALS JS가 같은 기준으로 만료 카드를 숨긴다.)
     """
     m = re.search(r"<!-- WEEKEND-DEALS:START -->.*?<!-- WEEKEND-DEALS:END -->", s, re.S)
     if not m:
         return s, 0
     block = m.group(0)
-    card_pat = re.compile(r'[ \t]*<article class="wk-card[^"]*">.*?</article>\n', re.S)
+    card_pat = re.compile(r'[ \t]*<article class="wk-card[^"]*"[^>]*>.*?</article>\n?', re.S)
     cards = card_pat.findall(block)
     if not cards:
         return s, 0
-    keep = []
+    removed = 0
     for c in cards:
         dm = re.search(r'data-end="(\d{4}-\d{2}-\d{2})"', c)
         if dm and dm.group(1) < today:
-            continue
-        keep.append(c)
-    removed = len(cards) - len(keep)
+            block = block.replace(c, "", 1)
+            removed += 1
     if not removed:
         return s, 0
-    rebuilt = []
-    for i, c in enumerate(keep):
-        cls = "wk-card wk-extra" if i >= 6 else "wk-card"
-        rebuilt.append(re.sub(r'<article class="wk-card[^"]*">', f'<article class="{cls}">', c, count=1))
-    start = block.find(cards[0])
-    end = block.rfind(cards[-1]) + len(cards[-1])
-    block = block[:start] + "".join(rebuilt) + block[end:]
-    block = re.sub(r'(<em[^>]*>)할인 \d+(</em>)', lambda mm: f"{mm.group(1)}할인 {len(keep)}{mm.group(2)}", block, count=1)
-    extra = max(0, len(keep) - 6)
-    block = re.sub(r"나머지 \d+개 더 보기", f"나머지 {extra}개 더 보기", block, count=1)
-    block = re.sub(r'(<button type="button" class="wk-more" id="wkMoreBtn")[^>]*>',
-                   lambda mm: mm.group(1) + ('' if extra else ' hidden') + f' aria-expanded="false" aria-controls="wkGrid">',
-                   block, count=1)
+
+    def refresh_grid(gid: str, fold: bool) -> int:
+        nonlocal block
+        gm = re.search(r'(<div class="wk-grid" id="%s"[^>]*>)(.*?)(\n[ \t]*</div>)' % gid, block, re.S)
+        if not gm:
+            return 0
+        body = gm.group(2)
+        found = list(card_pat.finditer(body))
+        parts = []
+        pos = 0
+        for i, mm in enumerate(found):
+            parts.append(body[pos:mm.start()])
+            c = mm.group(0)
+            cls = "wk-card wk-extra" if (fold and i >= 6) else "wk-card"
+            parts.append(re.sub(r'<article class="wk-card[^"]*"', f'<article class="{cls}"', c, count=1))
+            pos = mm.end()
+        parts.append(body[pos:])
+        block = block[:gm.start(2)] + "".join(parts) + block[gm.end(2):]
+        return len(found)
+
+    n_main = refresh_grid("wkGrid", True)
+    n_jan = refresh_grid("wkGridJan", False)
+
+    def set_count(hid: str, n: int) -> None:
+        nonlocal block
+        i = block.find('id="%s"' % hid)
+        j = block.find("</h2>", i) if i >= 0 else -1
+        if i < 0 or j < 0:
+            return
+        seg = re.sub(r'(<em[^>]*>)할인 \d+(</em>)', lambda mm: f"{mm.group(1)}할인 {n}{mm.group(2)}",
+                     block[i:j], count=1)
+        block = block[:i] + seg + block[j:]
+
+    set_count("wkHomeTitle", n_main)
+    set_count("wkJanTitle", n_jan)
+    extra = max(0, n_main - 6)
+    block = re.sub(r'(id="wkMoreBtn"[^>]*>)나머지 \d+개 더 보기',
+                   lambda mm: mm.group(1) + f'나머지 {extra}개 더 보기', block, count=1)
+    if extra <= 0:
+        block = block.replace('<button type="button" class="wk-more" id="wkMoreBtn"',
+                              '<button type="button" class="wk-more" id="wkMoreBtn" hidden', 1)
+    if n_jan <= 0:
+        block = block.replace('<div class="wk-head wk-head-sub" id="wkJanHead">',
+                              '<div class="wk-head wk-head-sub" id="wkJanHead" hidden>', 1)
+        block = block.replace('<div class="wk-grid" id="wkGridJan">',
+                              '<div class="wk-grid" id="wkGridJan" hidden>', 1)
     s = s[:m.start()] + block + s[m.end():]
     return s, removed
 
@@ -1901,13 +1935,14 @@ def sync_free_coupons(dry: bool) -> list[str]:
     except Exception as e:  # noqa: BLE001
         return [f"plus/free-deals/: 수집기 불러오기 실패({type(e).__name__}) — 어제 화면 유지"]
     try:
-        items, meta = ffc.collect(days=7, limit=45, decode=True)
-        if len(items) < 8:
+        # 새 소식이 8건 미만이면 기존 화면 항목을 이어 붙여서라도 날짜·'N일 전'을 오늘 기준으로 새로 그린다
+        ok, items, meta = ffc.refresh(dry=False)
+        if not ok:
             return [f"plus/free-deals/: 새 소식 {len(items)}건뿐 — 어제 화면 유지"]
-        changed = ffc.inject(ffc.render(items, meta), dry=False)
-        ffc.write_data(items, meta)
-        return [f"plus/free-deals/: 실시간 무료쿠폰 {len(items)}건 · "
-                f"{meta['now']:%m/%d %H:%M} 기준" + (" — 갱신" if changed else " — 변경 없음")]
+        merged = meta.get("merged") or 0
+        return [f"plus/free-deals/: 실시간 무료쿠폰 {len(items)}건"
+                + (f"(새 {len(items) - merged} + 이어 씀 {merged})" if merged else "")
+                + f" · {meta['now']:%m/%d %H:%M} 기준 — 갱신"]
     except Exception as e:  # noqa: BLE001
         return [f"plus/free-deals/: 무료쿠폰 수집 실패({type(e).__name__}) — 어제 화면 유지"]
 

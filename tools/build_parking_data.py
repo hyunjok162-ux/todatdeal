@@ -21,6 +21,7 @@ import csv
 import io
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -158,9 +159,41 @@ def night_free(kind, close_wd, close_sat, close_hol):
     return 1 if closes and max(closes) >= 22 * 60 else 0
 
 
+TOPS = ("서울특별시", "부산광역시", "대구광역시", "인천광역시", "광주광역시", "대전광역시",
+        "울산광역시", "세종특별자치시", "경기도", "강원특별자치도", "충청북도", "충청남도",
+        "전북특별자치도", "전라남도", "경상북도", "경상남도", "제주특별자치도",
+        "전남광주통합특별시")
+_GLUED_TOP = re.compile(
+    r"^(" + "|".join(re.escape(t) for t in TOPS) + r")(.+)$")
+# 시·도 다음 칸에서 '강남구영동대로106길' / '동두천시평화로'처럼 구·군·시와 도로명이
+# 띄어쓰기 없이 붙어 있는 경우만 나눈다. 도로명 자체가 '동구릉로'처럼 구로 시작해도
+# 구·시·군 앞 글자가 2글자 이상이어야 하므로(예: '강남'+'구') 잘못 나뉘지 않는다.
+_GLUED_GU = re.compile(r"^([가-힣]{2,4}?(?:구|군|시))((?:[가-힣]+(?:로|길))[0-9가-힣]*)$")
+
+
+def normalize_addr(addr):
+    """주소 띄어쓰기가 빠진 곳을 살린다.
+    '경기도동두천시평화로 2687' → '경기도 동두천시 평화로 2687'
+    '서울특별시 강남구영동대로106길 33 주변' → '서울특별시 강남구 영동대로106길 33 주변'
+    """
+    a = re.sub(r"\s+", " ", (addr or "").strip())
+    if not a:
+        return a
+    toks = a.split()
+    if toks[0] not in TOPS:
+        m = _GLUED_TOP.match(toks[0])
+        if m:
+            toks = [m.group(1), m.group(2)] + toks[1:]
+    if len(toks) > 1 and not toks[1].endswith(("구", "군", "시")):
+        m = _GLUED_GU.match(toks[1])
+        if m:
+            toks = [toks[0], m.group(1), m.group(2)] + toks[2:]
+    return " ".join(toks)
+
+
 def sigungu(addr):
     """'경기도 성남시 분당구 …' → '성남시 분당구', '부산광역시 해운대구 …' → '해운대구'."""
-    toks = addr.split()
+    toks = normalize_addr(addr).split()
     out = []
     for t in toks[1:4]:
         if not t.endswith(("구", "군", "시")) or len(t) < 2:
@@ -174,7 +207,7 @@ def sigungu(addr):
 
 
 def rec_seoul(r):
-    addr = "서울특별시 " + (r["주소"] or "").strip()
+    addr = normalize_addr("서울특별시 " + (r["주소"] or "").strip())
     kind = fee_kind(r["유무료구분명"])
     wd_o, wd_c = span(hhmm(r["평일 운영 시작시각(HHMM)"]), hhmm(r["평일 운영 종료시각(HHMM)"]))
     sa_o, sa_c = span(hhmm(r["주말 운영 시작시각(HHMM)"]), hhmm(r["주말 운영 종료시각(HHMM)"]))
@@ -206,7 +239,7 @@ def rec_seoul(r):
 def rec_std(r):
     road = (r.get("RDNMADR") or "").strip()
     jibun = (r.get("LNMADR") or "").strip()
-    addr = road or jibun
+    addr = normalize_addr(road or jibun)
     kind = fee_kind(r.get("PARKINGCHRGE_INFO"))
     wd_o, wd_c = span(hhmm(r.get("WEEKDAY_OPER_OPEN_HHMM")), hhmm(r.get("WEEKDAY_OPER_COLSE_HHMM")))
     sa_o, sa_c = span(hhmm(r.get("SAT_OPER_OPER_OPEN_HHMM")), hhmm(r.get("SAT_OPER_CLOSE_HHMM")))
@@ -329,13 +362,18 @@ def main():
         buckets[reg].append(rec)
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    index = {"basis": "2026-12", "regions": {}, "sources": [
+    max_sync = ""
+    for r in seoul_rows:
+        t = (r.get("최종데이터 동기화 시간") or "").strip()
+        if t > max_sync:
+            max_sync = t
+    index = {"basis": "2026-12-30", "regions": {}, "sources": [
         {"name": "서울특별시 공영주차장 안내 정보", "publisher": "서울특별시",
          "url": "https://data.seoul.go.kr/dataList/OA-13122/S/1/datasetView.do",
-         "sync": "2026-11-02"},
+         "sync": "2026-12-30 수집" + (f" · 레코드 동기화 최대 {max_sync[:10]}" if max_sync else "")},
         {"name": "전국주차장정보표준데이터", "publisher": "행정안전부",
          "url": "https://www.data.go.kr/data/15012896/standard.do",
-         "note": "지자체가 신고한 자료를 매월 취합 · 레코드별 기준일자 2026-10~11"},
+         "note": "지자체가 신고한 자료를 매월 취합 · 레코드별 기준일자 2026-10~11 (2026-12-30 재확인 · 원본 변동 없음)"},
     ]}
     for key, name in REGIONS.items():
         recs = dedupe(buckets[key])

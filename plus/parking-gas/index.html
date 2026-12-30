@@ -345,7 +345,7 @@
   <p class="plead" style="margin:0 2px 2px;"><a class="tag-pill" href="/">#무료주차찾기</a></p>
   <h1 class="ptitle">내 위치로 무료주차 찾기<br>&amp; 주차비 아낀 기록</h1>
   <p class="plead">장 보고 나오면 주차비 1만 원. 갈 곳은 미리 찾고, 아낀 돈은 남겨 두세요 — <b>가까운 무료주차장</b>, <b>구매금액 계산기</b>, <b>아낀 주차비 기록</b>.</p>
-  <p class="pmeta">2026-12-18 기준 · 공영주차장 8,533곳(서울·경기·인천·부산·대구·대전·광주) · 서울시·행정안전부 공개자료</p>
+  <p class="pmeta">2026-12-30 기준 · 공영주차장 8,533곳(서울·경기·인천·부산·대구·대전·광주) · 서울시·행정안전부 공개자료</p>
   <nav class="jump">
     <a href="#findCard">📍 무료주차</a>
     <a href="#calcCard">🧮 계산기</a>
@@ -753,7 +753,7 @@
   <section class="card">
     <h2><span class="num">📌</span>자료 기준</h2>
     <p class="src">
-      2026년 12월 18일에 확인했습니다. 위쪽 무료주차 찾기의 목록은 <b>서울특별시 공영주차장 안내 정보</b>(data.seoul.go.kr, 2026-11-02 동기화)와 <b>행정안전부 전국주차장정보표준데이터</b>(지자체가 신고한 자료를 매월 취합, 레코드 기준일 2026-10~11)에서 서울·경기·인천·부산·대구·대전·광주 7개 시·도 8,533곳을 뽑아 만들었습니다. 무료 여부·운영시간·요금·쉬는 날은 지자체 신고값이고, 좌표가 없는 곳은 거리순 목록에서 빠집니다. 일요일은 자료의 공휴일 칸을 기준으로 계산합니다.
+      2026년 12월 30일에 확인했습니다. 위쪽 무료주차 찾기의 목록은 <b>서울특별시 공영주차장 안내 정보</b>(data.seoul.go.kr, 2026-12-30 수집 · 레코드 동기화 최대 2026-12-21)와 <b>행정안전부 전국주차장정보표준데이터</b>(지자체가 신고한 자료를 매월 취합, 레코드 기준일 2026-10~11 · 12-30 재확인)에서 서울·경기·인천·부산·대구·대전·광주 7개 시·도 8,533곳을 뽑아 만들었습니다. 무료 여부·운영시간·요금·쉬는 날은 지자체 신고값이고, 좌표가 없는 곳은 거리순 목록에서 빠집니다. 일요일은 자료의 공휴일 칸을 기준으로 계산합니다.
       아래 참고의 기준표는 롯데·신세계·현대백화점 점포별 주차 안내, 갤러리아·AK플라자 지점 안내, 각 사 앱 주차권 공지, <b>이마트 공식 주차 안내</b>(eapp.emart.com), 한국석유공사 <b>오피넷</b>, 기획재정부 유류세 인하 연장 발표(2026년 11월 11일), 산업통상부·대한민국 정책브리핑의 착한 주유소 자료, 카드사 공시와 2026년 카드 비교 자료, 서울특별시 주차장 설치 및 관리 조례를 기준으로 했습니다.
       주차요금·무료 기준·카드 혜택은 <b>예고 없이 바뀌고 점포마다 다릅니다.</b> 계산기의 금액은 공식 단가로 계산한 <b>예상값</b>이며 실제 정산액과 다를 수 있습니다. 방문 전에 해당 점포 안내를 한 번 더 확인하세요.
       이 페이지는 각 유통사·기관의 공식 서비스가 아니며, 링크는 제휴 링크가 아닌 <b>공식 안내로 가는 링크</b>입니다.
@@ -831,7 +831,7 @@
    ══════════════════════════════════════════════════════════ */
 (function () {
   const BASE = '/plus/parking-gas/data/';
-  const DV = '3';   /* 자료를 다시 구울 때 이 숫자를 올린다(캐시 회피) */
+  const DV = '4';   /* 자료를 다시 구울 때 이 숫자를 올린다(캐시 회피) */
   const $ = (id) => document.getElementById(id);
   const sidoEl = $('rSido'), guEl = $('rGu'), listEl = $('pList'), statusEl = $('pStatus'), moreEl = $('pMore');
   const geoBtn = $('geoBtn'), geoHint = $('geoHint');
@@ -903,6 +903,11 @@
     if (S.filter === 'weekend') return st.weekendFree;
     if (S.filter === 'night') return st.nightFree;
     return true;
+  }
+
+  /* 정렬용 요금 순위 — 0 무료 · 1 일부 무료(혼합) · 2 유료 */
+  function feeRank(r) {
+    return r[5] === 0 ? 0 : (r[5] === 2 ? 1 : 2);
   }
 
   const fmtT = (m) => {
@@ -988,14 +993,15 @@
     if (S.lat != null) {
       rows = rows.filter((r) => r[2] != null).map((r) => ({ r: r, m: dist(S.lat, S.lng, r[2], r[3]) }));
       meters = true;
-      rows.sort((a, b) => a.m - b.m);
+      /* 무료 → 일부 무료 → 유료 순으로 먼저 묶고, 같은 묶음 안에서 가까운 순 (2026-12-30) */
+      rows.sort((a, b) => (feeRank(a.r) - feeRank(b.r)) || (a.m - b.m));
     } else {
       const g = d.gu.find((x) => x.n === S.gu) || null;
       const clat = g && g.la != null ? g.la : (d.center ? d.center[0] : null);
       const clng = g && g.ln != null ? g.ln : (d.center ? d.center[1] : null);
       if (clat != null) {
         rows = rows.map((r) => ({ r: r, m: r[2] != null ? dist(clat, clng, r[2], r[3]) : null }));
-        rows.sort((a, b) => (a.m == null ? 1e12 : a.m) - (b.m == null ? 1e12 : b.m));
+        rows.sort((a, b) => (feeRank(a.r) - feeRank(b.r)) || ((a.m == null ? 1e12 : a.m) - (b.m == null ? 1e12 : b.m)));
       } else {
         rows = rows.map((r) => ({ r: r, m: null }));
       }
@@ -1010,11 +1016,17 @@
     const M = now.getMonth() + 1;
     let line = '<b>' + esc(where) + '</b> · ' + M + '월 ' + now.getDate() + '일(' + dowTxt + ') ' + hh + ':' + mi
       + ' · ' + (S.filter === 'all' ? '' : FILTER_LABEL[S.filter] + ' ') + '<b>' + matched.length.toLocaleString('ko-KR') + '곳</b>';
-    if (S.lat != null) line += ' · 가까운 순';
-    else if (S.gu) line += ' · 구 중심에서 가까운 순';
+    if (S.lat != null) line += ' · 무료 먼저, 가까운 순';
+    else if (S.gu) line += ' · 무료 먼저, 구 중심에서 가까운 순';
+    else line += ' · 무료 먼저';
     if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
-    if (S.lat != null && rows.length && rows[0].m > 20000) {
-      line += '<br><span style="color:#B42318;font-weight:900;">가장 가까운 수록 주차장도 ' + Math.round(rows[0].m / 1000).toLocaleString('ko-KR') + 'km 떨어져 있어요. 지금 자료는 서울·경기·인천·부산·대구·대전·광주만 담고 있습니다.</span>';
+    let nearestAny = null;
+    for (let i = 0; i < rows.length; i++) { if (rows[i].m != null && (nearestAny == null || rows[i].m < nearestAny)) nearestAny = rows[i].m; }
+    if (S.lat != null && nearestAny != null && nearestAny > 20000) {
+      line += '<br><span style="color:#B42318;font-weight:900;">가장 가까운 수록 주차장도 ' + Math.round(nearestAny / 1000).toLocaleString('ko-KR') + 'km 떨어져 있어요. 지금 자료는 서울·경기·인천·부산·대구·대전·광주만 담고 있습니다.</span>';
+    } else if (S.lat != null && S.filter === 'all' && rows.length && feeRank(rows[0].r) === 0 && rows[0].m > 3000) {
+      const nearPaid = matched.find((x) => feeRank(x.r) > 0 && x.m != null && x.m < 2000);
+      line += '<br><span style="color:#8A5A2B;font-weight:800;">무료 주차장 ' + freeNow.toLocaleString('ko-KR') + '곳을 먼저 보여 드려요 — 가장 가까운 무료 곳은 ' + (rows[0].m / 1000).toFixed(1) + 'km' + (nearPaid ? ' (2km 안 가까운 곳은 유료예요)' : '') + '. 가까운 유료 주차장은 무료 다음에 이어서 나옵니다.</span>';
     }
     statusEl.innerHTML = line;
 
@@ -1036,6 +1048,7 @@
     const dowTxt = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
     const hh = String(now.getHours()).padStart(2, '0'), mi = String(now.getMinutes()).padStart(2, '0');
     const rows = (S.textRows || []).map((r) => ({ r: r, m: null }));
+    rows.sort((a, b) => (feeRank(a.r) - feeRank(b.r)) || ((b.r[4] || 0) - (a.r[4] || 0)) || String(a.r[0]).localeCompare(String(b.r[0]), 'ko'));
     const st = new Map(rows.map((x) => [x.r, state(x.r)]));
     const matched = rows.filter((x) => pass(x.r, st.get(x.r)));
     const freeNow = rows.filter((x) => st.get(x.r).freeToday && st.get(x.r).openNow !== false).length;
@@ -1044,6 +1057,7 @@
     let line = '<b>‘' + esc(S.qLabel) + '’</b>이 이름·주소에 들어간 주차장 · ' + M + '월 ' + now.getDate() + '일(' + dowTxt + ') ' + hh + ':' + mi
       + ' · ' + (S.filter === 'all' ? '' : FILTER_LABEL[S.filter] + ' ') + '<b>' + matched.length.toLocaleString('ko-KR') + '곳</b>';
     if (freeNow && S.filter !== 'now') line += ' · 이 중 <b>지금 무료 ' + freeNow.toLocaleString('ko-KR') + '곳</b>';
+    line += ' · 무료 먼저';
     statusEl.innerHTML = line;
     if (!matched.length) {
       listEl.innerHTML = '<div class="empty">이 조건에 맞는 곳이 없어요. 위에서 <b>전체</b>로 바꿔 보거나 다른 이름으로 검색해 보세요.</div>';
@@ -1241,7 +1255,7 @@
     fillGu(d);
     setSearchActive(true, nm);
     render();
-    qNote.textContent = multiNote || ('‘' + nm + '’(' + REGION_KO[r] + ') 기준 가까운 순으로 보여 드려요.');
+    qNote.textContent = multiNote || ('‘' + nm + '’(' + REGION_KO[r] + ') 기준 무료 주차장부터, 그다음 가까운 순으로 보여 드려요.');
     try { gtag('event', 'parking_search', { q: typed || nm, hit: 'place' }); } catch (e) {}
   }
 
@@ -1344,7 +1358,7 @@
     fillGu(d);
     setSearchActive(true, label);
     render();
-    qNote.textContent = '‘' + label + '’ 위치를 OpenStreetMap에서 찾아 가까운 순으로 보여 드려요.';
+    qNote.textContent = '‘' + label + '’ 위치를 OpenStreetMap에서 찾아 무료 주차장부터, 그다음 가까운 순으로 보여 드려요.';
     try { gtag('event', 'parking_search', { q: typed || label, hit: 'geo' }); } catch (e) {}
   }
 

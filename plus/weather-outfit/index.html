@@ -250,6 +250,40 @@
     .ootd-tabs { flex-wrap: wrap; overflow: visible; }
   }
 
+  /* ── ✨ 오늘의 NEW — 오늘 새로 더한 신상 코디 4벌 (매일 04:30 자동 갱신) ── */
+  /* TODAY_NEW:START */
+  .tnew { display: flex; flex-direction: column; gap: 9px; }
+  .tnew-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tnew-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+    background: linear-gradient(135deg, #FFF1E6, #FFE3D2); border: 1px solid #F6D3B8; color: #B8400F;
+    font-size: 12px; font-weight: 900; letter-spacing: -0.3px; line-height: 1.45; }
+  .tnew-sub { margin: 0; font-size: 11.5px; font-weight: 700; color: var(--sub); letter-spacing: -0.2px; line-height: 1.5; }
+  .tnew-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 600px) { .tnew-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+  .tnew-card { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 0 0 7px; border-radius: 14px;
+    background: #FFFDFB; border: 1px solid #F1E3D8; box-shadow: 0 2px 8px rgba(120, 70, 40, 0.05);
+    text-align: left; font-family: inherit; cursor: pointer; overflow: hidden; }
+  .tnew-card:active { transform: scale(0.99); }
+  .tnew-ph { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #F7EEE7; }
+  .tnew-ph img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .tnew-tag { position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(40, 22, 12, 0.72); color: #FFF3E8; font-size: 10.5px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.5; }
+  .tnew-new { position: absolute; top: 6px; right: 6px; padding: 2px 6px; border-radius: 999px;
+    background: #FFEDEB; border: 1px solid #F8CFC9; color: #B42318; font-size: 9.5px; font-weight: 900; line-height: 1.5; }
+  .tnew-ttl { padding: 0 7px; font-size: 11.5px; font-weight: 900; color: #2A1A12; letter-spacing: -0.3px;
+    line-height: 1.35; word-break: keep-all;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tnew-go { padding: 0 7px; font-size: 10px; font-weight: 800; color: #B8400F; letter-spacing: -0.2px; }
+  @media (prefers-color-scheme: dark) {
+    .tnew-badge { background: #3A2419; border-color: #7A4B33; color: #FFB68E; }
+    .tnew-card { background: #2A1D16; border-color: #4A3427; }
+    .tnew-ph { background: #3A2A20; }
+    .tnew-ttl { color: #FFE7D6; }
+    .tnew-go { color: #FFB68E; }
+    .tnew-new { background: #3A1F1D; border-color: #5C2A2A; color: #FFB4AE; }
+  }
+  /* TODAY_NEW:END */
+
   @media (prefers-color-scheme: dark) {
     .cities button { background: #2E1F17; border-color: #4A3427; color: #FFD9C2; }
     .cities button.on { background: linear-gradient(135deg, #3A2419, #2E1F17); border-color: #7A4B33; color: #FFB68E; }
@@ -346,6 +380,41 @@
     <button type="button" data-share="copy">🔗 링크 복사</button>
   </div>
 
+  <!-- ── ✨ 오늘의 NEW — 오늘 새로 더한 신상 코디 4벌 (매일 04:30 자동 갱신) ──
+       매일 새벽 자동 실행이 이 블록만 오늘 추가한 4벌로 통째로 바꾼다.
+       카드 하나 = 사진 + 성별/상황 태그 + 한 줄 제목. 누르면 아래 OOTD 화면이 그 착장으로 이동한다.
+       data-g(성별 w/m) · data-band(기온 구간 키) · data-sit(office/casual/date) · data-vi(그 슬롯의 코디 번호, 0부터) -->
+  <!-- TODAY_NEW_START -->
+  <section class="card tnew" id="wxTodayNew" aria-label="오늘 새로 더한 신상 코디">
+    <div class="tnew-head">
+      <span class="tnew-badge" id="wxTnewBadge">✨ 오늘의 NEW · <span id="wxTnewDate">12/30</span> 신상 <b id="wxTnewN">4</b>벌</span>
+      <p class="tnew-sub">오늘 새벽에 더한 착장이에요 — 누르면 아래 OOTD에서 크게 볼 수 있어요.</p>
+    </div>
+    <div class="tnew-grid">
+      <button type="button" class="tnew-card" data-g="w" data-band="m4" data-sit="office" data-vi="8">
+        <span class="tnew-ph"><img src="/plus/weather-outfit/img/ootd/band-m4-office-i.jpg?v=25" alt="여성 출근 — 카키 베이지 벨티드 헤비 구스다운 롱패딩에 블랙 캐시미어 터틀넥, 블랙 기모 스트레이트 슬랙스" width="360" height="480" loading="lazy" decoding="async"><span class="tnew-tag">여 출근</span><span class="tnew-new">NEW</span></span>
+        <b class="tnew-ttl">카키 벨티드 롱패딩 · 블랙 터틀넥 · 기모 슬랙스</b>
+        <span class="tnew-go">착장 크게 보기 →</span>
+      </button>
+      <button type="button" class="tnew-card" data-g="w" data-band="m4" data-sit="casual" data-vi="8">
+        <span class="tnew-ph"><img src="/plus/weather-outfit/img/ootd/band-m4-casual-i.jpg?v=25" alt="여성 캐주얼 — 크림 마이크로 코듀로이 다운 숏패딩에 레드 라운드넥 니트, 미디엄 블루 기모 와이드 데님" width="360" height="480" loading="lazy" decoding="async"><span class="tnew-tag">여 캐주얼</span><span class="tnew-new">NEW</span></span>
+        <b class="tnew-ttl">크림 코듀로이 숏패딩 · 레드 니트 · 기모 데님</b>
+        <span class="tnew-go">착장 크게 보기 →</span>
+      </button>
+      <button type="button" class="tnew-card" data-g="m" data-band="m4" data-sit="office" data-vi="8">
+        <span class="tnew-ph"><img src="/plus/weather-outfit/img/ootd/man-m4-office-i.jpg?v=25" alt="남성 출근 — 다크 브라운 코듀로이 숏패딩에 블랙 캐시미어 터틀넥, 블랙 기모 와이드 슬랙스" width="360" height="480" loading="lazy" decoding="async"><span class="tnew-tag">남 출근</span><span class="tnew-new">NEW</span></span>
+        <b class="tnew-ttl">다크 브라운 숏패딩 · 블랙 터틀넥 · 슬랙스</b>
+        <span class="tnew-go">착장 크게 보기 →</span>
+      </button>
+      <button type="button" class="tnew-card" data-g="m" data-band="m4" data-sit="casual" data-vi="8">
+        <span class="tnew-ph"><img src="/plus/weather-outfit/img/ootd/man-m4-casual-i.jpg?v=25" alt="남성 캐주얼 — 블랙 스웨이드 시어링 무스탕 재킷에 딥 퍼플 크루넥 니트, 차콜 기모 와이드 슬랙스" width="360" height="480" loading="lazy" decoding="async"><span class="tnew-tag">남 캐주얼</span><span class="tnew-new">NEW</span></span>
+        <b class="tnew-ttl">블랙 시어링 무스탕 · 퍼플 니트 · 차콜 슬랙스</b>
+        <span class="tnew-go">착장 크게 보기 →</span>
+      </button>
+    </div>
+  </section>
+  <!-- TODAY_NEW_END -->
+
   <!-- ── 지금 내 동네 날씨 ───────────────────────── -->
   <section class="card" id="wxNow">
     <h2><span class="num">🌤</span>지금 내 동네 날씨</h2>
@@ -419,8 +488,8 @@
       <button type="button" role="tab" data-look="date" aria-selected="false">✨ 꾸안꾸·데이트</button>
     </div>
     <div class="ootd-photo" id="wxOotdPhoto">
-      <img class="ootd-bg" id="wxOotdBg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=24" alt="" aria-hidden="true" width="40" height="40" decoding="async">
-      <img id="wxOotdImg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=24" alt="여의도 오피스 거리 출근길 — 차콜 헤링본 핸드메이드 롱코트를 입고 화이트 옥스퍼드 셔츠에 크림 브이넥 니트, 네이비 와이드 울 슬랙스, 화이트 양말을 살짝 보이게 신은 블랙 로퍼, 그레이 캐시미어 머플러·블랙 레더 토트백" width="720" height="960" decoding="async">
+      <img class="ootd-bg" id="wxOotdBg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=25" alt="" aria-hidden="true" width="40" height="40" decoding="async">
+      <img id="wxOotdImg" src="/plus/weather-outfit/img/ootd/band-1-office.jpg?v=25" alt="여의도 오피스 거리 출근길 — 차콜 헤링본 핸드메이드 롱코트를 입고 화이트 옥스퍼드 셔츠에 크림 브이넥 니트, 네이비 와이드 울 슬랙스, 화이트 양말을 살짝 보이게 신은 블랙 로퍼, 그레이 캐시미어 머플러·블랙 레더 토트백" width="720" height="960" decoding="async">
       <span class="ootd-badge" id="wxOotdBadge">기온 확인 중</span>
       <p class="ootd-cap" id="wxOotdCap"><b>오늘 기온에 맞는 착장</b> — 실시간 기온과 체감온도를 불러오면 맞춰서 보여 드려요</p>
     </div>
@@ -695,7 +764,7 @@
   /* ── 오늘의 OOTD — 기온 12구간 × 상황 3개 = 72착장 (+겨울 변형 208착장 = 280착장; m5·m4·1은 -e~-h 24장씩 추가로 8벌, m5 여·남 3상황은 -i~-r 10장씩 더해 18벌, 2026-12-30 m4 여·남 출근·캐주얼에 -i 4장 누적) + 봄·가을 비 6착장(9°C 이상) + 겨울 비·눈 18착장(8°C 이하) = 304착장 ──
      사진 파일: img/ootd/band-{구간}-{상황}.jpg  (36장 모두 따로 있음) */
   var OOTD_PATH = '/plus/weather-outfit/img/ootd/';
-  var OOTD_VER = '?v=24';   // 2026-12-30 m4 신상 코디 4벌 누적(-i) = 304착장 (v23=12-28 겨울 비·눈 18벌 분리 + 매일 새 코디)
+  var OOTD_VER = '?v=25';   // 2026-12-30 ✨오늘의 NEW 블록 추가 · m4 신상 코디 4벌 누적(-i) = 304착장 (v24=12-30 m4 신상, v23=12-28 겨울 비·눈 18벌 분리)
   var SITUATIONS = ['office', 'casual', 'date'];
   var LOOK_LABEL = { office: '출근·오피스룩', casual: '편한 캐주얼', date: '꾸안꾸·데이트' };
   var LOOKS = {
@@ -2275,7 +2344,54 @@
   load(start.lat, start.lon, start.n, false);
 
   // 배포 전 점검용 손잡이 — 화면에는 영향이 없다
-  window.__wx = { state: state, band: bandOf, activeTemp: activeTemp, renderAll: renderAll, setManual: setManual, load: load, paintDeals: paintDeals, paintOotd: paintOotd, looks: LOOKS, looksM: LOOKS_M, wxLooks: WX_LOOKS, setGender: setGender, setLook: setLook, randomLook: randomLook, gender: function () { return gender; }, focus: function () { return weatherFocus; }, setFocus: function (w) { wxManual = true; weatherFocus = w; renderAll(); }, detectWx: detectWx, bomFeelsLike: bomFeelsLike, wxMode: wxMode, curSlot: curSlot, freshLook: freshLook, variant: function () { return variant; }, variantSlot: function () { return variantSlot; }, kstDayNumber: kstDayNumber, kstDateToDay: kstDateToDay, dayVariant: dayVariant, strHash: strHash, setDay: function (d) { dayOverride = d; variantSlot = ''; pickBag = { key: '', left: [], total: 0 }; ootdKey = ''; renderAll(); } };
+  /* ── ✨ 오늘의 NEW 카드 → 아래 OOTD 화면의 그 착장으로 이동 ──────────────
+     블록(<!-- TODAY_NEW_START -->~END)은 매일 새벽 자동 실행이 오늘 추가한 4벌로 바꾼다.
+     카드의 data-g(성별)·data-band(기온 구간)·data-sit(상황)·data-vi(슬롯 안 코디 번호)만 읽으므로
+     구간·성별·상황이 달라져도 코드를 고칠 필요가 없다. */
+  function tForBand(k) {
+    var pref = (typeof BAND_T[k] === 'number') ? BAND_T[k] : null;
+    if (pref != null && bandOf(clampTemp(pref)).k === k) return clampTemp(pref);
+    /* 겨울철 한 단계 보정 때문에 pref가 한 구간 더 추운 값으로 잡히면, 같은 구간이 나오는 기온을 찾는다 */
+    for (var d = 1; d <= 18; d++) {
+      if (pref != null) {
+        if (bandOf(clampTemp(pref + d)).k === k) return clampTemp(pref + d);
+        if (bandOf(clampTemp(pref - d)).k === k) return clampTemp(pref - d);
+      }
+      if (bandOf(clampTemp(d)).k === k) return clampTemp(d);
+      if (bandOf(clampTemp(-d)).k === k) return clampTemp(-d);
+    }
+    return pref == null ? 2 : clampTemp(pref);
+  }
+  function gotoOutfit(g, k, sit, vi) {
+    if (!k) return;
+    if (g === 'm' || g === 'w') setGender(g, true);
+    var s2 = (SITUATIONS.indexOf(sit) >= 0) ? sit : 'office';
+    setLook(s2);
+    clearSay();
+    weatherFocus = 'normal'; wxManual = true;          // 비·눈 전용 착장이 덮어쓰지 않게 기온별 착장으로
+    state.basis = 'manual'; state.fallback = false; state.sliderT = tForBand(k);
+    var n = lookList(k, s2).length;
+    variantSlot = gender + '|' + k + '|' + s2;
+    variant = (n > 0) ? (Math.abs(Math.round(vi || 0)) % n) : 0;
+    ootdKey = '';                                      // 같은 착장이어도 사진·문구를 다시 그린다
+    renderAll();
+    var card = document.getElementById('wxOotd');
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  window.__wxGotoOutfit = gotoOutfit;
+  (function () {
+    var sec = document.getElementById('wxTodayNew');
+    if (!sec) return;
+    sec.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.tnew-card') : null;
+      if (!b) return;
+      gotoOutfit(b.getAttribute('data-g'), b.getAttribute('data-band'),
+                 b.getAttribute('data-sit'), Number(b.getAttribute('data-vi') || 0));
+      try { gtag('event', 'ootd_today_new', { band: b.getAttribute('data-band'), sit: b.getAttribute('data-sit'), gender: b.getAttribute('data-g') }); } catch (e) {}
+    });
+  })();
+
+  window.__wx = { state: state, band: bandOf, activeTemp: activeTemp, renderAll: renderAll, setManual: setManual, load: load, paintDeals: paintDeals, paintOotd: paintOotd, looks: LOOKS, looksM: LOOKS_M, wxLooks: WX_LOOKS, setGender: setGender, setLook: setLook, randomLook: randomLook, gender: function () { return gender; }, focus: function () { return weatherFocus; }, setFocus: function (w) { wxManual = true; weatherFocus = w; renderAll(); }, detectWx: detectWx, bomFeelsLike: bomFeelsLike, wxMode: wxMode, curSlot: curSlot, freshLook: freshLook, variant: function () { return variant; }, variantSlot: function () { return variantSlot; }, kstDayNumber: kstDayNumber, kstDateToDay: kstDateToDay, dayVariant: dayVariant, strHash: strHash, setDay: function (d) { dayOverride = d; variantSlot = ''; pickBag = { key: '', left: [], total: 0 }; ootdKey = ''; renderAll(); }, gotoOutfit: gotoOutfit, tForBand: tForBand };
   if (el.ootdImg) el.ootdImg.addEventListener('error', function () { el.ootdImg.style.visibility = 'hidden'; });
 })();
 </script>
