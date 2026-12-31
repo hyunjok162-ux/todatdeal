@@ -1,13 +1,13 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2027-01-01 04:28 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2027-01-01 03:46 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2027-01-01T04:28+09:00",
+ "updated_at": "2027-01-01T03:46+09:00",
  "count": 8,
- "queries": 40,
+ "queries": 39,
  "items": [
   {
    "title": "CGV, 동대문에 국내 50번째 SCREENX관 오픈..관람 쿠폰 이벤트도",
    "url": "https://cgv.co.kr/evt/discountInformation",
-   "article_url": "http://www.breaknews.com/1265913",
+   "article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE12QllyLXFRazBkdjlaSGR4bU80MUxPbjkyMW9rcUxKNVNEb2pPT0dwLXhLdXVkSXpKQVp6YVo4eGpFMGFYT3Vr?oc=5",
    "coupon": "CGV",
    "source": "브레이크뉴스",
    "category": "culture",
@@ -16,7 +16,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "‘우마무스메’ GS25 도시락 쿠폰, 계정당 10회까지 사용 가능",
    "url": "https://play.google.com/store/apps/details?id=com.gsr.gs25",
-   "article_url": "http://www.gameinn.co.kr/news/articleView.html?idxno=15504",
+   "article_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vMUkxb0lYTW5LLV9UR0M1MkdTS09YM2xlb1RHX1ZKSG5IVmRrcmRrNEJWd29GYXluZmhPaWFGSExJRUdSdDNOU0xtbUZQOHdtT3FiMXBJZFhHVlpVMlBWaTd1a2ctZ2tGU2fSAW5BVV95cUxOZzZCeTg4R1lGRnJIcEd0LWdLYnQ4dmsxbThSeGwwVUxwcHBrS25yWndQcWhaWmx6d0MxWE15eWlfdUgzcDlZNXhEWHhfcHN5N0lWcVU3WDUxSFF3cEVsdGJZbHR5eDhwV2hxbnNWQQ?oc=5",
    "coupon": "우리동네GS",
    "source": "게임인",
    "category": "cvs",
@@ -34,7 +34,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "KT 냅냅, 데이터 아껴 쌓은 포인트로 카페·편의점 쿠폰 할인",
    "url": "https://membership.kt.com/discount/benefit/DaldalBenefit.do",
-   "article_url": "https://zdnet.co.kr/view/?no=20261230110939",
+   "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GY1VzZ2ZRZDB0Sk9fMmgzaFB0ekpjY1V0VGIzT3I1TWd6R25Ea3ZpcTlFNXY4bnJ0UjhWVjZqdVJxZFhadGVzdXdjWmZPVTktSkhkM2F3?oc=5",
    "coupon": "KT 멤버십",
    "source": "지디넷코리아",
    "category": "point",
@@ -43,7 +43,7 @@ window.GGUL_FREE_COUPONS = {
   {
    "title": "“갤Z폴드8 107만원, 다이슨 0원”…하이마트 새해 첫 세일",
    "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://www.mk.co.kr/news/business/12245800",
+   "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2TU5rSWZWWlB4YWI2azd3bV90UGYyc19tcWo3VUo2TnBMeGNJbVd3alBKSUNNQzlhdmxsTnRXV2sxRWpRLVBZRUFCWTdBcnd4cElySjZB?oc=5",
    "coupon": "이마트",
    "source": "매일경제",
    "category": "cvs",
