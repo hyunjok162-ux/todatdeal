@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-31T04:23:30+09:00",
+ "updated_at": "2027-01-01T03:45:33+09:00",
  "source": "https://dongnemart.com/cvs/ (공개 행사 목록, 각 사 공식 상품 이미지 주소) · https://product.woodongs.com/items (우리동네GS 상품 목록) · https://cvsprice.com/ (공개 카탈로그 2만여 상품 사진)",
- "source_checked": "12.30 19:40",
+ "source_checked": "12.31 19:43",
  "counts": {
   "CU": 1569,
-  "GS25": 1348,
+  "GS25": 1356,
   "7E": 286,
   "E24": 0
  },
@@ -21331,6 +21331,70 @@
     "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261221_482090.jpg",
     "match": "exact",
     "source": "dongnemart"
+   },
+   "팔도 ARIH고추장버터(대컵)": {
+    "src_name": "팔도)ARIH고추장버터(대컵)",
+    "price": 2200,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20260604_409063.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "풀무원 요프로딸기150G": {
+    "src_name": "풀무원)요프로딸기150G",
+    "price": 3900,
+    "promo": "1+1",
+    "img": "https://image.woodongs.com/imgsvr/wdlvyItem/BGD_20261228_484225.jpg",
+    "match": "exact",
+    "source": "dongnemart"
+   },
+   "오뚜기 미트토마토파스타280G": {
+    "src_name": "오뚜기)미트토마토파스타280g",
+    "price": 5900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "cross_brand",
+    "source": "cvsprice"
+   },
+   "오뚜기 알리오올리오파스타221G": {
+    "src_name": "오뚜기)알리오올리오파스타221g",
+    "price": 5900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/f9a7f6ba99635ab35c8cef8b07ac9dbb.jpg",
+    "match": "cross_brand",
+    "source": "cvsprice"
+   },
+   "동원 케바삭고추마요치킨210G": {
+    "src_name": "동원)케바삭고추마요치킨210g",
+    "price": 9900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/31c340f958eefb8f4d2f0b55ac4871c3.JPG",
+    "match": "cross_brand",
+    "source": "cvsprice"
+   },
+   "동원 케바삭후라이드치킨210G": {
+    "src_name": "동원)케바삭후라이드치킨210g",
+    "price": 9900,
+    "promo": "",
+    "img": "https://cvsprice.com/images/5070e2abfb531c870a7ddae68e776839.JPG",
+    "match": "cross_brand",
+    "source": "cvsprice"
+   },
+   "사조 츠쿠네(단짠타레)100G": {
+    "src_name": "사조)츠쿠네단짠타레100g",
+    "price": 5500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/c2d95ccfe419da77b1fc77e2dabf0ac3.JPG",
+    "match": "cross_brand",
+    "source": "cvsprice"
+   },
+   "사조 츠쿠네(매콤소금)90G": {
+    "src_name": "사조)츠쿠네매콤소금90g",
+    "price": 5500,
+    "promo": "",
+    "img": "https://cvsprice.com/images/57a6b108f5a6a85ffce33d8c12523594.JPG",
+    "match": "cross_brand",
+    "source": "cvsprice"
    }
   },
   "7E": {

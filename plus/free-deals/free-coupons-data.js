@@ -1,9 +1,27 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2026-12-31 04:23 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2027-01-01 03:46 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2026-12-31T04:23+09:00",
- "count": 9,
- "queries": 40,
+ "updated_at": "2027-01-01T03:46+09:00",
+ "count": 8,
+ "queries": 39,
  "items": [
+  {
+   "title": "CGV, 동대문에 국내 50번째 SCREENX관 오픈..관람 쿠폰 이벤트도",
+   "url": "https://cgv.co.kr/evt/discountInformation",
+   "article_url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE12QllyLXFRazBkdjlaSGR4bU80MUxPbjkyMW9rcUxKNVNEb2pPT0dwLXhLdXVkSXpKQVp6YVo4eGpFMGFYT3Vr?oc=5",
+   "coupon": "CGV",
+   "source": "브레이크뉴스",
+   "category": "culture",
+   "published": "2026-12-31T11:03+09:00"
+  },
+  {
+   "title": "‘우마무스메’ GS25 도시락 쿠폰, 계정당 10회까지 사용 가능",
+   "url": "https://play.google.com/store/apps/details?id=com.gsr.gs25",
+   "article_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5vMUkxb0lYTW5LLV9UR0M1MkdTS09YM2xlb1RHX1ZKSG5IVmRrcmRrNEJWd29GYXluZmhPaWFGSExJRUdSdDNOU0xtbUZQOHdtT3FiMXBJZFhHVlpVMlBWaTd1a2ctZ2tGU2fSAW5BVV95cUxOZzZCeTg4R1lGRnJIcEd0LWdLYnQ4dmsxbThSeGwwVUxwcHBrS25yWndQcWhaWmx6d0MxWE15eWlfdUgzcDlZNXhEWHhfcHN5N0lWcVU3WDUxSFF3cEVsdGJZbHR5eDhwV2hxbnNWQQ?oc=5",
+   "coupon": "우리동네GS",
+   "source": "게임인",
+   "category": "cvs",
+   "published": "2026-12-31T09:45+09:00"
+  },
   {
    "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
    "url": "https://e.kakao.com/event",
@@ -14,9 +32,18 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-30T13:20+09:00"
   },
   {
+   "title": "KT 냅냅, 데이터 아껴 쌓은 포인트로 카페·편의점 쿠폰 할인",
+   "url": "https://membership.kt.com/discount/benefit/DaldalBenefit.do",
+   "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GY1VzZ2ZRZDB0Sk9fMmgzaFB0ekpjY1V0VGIzT3I1TWd6R25Ea3ZpcTlFNXY4bnJ0UjhWVjZqdVJxZFhadGVzdXdjWmZPVTktSkhkM2F3?oc=5",
+   "coupon": "KT 멤버십",
+   "source": "지디넷코리아",
+   "category": "point",
+   "published": "2026-12-30T11:09+09:00"
+  },
+  {
    "title": "“갤Z폴드8 107만원, 다이슨 0원”…하이마트 새해 첫 세일",
    "url": "https://store.emart.com/news/event/progress_list.do",
-   "article_url": "https://m.mk.co.kr/amp/12245800",
+   "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2TU5rSWZWWlB4YWI2azd3bV90UGYyc19tcWo3VUo2TnBMeGNJbVd3alBKSUNNQzlhdmxsTnRXV2sxRWpRLVBZRUFCWTdBcnd4cElySjZB?oc=5",
    "coupon": "이마트",
    "source": "매일경제",
    "category": "cvs",
@@ -48,42 +75,6 @@ window.GGUL_FREE_COUPONS = {
    "source": "금강일보",
    "category": "cafe",
    "published": "2026-12-29T09:42+09:00"
-  },
-  {
-   "title": "오늘의집 할인코드 7월 쿠폰·장바구니·추천코드·배송지명",
-   "url": "https://ohou.se/",
-   "article_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yWjhWMTgzdm9jY2JDRDhEMmVDXzREdVpuUlI3M0Y3UGVONmhNb1VMR216My1Cb2M3UDVvMVV2ZVdIXy1vaDEycTFPWVRVVEdfUnE4?oc=5",
-   "coupon": "오늘의집",
-   "source": "브런치",
-   "category": "beauty",
-   "published": "2026-12-27T17:00+09:00"
-  },
-  {
-   "title": "세븐일레븐, ‘연말 홈파티 치킨’ 행사로 8천 원대 혜택…앱 주문·콜라 증정 이벤트도",
-   "url": "https://play.google.com/store/apps/details?id=kr.co.kork7app",
-   "article_url": "https://www.bizwnews.com/news/articleView.html?idxno=155987",
-   "coupon": "세븐일레븐",
-   "source": "비즈월드",
-   "category": "cvs",
-   "published": "2026-12-25T13:27+09:00"
-  },
-  {
-   "title": "피자헛 반값, 15000원 할인, 1+1까지 '싹 다 받는 법' 총정리",
-   "url": "https://www.pizzahut.co.kr/",
-   "article_url": "https://www.wikitree.co.kr/articles/1186206",
-   "coupon": "피자헛",
-   "source": "위키트리",
-   "category": "delivery",
-   "published": "2026-12-24T16:56+09:00"
-  },
-  {
-   "title": "bhc, 31일까지 연말 감사제…앱 참여 고객에 할인 쿠폰",
-   "url": "https://www.bhc.co.kr/event/currentEvent",
-   "article_url": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5098995",
-   "coupon": "bhc",
-   "source": "신아일보",
-   "category": "delivery",
-   "published": "2026-12-24T13:10+09:00"
   }
  ]
 };
