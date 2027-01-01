@@ -1898,7 +1898,7 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
     # 2027-01-02: '날씨 관련 N개'가 무엇을 센 것인지 드러나게 묶음별 개수를 함께 적는다
     # (아래 방한용품 N개는 겨울 방한용품만 따로 센 수라 두 숫자가 다른 게 정상이다)
     meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b id="wxTotal">{deals["count"]:,}개</b> 중 날씨별 1+1 '
-            f'<b>{total}개</b>(' + ' · '.join(parts) + ') · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
+            f'<b>{total}개</b>(' + ' · '.join(parts) + f') · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
 
     s = _replace_marker(s, "WX_META", meta, "plus/weather-outfit 기준 줄")
     s = _replace_marker(s, "WX_DEALS", "".join(blocks), "plus/weather-outfit 날씨별 1+1 목록")
