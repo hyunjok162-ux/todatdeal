@@ -1,8 +1,8 @@
-/* 자동 생성 — deals-collector/fetch_free_coupons.py (2027-01-01 03:46 KST) */
+/* 자동 생성 — deals-collector/fetch_free_coupons.py (2027-01-02 03:42 KST) */
 window.GGUL_FREE_COUPONS = {
- "updated_at": "2027-01-01T03:46+09:00",
+ "updated_at": "2027-01-02T03:42+09:00",
  "count": 8,
- "queries": 39,
+ "queries": 40,
  "items": [
   {
    "title": "CGV, 동대문에 국내 50번째 SCREENX관 오픈..관람 쿠폰 이벤트도",
@@ -23,9 +23,9 @@ window.GGUL_FREE_COUPONS = {
    "published": "2026-12-31T09:45+09:00"
   },
   {
-   "title": "소방청, 일구 카카오톡 이모티콘 무료 배포… 소방의 날 기념:FPN Daily",
+   "title": "소방청, ‘일구’ 카카오톡 이모티콘 무료 배포:FPN Daily",
    "url": "https://e.kakao.com/event",
-   "article_url": "https://www.fpn119.co.kr/m_g.php?uid=258932&ref=aHR0cHM6Ly9tLmZwbjExOS5jby5rci9hX3ZpZXcuaHRtbD91X2lwPTM0LjY0LjgyLjY1JnVpZD0yNTg5MzI=",
+   "article_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcGduY0sxcVlLSldXYUVmM3FNVHpUSDk4YjVLdEhFLTNzRi13QmdrMnRzMnl0M0hUX2ZvNkxpWmYxOUZHbUdLNXFYYW9wZEhscXZNRTN1TEpfbVRJbVBHZm9YcE4tZzFxRGI1UEVNYkpSZks5OGU4QnAzdExwUkd4eVBkeTdrRFZKLVhKWGszdGRSYkY0aEFtTGgxSlBfYnFZcmt3Y1JzVFBKZXpiMnl2d3N3aVNTNng2SFlCUG1pUjl2UVJ3bV9WNEdZSTk?oc=5",
    "coupon": "카카오 이모티콘",
    "source": "소방방재신문",
    "category": "point",
