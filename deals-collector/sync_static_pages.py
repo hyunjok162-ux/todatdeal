@@ -170,6 +170,9 @@ def prune_weekend_deals(s: str, today: str) -> tuple[str, int]:
 
     set_count("wkHomeTitle", n_main)
     set_count("wkJanTitle", n_jan)
+    # 이번 주 묶음 설명줄의 '끝나는 N개' 도 실제 카드 수에 맞춘다(2027-01-02)
+    block = re.sub(r'(id="wkHomeCount"[^>]*>)\d+(</b>)',
+                   lambda mm: f"{mm.group(1)}{n_main}{mm.group(2)}", block, count=1)
     extra = max(0, n_main - 6)
     block = re.sub(r'(id="wkMoreBtn"[^>]*>)나머지 \d+개 더 보기',
                    lambda mm: mm.group(1) + f'나머지 {extra}개 더 보기', block, count=1)
@@ -1874,10 +1877,12 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
 
     date = deals["date"]
     seen: set = set()
-    blocks, total = [], 0
+    blocks, total, parts = [], 0, []
     for cond in WX_CONDITIONS:
         rows = wx_rows(deals, cond["groups"], seen)[:WX_PER_CAT]
         total += len(rows)
+        if rows:
+            parts.append(f'{cond["name"].split(" — ")[0]} {len(rows)}')
         blocks.append(wx_block(cond, rows))
 
     before = page.read_text(encoding="utf-8")
@@ -1890,8 +1895,10 @@ def sync_weather_outfit(deals: dict, dry: bool) -> list[str]:
         _apply(page, before, s, dry, logs, f"plus/weather-outfit/: 방한용품 {winter_n}건만 다시 그림")
         return logs + [f"plus/weather-outfit/: 날씨 관련 행사 상품이 {total}개뿐이라 날씨 묶음은 그대로 둡니다(분류 낱말 확인)"]
 
-    meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b id="wxTotal">{deals["count"]:,}개</b> 중 날씨 관련 '
-            f'<b>{total}개</b> · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
+    # 2027-01-02: '날씨 관련 N개'가 무엇을 센 것인지 드러나게 묶음별 개수를 함께 적는다
+    # (아래 방한용품 N개는 겨울 방한용품만 따로 센 수라 두 숫자가 다른 게 정상이다)
+    meta = (f'{date} 기준 · 편의점 1+1·2+1 행사 <b id="wxTotal">{deals["count"]:,}개</b> 중 날씨별 1+1 '
+            f'<b>{total}개</b>(' + ' · '.join(parts) + ') · <span class="ago" data-ago="{date}"></span> · 매일 새벽 갱신')
 
     s = _replace_marker(s, "WX_META", meta, "plus/weather-outfit 기준 줄")
     s = _replace_marker(s, "WX_DEALS", "".join(blocks), "plus/weather-outfit 날씨별 1+1 목록")

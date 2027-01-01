@@ -562,15 +562,23 @@ def render(items: list[dict], meta: dict) -> str:
             f'</div></li>')
 
     stamp = fmt_when(meta["now"])
+    # 2027-01-02: 목록은 최근 일주일 안에 올라온 소식을 최신순으로 담는다 —
+    # '오늘 새로'라고 적으면 12/31·12/30 기사가 1/2 화면에 뜰 때 어긋나므로 실제 범위를 적는다.
+    if items:
+        oldest = min(it["published"] for it in items)
+        span_days = max(1, (meta["now"].date() - oldest.date()).days + 1)
+    else:
+        span_days = 1
+    span_txt = "오늘 올라온" if span_days <= 1 else f"최근 {span_days}일 사이에 올라온"
     return "\n".join([
         START,
         render_hub(),
-        f'<p class="hub-note">👇 아래는 오늘 새로 올라온 쿠폰 소식입니다. 제목을 누르면 <b>쿠폰 받는 곳</b>으로,'
+        f'<p class="hub-note">👇 아래는 {span_txt} 쿠폰 소식입니다(최신순). 제목을 누르면 <b>쿠폰 받는 곳</b>으로,'
         f' 오른쪽 <b>소식 보기</b>를 누르면 기사로 갑니다.</p>',
         f'<div class="lv-chips chips" id="liveChips" role="group" aria-label="분야별로 걸러 보기">'
         + "".join(chips) + "</div>",
         f'<ul class="lv-list" id="liveList">{"".join(lis)}</ul>',
-        f'<p class="lv-empty" id="liveEmpty" hidden>이 분야에 새로 올라온 소식이 없습니다. 다른 칸을 눌러 보세요.</p>',
+        f'<p class="lv-empty" id="liveEmpty" hidden>이 분야에 올라온 소식이 없습니다. 다른 칸을 눌러 보세요.</p>',
         f'<button type="button" class="lv-more" id="liveMore" data-fold="{FOLD}">'
         f'나머지 {max(len(items) - FOLD, 0)}건 더 보기</button>',
         f'<p class="lv-meta" id="liveMeta">📡 {stamp} 자동 수집 · {len(items)}건 · '
